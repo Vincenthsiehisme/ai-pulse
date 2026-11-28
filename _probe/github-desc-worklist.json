@@ -1,33 +1,42 @@
 [
   {
-    "full_name": "alesha-pro/llm.asm",
-    "desc": "Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x86-64 NASM assembly. Zero C, zero libc, zero dependencies.",
-    "language": "Assembly",
+    "full_name": "xikhar/papercraft",
+    "desc": "Agent skill to build games, interactive scenes, web pages and animations in a handcrafted pop-up papercraft style",
+    "language": "JavaScript",
+    "topics": [],
+    "stars": 1355,
+    "url": "https://github.com/xikhar/papercraft",
+    "stale_zh": null
+  },
+  {
+    "full_name": "nexu-io/opengame",
+    "desc": "The Super Game Agent — the Unity & Unreal for AI agents, with 100+ viral games to remix. Turn 20+ coding agents (Claude Code, Codex, DeepSeek, etc.) into a full-stack AI game studio. Build and publish 3D & mini-games to WeChat, Douyin, TikTok, Telegram, itch.io, and more.",
+    "language": "TypeScript",
     "topics": [
-      "assembly",
-      "avx2",
-      "bare-metal",
-      "llm",
-      "machine-learning",
-      "nasm"
+      "agent-skills",
+      "ai-agents",
+      "ai-game-generator",
+      "claude-code",
+      "codex",
+      "deepseek"
     ],
-    "stars": 2191,
-    "url": "https://github.com/alesha-pro/llm.asm",
+    "stars": 2932,
+    "url": "https://github.com/nexu-io/opengame",
     "stale_zh": null
   },
   {
     "full_name": "qianyiai/KuroCat",
-    "desc": "KuroCat — Free open-source 3D/2D desktop typing cat & AI coding companion (Bongo Cat alternative · Tauri v2 + Rust + MCP · Claude/Codex/DeepSeek/OBS · Win/Mac/Linux/Android)｜开源3D桌面打字小黑猫与AI伴侣",
+    "desc": "KuroCat — Free open-source 3D/2D desktop typing cat & AI companion (Bongo Cat alternative · MCP · Win/Mac/Linux/Android) 开源3D桌面打字小黑猫",
     "language": "TypeScript",
     "topics": [
-      "3d",
-      "ai-companion",
       "android",
       "bongo-cat",
       "bongocat",
-      "claude-code"
+      "cross-platform",
+      "desktop-pet",
+      "keyboard-visualizer"
     ],
-    "stars": 1762,
+    "stars": 1931,
     "url": "https://github.com/qianyiai/KuroCat",
     "stale_zh": null
   },
@@ -43,24 +52,40 @@
       "self-hosted",
       "voice-ai"
     ],
-    "stars": 796,
+    "stars": 838,
     "url": "https://github.com/Johnson-Durui/Companion-Space",
     "stale_zh": "像視訊通話一樣的本機二次元 AI 一對一家教，內建 6 位動態老師、同步白板與 FSRS 複習"
   },
   {
-    "full_name": "fahniazz/claude-shorts-skills",
-    "desc": "Claude Code skills that turn your PC into an animation studio: 3D cartoon story Shorts (three.js + Remotion), word-synced green-screen captions, Minecraft short scripts and multi-agent Minecraft story videos. No AI video generator.",
-    "language": "TypeScript",
+    "full_name": "alesha-pro/llm.asm",
+    "desc": "Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x86-64 NASM assembly. Zero C, zero libc, zero dependencies.",
+    "language": "Assembly",
     "topics": [
-      "animation",
-      "claude-code",
-      "claude-skills",
-      "remotion",
-      "threejs",
-      "youtube-shorts"
+      "assembly",
+      "avx2",
+      "bare-metal",
+      "llm",
+      "machine-learning",
+      "nasm"
     ],
-    "stars": 375,
-    "url": "https://github.com/fahniazz/claude-shorts-skills",
+    "stars": 2880,
+    "url": "https://github.com/alesha-pro/llm.asm",
+    "stale_zh": null
+  },
+  {
+    "full_name": "lemonadesaltbagel/veil",
+    "desc": "Local privacy proxy for AI coding agents. Keep PII and secrets out of LLMs with deterministic pseudonymization.",
+    "language": "Python",
+    "topics": [
+      "ai-agents",
+      "data-loss-prevention",
+      "data-masking",
+      "data-privacy",
+      "database-security",
+      "llm-security"
+    ],
+    "stars": 318,
+    "url": "https://github.com/lemonadesaltbagel/veil",
     "stale_zh": null
   },
   {
@@ -75,8 +100,56 @@
       "rag-pipeline",
       "self-rag"
     ],
-    "stars": 305,
+    "stars": 308,
     "url": "https://github.com/JEen-wang/Adaptive-rag",
+    "stale_zh": null
+  },
+  {
+    "full_name": "fahniazz/claude-shorts-skills",
+    "desc": "Claude Code skills that turn your PC into an animation studio: 3D cartoon story Shorts (three.js + Remotion), word-synced green-screen captions, Minecraft short scripts and multi-agent Minecraft story videos. No AI video generator.",
+    "language": "TypeScript",
+    "topics": [
+      "animation",
+      "claude-code",
+      "claude-skills",
+      "remotion",
+      "threejs",
+      "youtube-shorts"
+    ],
+    "stars": 395,
+    "url": "https://github.com/fahniazz/claude-shorts-skills",
+    "stale_zh": null
+  },
+  {
+    "full_name": "EL4CTEO/fast-anything",
+    "desc": "Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port the hot functions with your coding agent, prove they behave the same. Python, JS/TS, Ruby, Java, Kotlin, Go, PHP, C/C++, C#, R.",
+    "language": "Rust",
+    "topics": [
+      "agent-skills",
+      "ai-agents",
+      "claude-code",
+      "claude-code-plugin",
+      "codex",
+      "developer-tools"
+    ],
+    "stars": 4687,
+    "url": "https://github.com/EL4CTEO/fast-anything",
+    "stale_zh": "不必整個改寫成 Rust，只把 Python、Node、Ruby 程式裡慢的 5% 交給 agent 移植並驗證"
+  },
+  {
+    "full_name": "mankidev/antialgorithm",
+    "desc": "Agent skill that steers the model away from its first, most average pick in creative work: names, ideas, logo, posters, UI.",
+    "language": "Python",
+    "topics": [
+      "agent-skills",
+      "claude-code",
+      "claude-code-plugin",
+      "claude-skills",
+      "codex",
+      "creative-writing"
+    ],
+    "stars": 959,
+    "url": "https://github.com/mankidev/antialgorithm",
     "stale_zh": null
   },
   {
@@ -91,41 +164,66 @@
       "gamedev",
       "javascript"
     ],
-    "stars": 558,
+    "stars": 559,
     "url": "https://github.com/Kevin-Liu-01/Claude-of-Tanks",
     "stale_zh": "Three.js 做的《戰車世界》風格坦克模擬器，311 輛車，瀏覽器可玩"
   },
   {
-    "full_name": "EL4CTEO/fast-anything",
-    "desc": "Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port the hot functions with your coding agent, prove they behave the same. Python, JS/TS, Ruby, Java, Kotlin, Go, PHP, C/C++, C#, R.",
-    "language": "Rust",
+    "full_name": "oracle-devrel/oracle-ai-developer-hub",
+    "desc": "Reference apps, notebooks, and workshops for RAG, vector and hybrid search, AI agents, and agent memory on Oracle AI Database and OCI Generative AI, with LangChain and LangGraph examples.",
+    "language": "Jupyter Notebook",
     "topics": [
-      "agent-skills",
+      "agent-memory",
+      "agentmemory",
+      "agents",
+      "ai",
       "ai-agents",
-      "claude-code",
-      "claude-code-plugin",
-      "codex",
-      "developer-tools"
+      "ai-developer"
     ],
-    "stars": 4459,
-    "url": "https://github.com/EL4CTEO/fast-anything",
-    "stale_zh": "不必整個改寫成 Rust，只把 Python、Node、Ruby 程式裡慢的 5% 交給 agent 移植並驗證"
+    "stars": 4499,
+    "url": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
+    "stale_zh": null
   },
   {
-    "full_name": "0xethanq/astra-quant-agent",
-    "desc": "AstraQuant | Autonomous crypto trading system with multi-LLM council, deterministic Python risk gates & OKX execution · 多大模型与确定性代码风控量化交易系统",
-    "language": "Python",
+    "full_name": "0sec-labs/0security",
+    "desc": "Open-source agent and code security. Continuously find, prove and fix vulnerabilities. CLI, web console and GitHub Action. Bring your own model.",
+    "language": "TypeScript",
     "topics": [
-      "ai-agents",
-      "ai-trading",
-      "algorithmic-trading",
-      "crypto-trading",
-      "fastapi",
-      "llm"
+      "llm-agents",
+      "security-research",
+      "security-tools",
+      "application-security",
+      "binary-analysis",
+      "cybersecurity"
     ],
-    "stars": 426,
-    "url": "https://github.com/0xethanq/astra-quant-agent",
-    "stale_zh": "結合多個大模型分析與確定性程式風控的自主量化交易系統，可在 OKX 下單"
+    "stars": 1653,
+    "url": "https://github.com/0sec-labs/0security",
+    "stale_zh": "開源資安框架，部署常駐的 AI 資安 agent，持續找出、驗證並修補風險"
+  },
+  {
+    "full_name": "artemnovitckii/claude-animation-skills",
+    "desc": "Eleven Claude Code skills that make animations for reels, no footage needed: low-poly, Minecraft-style voxel, 3D cartoon explainer, Kurzgesagt-style space, Dan Koe line art, stick figure, minimal line art, 3D map route, exploded view, line graph.",
+    "language": "JavaScript",
+    "topics": [
+      "animation",
+      "claude-code",
+      "claude-skills",
+      "hyperframes",
+      "low-poly",
+      "motion-graphics"
+    ],
+    "stars": 1438,
+    "url": "https://github.com/artemnovitckii/claude-animation-skills",
+    "stale_zh": null
+  },
+  {
+    "full_name": "ldjx7/multi-agent-account-manager",
+    "desc": "",
+    "language": "Rust",
+    "topics": [],
+    "stars": 378,
+    "url": "https://github.com/ldjx7/multi-agent-account-manager",
+    "stale_zh": null
   },
   {
     "full_name": "obsidianmd/obsidian-skills",
@@ -139,17 +237,8 @@
       "claude",
       "claude-code"
     ],
-    "stars": 54324,
+    "stars": 54586,
     "url": "https://github.com/obsidianmd/obsidian-skills",
     "stale_zh": "Obsidian 的 Agent Skills，教 agent 使用 Obsidian CLI 與開放格式"
-  },
-  {
-    "full_name": "THU-MAIC/OpenMAIC",
-    "desc": "Open Multi-Agent Interactive Classroom — Get an immersive, multi-agent learning experience in just one click",
-    "language": "TypeScript",
-    "topics": [],
-    "stars": 44888,
-    "url": "https://github.com/THU-MAIC/OpenMAIC",
-    "stale_zh": null
   }
 ]

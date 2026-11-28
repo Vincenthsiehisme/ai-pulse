@@ -1,11 +1,11 @@
 ---
-generated_day: '2026-11-27'
+generated_day: '2026-11-28'
 generator: scripts/pulse-dictionary-gaps.py
 ---
 
 # 字典補漏候選（跨天累積）
 
-語料範圍：**121 天**（2026-07-24 … 2026-11-27），去重後 **8032** 列。
+語料範圍：**122 天**（2026-07-24 … 2026-11-28），去重後 **8083** 列。
 晉升門檻：跨 ≥2 來源、≥3 次（`gate.yaml` 的 `clustering.unknown_entity`，與 `_probe/<日>/report.md`
 的當班區塊讀同一份）。
 
@@ -17,16 +17,16 @@ generator: scripts/pulse-dictionary-gaps.py
 
 | 候選 | 次數 | 來源數 |
 |---|---|---|
-| Show HN | 253 | 2 |
-| Apple | 177 | 6 |
-| Amazon | 129 | 5 |
+| Show HN | 256 | 2 |
+| Apple | 178 | 6 |
+| Amazon | 132 | 5 |
+| Here | 79 | 9 |
 | Jensen Huang | 79 | 7 |
-| Here | 78 | 9 |
-| LLMs | 74 | 14 |
+| LLMs | 75 | 14 |
 | There | 74 | 10 |
-| CEO | 73 | 7 |
+| CEO | 74 | 7 |
 | September | 71 | 8 |
-| They | 68 | 9 |
+| They | 69 | 9 |
 | LLM | 68 | 13 |
 | U.S | 63 | 8 |
 | Trump | 62 | 5 |
@@ -36,8 +36,8 @@ generator: scripts/pulse-dictionary-gaps.py
 | October | 57 | 8 |
 | November | 57 | 7 |
 | China | 55 | 9 |
+| Pro | 53 | 8 |
 | Python | 52 | 5 |
-| Pro | 52 | 8 |
 | With | 50 | 10 |
 | When | 49 | 13 |
 | San Francisco | 48 | 9 |
@@ -48,35 +48,35 @@ generator: scripts/pulse-dictionary-gaps.py
 | Android | 44 | 4 |
 | Huang | 43 | 6 |
 | July | 42 | 9 |
+| Astra | 41 | 7 |
 | IPO | 41 | 8 |
 | AI-generated | 40 | 9 |
-| Astra | 40 | 6 |
 | Last | 39 | 7 |
 | Windows | 38 | 6 |
 | August | 36 | 8 |
 | These | 35 | 8 |
 | API | 35 | 6 |
-| June | 33 | 7 |
+| June | 34 | 7 |
 | Research | 33 | 6 |
 | Tuesday | 33 | 6 |
 | Learn | 33 | 6 |
 | SpaceX | 33 | 7 |
 | Wednesday | 32 | 5 |
 | Elon Musk | 32 | 5 |
+| Samsung | 32 | 5 |
 | Friday | 32 | 4 |
 | Monday | 31 | 6 |
 | Building | 31 | 13 |
 | While | 31 | 4 |
-| Samsung | 31 | 5 |
 | Europe | 30 | 8 |
 | Some | 29 | 8 |
 | Fable | 29 | 8 |
 | YouTube | 29 | 7 |
 | Over | 29 | 7 |
+| Pixel | 28 | 3 |
 | Thursday | 27 | 6 |
 | Mac | 27 | 4 |
-| Pixel | 27 | 3 |
-| Xbox | 27 | 2 |
+| RAM | 27 | 3 |
 
 ## 單來源高頻（觀察用，不列入晉升）
 
@@ -89,16 +89,16 @@ generator: scripts/pulse-dictionary-gaps.py
 |---|---|---|
 | The Download | 93 | src-media-mit-techreview |
 | TechCrunch Disrupt | 77 | src-media-techcrunch |
-| Tags | 43 | src-kol-simonwillison |
-| Hi HN | 35 | src-hn-frontpage |
+| Tags | 44 | src-kol-simonwillison |
+| Hi HN | 36 | src-hn-frontpage |
 | A Blog | 33 | src-hf-blog |
 | Register | 32 | src-media-techcrunch |
 | Launch HN | 31 | src-hn-frontpage |
 | Best Buy | 30 | src-media-theverge |
+| The Verge | 28 | src-media-theverge |
 | Opt | 27 | src-media-theverge |
-| The Verge | 27 | src-media-theverge |
 | MIT Technology Review | 27 | src-media-mit-techreview |
-| Datasette | 26 | src-kol-simonwillison |
+| Datasette | 27 | src-kol-simonwillison |
 | Import AI | 22 | src-kol-importai |
 | Highlights | 21 | src-gh-vllm-releases |
 | Ask HN | 21 | src-hn-frontpage |
@@ -112,8 +112,8 @@ generator: scripts/pulse-dictionary-gaps.py
 | Installer | 15 | src-media-theverge |
 | The Algorithm | 13 | src-media-mit-techreview |
 | Roundtables | 13 | src-media-mit-techreview |
+| Verge | 13 | src-media-theverge |
 | FCC | 12 | src-media-theverge |
-| Verge | 12 | src-media-theverge |
 | Disrupt | 12 | src-media-techcrunch |
 | TechCrunch Founder Summit | 12 | src-media-techcrunch |
 | YC S26 | 11 | src-hn-frontpage |
@@ -130,7 +130,6 @@ generator: scripts/pulse-dictionary-gaps.py
 | Regulations | 9 | src-ep-itre |
 | European Biotech Act | 9 | src-ep-itre |
 | Open-source | 9 | src-hn-frontpage |
-| Wi-Fi | 9 | src-media-theverge |
 | IBM Research | 9 | src-hf-blog |
 | Series A | 9 | src-media-techcrunch |
 | At TechCrunch Disrupt | 8 | src-media-techcrunch |
@@ -147,6 +146,7 @@ generator: scripts/pulse-dictionary-gaps.py
 | Zelda | 7 | src-media-theverge |
 | RCE | 7 | src-hn-frontpage |
 | YC W24 | 7 | src-hn-frontpage |
+| On Equity | 7 | src-media-techcrunch |
 
 ## 這一頁不保證什麼
 
