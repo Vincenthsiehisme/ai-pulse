@@ -1,6 +1,10 @@
-# 已發布事件（709）
+# 已發布事件（710）
 
 > 由 pulse-dashboard.py 自動產生，只列 status: published。
+
+## 2026-11-27
+- **[[Events/evt-2026-11-27-5136f9|Taking Trainium3 to the Track: Generating Videos with LTX-2.5]]** — AWS · infra · conf 73 · heat 未量測
+  Hugging Face 部落格發文，講用 Trainium3 生成 LTX-2.5 影片。
 
 ## 2026-11-26
 - **[[Events/evt-2026-11-26-d4cb70|Come for the Games, Stay for the Community With GeForce NOW]]** — NVIDIA · product · conf 73 · heat 未量測

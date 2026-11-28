@@ -5,8 +5,8 @@
     "zh": "開源 AI 資安工具組，含程式碼分析、滲透測試、弱點研究、逆向與修補的網頁介面，另有 CLI 與 MCP"
   },
   "0sec-labs/0security": {
-    "at": "2026-11-18T22:48:54+00:00",
-    "src_hash": "3697d8e45acb",
+    "at": "2026-11-28T22:20:25+00:00",
+    "src_hash": "91214448df83",
     "zh": "開源資安框架，部署常駐的 AI 資安 agent，持續找出、驗證並修補風險"
   },
   "0x4m4/hexstrike-ai": {
@@ -220,9 +220,9 @@
     "zh": "Blender 5.3 專業工作流程的 Agent Skills，涵蓋建模、UV、PBR、烘焙、綁定、動畫、匯出與 QA"
   },
   "EL4CTEO/fast-anything": {
-    "at": "2026-11-24T02:42:56+00:00",
-    "src_hash": "f9a9550e736e",
-    "zh": "不必整個改寫成 Rust，只把 Python、Node、Ruby 程式裡慢的 5% 交給 agent 移植並驗證"
+    "at": "2026-11-28T22:20:25+00:00",
+    "src_hash": "fa6352c643fd",
+    "zh": "不必整個改寫成 Rust，只把慢的 5% 交給 agent 移植，並驗證行為一致"
   },
   "EXXETA/exxperts": {
     "at": "2026-11-03T21:25:10+00:00",
@@ -384,6 +384,11 @@
     "src_hash": "6127e1554d28",
     "zh": "用 AI coding agent 一個指令複製任何網站"
   },
+  "JEen-wang/Adaptive-rag": {
+    "at": "2026-11-28T22:20:25+00:00",
+    "src_hash": "6bf1eef9b82d",
+    "zh": "依問題複雜度分流的電商客服 RAG，基於 FastAPI 與 LangGraph，高風險寫入需人工確認"
+  },
   "Jakeschincariol/arena-skill": {
     "at": "2026-10-07T20:56:20+00:00",
     "src_hash": "ea84a86ce32a",
@@ -425,9 +430,9 @@
     "zh": "iPad 優先的開源 iOS AI Agent，裝置端跑 Linux、Python、Git，自帶 API key"
   },
   "Johnson-Durui/Companion-Space": {
-    "at": "2026-11-22T21:25:06+00:00",
-    "src_hash": "74c7d3163b3a",
-    "zh": "像視訊通話一樣的本機二次元 AI 一對一家教，內建 6 位動態老師、同步白板與 FSRS 複習"
+    "at": "2026-11-28T22:20:25+00:00",
+    "src_hash": "e1280cc99e52",
+    "zh": "本機優先的二次元 AI 一對一家教，只需一組 API key 或本機訂閱，附互動數學白板"
   },
   "JordyZomer/lemmalog": {
     "at": "2026-10-04T18:54:49+00:00",
@@ -450,8 +455,8 @@
     "zh": "科學用 Agent Skills 庫：177 個驗證過的 skills 加 100 多個科學資料庫"
   },
   "Kevin-Liu-01/Claude-of-Tanks": {
-    "at": "2026-11-16T23:58:55+00:00",
-    "src_hash": "288b4a8c1f93",
+    "at": "2026-11-28T22:20:25+00:00",
+    "src_hash": "92432e5da660",
     "zh": "Three.js 做的《戰車世界》風格坦克模擬器，311 輛車，瀏覽器可玩"
   },
   "KlaatAI/klaatcode": {
@@ -1024,6 +1029,11 @@
     "src_hash": "0705446b2547",
     "zh": "讓 agent 一鍵產出商用等級的產品宣傳片，會作曲，指著畫面就能改"
   },
+  "alesha-pro/llm.asm": {
+    "at": "2026-11-28T22:20:25+00:00",
+    "src_hash": "23c525317f60",
+    "zh": "純 x86-64 組合語言寫的 Qwen3-0.6B 推論、可開機系統與 Mini-GPT 訓練器，零依賴"
+  },
   "alexeyw/lot-map": {
     "at": "2026-11-21T21:18:30+00:00",
     "src_hash": "24a2280f48a3",
@@ -1133,6 +1143,11 @@
     "at": "2026-10-14T19:51:47+00:00",
     "src_hash": "8a1148492287",
     "zh": "WorkBuddy 多帳號反向代理閘道，支援 Codex、Claude Code 與 OpenAI 用戶端"
+  },
+  "artemnovitckii/claude-animation-skills": {
+    "at": "2026-11-28T22:20:25+00:00",
+    "src_hash": "5f68e4cff1e9",
+    "zh": "11 個 Claude Code skills，不用素材就能做短影音動畫，含低多邊形、體素、火柴人、線稿等風格"
   },
   "asgeirtj/system_prompts_leaks": {
     "at": "2026-11-20T22:29:21+00:00",
@@ -1508,6 +1523,11 @@
     "at": "2026-10-01T20:41:09+00:00",
     "src_hash": "2557f3bff226",
     "zh": "提供網頁搜尋與爬取的 Exa MCP"
+  },
+  "fahniazz/claude-shorts-skills": {
+    "at": "2026-11-28T22:20:25+00:00",
+    "src_hash": "2a4918ce94d1",
+    "zh": "Claude Code skills：用 three.js 與 Remotion 做 3D 卡通短影片與綠幕字幕"
   },
   "farion1231/cc-switch": {
     "at": "2026-10-30T20:18:02+00:00",
@@ -1924,6 +1944,11 @@
     "src_hash": "e08059741fb6",
     "zh": "Claude Code 的影片風格工具箱：99 種現成風格，各附風格提示詞與純程式碼做的樣片，也能做自己的"
   },
+  "lemonadesaltbagel/veil": {
+    "at": "2026-11-28T22:20:25+00:00",
+    "src_hash": "5cb73bb328b2",
+    "zh": "給 AI coding agent 用的本機隱私代理，以確定性假名化擋住個資與密鑰進入 LLM"
+  },
   "lexifina/global-law": {
     "at": "2026-11-04T21:40:11+00:00",
     "src_hash": "21ec7295630d",
@@ -1978,6 +2003,11 @@
     "at": "2026-10-24T18:28:06+00:00",
     "src_hash": "b3f220d6a998",
     "zh": "開源、開箱即用的 AI Agent，想到就能做到"
+  },
+  "mankidev/antialgorithm": {
+    "at": "2026-11-28T22:20:25+00:00",
+    "src_hash": "78a5f83aa1fc",
+    "zh": "Agent skill，讓模型在取名、點子、Logo、海報、UI 等創作上避開第一個最平均的答案"
   },
   "mastra-ai/mastra": {
     "at": "2026-10-01T20:41:09+00:00",
@@ -2194,6 +2224,11 @@
     "src_hash": "38657d03bbf0",
     "zh": "開源、本機優先的協作式 AI 設計工作區，與團隊和 agent 一起做動態、原型、網頁、簡報與影片"
   },
+  "nexu-io/opengame": {
+    "at": "2026-11-28T22:20:25+00:00",
+    "src_hash": "25575b272596",
+    "zh": "遊戲 agent：把 20 多種 coding agent 變成遊戲工作室，可發布到微信、抖音、TikTok 等平台"
+  },
   "ngocanhnckh/renderlint": {
     "at": "2026-11-10T21:34:44+00:00",
     "src_hash": "4718e55e1706",
@@ -2215,8 +2250,8 @@
     "zh": "一套真的能用的 agentic skills 框架與軟體開發方法論"
   },
   "obsidianmd/obsidian-skills": {
-    "at": "2026-11-13T21:46:45+00:00",
-    "src_hash": "0af57b94f045",
+    "at": "2026-11-28T22:20:25+00:00",
+    "src_hash": "6fb4ca6ef415",
     "zh": "Obsidian 的 Agent Skills，教 agent 使用 Obsidian CLI 與開放格式"
   },
   "oceanbase/oceanbase": {
@@ -2308,6 +2343,11 @@
     "at": "2026-11-25T00:15:41+00:00",
     "src_hash": "f3d05fa43015",
     "zh": "微信本機聊天記錄檢視器：瀏覽會話、全文搜尋、多格式匯出，可選 LLM 摘要，全程本機執行"
+  },
+  "oracle-devrel/oracle-ai-developer-hub": {
+    "at": "2026-11-28T22:20:25+00:00",
+    "src_hash": "53d8695330ae",
+    "zh": "Oracle AI Database 與 OCI 上的 RAG、向量搜尋、agent 範例與工作坊"
   },
   "oriveo/oriveo": {
     "at": "2026-10-04T18:54:49+00:00",
@@ -2428,6 +2468,11 @@
     "at": "2026-10-16T19:09:41+00:00",
     "src_hash": "487fac0023c5",
     "zh": "Qdrant 向量資料庫的 JavaScript/TypeScript SDK"
+  },
+  "qianyiai/KuroCat": {
+    "at": "2026-11-28T22:20:25+00:00",
+    "src_hash": "1bd2ca5635ea",
+    "zh": "免費開源的 3D/2D 桌面打字黑貓與 AI 夥伴，Bongo Cat 替代品，支援 MCP 與多平台"
   },
   "qier222/YesPlayMusic": {
     "at": "2026-11-25T00:15:41+00:00",
@@ -2933,6 +2978,11 @@
     "at": "2026-11-07T19:45:30+00:00",
     "src_hash": "a15fc1c09160",
     "zh": "DeepSeek Harness（DSH）備份還原插件，匯出、匯入、同步設定與 MCP server，可一鍵搬機"
+  },
+  "xikhar/papercraft": {
+    "at": "2026-11-28T22:20:25+00:00",
+    "src_hash": "0acdc65b1563",
+    "zh": "Agent skill，用手工立體紙雕風格製作遊戲、互動場景、網頁與動畫"
   },
   "xzf-thu/VoiceMem": {
     "at": "2026-10-02T20:16:53+00:00",
