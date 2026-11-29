@@ -15,9 +15,9 @@
     "zh": "MCP 伺服器，讓 AI agent 自動跑 150 多種資安工具，做滲透測試與弱點挖掘"
   },
   "0xethanq/astra-quant-agent": {
-    "at": "2026-10-04T18:54:49+00:00",
-    "src_hash": "0d901a544c30",
-    "zh": "結合多個大模型分析與確定性程式風控的自主量化交易系統，可在 OKX 下單"
+    "at": "2026-11-29T22:22:02+00:00",
+    "src_hash": "0b71e86cfa66",
+    "zh": "結合多 LLM 會商與確定性 Python 風控的自主加密貨幣交易系統，可在 OKX 下單"
   },
   "1llu50ry/mcp-reverse": {
     "at": "2026-10-30T20:18:02+00:00",
@@ -149,6 +149,11 @@
     "src_hash": "1ba7b3291edd",
     "zh": "用來建構 agentic 應用的框架"
   },
+  "Burns1028/moa-plus": {
+    "at": "2026-11-29T22:22:02+00:00",
+    "src_hash": "c645fc91e751",
+    "zh": "DeepSeek Harness 的多 agent 協作外掛，支援持續運作、共享知識、直接通訊與獨立審查"
+  },
   "C4rohan/Lampline": {
     "at": "2026-10-29T20:47:36+00:00",
     "src_hash": "210f9c986ec6",
@@ -208,6 +213,11 @@
     "at": "2026-10-31T19:40:39+00:00",
     "src_hash": "9d527e159631",
     "zh": "把 Claude Code 變成遊戲開發工作室：49 個 agent、72 個工作流 skill，仿真實工作室的分層協作"
+  },
+  "Dongbumlee/ontosmith": {
+    "at": "2026-11-29T22:22:02+00:00",
+    "src_hash": "839a4bf09d14",
+    "zh": "以決策模型為基礎的 ontology 與知識圖譜建構工具，從文件建出受管控、每筆事實都可追溯證據的圖譜"
   },
   "DuarteSantos8/openGym": {
     "at": "2026-10-23T19:40:32+00:00",
@@ -473,6 +483,11 @@
     "at": "2026-10-16T19:09:41+00:00",
     "src_hash": "3853bf8e57ec",
     "zh": "本機深度研究工具，SimpleQA 約 95%，支援各種本機與雲端 LLM，10 多個搜尋引擎，全程本機加密"
+  },
+  "Leonxlnx/cinetic": {
+    "at": "2026-11-29T22:22:02+00:00",
+    "src_hash": "034a0e88e028",
+    "zh": "用程式碼做電影感的產品發表影片與動態設計，由你的 coding agent 導演"
   },
   "Leonxlnx/earshot": {
     "at": "2026-11-21T21:18:30+00:00",
@@ -1210,9 +1225,9 @@
     "zh": "會自己整理的 Obsidian vault，讓 AI coding agent 有持久記憶"
   },
   "browser-use/browser-use": {
-    "at": "2026-10-15T19:35:35+00:00",
-    "src_hash": "0d0e0f5c279a",
-    "zh": "開源 Python 函式庫，讓 AI agent 操作瀏覽器，另有託管的 Browser Use Cloud"
+    "at": "2026-11-29T22:22:02+00:00",
+    "src_hash": "3c7d42e97bc8",
+    "zh": "開源的瀏覽器 agent 基礎設施"
   },
   "bytechefhq/bytechef": {
     "at": "2026-10-20T19:46:47+00:00",
@@ -2280,9 +2295,9 @@
     "zh": "給 coding agent 的 Git 原生持久記憶，用 Go 寫成，內建 MCP server 與 BM25 搜尋"
   },
   "ollama/ollama": {
-    "at": "2026-10-01T20:41:09+00:00",
-    "src_hash": "8cddcf426355",
-    "zh": "快速跑起 Kimi、GLM、MiniMax、DeepSeek、gpt-oss、Qwen、Gemma 等模型"
+    "at": "2026-11-29T22:22:02+00:00",
+    "src_hash": "155dd876355f",
+    "zh": "快速跑起 Inkling、Kimi、GLM、DeepSeek、Qwen、Gemma 等模型"
   },
   "omnigent-ai/omnigent": {
     "at": "2026-07-30T19:18:19+00:00",
@@ -2698,6 +2713,11 @@
     "at": "2026-10-14T19:51:47+00:00",
     "src_hash": "bb917e79ca55",
     "zh": "31 個測試過的 skills，讓 Claude Code 與 Codex 組隊：互審、額度用完自動交接、晨間簡報"
+  },
+  "sol1560/Captae": {
+    "at": "2026-11-29T22:22:02+00:00",
+    "src_hash": "edebd5aa5978",
+    "zh": "跨平台本機媒體下載與媒體庫，附瀏覽器擴充與 MCP server"
   },
   "soumatheusgomes/vibe-coding-toolkit": {
     "at": "2026-10-16T19:09:41+00:00",
