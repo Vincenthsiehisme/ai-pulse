@@ -1,5 +1,5 @@
 ---
-generated_day: "2026-11-28"
+generated_day: "2026-11-29"
 ---
 
 # 待回答：我上次說要看什麼，結果呢
@@ -9,7 +9,7 @@ generated_day: "2026-11-28"
 
 **這一頁不判定任何事。** 它只是把該問的問題整理出來讓人回答。為什麼不自動判定，見 `docs/design/2026-08-11-theme-tracking-revisited.md`。
 
-待回答 **695** 則／已裁決 **26** 則。
+待回答 **696** 則／已裁決 **26** 則。
 
 回答方式：
 
@@ -24,8 +24,8 @@ python scripts/pulse-signal-review.py --answer <sid> \
 
 ## 主線層（6）
 
-- **`infra-cost#bc38b673`** — infra-cost
-  > 看儀表板上 AMD 與同級 NVIDIA 顯卡的 tokens/s 對照，以及 AMD 專用分支是否併回 llama.cpp 主線；補抓到 Inkling 2 Mini 那篇內文後，看加速前後的數字。　看 Shirudo 的開源儲存庫是否公開，有沒有第三方安全團隊的獨立評測。 看 Azure 新虛擬機器的實際規格、供應區域與上市日期；看 Performance Factory 有沒有公布修復數量、延遲改善幅度或人工介入比例；看 RTX Spark 各機型定價與可跑的模型大小，以及 MoE 專家串流的 tokens/s。 看 Rubin HPC 的規格與出貨時間；看 MLPerf Training v6.1 其他廠商的送件情形；看 Lambda 公布的 CPO 部署規模、故障率與功耗；看 vLLM 新模型支援的實測吞吐，以及 KV cache 預設改動有沒有引發記憶體回報；看 llama.cpp v1.0.0 有沒有穩定承諾。
+- **`infra-cost#f85f687f`** — infra-cost
+  > 看 Trainium3 那篇有沒有公布每支影片的生成時間與成本，以及有沒有跟 GPU 並列的對照。　看儀表板上 AMD 與同級 NVIDIA 顯卡的 tokens/s 對照，以及 AMD 專用分支是否併回 llama.cpp 主線；補抓到 Inkling 2 Mini 那篇內文後，看加速前後的數字。　看 Shirudo 的開源儲存庫是否公開，有沒有第三方安全團隊的獨立評測。 看 Azure 新虛擬機器的實際規格、供應區域與上市日期；看 Performance Factory 有沒有公布修復數量、延遲改善幅度或人工介入比例；看 RTX Spark 各機型定價與可跑的模型大小，以及 MoE 專家串流的 tokens/s。 看 Rubin HPC 的規格與出貨時間；看 MLPerf Training v6.1 其他廠商的送件情形；看 Lambda 公布的 CPO 部署規模、故障率與功耗；看 vLLM 新模型支援的實測吞吐，以及 KV cache 預設改動有沒有引發記憶體回報；看 llama.cpp v1.0.0 有沒有穩定承諾。
 
 - **`model-research#afa636f6`** — model-research
   > 看 Nemotron 3.5 Parse 的資料集授權與下載量，以及第三方微調後的結果。　看 Microduck 那篇是否附程式碼或權重，以及實機避障有沒有量化成功率。　看 MedChemBench 是否公開資料集與評分程式，以及有沒有 OpenAI 以外的模型被納入報告；看對抗式蒸餾那篇原文有沒有提出可驗證的偵測或防護做法，其他模型廠商是否跟進。 看 OpenAI 那篇全文有沒有公布具體加速倍數與任務分類，以及其他實驗室有沒有發表可比較的量測；看 Gemini 4 Neon 與 Genie 4 原文公布的規格、基準測試與定價；看 Rumble-2-Flash 的語言別錯誤率與授權條款；看 DaisyRose-27B 是否公開權重與訓練成本。 看 GPT-6.2 的價格與第三方基準測試；看 OpenAI 嵌入式評估的第一批報告何時發布；看 Anthropic 那幾篇原文有沒有可驗證的具體措施；看 XYBench 是否公開資料集與評分程式；看 LLMON 的模型卡有沒有對比 JSON 與 XML 的準確率。
@@ -42,7 +42,7 @@ python scripts/pulse-signal-review.py --answer <sid> \
 - **`global-map#7602049d`** — global-map
   > 看風險管理文章是否附可驗證的評估門檻，以及政策圈與第三方的回應；看 Dean Ball 那篇有沒有提出具體的制度建議。 看智利合作是否公布預算、參與的政府部門與首批新創名單；看北約合作是否公布參與機構與第一批可驗證的漏洞發現與修補成果；看 King's Trust 課程是否開跑、首批受訓人數；看 Anthropic 加拿大那篇原文是投資、合作還是據點；看 OpenAI 200 萬美元的受款團隊；看韓國業者後續是否公布與 NVIDIA 的機器人或實體 AI 專案。
 
-## 事件層（689）
+## 事件層（690）
 
 - **`evt-2026-07-07-81e525#9653fa46`** — evt-2026-07-07-81e525
   > 獨立的 agent 工作負載 benchmark、Vera 的實際規格與供貨時間。
@@ -2110,3 +2110,6 @@ python scripts/pulse-signal-review.py --answer <sid> \
 
 - **`evt-2026-11-26-ed24f4#be6a8d4d`** — evt-2026-11-26-ed24f4
   > 資料集的授權條款與下載量，以及第三方微調後的結果。
+
+- **`evt-2026-11-27-5136f9#40712c90`** — evt-2026-11-27-5136f9
+  > 文章內是否公布 Trainium3 上的每秒生成幀數或每支影片成本，以及是否有與 GPU 並列的對照。

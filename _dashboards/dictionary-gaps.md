@@ -1,11 +1,11 @@
 ---
-generated_day: '2026-11-28'
+generated_day: '2026-11-29'
 generator: scripts/pulse-dictionary-gaps.py
 ---
 
 # 字典補漏候選（跨天累積）
 
-語料範圍：**122 天**（2026-07-24 … 2026-11-28），去重後 **8083** 列。
+語料範圍：**123 天**（2026-07-24 … 2026-11-29），去重後 **8126** 列。
 晉升門檻：跨 ≥2 來源、≥3 次（`gate.yaml` 的 `clustering.unknown_entity`，與 `_probe/<日>/report.md`
 的當班區塊讀同一份）。
 
@@ -20,11 +20,11 @@ generator: scripts/pulse-dictionary-gaps.py
 | Show HN | 256 | 2 |
 | Apple | 178 | 6 |
 | Amazon | 132 | 5 |
-| Here | 79 | 9 |
-| Jensen Huang | 79 | 7 |
+| Here | 80 | 9 |
+| Jensen Huang | 80 | 7 |
 | LLMs | 75 | 14 |
-| There | 74 | 10 |
-| CEO | 74 | 7 |
+| There | 75 | 10 |
+| CEO | 75 | 7 |
 | September | 71 | 8 |
 | They | 69 | 9 |
 | LLM | 68 | 13 |
@@ -32,10 +32,10 @@ generator: scripts/pulse-dictionary-gaps.py
 | Trump | 62 | 5 |
 | Muse | 62 | 6 |
 | After | 59 | 6 |
-| One | 57 | 10 |
+| One | 58 | 10 |
 | October | 57 | 8 |
 | November | 57 | 7 |
-| China | 55 | 9 |
+| China | 56 | 9 |
 | Pro | 53 | 8 |
 | Python | 52 | 5 |
 | With | 50 | 10 |
@@ -53,30 +53,30 @@ generator: scripts/pulse-dictionary-gaps.py
 | AI-generated | 40 | 9 |
 | Last | 39 | 7 |
 | Windows | 38 | 6 |
+| These | 37 | 8 |
 | August | 36 | 8 |
-| These | 35 | 8 |
 | API | 35 | 6 |
 | June | 34 | 7 |
+| Wednesday | 33 | 5 |
 | Research | 33 | 6 |
 | Tuesday | 33 | 6 |
 | Learn | 33 | 6 |
 | SpaceX | 33 | 7 |
-| Wednesday | 32 | 5 |
 | Elon Musk | 32 | 5 |
 | Samsung | 32 | 5 |
 | Friday | 32 | 4 |
 | Monday | 31 | 6 |
 | Building | 31 | 13 |
+| Some | 31 | 8 |
 | While | 31 | 4 |
 | Europe | 30 | 8 |
-| Some | 29 | 8 |
 | Fable | 29 | 8 |
 | YouTube | 29 | 7 |
 | Over | 29 | 7 |
 | Pixel | 28 | 3 |
 | Thursday | 27 | 6 |
+| From | 27 | 12 |
 | Mac | 27 | 4 |
-| RAM | 27 | 3 |
 
 ## 單來源高頻（觀察用，不列入晉升）
 
@@ -135,6 +135,7 @@ generator: scripts/pulse-dictionary-gaps.py
 | At TechCrunch Disrupt | 8 | src-media-techcrunch |
 | Code | 8 | src-hn-frontpage |
 | Datasette Agent | 8 | src-kol-simonwillison |
+| Thankfully | 8 | src-media-theverge |
 | Nintendo Switch | 8 | src-media-theverge |
 | Woot | 7 | src-media-theverge |
 | Galaxy Z Fold | 7 | src-media-theverge |
@@ -146,7 +147,6 @@ generator: scripts/pulse-dictionary-gaps.py
 | Zelda | 7 | src-media-theverge |
 | RCE | 7 | src-hn-frontpage |
 | YC W24 | 7 | src-hn-frontpage |
-| On Equity | 7 | src-media-techcrunch |
 
 ## 這一頁不保證什麼
 

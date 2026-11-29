@@ -1,244 +1,114 @@
 [
   {
-    "full_name": "xikhar/papercraft",
-    "desc": "Agent skill to build games, interactive scenes, web pages and animations in a handcrafted pop-up papercraft style",
-    "language": "JavaScript",
-    "topics": [],
-    "stars": 1355,
-    "url": "https://github.com/xikhar/papercraft",
+    "full_name": "sol1560/Captae",
+    "desc": "Local media downloader and library for macOS, Windows and Linux, with a browser extension and an MCP server for AI assistants",
+    "language": "Rust",
+    "topics": [
+      "browser-extension",
+      "downloader",
+      "mcp",
+      "media-library",
+      "rust",
+      "tauri"
+    ],
+    "stars": 1163,
+    "url": "https://github.com/sol1560/Captae",
     "stale_zh": null
   },
   {
-    "full_name": "nexu-io/opengame",
-    "desc": "The Super Game Agent — the Unity & Unreal for AI agents, with 100+ viral games to remix. Turn 20+ coding agents (Claude Code, Codex, DeepSeek, etc.) into a full-stack AI game studio. Build and publish 3D & mini-games to WeChat, Douyin, TikTok, Telegram, itch.io, and more.",
-    "language": "TypeScript",
+    "full_name": "ollama/ollama",
+    "desc": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
+    "language": "Go",
     "topics": [
-      "agent-skills",
-      "ai-agents",
-      "ai-game-generator",
-      "claude-code",
-      "codex",
-      "deepseek"
-    ],
-    "stars": 2932,
-    "url": "https://github.com/nexu-io/opengame",
-    "stale_zh": null
-  },
-  {
-    "full_name": "qianyiai/KuroCat",
-    "desc": "KuroCat — Free open-source 3D/2D desktop typing cat & AI companion (Bongo Cat alternative · MCP · Win/Mac/Linux/Android) 开源3D桌面打字小黑猫",
-    "language": "TypeScript",
-    "topics": [
-      "android",
-      "bongo-cat",
-      "bongocat",
-      "cross-platform",
-      "desktop-pet",
-      "keyboard-visualizer"
-    ],
-    "stars": 1931,
-    "url": "https://github.com/qianyiai/KuroCat",
-    "stale_zh": null
-  },
-  {
-    "full_name": "Johnson-Durui/Companion-Space",
-    "desc": "Local-first 1v1 anime AI tutor — just 1 API key or local subscription (Antigravity/Codex/Ollama). 6 tutors (27/27 motion), interactive math board, solve studio, reader & FSRS. 只需1个Key或本机订阅的本地二次元1v1 AI导师。",
-    "language": "Python",
-    "topics": [
-      "ai-companion",
-      "fastapi",
-      "local-first",
-      "rag",
-      "self-hosted",
-      "voice-ai"
-    ],
-    "stars": 838,
-    "url": "https://github.com/Johnson-Durui/Companion-Space",
-    "stale_zh": "像視訊通話一樣的本機二次元 AI 一對一家教，內建 6 位動態老師、同步白板與 FSRS 複習"
-  },
-  {
-    "full_name": "alesha-pro/llm.asm",
-    "desc": "Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x86-64 NASM assembly. Zero C, zero libc, zero dependencies.",
-    "language": "Assembly",
-    "topics": [
-      "assembly",
-      "avx2",
-      "bare-metal",
+      "llama",
       "llm",
-      "machine-learning",
-      "nasm"
+      "llms",
+      "go",
+      "golang",
+      "ollama"
     ],
-    "stars": 2880,
-    "url": "https://github.com/alesha-pro/llm.asm",
-    "stale_zh": null
+    "stars": 188525,
+    "url": "https://github.com/ollama/ollama",
+    "stale_zh": "快速跑起 Kimi、GLM、MiniMax、DeepSeek、gpt-oss、Qwen、Gemma 等模型"
   },
   {
-    "full_name": "lemonadesaltbagel/veil",
-    "desc": "Local privacy proxy for AI coding agents. Keep PII and secrets out of LLMs with deterministic pseudonymization.",
-    "language": "Python",
-    "topics": [
-      "ai-agents",
-      "data-loss-prevention",
-      "data-masking",
-      "data-privacy",
-      "database-security",
-      "llm-security"
-    ],
-    "stars": 318,
-    "url": "https://github.com/lemonadesaltbagel/veil",
-    "stale_zh": null
-  },
-  {
-    "full_name": "JEen-wang/Adaptive-rag",
-    "desc": "按问题复杂度自动分流的电商客服 RAG：简单问题直接回答；复杂问题经过多跳检索并自我纠错；查单、退改通过工具调用完成，且高风险写操作必须先经人工确认。基于 FastAPI 和 LangGraph，混合检索并附带引用，内置离线评测与 Prometheus 指标。涵盖简历写法和项目面试拷打",
-    "language": "Python",
-    "topics": [
-      "adaptive-rag",
-      "llm-agents",
-      "rag",
-      "rag-evaluation",
-      "rag-pipeline",
-      "self-rag"
-    ],
-    "stars": 308,
-    "url": "https://github.com/JEen-wang/Adaptive-rag",
-    "stale_zh": null
-  },
-  {
-    "full_name": "fahniazz/claude-shorts-skills",
-    "desc": "Claude Code skills that turn your PC into an animation studio: 3D cartoon story Shorts (three.js + Remotion), word-synced green-screen captions, Minecraft short scripts and multi-agent Minecraft story videos. No AI video generator.",
+    "full_name": "Leonxlnx/cinetic",
+    "desc": "Cinematic launch films and motion design from code, directed by your coding agent.",
     "language": "TypeScript",
-    "topics": [
-      "animation",
-      "claude-code",
-      "claude-skills",
-      "remotion",
-      "threejs",
-      "youtube-shorts"
-    ],
-    "stars": 395,
-    "url": "https://github.com/fahniazz/claude-shorts-skills",
-    "stale_zh": null
-  },
-  {
-    "full_name": "EL4CTEO/fast-anything",
-    "desc": "Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port the hot functions with your coding agent, prove they behave the same. Python, JS/TS, Ruby, Java, Kotlin, Go, PHP, C/C++, C#, R.",
-    "language": "Rust",
-    "topics": [
-      "agent-skills",
-      "ai-agents",
-      "claude-code",
-      "claude-code-plugin",
-      "codex",
-      "developer-tools"
-    ],
-    "stars": 4687,
-    "url": "https://github.com/EL4CTEO/fast-anything",
-    "stale_zh": "不必整個改寫成 Rust，只把 Python、Node、Ruby 程式裡慢的 5% 交給 agent 移植並驗證"
-  },
-  {
-    "full_name": "mankidev/antialgorithm",
-    "desc": "Agent skill that steers the model away from its first, most average pick in creative work: names, ideas, logo, posters, UI.",
-    "language": "Python",
     "topics": [
       "agent-skills",
       "claude-code",
-      "claude-code-plugin",
       "claude-skills",
-      "codex",
-      "creative-writing"
+      "launch-video",
+      "motion-design",
+      "remotion"
     ],
-    "stars": 959,
-    "url": "https://github.com/mankidev/antialgorithm",
+    "stars": 1494,
+    "url": "https://github.com/Leonxlnx/cinetic",
     "stale_zh": null
   },
   {
-    "full_name": "Kevin-Liu-01/Claude-of-Tanks",
-    "desc": "A World of Tanks-style armored combat simulator built directly with Three.js and Vite: 311 vehicles, 33 destructible battlefields, and 15 modes, with plate-level armor, ballistics, modules, spotting, and physics. Play in your browser on desktop or mobile. Built end-to-end by a multi-agent Claude/Codex pipeline.",
+    "full_name": "Burns1028/moa-plus",
+    "desc": "DeepSeek Harness 的多智能体协作插件，支持智能体持续工作、共享知识、直接通信和独立审查。 Multi-agent collaboration for DeepSeek Harness: persistent agents, shared knowledge, direct communication, and independent review.",
     "language": "TypeScript",
     "topics": [
-      "3d-game",
-      "browser-game",
-      "claude",
-      "game",
-      "gamedev",
-      "javascript"
-    ],
-    "stars": 559,
-    "url": "https://github.com/Kevin-Liu-01/Claude-of-Tanks",
-    "stale_zh": "Three.js 做的《戰車世界》風格坦克模擬器，311 輛車，瀏覽器可玩"
-  },
-  {
-    "full_name": "oracle-devrel/oracle-ai-developer-hub",
-    "desc": "Reference apps, notebooks, and workshops for RAG, vector and hybrid search, AI agents, and agent memory on Oracle AI Database and OCI Generative AI, with LangChain and LangGraph examples.",
-    "language": "Jupyter Notebook",
-    "topics": [
-      "agent-memory",
-      "agentmemory",
-      "agents",
-      "ai",
+      "agent-orchestration",
       "ai-agents",
-      "ai-developer"
+      "deepseek",
+      "deepseek-harness",
+      "dsh-plugin",
+      "mixture-of-agents"
     ],
-    "stars": 4499,
-    "url": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
+    "stars": 353,
+    "url": "https://github.com/Burns1028/moa-plus",
     "stale_zh": null
   },
   {
-    "full_name": "0sec-labs/0security",
-    "desc": "Open-source agent and code security. Continuously find, prove and fix vulnerabilities. CLI, web console and GitHub Action. Bring your own model.",
-    "language": "TypeScript",
+    "full_name": "0xethanq/astra-quant-agent",
+    "desc": "AstraQuant | Autonomous crypto trading system with multi-LLM council, deterministic Python risk gates & OKX execution · 多大模型与确定性代码风控量化交易系统",
+    "language": "Python",
     "topics": [
-      "llm-agents",
-      "security-research",
-      "security-tools",
-      "application-security",
-      "binary-analysis",
-      "cybersecurity"
+      "crypto-trading",
+      "llm-agent",
+      "quantitative-trading",
+      "ai-agents",
+      "ai-trading",
+      "algorithmic-trading"
     ],
-    "stars": 1653,
-    "url": "https://github.com/0sec-labs/0security",
-    "stale_zh": "開源資安框架，部署常駐的 AI 資安 agent，持續找出、驗證並修補風險"
+    "stars": 427,
+    "url": "https://github.com/0xethanq/astra-quant-agent",
+    "stale_zh": "結合多個大模型分析與確定性程式風控的自主量化交易系統，可在 OKX 下單"
   },
   {
-    "full_name": "artemnovitckii/claude-animation-skills",
-    "desc": "Eleven Claude Code skills that make animations for reels, no footage needed: low-poly, Minecraft-style voxel, 3D cartoon explainer, Kurzgesagt-style space, Dan Koe line art, stick figure, minimal line art, 3D map route, exploded view, line graph.",
-    "language": "JavaScript",
+    "full_name": "Dongbumlee/ontosmith",
+    "desc": "A decision-model-based ontology & knowledge-graph builder — builds governed knowledge graphs from your documents, every fact gated and traceable to its evidence.",
+    "language": "Python",
     "topics": [
-      "animation",
-      "claude-code",
-      "claude-skills",
-      "hyperframes",
-      "low-poly",
-      "motion-graphics"
+      "graphrag",
+      "information-extraction",
+      "knowledge-graph",
+      "llm",
+      "neo4j",
+      "ontology"
     ],
-    "stars": 1438,
-    "url": "https://github.com/artemnovitckii/claude-animation-skills",
+    "stars": 302,
+    "url": "https://github.com/Dongbumlee/ontosmith",
     "stale_zh": null
   },
   {
-    "full_name": "ldjx7/multi-agent-account-manager",
-    "desc": "",
-    "language": "Rust",
-    "topics": [],
-    "stars": 378,
-    "url": "https://github.com/ldjx7/multi-agent-account-manager",
-    "stale_zh": null
-  },
-  {
-    "full_name": "obsidianmd/obsidian-skills",
-    "desc": "Teach your agent to use Obsidian and open formats including Markdown, Bases, JSON Canvas.",
-    "language": "Shell",
+    "full_name": "browser-use/browser-use",
+    "desc": "Browser Use: open source browser agent infrastructure",
+    "language": "Python",
     "topics": [
-      "agents",
-      "agentskills",
-      "bases",
-      "chatgpt",
-      "claude",
-      "claude-code"
+      "ai-agents",
+      "ai-tools",
+      "browser-agent",
+      "browser-automation",
+      "browser-use",
+      "cdp"
     ],
-    "stars": 54586,
-    "url": "https://github.com/obsidianmd/obsidian-skills",
-    "stale_zh": "Obsidian 的 Agent Skills，教 agent 使用 Obsidian CLI 與開放格式"
+    "stars": 122348,
+    "url": "https://github.com/browser-use/browser-use",
+    "stale_zh": "開源 Python 函式庫，讓 AI agent 操作瀏覽器，另有託管的 Browser Use Cloud"
   }
 ]
