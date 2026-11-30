@@ -111,7 +111,12 @@ routine 是照這份文件寫的——於是「改完碼要跑的測試」這句
 是覆蓋率最小的那一支。沒有人會發現，因為它永遠是綠的。
 
 **`codegraph affected` 要帶 `--filter`，否則它回傳空的。** 2026-09-12 起這個 repo
-用 CodeGraph 建索引（`codegraph init`；圖放在 `.codegraph/`，已 gitignore，不入庫）。
+用 CodeGraph 建索引；2026-11-30 起索引住專用 worktree `~/Developer/ai-pulse-wt/codegraph`（固定在 origin/main，
+不在主 clone，不入庫）。查之前先跑
+`python3 "/Users/vincent/AI Memory/03 - Jobs/codegraph-fresh.py" --refresh <這個 repo 或任一個 worktree>`，
+它 fetch、切到 origin/main、sync 並核對索引 commit；MCP 帶 `projectPath`、CLI 帶 `-p` 指那個 worktree。
+圖上是 origin/main 的碼，你分支新加的檔不在圖上，餵進 `affected` 也回空。做法在
+`/Users/vincent/AI Memory/05 - Resources/CODEGRAPH-AGENT-INSTRUCTIONS.md`〈索引維護〉。
 它可以從 diff 反推哪些測試會被波及：
 
 ```bash
@@ -120,7 +125,7 @@ tracked=$(git diff --name-only "$base") || { echo "git diff 失敗（base=$base�
 untracked=$(git ls-files --others --exclude-standard) || { echo "git ls-files 失敗" >&2; exit 1; }
 changed=$(printf '%s\n%s\n' "$tracked" "$untracked" | sort -u | sed '/^$/d')
 [ -n "$changed" ] || { echo "變更清單是空的（base=$base）：先確認 diff 基準，不要拿空清單去餵 affected" >&2; exit 1; }
-printf '%s\n' "$changed" | codegraph affected --stdin --quiet --filter "scripts/*test*.py"
+printf '%s\n' "$changed" | codegraph affected -p ~/Developer/ai-pulse-wt/codegraph --stdin --quiet --filter "scripts/*test*.py"
 ```
 
 **每一步各自驗證，不合成一條管線。** 2026-09-25 以前這裡是 `{ git diff …; git ls-files …; } | sort -u | codegraph affected …`
