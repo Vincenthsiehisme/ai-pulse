@@ -1334,6 +1334,11 @@
     "src_hash": "1311aa16b1d0",
     "zh": "coding agent skill，做多階段資安稽核，產出經獨立驗證、機器可讀的發現"
   },
+  "cloveric/tarobird": {
+    "at": "2026-12-01T06:18:11+00:00",
+    "src_hash": "af12601042f4",
+    "zh": "開源自架的 ADE，像聊天 app 一樣操作，支援 Codex、Claude Code，手機可接手任務"
+  },
   "codedogQBY/ReadAny": {
     "at": "2026-10-07T20:56:20+00:00",
     "src_hash": "04c7417bbd6f",
@@ -1514,6 +1519,11 @@
     "src_hash": "eef0df8c4946",
     "zh": "Claude Code 技能，把任何機器變成可拆解的 3D 模擬器"
   },
+  "emirmrkaljevic/usb-rea": {
+    "at": "2026-12-01T06:18:11+00:00",
+    "src_hash": "155a964dab9b",
+    "zh": "逆向 USB 裝置：擷取廠商 app 流量、推斷協定，產生 Python/libusb 驅動"
+  },
   "epsilla-cloud/vectordb": {
     "at": "2026-10-20T19:46:47+00:00",
     "src_hash": "1adeafc2aa29",
@@ -1524,15 +1534,20 @@
     "src_hash": "bab36185ab3c",
     "zh": "把整個應用逐段改寫成 Rust，每步對照原程式驗證，支援 TypeScript、Python、Go 等多種語言"
   },
+  "erkamyaman/safe-anything": {
+    "at": "2026-12-01T06:18:11+00:00",
+    "src_hash": "009b5d201ca3",
+    "zh": "程式碼與 AI agent 的資安審查工具：110 條規則、9 種語言、15 種鎖定檔格式，純 Rust"
+  },
   "eust-w/opengeniemaster": {
     "at": "2026-11-14T20:16:18+00:00",
     "src_hash": "7f5a56f1f809",
     "zh": "開源具身代理框架：執行、回饋與持續改進"
   },
   "everyinfra/everyinfra-agent-plugins": {
-    "at": "2026-11-24T02:42:56+00:00",
-    "src_hash": "8d3c2ed7d665",
-    "zh": "EveryInfra 的 MCP server 與 agent 外掛，718 支爬取 API 涵蓋 110 個平台"
+    "at": "2026-12-01T06:18:11+00:00",
+    "src_hash": "563d0799b62b",
+    "zh": "EveryInfra 的 MCP server 與 agent 外掛，110 個平台 750 支資料 API"
   },
   "exa-labs/exa-mcp-server": {
     "at": "2026-10-01T20:41:09+00:00",
@@ -1580,9 +1595,9 @@
     "zh": "唯讀 MCP server，讓 AI agent 搜尋、讀取你自己的 WhatsApp 訊息"
   },
   "firecrawl/firecrawl": {
-    "at": "2026-11-20T22:29:21+00:00",
-    "src_hash": "531606aecbe4",
-    "zh": "讓 agent 更聰明的知識基礎設施，一個 API 搜尋、抓取並串接 550 多個資料供應商"
+    "at": "2026-12-01T06:18:11+00:00",
+    "src_hash": "78be487a730c",
+    "zh": "讓 agent 更聰明的知識基礎設施，把 agent 接上網路，以及他們的資料庫 Alexandria"
   },
   "flohoeller/affectui": {
     "at": "2026-10-30T20:18:02+00:00",
@@ -1799,6 +1814,11 @@
     "src_hash": "bc8d891caa9d",
     "zh": "開源企業級 RAG 方案：從知識庫、行銷內容自動產出到一鍵發布 17 個平台，知識庫可全用本地開源模型"
   },
+  "jaisurya-dev-art/rigby2d": {
+    "at": "2026-12-01T06:18:11+00:00",
+    "src_hash": "81b6ed0ba1d7",
+    "zh": "開源 2D 骨骼動畫編輯器，支援自動綁骨、IK、物理與語音對嘴，內建 MCP server"
+  },
   "jakubkrehel/skills": {
     "at": "2026-11-01T19:59:42+00:00",
     "src_hash": "0037c8ffb8d4",
@@ -1853,6 +1873,11 @@
     "at": "2026-10-21T19:47:16+00:00",
     "src_hash": "15d7e97f84d3",
     "zh": "給 Pi 用的持久無限記憶，含設定檔、背景 agent 與對話匯入"
+  },
+  "juliobsz/skills": {
+    "at": "2026-12-01T06:18:11+00:00",
+    "src_hash": "f8ee8355a096",
+    "zh": "一個 agent skill，一句話就能生成得獎等級的網站"
   },
   "jundot/omlx": {
     "at": "2026-08-17T19:10:59+00:00",
@@ -2144,6 +2169,11 @@
     "src_hash": "2dfffa61ccd5",
     "zh": "魔搭 ModelScope Cookbook，開發者的開源模型應用實戰指南，涵蓋選型、推理、微調、RAG 與 Agent"
   },
+  "modelsphere/modelsphere": {
+    "at": "2026-12-01T06:18:11+00:00",
+    "src_hash": "6d1e8a5d5f14",
+    "zh": "開源 LLM 推論基礎設施，讓正式環境的模型服務更簡單、有效率，並持續最佳化"
+  },
   "molly554/whiteboard-ai-tutor": {
     "at": "2026-11-20T22:29:21+00:00",
     "src_hash": "206ec6621087",
@@ -2240,9 +2270,9 @@
     "zh": "開源、本機優先的協作式 AI 設計工作區，與團隊和 agent 一起做動態、原型、網頁、簡報與影片"
   },
   "nexu-io/opengame": {
-    "at": "2026-11-28T22:20:25+00:00",
-    "src_hash": "25575b272596",
-    "zh": "遊戲 agent：把 20 多種 coding agent 變成遊戲工作室，可發布到微信、抖音、TikTok 等平台"
+    "at": "2026-12-01T06:18:11+00:00",
+    "src_hash": "63fa7e5b30dd",
+    "zh": "遊戲 agent：支援 20 多種 coding agent，附 100 多款可改編遊戲，可發布到多個平台"
   },
   "ngocanhnckh/renderlint": {
     "at": "2026-11-10T21:34:44+00:00",
@@ -2485,9 +2515,9 @@
     "zh": "Qdrant 向量資料庫的 JavaScript/TypeScript SDK"
   },
   "qianyiai/KuroCat": {
-    "at": "2026-11-28T22:20:25+00:00",
-    "src_hash": "1bd2ca5635ea",
-    "zh": "免費開源的 3D/2D 桌面打字黑貓與 AI 夥伴，Bongo Cat 替代品，支援 MCP 與多平台"
+    "at": "2026-12-01T06:18:11+00:00",
+    "src_hash": "05d96999934a",
+    "zh": "免費開源的桌面打字貓與 AI 夥伴，Bongo Cat 替代品，支援 MCP 與多平台"
   },
   "qier222/YesPlayMusic": {
     "at": "2026-11-25T00:15:41+00:00",

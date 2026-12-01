@@ -1,6 +1,6 @@
 ---
 kind: dashboard
-generated: 2026-11-29 22:21Z
+generated: 2026-12-01 06:17Z
 ---
 
 # 每日精選

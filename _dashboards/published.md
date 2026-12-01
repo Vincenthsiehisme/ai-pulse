@@ -1,6 +1,20 @@
-# 已發布事件（710）
+# 已發布事件（716）
 
 > 由 pulse-dashboard.py 自動產生，只列 status: published。
+
+## 2026-11-30
+- **[[Events/evt-2026-11-30-01d84f|Netomi unlocks the agentic web for the enterprise]]** — OpenAI · product · conf 73 · heat 未量測
+  OpenAI 客戶案例：Netomi 用 OpenAI 模型做品牌的「代理式網路」體驗工作室。
+- **[[Events/evt-2026-11-30-201d2e|Smart Biz iT builds a cyber coach for small businesses with dots]]** — OpenAI · product · conf 73 · heat 未量測
+  OpenAI 客戶案例：資安顧問 Smart Biz iT 用 dot 協調任務，開發 SecuriNav。
+- **[[Events/evt-2026-11-30-22f116|Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion]]** — IBM · model-capability · conf 73 · heat 未量測
+  IBM Granite 發表 Granite Docling V2，主打小型視覺語言模型做端到端文件轉換。
+- **[[Events/evt-2026-11-30-5ccb08|People must remain in control of the future]]** — OpenAI · policy · conf 73 · heat 未量測
+  OpenAI 發表「People must remain in control of the future」，依授權限制只附標題與連結。
+- **[[Events/evt-2026-11-30-8bbc1b|Edge AI in wonderland]]** — Arm · infra · conf 73 · heat 未量測
+  Arm 在 Hugging Face 部落格發表「Edge AI in wonderland」，內文尚未取得。
+- **[[Events/evt-2026-11-30-b0d0e0|Introducing Olmicro: Small, efficient hybrid models built in the open]]** — Ai2 · model-capability · conf 73 · heat 未量測
+  Ai2 發表 Olmicro，一組以開放方式打造的小型高效率混合架構模型。
 
 ## 2026-11-27
 - **[[Events/evt-2026-11-27-5136f9|Taking Trainium3 to the Track: Generating Videos with LTX-2.5]]** — AWS · infra · conf 73 · heat 未量測
