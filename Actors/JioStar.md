@@ -3,7 +3,7 @@ id: actor-jiostar
 kind: company
 in_dictionary: false
 aliases: []
-generated_day: '2026-11-29'
+generated_day: '2026-12-01'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---

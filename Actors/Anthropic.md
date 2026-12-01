@@ -3,7 +3,7 @@ id: actor-anthropic
 kind: company
 in_dictionary: true
 aliases: ["安索匹克"]
-generated_day: '2026-11-29'
+generated_day: '2026-12-01'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---

@@ -1,7 +1,14 @@
-# 被門禁擋下（85）
+# 被門禁擋下（93）
 
 > status: review，未通過 readiness gate。多為行銷 PR 或非 AI 政策噪音。
 
+- **[[Events/evt-2026-11-30-01d84f|Netomi unlocks the agentic web for the enterprise]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-11-30-0cf9ea|State of Open Source on Hugging Face: Fall 2026]]** — Hugging Face — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-11-30-22f116|Granite Docling V2: Compact Vision-Language Models for End-to-End Docu]]** — Hugging Face — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-11-30-5ccb08|People must remain in control of the future]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-11-30-8bbc1b|Edge AI in wonderland]]** — Hugging Face — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-11-30-b0d0e0|Introducing Olmicro: Small, efficient hybrid models built in the open]]** — Hugging Face — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-11-30-ddd659|AutoFA: Towards Targeted AI Improvement]]** — Hugging Face — blockers: placeholder_content, thin_fact, missing_category, missing_track
 - **[[Events/evt-2026-11-26-44661e|Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent s]]** — Hugging Face — blockers: thin_research_analysis
 - **[[Events/evt-2026-11-25-42d6b7|Where scientists draw the line on AI agents]]** — Ai2 — blockers: thin_research_analysis
 - **[[Events/evt-2026-11-24-bec7d1|GPT-6 models demonstrate intrinsic protein-design capabilities]]** — OpenAI — blockers: thin_research_analysis
@@ -76,6 +83,7 @@
 - **[[Events/evt-2026-05-21-814d64|We’re launching the Google DeepMind Accelerator program in Asia Pacifi]]** — Google DeepMind — blockers: stale_backfill
 - **[[Events/evt-2026-05-17-c9a5ce|Introducing Google Antigravity 2.0]]** — Google — blockers: stale_backfill
 - **[[Events/evt-2026-05-17-feeb57|Introducing Gemini Omni]]** — Google — blockers: stale_backfill
+- **[[Events/evt-2026-11-30-201d2e|Smart Biz iT builds a cyber coach for small businesses with dots]]** — industry — blockers: placeholder_content, thin_fact, generic_entity, missing_category, missing_track
 - **[[Events/evt-2026-11-20-e737a1|Welcome Inkling 2 Mini, Cutting-edge Performance for your Local Setup]]** — industry — blockers: generic_entity
 - **[[Events/evt-2026-11-20-fffc1c|Introducing harness adapters: adapt your favorite model to your harnes]]** — industry — blockers: generic_entity
 - **[[Events/evt-2026-11-05-f5fc9d|A Closer Look at Phonon TTS. Launching High-Quality On-Device Speech T]]** — industry — blockers: thin_research_analysis, generic_entity

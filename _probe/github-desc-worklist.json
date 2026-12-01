@@ -1,114 +1,162 @@
 [
   {
-    "full_name": "sol1560/Captae",
-    "desc": "Local media downloader and library for macOS, Windows and Linux, with a browser extension and an MCP server for AI assistants",
-    "language": "Rust",
-    "topics": [
-      "browser-extension",
-      "downloader",
-      "mcp",
-      "media-library",
-      "rust",
-      "tauri"
-    ],
-    "stars": 1163,
-    "url": "https://github.com/sol1560/Captae",
-    "stale_zh": null
-  },
-  {
-    "full_name": "ollama/ollama",
-    "desc": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
-    "language": "Go",
-    "topics": [
-      "llama",
-      "llm",
-      "llms",
-      "go",
-      "golang",
-      "ollama"
-    ],
-    "stars": 188525,
-    "url": "https://github.com/ollama/ollama",
-    "stale_zh": "快速跑起 Kimi、GLM、MiniMax、DeepSeek、gpt-oss、Qwen、Gemma 等模型"
-  },
-  {
-    "full_name": "Leonxlnx/cinetic",
-    "desc": "Cinematic launch films and motion design from code, directed by your coding agent.",
+    "full_name": "nexu-io/opengame",
+    "desc": "The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D & mini-games to TapTap, WeChat, Douyin, Telegram & itch.io, and playable ads to 9 networks (AppLovin, Meta, TikTok & more).",
     "language": "TypeScript",
     "topics": [
       "agent-skills",
+      "ai-agents",
+      "ai-game-generator",
       "claude-code",
-      "claude-skills",
-      "launch-video",
-      "motion-design",
-      "remotion"
+      "codex",
+      "deepseek"
     ],
-    "stars": 1494,
-    "url": "https://github.com/Leonxlnx/cinetic",
+    "stars": 4236,
+    "url": "https://github.com/nexu-io/opengame",
+    "stale_zh": "遊戲 agent：把 20 多種 coding agent 變成遊戲工作室，可發布到微信、抖音、TikTok 等平台"
+  },
+  {
+    "full_name": "qianyiai/KuroCat",
+    "desc": "KuroCat (唯一官网 kurocat.org) — Free open-source 3D/2D desktop typing cat & AI companion (Bongo Cat alternative · MCP · Win/Mac/Linux/Android)",
+    "language": "Rust",
+    "topics": [
+      "android",
+      "bongo-cat",
+      "bongocat",
+      "cross-platform",
+      "desktop-pet",
+      "keyboard-visualizer"
+    ],
+    "stars": 2356,
+    "url": "https://github.com/qianyiai/KuroCat",
+    "stale_zh": "免費開源的 3D/2D 桌面打字黑貓與 AI 夥伴，Bongo Cat 替代品，支援 MCP 與多平台"
+  },
+  {
+    "full_name": "emirmrkaljevic/usb-rea",
+    "desc": "Reverse Engineer any USB gadget: capture vendor-app traffic, infer the protocol with evidence, generate an open Python/libusb driver. CLI + MCP server.",
+    "language": "Python",
+    "topics": [
+      "cli",
+      "drivers",
+      "libusb",
+      "linux",
+      "mcp",
+      "mcp-server"
+    ],
+    "stars": 499,
+    "url": "https://github.com/emirmrkaljevic/usb-rea",
     "stale_zh": null
   },
   {
-    "full_name": "Burns1028/moa-plus",
-    "desc": "DeepSeek Harness 的多智能体协作插件，支持智能体持续工作、共享知识、直接通信和独立审查。 Multi-agent collaboration for DeepSeek Harness: persistent agents, shared knowledge, direct communication, and independent review.",
+    "full_name": "modelsphere/modelsphere",
+    "desc": "ModelSphere is an open-source LLM inference infrastructure designed to make production-grade model serving simple, efficient, and continuously optimized.",
+    "language": "Shell",
+    "topics": [
+      "ansible",
+      "ascend",
+      "gpu",
+      "helmfile",
+      "inference",
+      "kubernetes"
+    ],
+    "stars": 378,
+    "url": "https://github.com/modelsphere/modelsphere",
+    "stale_zh": null
+  },
+  {
+    "full_name": "firecrawl/firecrawl",
+    "desc": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
     "language": "TypeScript",
     "topics": [
+      "ai",
+      "crawler",
+      "markdown",
+      "scraper",
+      "html-to-markdown",
+      "llm"
+    ],
+    "stars": 213934,
+    "url": "https://github.com/firecrawl/firecrawl",
+    "stale_zh": "讓 agent 更聰明的知識基礎設施，一個 API 搜尋、抓取並串接 550 多個資料供應商"
+  },
+  {
+    "full_name": "juliobsz/skills",
+    "desc": "An agent skill that builds award-caliber websites from one line",
+    "language": "JavaScript",
+    "topics": [
+      "agent-skills",
+      "astro",
+      "awwwards",
+      "claude-code",
+      "claude-skills",
+      "codex"
+    ],
+    "stars": 1573,
+    "url": "https://github.com/juliobsz/skills",
+    "stale_zh": null
+  },
+  {
+    "full_name": "everyinfra/everyinfra-agent-plugins",
+    "desc": "EveryInfra MCP server & agent plugin: scraper API for TikTok, Instagram, Amazon, YouTube, Xiaohongshu & Douyin. 750 data APIs across 110 platforms, from $0.56/1K calls. For Claude Code, Cursor, Codex.",
+    "language": "Python",
+    "topics": [
+      "ai-agents",
+      "claude-code",
+      "cursor",
+      "mcp",
+      "everyinfra",
+      "amazon-scraper"
+    ],
+    "stars": 1067,
+    "url": "https://github.com/everyinfra/everyinfra-agent-plugins",
+    "stale_zh": "EveryInfra 的 MCP server 與 agent 外掛，718 支爬取 API 涵蓋 110 個平台"
+  },
+  {
+    "full_name": "jaisurya-dev-art/rigby2d",
+    "desc": "Open-source 2D skeletal animation editor for games and film. AutoRig layered PSDs, animate with meshes, IK and physics, lip-sync from audio, render video, export JSON/.skel. JavaScript, Rust, Godot, Unity and more runtimes. Built-in MCP server for AI assistants. Docs: rigby2d.com/docs",
+    "language": "JavaScript",
+    "topics": [
+      "2d-animation",
+      "ai",
+      "animation",
+      "animation-editor",
+      "cocos-creator",
+      "defold"
+    ],
+    "stars": 420,
+    "url": "https://github.com/jaisurya-dev-art/rigby2d",
+    "stale_zh": null
+  },
+  {
+    "full_name": "cloveric/tarobird",
+    "desc": "Open-source, self-hosted ADE (agentic development environment) that works like a chat app (IM). Supports Codex, Claude Code, DeepSeek and other terminal agents; your phone picks up any task from your computer at any time. Free on macOS, Windows, iOS, Android.",
+    "language": "TypeScript",
+    "topics": [
+      "ade",
       "agent-orchestration",
+      "agentic-development-environment",
       "ai-agents",
-      "deepseek",
-      "deepseek-harness",
-      "dsh-plugin",
-      "mixture-of-agents"
+      "ai-assistant",
+      "antigravity"
     ],
-    "stars": 353,
-    "url": "https://github.com/Burns1028/moa-plus",
+    "stars": 342,
+    "url": "https://github.com/cloveric/tarobird",
     "stale_zh": null
   },
   {
-    "full_name": "0xethanq/astra-quant-agent",
-    "desc": "AstraQuant | Autonomous crypto trading system with multi-LLM council, deterministic Python risk gates & OKX execution · 多大模型与确定性代码风控量化交易系统",
-    "language": "Python",
+    "full_name": "erkamyaman/safe-anything",
+    "desc": "Find the holes before someone else does. A security reviewer for your code and your AI agent: 110 rules · 9 languages · 15 lockfile formats · MCP server, Claude Code plugin and GitHub Action. 100% Rust.",
+    "language": "Rust",
     "topics": [
-      "crypto-trading",
-      "llm-agent",
-      "quantitative-trading",
       "ai-agents",
-      "ai-trading",
-      "algorithmic-trading"
+      "claude-code",
+      "claude-code-plugin",
+      "cli",
+      "codex",
+      "cursor"
     ],
-    "stars": 427,
-    "url": "https://github.com/0xethanq/astra-quant-agent",
-    "stale_zh": "結合多個大模型分析與確定性程式風控的自主量化交易系統，可在 OKX 下單"
-  },
-  {
-    "full_name": "Dongbumlee/ontosmith",
-    "desc": "A decision-model-based ontology & knowledge-graph builder — builds governed knowledge graphs from your documents, every fact gated and traceable to its evidence.",
-    "language": "Python",
-    "topics": [
-      "graphrag",
-      "information-extraction",
-      "knowledge-graph",
-      "llm",
-      "neo4j",
-      "ontology"
-    ],
-    "stars": 302,
-    "url": "https://github.com/Dongbumlee/ontosmith",
+    "stars": 935,
+    "url": "https://github.com/erkamyaman/safe-anything",
     "stale_zh": null
-  },
-  {
-    "full_name": "browser-use/browser-use",
-    "desc": "Browser Use: open source browser agent infrastructure",
-    "language": "Python",
-    "topics": [
-      "ai-agents",
-      "ai-tools",
-      "browser-agent",
-      "browser-automation",
-      "browser-use",
-      "cdp"
-    ],
-    "stars": 122348,
-    "url": "https://github.com/browser-use/browser-use",
-    "stale_zh": "開源 Python 函式庫，讓 AI agent 操作瀏覽器，另有託管的 Browser Use Cloud"
   }
 ]

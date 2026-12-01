@@ -6,5 +6,69 @@
     "track": "產品與商業驗證",
     "summary": "OpenAI 公布 Credit Saison 的 ChatGPT Enterprise 試辦，自稱投資報酬率達 954%。",
     "stale_zh": null
+  },
+  {
+    "id": "evt-2026-11-30-01d84f",
+    "title": "Netomi unlocks the agentic web for the enterprise",
+    "company": "OpenAI",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-11-30-0cf9ea",
+    "title": "State of Open Source on Hugging Face: Fall 2026",
+    "company": "Hugging Face",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-11-30-201d2e",
+    "title": "Smart Biz iT builds a cyber coach for small businesses with dots",
+    "company": "industry",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-11-30-22f116",
+    "title": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
+    "company": "Hugging Face",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-11-30-5ccb08",
+    "title": "People must remain in control of the future",
+    "company": "OpenAI",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-11-30-8bbc1b",
+    "title": "Edge AI in wonderland",
+    "company": "Hugging Face",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-11-30-b0d0e0",
+    "title": "Introducing Olmicro: Small, efficient hybrid models built in the open",
+    "company": "Hugging Face",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-11-30-ddd659",
+    "title": "AutoFA: Towards Targeted AI Improvement",
+    "company": "Hugging Face",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
   }
 ]
