@@ -5,32 +5,32 @@
   },
   "src-gh-vllm-releases": {
     "etag": null,
-    "last_run": "2026-12-01T06:13:22+00:00",
+    "last_run": "2026-12-02T13:18:22+00:00",
     "first_fetch_at": "2026-07-23T23:52:35+00:00"
   },
   "src-deepmind-blog": {
-    "etag": null,
-    "last_run": "2026-12-01T06:13:24+00:00",
+    "etag": "\"p21u6A\"",
+    "last_run": "2026-12-02T13:18:33+00:00",
     "first_fetch_at": "2026-07-23T23:52:37+00:00"
   },
   "src-hf-blog": {
-    "etag": "W/\"429b0-1afPL2MKO4u7klDVL0qMSsAWyJ4\"",
-    "last_run": "2026-12-01T06:13:26+00:00",
+    "etag": "W/\"429de-4Duptz3uUS/wfke/uvBmZ2A1NWE\"",
+    "last_run": "2026-12-02T13:18:34+00:00",
     "first_fetch_at": "2026-07-23T23:52:39+00:00"
   },
   "src-nvidia-blog": {
-    "etag": "\"b63e62e2e0f195eea83330c7d7293855-gzip\"",
-    "last_run": "2026-12-01T06:13:28+00:00",
+    "etag": "\"a5185b37c17f8713aadc7d51a17503c7-gzip\"",
+    "last_run": "2026-12-02T13:18:36+00:00",
     "first_fetch_at": "2026-07-23T23:52:42+00:00"
   },
   "src-msr-blog": {
-    "etag": "\"614da2479355a281cad67936413e45cb\"",
-    "last_run": "2026-12-01T06:13:33+00:00",
+    "etag": "\"6c52c44a00b9c865ec11758234978f2e\"",
+    "last_run": "2026-12-02T13:18:40+00:00",
     "first_fetch_at": "2026-07-23T23:52:44+00:00"
   },
   "src-meta-research": {
     "etag": null,
-    "last_run": "2026-12-01T06:13:36+00:00",
+    "last_run": "2026-12-02T13:18:42+00:00",
     "first_fetch_at": "2026-07-23T23:52:48+00:00"
   },
   "src-ep-itre": {
@@ -40,22 +40,22 @@
   },
   "src-openai-blog": {
     "etag": null,
-    "last_run": "2026-12-01T06:13:19+00:00",
+    "last_run": "2026-12-02T13:18:17+00:00",
     "first_fetch_at": "2026-07-25T05:21:16+00:00"
   },
   "src-anthropic-news": {
     "etag": null,
-    "last_run": "2026-12-01T06:13:20+00:00",
+    "last_run": "2026-12-02T13:18:18+00:00",
     "first_fetch_at": "2026-07-25T05:21:18+00:00"
   },
   "src-xai-news": {
     "etag": null,
-    "last_run": "2026-12-01T06:13:37+00:00",
+    "last_run": "2026-12-02T13:18:43+00:00",
     "first_fetch_at": "2026-07-25T05:21:28+00:00"
   },
   "src-mistral-news": {
     "etag": null,
-    "last_run": "2026-12-01T06:13:38+00:00",
+    "last_run": "2026-12-02T13:18:44+00:00",
     "first_fetch_at": "2026-07-25T05:21:29+00:00"
   },
   "src-qwen-blog": {
@@ -65,22 +65,22 @@
   },
   "src-kol-karpathy": {
     "etag": null,
-    "last_run": "2026-12-01T06:13:58+00:00",
+    "last_run": "2026-12-02T13:19:05+00:00",
     "first_fetch_at": "2026-07-25T05:21:31+00:00"
   },
   "src-kol-simonwillison": {
     "etag": null,
-    "last_run": "2026-12-01T06:14:00+00:00",
+    "last_run": "2026-12-02T13:19:06+00:00",
     "first_fetch_at": "2026-07-25T05:21:33+00:00"
   },
   "src-kol-interconnects": {
-    "etag": "W/\"7ac3f-BQZXJiPgLIdW40aqJTOvTTMZGLs\"",
-    "last_run": "2026-12-01T06:14:01+00:00",
+    "etag": "W/\"7ac3f-yAZaJQi+iyF664w1SRbpYHyGHiE\"",
+    "last_run": "2026-12-02T13:19:08+00:00",
     "first_fetch_at": "2026-07-25T05:21:34+00:00"
   },
   "src-kol-oneusefulthing": {
-    "etag": "W/\"e16f5-YhwqObFmKlyffMaSLrfdEz8zero\"",
-    "last_run": "2026-12-01T06:14:04+00:00",
+    "etag": "W/\"e16f5-1CtbYhrjyciZbtw4QOMgfpG4KXY\"",
+    "last_run": "2026-12-02T13:19:10+00:00",
     "first_fetch_at": "2026-07-25T05:21:36+00:00"
   },
   "src-kol-lilianweng": {
@@ -89,13 +89,13 @@
     "first_fetch_at": "2026-07-25T05:21:37+00:00"
   },
   "src-kol-raschka": {
-    "etag": "W/\"2c2689-+hUTWzk0saIjlntTSBxcRi/R9NM\"",
-    "last_run": "2026-12-01T06:14:08+00:00",
+    "etag": "W/\"2c2689-ygvL+062csVtPaivBlet3wgpWWE\"",
+    "last_run": "2026-12-02T13:19:14+00:00",
     "first_fetch_at": "2026-07-25T05:21:39+00:00"
   },
   "src-hn-frontpage": {
     "etag": null,
-    "last_run": "2026-12-01T06:14:09+00:00",
+    "last_run": "2026-12-02T13:19:16+00:00",
     "first_fetch_at": "2026-07-25T05:21:40+00:00"
   },
   "src-amd-ir": {
@@ -110,27 +110,27 @@
   },
   "src-media-techcrunch": {
     "etag": null,
-    "last_run": "2026-12-01T06:13:51+00:00",
+    "last_run": "2026-12-02T13:18:57+00:00",
     "first_fetch_at": "2026-07-26T10:05:05+00:00"
   },
   "src-media-ieee-spectrum": {
     "etag": null,
-    "last_run": "2026-12-01T06:13:52+00:00",
+    "last_run": "2026-12-02T13:18:59+00:00",
     "first_fetch_at": "2026-07-26T10:05:06+00:00"
   },
   "src-media-mit-techreview": {
     "etag": null,
-    "last_run": "2026-12-01T06:13:53+00:00",
+    "last_run": "2026-12-02T13:19:00+00:00",
     "first_fetch_at": "2026-07-26T10:05:07+00:00"
   },
   "src-media-arstechnica": {
-    "etag": "\"b8f7eeca11dc6f755139be11010e91ab\"",
-    "last_run": "2026-12-01T06:13:56+00:00",
+    "etag": "\"9a95a3933992acf8027c989850633344\"",
+    "last_run": "2026-12-02T13:19:03+00:00",
     "first_fetch_at": "2026-07-26T10:05:10+00:00"
   },
   "src-media-theverge": {
-    "etag": "W/\"90d4aec1e1141895b3f7910baef71bd1\"",
-    "last_run": "2026-12-01T06:13:57+00:00",
+    "etag": "W/\"b60081461c8c10f3d9a7a97b612f4a81\"",
+    "last_run": "2026-12-02T13:19:04+00:00",
     "first_fetch_at": "2026-07-26T10:05:11+00:00"
   },
   "src-gh-openai-codex": {
