@@ -3,17 +3,18 @@ id: actor-google
 kind: company
 in_dictionary: true
 aliases: ["谷歌", "Alphabet"]
-generated_day: '2026-12-01'
+generated_day: '2026-12-02'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---
 
 # Google
 
-事件 **11** 則：`published` 6、`review` 5
+事件 **12** 則：`published` 6、`review` 6
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
+| 2026-12-01 | [[Events/evt-2026-12-01-3739b5\|Accurate scientific data curation and citation verification with Google Antigravity]] | review |
 | 2026-11-24 | [[Events/evt-2026-11-24-99fa68\|From spectrum to structure: Identifying molecules with Mass Spec Skills for Google Antigravity]] | published |
 | 2026-11-03 | [[Events/evt-2026-11-03-267137\|Agentic cheminformatics with Google Antigravity]] | published |
 | 2026-10-21 | [[Events/evt-2026-10-21-b189ca\|Google Cloud and NVIDIA Announce General Availability of NVIDIA Vera Rubin Infrastructure]] | published |

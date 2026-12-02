@@ -3,17 +3,18 @@ id: actor-microsoft
 kind: company
 in_dictionary: true
 aliases: ["微軟", "MSFT"]
-generated_day: '2026-12-01'
+generated_day: '2026-12-02'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---
 
 # Microsoft
 
-事件 **9** 則：`published` 7、`review` 2
+事件 **10** 則：`published` 7、`review` 3
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
+| 2026-12-01 | [[Events/evt-2026-12-01-8433f2\|NVIDIA Announces Model Risk Bench to Help Identify and Mitigate Safety Risks]] | review |
 | 2026-11-19 | [[Events/evt-2026-11-19-311148\|NVIDIA and Microsoft Expand Accelerated Computing From Azure to Windows PCs]] | published |
 | 2026-10-22 | [[Events/evt-2026-10-22-a0d14a\|Turning Database Grading into RL Rewards: Post-Training Agents with ThinkingBox]] | review |
 | 2026-10-07 | [[Events/evt-2026-10-07-ed2654\|Agent Lightning v1.0: A 3,500-Line Lightweight Agentic RL Framework for Training Agents with Real Harnesses]] | published |

@@ -8,65 +8,153 @@
     "stale_zh": null
   },
   {
-    "id": "evt-2026-11-30-01d84f",
-    "title": "Netomi unlocks the agentic web for the enterprise",
+    "id": "evt-2026-12-01-10acf5",
+    "title": "NVIDIA Expands Its Genesis Mission Work With New Fusion Technology to Advance Discovery of New Energy Sources",
+    "company": "NVIDIA",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-01-22d553",
+    "title": "From Factory Floors to Farm Fields, Robots Take On the Heavy Lifting With NVIDIA Technologies",
+    "company": "NVIDIA",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-01-2739d1",
+    "title": "OpenAI and AWS expand partnership at re:Invent",
     "company": "OpenAI",
     "track": null,
     "summary": "",
     "stale_zh": null
   },
   {
-    "id": "evt-2026-11-30-0cf9ea",
-    "title": "State of Open Source on Hugging Face: Fall 2026",
+    "id": "evt-2026-12-01-28014a",
+    "title": "Harness Engineering Through Configuration: What VAKRA Taught CUGA",
     "company": "Hugging Face",
     "track": null,
     "summary": "",
     "stale_zh": null
   },
   {
-    "id": "evt-2026-11-30-201d2e",
-    "title": "Smart Biz iT builds a cyber coach for small businesses with dots",
+    "id": "evt-2026-12-01-3739b5",
+    "title": "Accurate scientific data curation and citation verification with Google Antigravity",
+    "company": "Google",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-01-3a3a10",
+    "title": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
+    "company": "Hugging Face",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-01-6c27a2",
+    "title": "NVIDIA Advances Wireless Networks as Platforms for Physical AI",
+    "company": "NVIDIA",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-01-6ce09d",
+    "title": "NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI",
+    "company": "NVIDIA",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-01-8433f2",
+    "title": "NVIDIA Announces Model Risk Bench to Help Identify and Mitigate Safety Risks",
+    "company": "Microsoft",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-01-883fdf",
+    "title": "America’s Industrial Expansion Accelerates With NVIDIA and Partners, Supporting Chip Production, Jobs and Local Suppliers",
+    "company": "NVIDIA",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-01-9dd75e",
+    "title": "NVIDIA’s Justin Boitano: Building the Technology Foundation for Safe, Secure Agents",
+    "company": "NVIDIA",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-01-9e4f9f",
+    "title": "NVIDIA GeoNeMo Helps Developers Build Agents to Speed Geospatial Intelligence from Earth to Orbit",
+    "company": "NVIDIA",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-01-a45acf",
+    "title": "NVIDIA’s Kari Briski: Open Models Are Driving a ‘Fundamental Shift in Developing and Building Software’",
+    "company": "NVIDIA",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-01-becf0b",
+    "title": "NVIDIA Local AI Systems Give America Private, Secure Access to Open Source Models, Agents and Operating Systems Running on Device",
+    "company": "NVIDIA",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-01-caa95e",
+    "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
     "company": "industry",
     "track": null,
     "summary": "",
     "stale_zh": null
   },
   {
-    "id": "evt-2026-11-30-22f116",
-    "title": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
-    "company": "Hugging Face",
+    "id": "evt-2026-12-01-d6c9d7",
+    "title": "NVIDIA Strengthens US Quantum Leadership With Groq 3 LPX Breakthrough in Quantum Error Correction",
+    "company": "NVIDIA",
     "track": null,
     "summary": "",
     "stale_zh": null
   },
   {
-    "id": "evt-2026-11-30-5ccb08",
-    "title": "People must remain in control of the future",
-    "company": "OpenAI",
+    "id": "evt-2026-12-01-f4ab16",
+    "title": "NVIDIA’s Ian Buck: America’s SI Infrastructure Is Being Built at Home, and Headed to Orbit",
+    "company": "NVIDIA",
     "track": null,
     "summary": "",
     "stale_zh": null
   },
   {
-    "id": "evt-2026-11-30-8bbc1b",
-    "title": "Edge AI in wonderland",
-    "company": "Hugging Face",
+    "id": "evt-2026-12-01-fb4d04",
+    "title": "Patients Move Closer to Better Treatments as NVIDIA and Healthcare Leaders Speed Research",
+    "company": "NVIDIA",
     "track": null,
     "summary": "",
     "stale_zh": null
   },
   {
-    "id": "evt-2026-11-30-b0d0e0",
-    "title": "Introducing Olmicro: Small, efficient hybrid models built in the open",
-    "company": "Hugging Face",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-11-30-ddd659",
-    "title": "AutoFA: Towards Targeted AI Improvement",
-    "company": "Hugging Face",
+    "id": "evt-2026-12-02-0a3f24",
+    "title": "Claude Design Anthropic Labs",
+    "company": "Anthropic",
     "track": null,
     "summary": "",
     "stale_zh": null

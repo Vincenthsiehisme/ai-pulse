@@ -3,17 +3,31 @@ id: actor-nvidia
 kind: company
 in_dictionary: true
 aliases: ["輝達", "英偉達"]
-generated_day: '2026-12-01'
+generated_day: '2026-12-02'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---
 
 # NVIDIA
 
-事件 **152** 則：`dropped` 1、`published` 143、`review` 8
+事件 **166** 則：`dropped` 1、`published` 143、`review` 22
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
+| 2026-12-02 | [[Events/evt-2026-12-02-e67bac\|NVIDIA’s Rev Lebaredian: America’s Factory Comeback Pairs Humans With Machines]] | review |
+| 2026-12-01 | [[Events/evt-2026-12-01-fb4d04\|Patients Move Closer to Better Treatments as NVIDIA and Healthcare Leaders Speed Research]] | review |
+| 2026-12-01 | [[Events/evt-2026-12-01-f4ab16\|NVIDIA’s Ian Buck: America’s SI Infrastructure Is Being Built at Home, and Headed to Orbit]] | review |
+| 2026-12-01 | [[Events/evt-2026-12-01-d6c9d7\|NVIDIA Strengthens US Quantum Leadership With Groq 3 LPX Breakthrough in Quantum Error Correction]] | review |
+| 2026-12-01 | [[Events/evt-2026-12-01-becf0b\|NVIDIA Local AI Systems Give America Private, Secure Access to Open Source Models, Agents and Operating Systems Running on Device]] | review |
+| 2026-12-01 | [[Events/evt-2026-12-01-a45acf\|NVIDIA’s Kari Briski: Open Models Are Driving a ‘Fundamental Shift in Developing and Building Software’]] | review |
+| 2026-12-01 | [[Events/evt-2026-12-01-9e4f9f\|NVIDIA GeoNeMo Helps Developers Build Agents to Speed Geospatial Intelligence from Earth to Orbit]] | review |
+| 2026-12-01 | [[Events/evt-2026-12-01-9dd75e\|NVIDIA’s Justin Boitano: Building the Technology Foundation for Safe, Secure Agents]] | review |
+| 2026-12-01 | [[Events/evt-2026-12-01-883fdf\|America’s Industrial Expansion Accelerates With NVIDIA and Partners, Supporting Chip Production, Jobs and Local Suppliers]] | review |
+| 2026-12-01 | [[Events/evt-2026-12-01-6ce09d\|NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI]] | review |
+| 2026-12-01 | [[Events/evt-2026-12-01-6c27a2\|NVIDIA Advances Wireless Networks as Platforms for Physical AI]] | review |
+| 2026-12-01 | [[Events/evt-2026-12-01-22d553\|From Factory Floors to Farm Fields, Robots Take On the Heavy Lifting With NVIDIA Technologies]] | review |
+| 2026-12-01 | [[Events/evt-2026-12-01-10acf5\|NVIDIA Expands Its Genesis Mission Work With New Fusion Technology to Advance Discovery of New Energy Sources]] | review |
+| 2026-11-30 | [[Events/evt-2026-11-30-ddd659\|AutoFA: Towards Targeted AI Improvement]] | review |
 | 2026-11-26 | [[Events/evt-2026-11-26-ed24f4\|Building on Nemotron 3.5 Parse: Open Data, Fine-Tuning, and Faster Inference]] | published |
 | 2026-11-26 | [[Events/evt-2026-11-26-d4cb70\|Come for the Games, Stay for the Community With GeForce NOW]] | published |
 | 2026-11-24 | [[Events/evt-2026-11-24-8c2ee1\|Microduck Obstacle Avoidance: A Sim2Real Workflow with Isaac Lab and Newton]] | published |

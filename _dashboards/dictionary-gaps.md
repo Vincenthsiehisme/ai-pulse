@@ -1,11 +1,11 @@
 ---
-generated_day: '2026-12-01'
+generated_day: '2026-12-02'
 generator: scripts/pulse-dictionary-gaps.py
 ---
 
 # 字典補漏候選（跨天累積）
 
-語料範圍：**124 天**（2026-07-24 … 2026-12-01），去重後 **8240** 列。
+語料範圍：**125 天**（2026-07-24 … 2026-12-02），去重後 **8330** 列。
 晉升門檻：跨 ≥2 來源、≥3 次（`gate.yaml` 的 `clustering.unknown_entity`，與 `_probe/<日>/report.md`
 的當班區塊讀同一份）。
 
@@ -17,36 +17,36 @@ generator: scripts/pulse-dictionary-gaps.py
 
 | 候選 | 次數 | 來源數 |
 |---|---|---|
-| Show HN | 258 | 2 |
+| Show HN | 259 | 2 |
 | Apple | 180 | 6 |
-| Amazon | 137 | 5 |
-| Here | 81 | 9 |
-| Jensen Huang | 80 | 7 |
+| Amazon | 138 | 5 |
+| Here | 83 | 9 |
+| Jensen Huang | 83 | 7 |
+| There | 76 | 10 |
 | LLMs | 75 | 14 |
-| There | 75 | 10 |
 | CEO | 75 | 7 |
 | September | 71 | 8 |
 | They | 69 | 9 |
 | LLM | 69 | 13 |
-| U.S | 63 | 8 |
+| U.S | 68 | 8 |
 | Trump | 62 | 5 |
+| After | 62 | 6 |
 | Muse | 62 | 6 |
-| After | 60 | 6 |
+| One | 60 | 10 |
+| China | 59 | 9 |
 | November | 59 | 7 |
-| One | 58 | 10 |
-| China | 58 | 9 |
 | October | 57 | 8 |
+| Python | 53 | 5 |
 | Pro | 53 | 8 |
-| Python | 52 | 5 |
 | With | 50 | 10 |
 | When | 49 | 13 |
+| Chinese | 49 | 8 |
 | San Francisco | 48 | 9 |
 | Linux | 48 | 6 |
 | AI-powered | 46 | 10 |
-| Chinese | 46 | 8 |
 | Rust | 45 | 3 |
+| Huang | 45 | 6 |
 | Android | 44 | 4 |
-| Huang | 43 | 6 |
 | July | 42 | 9 |
 | Astra | 41 | 7 |
 | IPO | 41 | 8 |
@@ -54,29 +54,29 @@ generator: scripts/pulse-dictionary-gaps.py
 | Windows | 40 | 6 |
 | Last | 39 | 7 |
 | These | 38 | 8 |
+| SpaceX | 37 | 9 |
+| Tuesday | 36 | 6 |
 | August | 36 | 8 |
 | API | 35 | 6 |
 | Wednesday | 34 | 5 |
 | June | 34 | 7 |
 | Monday | 34 | 7 |
+| Building | 34 | 14 |
+| Best Buy | 34 | 2 |
 | Research | 33 | 6 |
-| Tuesday | 33 | 6 |
 | Learn | 33 | 6 |
-| SpaceX | 33 | 7 |
-| Best Buy | 33 | 2 |
+| Elon Musk | 33 | 5 |
 | Some | 32 | 8 |
-| Elon Musk | 32 | 5 |
 | Samsung | 32 | 5 |
 | Friday | 32 | 4 |
-| Building | 31 | 13 |
 | While | 31 | 4 |
 | Europe | 30 | 8 |
 | Fable | 29 | 8 |
 | YouTube | 29 | 7 |
 | Over | 29 | 7 |
+| Thursday | 28 | 6 |
+| America | 28 | 8 |
 | Mac | 28 | 4 |
-| Pixel | 28 | 3 |
-| Thursday | 27 | 6 |
 
 ## 單來源高頻（觀察用，不列入晉升）
 
@@ -87,17 +87,17 @@ generator: scripts/pulse-dictionary-gaps.py
 
 | 候選 | 次數 | 唯一來源 |
 |---|---|---|
-| The Download | 94 | src-media-mit-techreview |
+| The Download | 95 | src-media-mit-techreview |
 | TechCrunch Disrupt | 77 | src-media-techcrunch |
 | Tags | 44 | src-kol-simonwillison |
-| A Blog | 37 | src-hf-blog |
+| A Blog | 38 | src-hf-blog |
 | Hi HN | 36 | src-hn-frontpage |
 | Register | 32 | src-media-techcrunch |
 | Launch HN | 31 | src-hn-frontpage |
 | The Verge | 28 | src-media-theverge |
 | MIT Technology Review | 28 | src-media-mit-techreview |
+| Datasette | 28 | src-kol-simonwillison |
 | Opt | 27 | src-media-theverge |
-| Datasette | 27 | src-kol-simonwillison |
 | Import AI | 23 | src-kol-importai |
 | Highlights | 21 | src-gh-vllm-releases |
 | Ask HN | 21 | src-hn-frontpage |
@@ -110,15 +110,15 @@ generator: scripts/pulse-dictionary-gaps.py
 | Verge-iest | 15 | src-media-theverge |
 | Installer | 15 | src-media-theverge |
 | The Algorithm | 14 | src-media-mit-techreview |
-| Roundtables | 13 | src-media-mit-techreview |
+| Roundtables | 14 | src-media-mit-techreview |
 | Verge | 13 | src-media-theverge |
 | FCC | 12 | src-media-theverge |
 | Disrupt | 12 | src-media-techcrunch |
+| VCs | 12 | src-media-techcrunch |
 | TechCrunch Founder Summit | 12 | src-media-techcrunch |
 | YC S26 | 11 | src-hn-frontpage |
 | PlayStation | 11 | src-media-theverge |
 | Victoria Song | 11 | src-media-theverge |
-| VCs | 11 | src-media-techcrunch |
 | Apple TV | 10 | src-media-theverge |
 | Series A | 10 | src-media-techcrunch |
 | Optimizer | 10 | src-media-theverge |
@@ -129,9 +129,9 @@ generator: scripts/pulse-dictionary-gaps.py
 | Establishing | 9 | src-ep-itre |
 | Regulations | 9 | src-ep-itre |
 | European Biotech Act | 9 | src-ep-itre |
+| Code | 9 | src-hn-frontpage |
 | Open-source | 9 | src-hn-frontpage |
 | At TechCrunch Disrupt | 8 | src-media-techcrunch |
-| Code | 8 | src-hn-frontpage |
 | Datasette Agent | 8 | src-kol-simonwillison |
 | Bose | 8 | src-media-theverge |
 | Thankfully | 8 | src-media-theverge |
