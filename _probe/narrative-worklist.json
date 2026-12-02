@@ -3,9 +3,27 @@
     "slug": "model-research",
     "name": "模型能力與研究",
     "current_thesis": "訊號集中在 Google DeepMind 的 Gemini Flash 輕量線快速分化，NVIDIA Nemotron 從另一端逼近——主軸是『小而專、成本導向』的模型迭代，而非追單一最強模型。",
-    "current_now": "今天新增一則。NVIDIA 在 Hugging Face 發表〈Building on Nemotron 3.5 Parse〉，涵蓋開放資料、微調與更快的推論；摘要只有發文來源，資料集規模與加速幅度證據不足。 前一輪：今天新增一則。NVIDIA 在 Hugging Face 發文，介紹 Microduck 機器人用 Isaac Lab 與 Newton 做避障的模擬到實機流程；手上只有標題與一行說明，訓練方法與實機結果都沒取得。 前一輪：今天新增兩則。OpenAI 推出 MedChemBench，評估模型解讀分子結構、依實驗證據推理與挑選化合物的能力，題數、評分方式與各模型成績摘要都沒有，基準由 OpenAI 自己定義。另一篇〈Combatting Adversarial Distillation〉依授權只放標題與連結，內文不轉述，請看原文。 前一輪：新增一則。OpenAI 發文〈Research acceleration: The jagged frontier〉，量測程式碼代理加速 AI 研究的程度，並承認代理的表現參差；來源摘要沒有給加速倍數與方法，是 OpenAI 自家量測，沒有外部複現。 前一輪：11-18 新增四則。Google DeepMind 的 Gemini 4 Neon 與 Genie 4 開放使用，依授權只放標題與連結，規格與價格不在手上。Hugging Face 上有 Rumble-2-Flash（開放的 0.5B 語音模型，支援 40 多種語言）與 RadixArk 的 DaisyRose-27B（主打後訓練效率），兩篇的來源摘要都只有通用介紹，評測數字沒有。11-17 OpenAI 發布 GPT-6.2 Astra 與 Sol，Astra 面向最難的專案，Sol 面向日常工作，API 同步開放；價格與基準測試證據裡沒有。11-16 OpenAI 開始「嵌入式評估」，找 Apollo Research、METR、Transluce 與 Goodfire 獨立檢驗對齊、防護與監控系統，範圍與結果公開方式沒寫。11-13 Anthropic 四篇新聞頁文章依授權只放標題與連結；Ai2 的 XYBench 設計與結果手上沒有。11-12 IBM 說 Granite 4.1 的 3B 與 8B 已內建 LLMON。",
-    "current_next": "看 Nemotron 3.5 Parse 的資料集授權與下載量，以及第三方微調後的結果。　看 Microduck 那篇是否附程式碼或權重，以及實機避障有沒有量化成功率。　看 MedChemBench 是否公開資料集與評分程式，以及有沒有 OpenAI 以外的模型被納入報告；看對抗式蒸餾那篇原文有沒有提出可驗證的偵測或防護做法，其他模型廠商是否跟進。 看 OpenAI 那篇全文有沒有公布具體加速倍數與任務分類，以及其他實驗室有沒有發表可比較的量測；看 Gemini 4 Neon 與 Genie 4 原文公布的規格、基準測試與定價；看 Rumble-2-Flash 的語言別錯誤率與授權條款；看 DaisyRose-27B 是否公開權重與訓練成本。 看 GPT-6.2 的價格與第三方基準測試；看 OpenAI 嵌入式評估的第一批報告何時發布；看 Anthropic 那幾篇原文有沒有可驗證的具體措施；看 XYBench 是否公開資料集與評分程式；看 LLMON 的模型卡有沒有對比 JSON 與 XML 的準確率。",
+    "current_now": "今天新增兩則，都發在 Hugging Face。IBM Granite 發表 Granite Docling V2，標題稱為端到端文件轉換的精簡視覺語言模型；Ai2 發表 Olmicro，標題稱為開放打造的小型高效率混合模型。兩篇我們手上只有標題與一行來源說明，參數量、評測與授權都沒取得。",
+    "current_next": "看 Granite Docling V2 的參數量、授權，以及第三方在表格與版面解析上的實測；看 Olmicro 的模型卡有沒有基準測試成績，訓練資料與程式碼是否一併釋出。",
     "events": [
+      {
+        "slug": "introducing-dr-tulu-2-an-open-deep-research-agent-trained-in-3a3a",
+        "date": "2026-12-01",
+        "company": "Ai2",
+        "title": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
+        "summary": "Ai2 發表 DR Tulu 2，開放的深度研究 agent，用多樣模擬環境訓練。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "nvidia-announces-model-risk-bench-to-help-identify-and-mitig-8433",
+        "date": "2026-12-01",
+        "company": "NVIDIA",
+        "title": "NVIDIA Announces Model Risk Bench to Help Identify and Mitigate Safety Risks",
+        "summary": "NVIDIA 推出 Model Risk Bench，評估模型風險與緩解方式。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
       {
         "slug": "granite-docling-v2-compact-vision-language-models-for-end-to-22f1",
         "date": "2026-11-30",
@@ -1314,12 +1332,750 @@
     ]
   },
   {
+    "slug": "agent-refactor",
+    "name": "Agent 與軟體重構",
+    "current_thesis": "尚無足夠已發布事件可支撐判斷——等抓取鏈在這條主線收斂出事件後補上。",
+    "current_now": "今天新增兩則。Google DeepMind 發表 Mass Spec Skills，讓 Google Antigravity 的使用者解讀串聯質譜；官方摘要沒有準確率、支援儀器或資料格式。IBM Research 在 Hugging Face 發表〈An Indic Voice Agent with CUGA〉，內文沒取得，只有標題，支援語言與效能證據不足。 前一輪：今天新增一則。OpenAI 客戶案例：Intentful 的 Marina Petrova 用名為 Aria 的 dot 研究網站、撰寫提案，並主動標出訊息與處理問題；dot 的定義與運作細節摘要沒有，成效數字也沒給，屬廠商自述。 前一輪：今天新增一則。Richpanel 的客戶案例頁稱用 OpenAI 模型，30 天內自動處理 50% 客服：GPT-6 Astra 與 GPT-6.1 Sol 讓客服代理取得工具與作業程序，GPT-6 Luna 負責對話。50% 的計算口徑摘要沒有交代，數字出自廠商自己的客戶故事。 前一輪：今天新增三則，全是 OpenAI 的安全工具素材。PR scans 示範如何在 pull request 流程檢視掃描結果；Codex Security Plugin 示範錄影從起步演到檢視結果；Daybreak Red 的參考架構談受監督的資安調查，含安全控制、設定與監控。三則的摘要都沒有偵測準確度、誤報率、支援範圍或價格。 前一輪：新增一則。OpenAI 說明 Codex 在 macOS、Linux、Windows 上如何執行指令，並依使用者設定限制檔案與網路權限；隔離機制的實作細節摘要沒有提。 前一輪：11-17 新增一則。OpenAI 推出 ChatGPT for Sales，含 Sales 外掛與 30 多個新增或擴充的夥伴外掛，用途是研究潛在客戶、準備提案、更新 CRM；外掛清單與寫回權限的控管方式證據裡沒有。前一輪：11-16 OpenAI 的 Revolut 案例宣稱用模型與 Codex 把寫程式時間縮短 30 到 60%，數字來自廠商自述，沒有基準線。ChatGPT for Healthcare 加上 computer-use agent、更好的臨床問答與跨醫療軟體的外掛，沒有功能細節與價格；同日另一篇談醫療團隊 computer-use agent 的文章只放標題與連結。Holiday Extras 案例說 dots 會在沒人要求時主動交出上線報告。NVIDIA 擴充 CUDA-X，新增 cuPhoton、cuPotential、cuSpa，加速倍數不在證據內。",
+    "current_next": "看 Mass Spec Skills 在公開質譜資料集上的辨識準確率，或有實驗室公開使用案例；看 CUGA 印度語系語音 agent 的支援語言清單與是否開源。　看 OpenAI 是否正式說明 dot 這個產品概念，以及 Intentful 案例有沒有公布可驗證的成效。　看 Richpanel 或其他客戶是否公布 50% 的算法，例如是否把轉人工的案件算進去。 看 PR scans 與 Codex Security Plugin 有沒有正式文件、可量測的偵測成效或第三方使用回報；看 Daybreak Red 全文的權限範圍與稽核紀錄機制。 看 Codex 沙箱原文是否列出各平台的隔離機制，以及外部資安研究者有沒有人驗證或繞過。 看 Sales 外掛清單是否涵蓋主要 CRM 廠商，有沒有企業公開導入後的流程數據；看 Revolut 是否公開 30 到 60% 的衡量方法；看哪些醫療機構公開採用 computer-use agent，有沒有臨床準確度的量化數字；看 dots 是否成為正式產品名稱；看 CUDA-X 各函式庫的基準數字，以及有沒有 agent 框架官方整合。",
+    "events": [
+      {
+        "slug": "finance-agents-1a46",
+        "date": "2026-12-02",
+        "company": "Anthropic",
+        "title": "Finance Agents",
+        "summary": "Anthropic 發布 Finance Agents。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "accurate-scientific-data-curation-and-citation-verification--3739",
+        "date": "2026-12-01",
+        "company": "Google",
+        "title": "Accurate scientific data curation and citation verification with Google Antigravity",
+        "summary": "Google 為 Antigravity 加上科學文獻客製功能，處理資料整理與引用驗證。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "nvidia-s-justin-boitano-building-the-technology-foundation-f-9dd7",
+        "date": "2026-12-01",
+        "company": "NVIDIA",
+        "title": "NVIDIA’s Justin Boitano: Building the Technology Foundation for Safe, Secure Agents",
+        "summary": "NVIDIA 的 Justin Boitano 在 GTC DC 談 agent 需要安全可信的基礎設施。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "nvidia-geonemo-helps-developers-build-agents-to-speed-geospa-9e4f",
+        "date": "2026-12-01",
+        "company": "NVIDIA",
+        "title": "NVIDIA GeoNeMo Helps Developers Build Agents to Speed Geospatial Intelligence from Earth to Orbit",
+        "summary": "NVIDIA GeoNeMo 開放工具包，幫開發者做地理空間 agent。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "nvidia-s-kari-briski-open-models-are-driving-a-fundamental-s-a45a",
+        "date": "2026-12-01",
+        "company": "NVIDIA",
+        "title": "NVIDIA’s Kari Briski: Open Models Are Driving a ‘Fundamental Shift in Developing and Building Software’",
+        "summary": "NVIDIA 的 Kari Briski 稱開放模型帶來軟體開發的根本轉變。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "an-indic-voice-agent-with-cuga-b191",
+        "date": "2026-11-25",
+        "company": "IBM",
+        "title": "An Indic Voice Agent with CUGA",
+        "summary": "IBM Research 在 Hugging Face 發表以 CUGA 打造的印度語系語音 agent，內文未取得。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "from-spectrum-to-structure-identifying-molecules-with-mass-s-99fa",
+        "date": "2026-11-24",
+        "company": "Google",
+        "title": "From spectrum to structure: Identifying molecules with Mass Spec Skills for Google Antigravity",
+        "summary": "DeepMind 發表 Mass Spec Skills，讓科學家在 Google Antigravity 裡解讀串聯質譜。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "how-intentful-uses-dots-to-make-more-time-for-growth-a869",
+        "date": "2026-11-24",
+        "company": "OpenAI",
+        "title": "How Intentful uses dots to make more time for growth",
+        "summary": "OpenAI 客戶案例：Intentful 的 Marina Petrova 用名為 Aria 的 dot 處理研究與提案。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "richpanel-helps-companies-automate-50-of-support-in-30-days-3a78",
+        "date": "2026-11-23",
+        "company": "OpenAI",
+        "title": "Richpanel helps companies automate 50% of support in 30 days",
+        "summary": "客服平台 Richpanel 稱用 OpenAI 模型，能在 30 天內自動處理 50% 客服。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "see-pr-scans-in-action-091c",
+        "date": "2026-11-19",
+        "company": "OpenAI",
+        "title": "See PR scans in action",
+        "summary": "OpenAI 放出 PR scans 的操作示範，演示在 pull request 流程裡檢視掃描結果。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "explore-the-codex-security-plugin-6732",
+        "date": "2026-11-19",
+        "company": "OpenAI",
+        "title": "Explore the Codex Security Plugin",
+        "summary": "OpenAI 發布 Codex Security Plugin 的示範影片，從起步演到檢視結果。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "deploying-daybreak-red-678a",
+        "date": "2026-11-19",
+        "company": "OpenAI",
+        "title": "Deploying Daybreak Red",
+        "summary": "OpenAI 發布 Daybreak Red 的參考架構，用於有人監督的資安調查。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "inside-the-codex-sandbox-2d27",
+        "date": "2026-11-18",
+        "company": "OpenAI",
+        "title": "Inside the Codex sandbox",
+        "summary": "OpenAI 說明 Codex 在 macOS、Linux、Windows 上如何執行指令並限制檔案與網路權限。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "introducing-chatgpt-for-sales-6d0b",
+        "date": "2026-11-17",
+        "company": "OpenAI",
+        "title": "Introducing ChatGPT for Sales",
+        "summary": "ChatGPT for Sales 推出 Sales 外掛，另有 30 多個新增或擴充的夥伴外掛。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "more-ways-to-move-care-forward-with-chatgpt-for-healthcare-05a7",
+        "date": "2026-11-16",
+        "company": "OpenAI",
+        "title": "More ways to move care forward with ChatGPT for Healthcare",
+        "summary": "ChatGPT for Healthcare 加上 computer-use agent、更好的臨床回答與跨醫療軟體的外掛。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "advancing-computer-use-agents-for-healthcare-teams-40aa",
+        "date": "2026-11-16",
+        "company": "OpenAI",
+        "title": "Advancing computer-use agents for healthcare teams",
+        "summary": "OpenAI 發了一篇談醫療團隊 computer-use agent 的文章，但來源政策不允許轉述，內容請看原文。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "how-revolut-raises-ambition-without-lowering-the-bar-ab10",
+        "date": "2026-11-16",
+        "company": "OpenAI",
+        "title": "How Revolut raises ambition without lowering the bar",
+        "summary": "Revolut 用 OpenAI 模型與 Codex，宣稱寫程式時間縮短 30 到 60%。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "nvidia-cuda-x-libraries-give-agents-the-tools-to-accelerate--ae9a",
+        "date": "2026-11-16",
+        "company": "NVIDIA",
+        "title": "NVIDIA CUDA-X Libraries Give Agents the Tools to Accelerate Scientific Discovery",
+        "summary": "NVIDIA 擴充 CUDA-X 函式庫，新增 cuPhoton、cuPotential、cuSpa，讓 agent 與研究者加速科學運算。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "at-holiday-extras-dots-get-to-work-before-anyone-asks-c79f",
+        "date": "2026-11-16",
+        "company": "OpenAI",
+        "title": "At Holiday Extras, dots get to work before anyone asks",
+        "summary": "Holiday Extras 的客戶案例：OpenAI 的「dots」會在沒人要求時主動交出上線報告、提醒問題、通勤時講解會議。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "shield-helps-technicians-hand-off-legacy-portal-work-with-op-5a6a",
+        "date": "2026-11-13",
+        "company": "OpenAI",
+        "title": "Shield helps technicians hand off legacy portal work with OpenAI",
+        "summary": "Shield 用 OpenAI 的 Forge 代理人，替 IT 技術人員接手舊版入口網站上的操作。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "build-a-robot-pick-and-place-simulation-with-simready-assets-9c38",
+        "date": "2026-11-13",
+        "company": "NVIDIA",
+        "title": "Build a Robot Pick-and-Place Simulation with SimReady Assets",
+        "summary": "NVIDIA 在 Hugging Face 發教學，用 SimReady 資產建立機器人取放模擬。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "how-amplitude-ships-product-improvements-in-1-2-days-with-op-803a",
+        "date": "2026-11-12",
+        "company": "OpenAI",
+        "title": "How Amplitude ships product improvements in 1–2 days with OpenAI",
+        "summary": "Amplitude 用 OpenAI 模型做出產品代理 Wave，宣稱改善可在 1 到 2 天內上線。",
+        "confidence": 83,
+        "heat": "未量測"
+      },
+      {
+        "slug": "holiday-extras-is-rethinking-what-it-can-build-with-codex-950a",
+        "date": "2026-11-12",
+        "company": "OpenAI",
+        "title": "Holiday Extras is rethinking what it can build with Codex",
+        "summary": "旅遊服務商 Holiday Extras 用 Codex 開發應用，OpenAI 稱訂房轉換率因此提高。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "introducing-alphaproof-code-a-breakthrough-in-verifying-comp-2c86",
+        "date": "2026-11-10",
+        "company": "Google DeepMind",
+        "title": "Introducing AlphaProof Code: a breakthrough in verifying complex software at depth",
+        "summary": "DeepMind 的 AlphaProof Code 代理用 Lean 寫了三百萬行證明，驗證 Signal 的核心加密。",
+        "confidence": 80,
+        "heat": "未量測"
+      },
+      {
+        "slug": "cogent-and-openai-build-cyber-defense-factories-for-enterpri-6f2b",
+        "date": "2026-11-10",
+        "company": "OpenAI",
+        "title": "Cogent and OpenAI build cyber defense factories for enterprises",
+        "summary": "Cogent 用 OpenAI 模型加企業內部脈絡，讓代理自動修補漏洞。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "coderabbit-scales-agentic-software-development-and-ships-20x-2d53",
+        "date": "2026-11-09",
+        "company": "OpenAI",
+        "title": "CodeRabbit scales agentic software development and ships 20x more",
+        "summary": "OpenAI 發布 CodeRabbit 案例：用 Codex 讓同一批工程師出貨量拉到 20 倍。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "cult-fit-builds-operational-muscle-with-codex-0e6c",
+        "date": "2026-11-05",
+        "company": "OpenAI",
+        "title": "Cult.fit builds operational muscle with Codex",
+        "summary": "健身平台 Cult.fit 用 Codex 讓各部門自己做工具。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "gpt-6-cyber-advancing-the-frontier-of-aligned-cybersecurity--390f",
+        "date": "2026-11-05",
+        "company": "OpenAI",
+        "title": "GPT‑6 Cyber: Advancing the frontier of aligned cybersecurity agents",
+        "summary": "OpenAI 發表資安專用模型 GPT‑6 Cyber，用於找漏洞與開發修補，並限制在授權範圍內。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "merge-builds-product-and-business-tools-with-openai-technolo-6bea",
+        "date": "2026-11-05",
+        "company": "OpenAI",
+        "title": "Merge builds product and business tools with OpenAI technology",
+        "summary": "Merge 同時用 GPT-6 Astra、ChatGPT 與 Codex，從程式碼審查一路用到高管晚宴規劃。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "a-thousand-fewer-paths-to-root-2f8e",
+        "date": "2026-11-04",
+        "company": "OpenAI",
+        "title": "A thousand fewer paths to root",
+        "summary": "OpenAI 用自動化流程在 Linux 核心找到並驗證 948 個本機提權漏洞，還產出修補。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "dharma-field-extractor-any-document-in-structured-fields-in--b05a",
+        "date": "2026-11-04",
+        "company": "Hugging Face",
+        "title": "Dharma Field Extractor: Any Document In, Structured Fields in JSON Out",
+        "summary": "Dharma-AI 在 Hugging Face 發表 Dharma Field Extractor，主打文件進、結構化 JSON 欄位出。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "transformers-model-integration-contracts-1cfb",
+        "date": "2026-11-03",
+        "company": "Hugging Face",
+        "title": "Transformers Model Integration Contracts",
+        "summary": "Hugging Face 發表 Transformers 的模型整合規範（Model Integration Contracts）。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "agentic-cheminformatics-with-google-antigravity-2671",
+        "date": "2026-11-03",
+        "company": "Google",
+        "title": "Agentic cheminformatics with Google Antigravity",
+        "summary": "Google DeepMind 展示 Antigravity 與化學資訊學技能，用來搜尋化合物並提出新的剛性化大環分子。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "qodo-builds-context-into-ai-code-review-with-codex-54a2",
+        "date": "2026-11-02",
+        "company": "OpenAI",
+        "title": "Qodo builds context into AI code review with Codex",
+        "summary": "Qodo 推出 Codex 外掛，把公司知識與程式規範帶進 AI 程式碼審查。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "legora-is-building-the-agentic-operating-system-for-legal-wo-63d5",
+        "date": "2026-10-28",
+        "company": "OpenAI",
+        "title": "Legora is building the agentic operating system for legal work",
+        "summary": "OpenAI 案例稿：法律科技公司 Legora 用 OpenAI 模型、ChatGPT 與 Codex 加速法務流程。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "openai-and-servicenow-expand-partnership-across-enterprise-w-f7c4",
+        "date": "2026-10-28",
+        "company": "OpenAI",
+        "title": "OpenAI and ServiceNow expand partnership across enterprise workflows",
+        "summary": "OpenAI 與 ServiceNow 擴大合作：OpenAI 模型與代理進 ServiceNow，ServiceNow 流程進 ChatGPT 與 Codex。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "openai-expands-partnership-with-oracle-to-bring-its-apps-to--fe3f",
+        "date": "2026-10-27",
+        "company": "OpenAI",
+        "title": "OpenAI expands partnership with Oracle to bring its apps to ChatGPT",
+        "summary": "OpenAI 與 Oracle 擴大合作，把 Oracle 的商業應用與 AI 代理帶進 ChatGPT。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "greptile-takes-bug-detection-beyond-code-review-with-gpt-6-a-0654",
+        "date": "2026-10-26",
+        "company": "OpenAI",
+        "title": "Greptile takes bug detection beyond code review with GPT-6 Astra",
+        "summary": "OpenAI 發表 Greptile 用 GPT-6 Astra 做 bug 偵測的客戶案例。",
+        "confidence": 90,
+        "heat": "未量測"
+      },
+      {
+        "slug": "how-ultrafast-cut-incident-investigation-from-hours-to-minut-ea46",
+        "date": "2026-10-26",
+        "company": "OpenAI",
+        "title": "How Ultrafast cut incident investigation from hours to minutes at OpenAI",
+        "summary": "OpenAI 工程師用 Codex Ultrafast 查事故，調查時間從數小時縮到數分鐘。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "donating-agent-skills-to-the-agentic-ai-foundation-a636",
+        "date": "2026-10-22",
+        "company": "Anthropic",
+        "title": "Donating Agent Skills To The Agentic Ai Foundation",
+        "summary": "Anthropic 把 Agent Skills 標準捐給 Linux 基金會下的 Agentic AI Foundation。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "nvidia-agent-toolkit-expands-grounding-enterprise-agents-in--98fb",
+        "date": "2026-10-21",
+        "company": "NVIDIA",
+        "title": "NVIDIA Agent Toolkit Expands, Grounding Enterprise Agents in Company Data",
+        "summary": "NVIDIA Agent Toolkit 擴充，讓企業代理能用公司資料並受邊界管控。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "cloudflare-links-vulnerability-discovery-to-defense-with-ope-dab6",
+        "date": "2026-10-21",
+        "company": "OpenAI",
+        "title": "Cloudflare links vulnerability discovery to defense with OpenAI",
+        "summary": "Cloudflare 用 OpenAI Daybreak 找漏洞並提出修補建議，開發端用 Codex。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "stack-overflow-for-agents-triples-signups-with-chatgpt-plugi-921b",
+        "date": "2026-10-16",
+        "company": "OpenAI",
+        "title": "Stack Overflow for Agents triples signups with ChatGPT plugin",
+        "summary": "OpenAI 說 Stack Overflow for Agents 靠 ChatGPT 外掛，讓代理建立數成長最高 10 倍。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "benefit-street-partners-answers-questions-faster-with-codex-bd6b",
+        "date": "2026-10-16",
+        "company": "OpenAI",
+        "title": "Benefit Street Partners answers questions faster with Codex",
+        "summary": "Benefit Street Partners 的 Anant Kumar 用 Codex 做放款估值比較與信貸合約分析工具。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "how-third-moment-research-runs-10-000-agents-for-36-hours-3b8c",
+        "date": "2026-10-14",
+        "company": "OpenAI",
+        "title": "How Third Moment Research runs 10,000 agents for 36+ hours",
+        "summary": "OpenAI 客戶案例：Third Moment Research 讓 10,000 個 agent 連跑 36 小時以上。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "amp-puts-ai-agents-to-work-beyond-code-with-openai-models-9b69",
+        "date": "2026-10-14",
+        "company": "OpenAI",
+        "title": "Amp puts AI agents to work beyond code with OpenAI models",
+        "summary": "OpenAI 客戶案例：Amp 用 GPT-6 Astra 等模型把 agent 推到程式碼以外的工作。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "the-model-that-didn-t-exist-so-you-made-it-yourself-2e7e",
+        "date": "2026-10-08",
+        "company": "Hugging Face",
+        "title": "The model that didn't exist, so you made it yourself",
+        "summary": "Hugging Face 發文談自己動手做出一個原本不存在的模型。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "how-oracle-turns-days-of-work-into-minutes-with-chatgpt-and--68fb",
+        "date": "2026-10-08",
+        "company": "OpenAI",
+        "title": "How Oracle turns days of work into minutes with ChatGPT and Codex",
+        "summary": "OpenAI 發布 Oracle 使用 ChatGPT 與 Codex 的客戶案例。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "into-the-omniverse-how-developers-turn-ideas-into-simulation-ce80",
+        "date": "2026-10-08",
+        "company": "NVIDIA",
+        "title": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents",
+        "summary": "NVIDIA 說明開發者如何用前沿 AI 代理搭配 Omniverse 函式庫做模擬應用。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "agent-lightning-v1-0-a-3-500-line-lightweight-agentic-rl-fra-ed26",
+        "date": "2026-10-07",
+        "company": "Microsoft",
+        "title": "Agent Lightning v1.0: A 3,500-Line Lightweight Agentic RL Framework for Training Agents with Real Harnesses",
+        "summary": "微軟研究院發布 Agent Lightning v1.0，約 3,500 行的輕量 agent 強化學習框架。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "advancing-computer-use-with-ironclad-4175",
+        "date": "2026-10-06",
+        "company": "OpenAI",
+        "title": "Advancing computer use with Ironclad",
+        "summary": "OpenAI 與 Ironclad 合作，用合約流程訓練並評測電腦操作型 agent。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "autosynthdata-generating-training-data-for-enterprise-agents-7699",
+        "date": "2026-10-02",
+        "company": "ServiceNow",
+        "title": "AutoSynthData: Generating Training Data for Enterprise Agents",
+        "summary": "ServiceNow-AI 在 Hugging Face 發文，談替企業 agent 生成訓練資料的 AutoSynthData。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "introducing-dots-119a",
+        "date": "2026-09-29",
+        "company": "OpenAI",
+        "title": "Introducing dots",
+        "summary": "OpenAI 發布 Dots，標題稱為「常駐型代理」，官方內文我們只收標題與連結。",
+        "confidence": 80,
+        "heat": "未量測"
+      },
+      {
+        "slug": "holo4-powering-generalist-computer-use-agents-0834",
+        "date": "2026-09-28",
+        "company": "H company",
+        "title": "Holo4: powering generalist computer-use agents",
+        "summary": "H company 在 Hugging Face 發表 Holo4，定位是通用型電腦操作 agent。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "nvidia-isaac-ros-5-0-advances-agentic-open-source-robotics-d-986f",
+        "date": "2026-09-22",
+        "company": "NVIDIA",
+        "title": "NVIDIA Isaac ROS 5.0 Advances Agentic, Open Source Robotics Development",
+        "summary": "NVIDIA 發布 Isaac ROS 5.0，替代理式開源機器人開發添加 GPU 加速套件。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "ai-security-is-an-engineering-problem-how-to-solve-it-at-eve-01cf",
+        "date": "2026-09-21",
+        "company": "NVIDIA",
+        "title": "AI Security Is an Engineering Problem — How to Solve It at Every Layer of the Agent Stack",
+        "summary": "NVIDIA 主張 AI 安全該當工程問題處理：明確需求、可執行管控、指定負責人。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "cognition-helps-devin-test-its-own-work-with-gpt-6-astra-d17d",
+        "date": "2026-09-11",
+        "company": "Cognition",
+        "title": "Cognition helps Devin test its own work with GPT‑6 Astra",
+        "summary": "Cognition 用 GPT-6 Astra 讓 Devin 具備自我測試能力，目標是讓工程師少審查、多出貨。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "donating-the-model-context-protocol-and-establishing-of-the--4fdf",
+        "date": "2026-09-10",
+        "company": "Anthropic",
+        "title": "Donating The Model Context Protocol And Establishing Of The Agentic Ai Foundation",
+        "summary": "Anthropic將MCP協定捐出並成立Agentic AI基金會，具體治理架構我們選擇不轉述。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "rebuilding-automatic1111-with-gradio-workflow-9118",
+        "date": "2026-09-10",
+        "company": "Hugging Face",
+        "title": "Rebuilding AUTOMATIC1111 with Gradio Workflow",
+        "summary": "Hugging Face用Gradio Workflow重建知名Stable Diffusion介面AUTOMATIC1111。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "introducing-the-agents-api-bd46",
+        "date": "2026-09-10",
+        "company": "OpenAI",
+        "title": "Introducing the Agents API",
+        "summary": "OpenAI 推出 Agents API，把 Codex harness 包成可直接呼叫的雲端 agent 服務。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "apple-xcode-claude-agent-sdk-c084",
+        "date": "2026-09-09",
+        "company": "Anthropic",
+        "title": "Apple Xcode Claude Agent Sdk",
+        "summary": "Claude Agent SDK進駐Apple Xcode，具體整合方式我們選擇不轉述。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "designing-grok-bot-fff6",
+        "date": "2026-09-03",
+        "company": "xAI",
+        "title": "Designing Grok Bot",
+        "summary": "xAI 發布「設計 Grok Bot」文章，站方政策不允許內容被當 AI 輸入，這裡只給連結",
+        "confidence": 83,
+        "heat": "未量測"
+      },
+      {
+        "slug": "introducing-agentic-video-understanding-with-gemini-bb44",
+        "date": "2026-09-01",
+        "company": "Google DeepMind",
+        "title": "Introducing agentic video understanding with Gemini",
+        "summary": "Google DeepMind 發布 Gemini 的「主動式影片理解」功能，內容僅標題可用。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "how-ai-native-companies-turn-workflows-into-operating-capabi-cf07",
+        "date": "2026-09-01",
+        "company": "OpenAI",
+        "title": "How AI-native companies turn workflows into operating capability",
+        "summary": "OpenAI 整理 Basis、Clay、Exa Labs 三家公司用 AI agent 改造內部流程的案例。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "wire-it-run-it-deploy-it-ai-workflows-in-gradio-4e5d",
+        "date": "2026-08-25",
+        "company": "Hugging Face",
+        "title": "Wire It, Run It, Deploy It: AI Workflows in Gradio",
+        "summary": "Hugging Face 發文介紹 Gradio 的 AI 工作流功能，說明如何串接、執行並部署 AI 工作流程。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "replit-expands-access-to-software-creation-with-gpt-5-6-luna-6fb8",
+        "date": "2026-08-19",
+        "company": "OpenAI",
+        "title": "Replit expands access to software creation with GPT-5.6 Luna",
+        "summary": "OpenAI 同步擴大 GPT-5.6 Luna 的免費使用範圍，Replit 也推出以它為底層、不限 token 用量的免費模式。",
+        "confidence": 83,
+        "heat": "未量測"
+      },
+      {
+        "slug": "grok-build-for-everyone-e403",
+        "date": "2026-08-19",
+        "company": "xAI",
+        "title": "Grok Build For Everyone",
+        "summary": "xAI 把「Grok Build」功能開放給所有使用者，但站方擋下轉述、正文只能看原文。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "asana-cleared-5-years-of-engineering-work-in-2-weeks-with-co-0eac",
+        "date": "2026-08-18",
+        "company": "OpenAI",
+        "title": "Asana cleared 5 years of engineering work in 2 weeks with Codex",
+        "summary": "Asana 用 OpenAI Codex 兩週內完成原本要五年才能做完的工程工作，只花約 1.2 萬美元。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "grok-4-6-github-copilot-92a7",
+        "date": "2026-08-14",
+        "company": "xAI",
+        "title": "Grok 4.6 Github Copilot",
+        "summary": "xAI 發公告談 Grok 4.6 與 GitHub Copilot 的整合，站方不開放內文擷取。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "record-train-and-deploy-from-one-place-with-strands-agents-l-3b67",
+        "date": "2026-08-13",
+        "company": "Amazon",
+        "title": "Record, train, and deploy from one place with Strands Agents, LeRobot, and Hugging Face Storage Buckets",
+        "summary": "Amazon 用 Strands Agents 串接機器人資料錄製、訓練與部署流程",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "the-builder-s-guide-to-gpt-5-6-49ff",
+        "date": "2026-08-13",
+        "company": "OpenAI",
+        "title": "The builder’s guide to GPT‑5.6",
+        "summary": "OpenAI 出 GPT-5.6 建構者指南，教新創用模型選擇省成本",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "nvidia-and-local-ai-community-fuel-open-source-models-and-in-6d61",
+        "date": "2026-08-11",
+        "company": "NVIDIA",
+        "title": "NVIDIA and Local AI Community Fuel Open Source Models and Intelligent Agents",
+        "summary": "NVIDIA 八月起連續介紹推動開源本地 AI 模型與代理的社群夥伴。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "ai-leaders-propose-safe-guidelines-for-cybersecurity-transpa-6c96",
+        "date": "2026-08-04",
+        "company": "Open Secure AI Alliance",
+        "title": "AI Leaders Propose SAFE Guidelines for Cybersecurity Transparency",
+        "summary": "Open Secure AI Alliance（120+ 組織）在 Black Hat 前提出 SAFE 準則，要補 agentic AI 的資安透明度。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "orchard-an-open-framework-for-scalable-agentic-ai-591d",
+        "date": "2026-08-03",
+        "company": "Microsoft",
+        "title": "Orchard: An open framework for scalable agentic AI",
+        "summary": "微軟研究院開源 agent 框架 Orchard，用同一套基礎設施訓練與評測跨任務 AI agent。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "grok-build-mode-5b94",
+        "date": "2026-07-28",
+        "company": "xAI",
+        "title": "Grok Build Mode",
+        "summary": "xAI 為 Grok 推出 Build Mode",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "scientific-computing-in-the-age-of-agentic-ai-a1c4",
+        "date": "2026-07-28",
+        "company": "OpenAI",
+        "title": "Scientific computing in the age of agentic AI",
+        "summary": "OpenAI field report：科學家用 AI coding agent 改造科學計算",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "introducing-openai-presence-8a7a",
+        "date": "2026-07-22",
+        "company": "OpenAI",
+        "title": "Introducing OpenAI Presence",
+        "summary": "OpenAI 推出企業級 agent 平台 Presence，主打可部署的語音與聊天客服 agent。",
+        "confidence": 73,
+        "heat": "未量測"
+      }
+    ]
+  },
+  {
     "slug": "product-market",
     "name": "產品與商業驗證",
     "current_thesis": "本週產品訊號都是 Google DeepMind 把 Gemini 能力『接進具體產品入口』——資安（Flash Cyber 找修漏洞）與即時語音翻譯（接進 Meet、翻譯、AI Studio）。主軸是能力落地成可用功能，而非發表新模型。",
-    "current_now": "今天新增一則。NVIDIA 這週 GFN Thursday 以 GeForce NOW 大使與社群版主為主題，是雲端遊戲的例行社群貼文，與 AI 產品線關聯薄弱。 前一輪：今天新增兩則，都是 OpenAI 的應用案例。Clay 把 ChatGPT 與 Codex 整合進銷售流程，推理由 GPT-6 系列負責；兩位業餘天文學家用 Codex 與 Astra 分析克卜勒與 TESS 的公開資料，找出潛在系外行星。兩篇摘要都沒有導入規模或確認結果的數字，屬廠商自述。 前一輪：今天新增兩則。OpenAI 發表企業法務座談影片，講者含 OpenAI 的 Stacey Wang、Craig Bruney 與 LECG、Cooley 的外部講者，主題是串接商業脈絡、建立可重複使用的工作流程、運用外部律師，摘要沒有功能更新或數據。NVIDIA 發表假期主題部落格，屬年末消費端導覽，摘要沒有新產品、價格或規格，與 AI 產品線關聯薄弱。 前一輪：今天新增一則。OpenAI 官網發了一篇標題為〈Perplexity and Intelligence〉的文章，授權只允許取用標題與連結，內文我們沒取用，主題與產品關聯無法判斷，原文見 https://openai.com/index/perplexity-and-intelligence。 前一輪：今天新增兩則與 AI 產品相關。Hebbia 的客戶案例說，GPT-6 Astra 在預發布評測中，金融研究的來源涵蓋、引用相關性與呈現品質都有進步，沒有幅度與對照模型，是廠商刊登的客戶說法。Daybreak Blue 有一支上手導覽影片，摘要沒說明產品本身做什麼。另有 NVIDIA 的 GeForce NOW 黑色星期五促銷，與 AI 產品線關聯薄弱。 前一輪：新增兩則。住友生命用 ChatGPT Enterprise 研究保險同業、準備提案、撰寫投資分析程式碼，摘要提到主管先用帶動員工採用，採用率與成效數字沒給，是 OpenAI 自己發的客戶案例。另一則是 NVIDIA 的 GeForce NOW 黑色星期五促銷，六個月方案首期六個月 7 折，與 AI 產品線關聯薄弱。 前一輪：11-18 Le Groupe Figaro 與 OpenAI 合作，Le Figaro 的新聞以摘要與節錄進入 ChatGPT，並附原文連結；授權費與期限證據裡沒有。11-17 OpenAI 稱 Astra for Law 在涵蓋 24 個法律領域的發布評測排名第一，ChatGPT Enterprise 客戶可申請使用；評測方法與對手證據裡沒有，是廠商自選評測。11-16 OpenAI 擴大 ChatGPT for Academic Researchers，讓全球 20 萬名研究者免費使用前沿模型，資格條件與額度沒給；Hugging Face 與 OpenRouter 合作，整合方式與定價只有通用簡介。11-12 ChatGPT Ads 指定 Aleph 為 44 國獨家經銷商，廣告營收規模沒給；Gondola 案例說 Codex 讓主力工程師產出提高 50%，沒有第三方查證。",
-    "current_next": "這則無需追蹤。　看 Clay 或第三方是否公開轉換率等成效數字；看那些潛在系外行星候選有沒有被天文社群或後續觀測確認。　看 OpenAI 是否在法務場景推出專屬功能，或公布客戶導入後的流程數據。 看〈Perplexity and Intelligence〉原文實際講什麼，以及有沒有第二個獨立來源引述；看 Hebbia 案例有沒有公開評測數字與對照基準，或其他金融客戶的獨立回報；看 OpenAI 是否公開 Daybreak Blue 的產品說明頁，並交代它與 Daybreak Red 的關係。 看住友生命案例全文有沒有揭露使用人數、採用率或成效數字；看 Figaro 與 OpenAI 是否公布合作條件或導流成效，以及其他歐洲出版商是否跟進。 看 Astra for Law 的評測方法與對手是否公開，以及律所的實際使用回報；看 OpenAI 或 Aleph 是否公布 44 國的廣告主數量或營收；看學術研究者方案的申請條件與每人額度；看 Hub 模型頁是否出現 OpenRouter 的呼叫入口；看 OpenAI 是否公開 Gondola 案例的衡量方式。",
+    "current_now": "今天新增兩則 OpenAI 客戶案例，都是廠商自述。Netomi 的 Agentic Digital Experience Studio 使用 OpenAI 模型，依每位顧客的瀏覽方式調整品牌體驗；Smart Biz iT 的 dot 協調任務與後續追蹤，讓小團隊同時開發 SecuriNav。兩篇摘要都沒有用量、成效或價格數字。",
+    "current_next": "看 Netomi 或其客戶有沒有公布問題解決率、成本變化等數字；看 SecuriNav 是否正式推出，以及有沒有公開的客戶數。",
     "events": [
+      {
+        "slug": "claude-design-anthropic-labs-0a3f",
+        "date": "2026-12-02",
+        "company": "Anthropic",
+        "title": "Claude Design Anthropic Labs",
+        "summary": "Anthropic 發布 Claude Design，來自 Anthropic Labs。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "nvidia-s-rev-lebaredian-america-s-factory-comeback-pairs-hum-e67b",
+        "date": "2026-12-02",
+        "company": "NVIDIA",
+        "title": "NVIDIA’s Rev Lebaredian: America’s Factory Comeback Pairs Humans With Machines",
+        "summary": "NVIDIA 在 GTC DC 發表人形機器人開放模型、安全認證機器人晶片與研究用人形機器人。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "from-factory-floors-to-farm-fields-robots-take-on-the-heavy--22d5",
+        "date": "2026-12-01",
+        "company": "NVIDIA",
+        "title": "From Factory Floors to Farm Fields, Robots Take On the Heavy Lifting With NVIDIA Technologies",
+        "summary": "NVIDIA 以 Halos 安全平台為賣點，推機器人進工廠與農場。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "nvidia-local-ai-systems-give-america-private-secure-access-t-becf",
+        "date": "2026-12-01",
+        "company": "NVIDIA",
+        "title": "NVIDIA Local AI Systems Give America Private, Secure Access to Open Source Models, Agents and Operating Systems Running on Device",
+        "summary": "NVIDIA 推本機 AI 系統，主打私密與在裝置上執行開源模型與 agent。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
       {
         "slug": "netomi-unlocks-the-agentic-web-for-the-enterprise-01d8",
         "date": "2026-11-30",
@@ -3342,9 +4098,45 @@
     "slug": "infra-cost",
     "name": "基礎設施與成本",
     "current_thesis": "本週這條線的訊號幾乎全來自 NVIDIA 一家——主軸是把 agent 與後訓練時代的『每一塊錢算力』壓低，並從資料中心往機器人、邊緣、實體模擬延伸。",
-    "current_now": "今天新增一則。Hugging Face 部落格刊出在 AWS Trainium3 上用 LTX-2.5 生成影片的文章，來源摘要只有機構介紹，吞吐、延遲與成本數字證據不足。 前一輪：今天新增兩則。ggml-org 推出針對 AMD Ryzen 與 Radeon 的 llama.cpp 基準測試儀表板，我們手上的摘要沒有型號或 tokens/s 數字；Hacker News 另有一則 AMD 專用分支的討論，依授權只放標題與連結，原文見 https://devnull.land/amd-specific-llama-cpp。Hugging Face 一篇談在單張 RTX PRO 6000 上調校 Inkling 2 Mini 推論的文章，內文沒取得，只有標題。 前一輪：今天新增一則。OpenAI 與 Cisco 發表開源專案 Shirudo，標題稱它是替尚未修補的 Linux 加上防護的執行環境。本站對這個來源只保留標題與連結，運作方式與效果沒有轉述，請讀原文 https://openai.com/index/introducing-shirudo。 前一輪：今天新增兩則。NVIDIA 與微軟在 Microsoft Ignite 擴大合作，範圍從 Azure 基礎設施延伸到工業系統與 Windows PC，並擴大 Azure 虛擬機器等的取用管道；來源摘要在此截斷，機型規格與上市時間證據不足。OpenAI 介紹 Performance Factory，一套由 Codex 驅動、負責找出並修復效能問題的流程，用來維持 ChatGPT 的回應速度；架構與效能數字摘要沒有提供。 前一輪：11-18 NVIDIA RTX Spark 小型桌機由 ASUS、Dell、MSI 推出，今日開賣，最高 128GB 統一記憶體；Hugging Face 刊出用 Transformers 在 32GB 記憶體上跑 180B MoE 模型的文章，兩則都沒有價格、吞吐量或品質數字。11-17 NVIDIA 的 Ian Buck 在 SC26 宣布給 AI agent 用的新工具、Nemotron for Science 與 Rubin HPC GPU，規格、價格與出貨時間證據不足。11-16 NVIDIA 稱 Vera Rubin 首次參賽就拿下 MLPerf Training v6.1 全部項目，是廠商自述；Lambda 用 Photonics CPO 交換器串接 GB300 NVL72，功耗與故障率沒有數字；vLLM v0.34.0 新增 10 個模型支援，KV cache 預設改成依暖機後實際剩餘記憶體配置。11-13 llama.cpp 進入 v1.0.0，變更內容證據不足。",
-    "current_next": "看 Trainium3 那篇有沒有公布每支影片的生成時間與成本，以及有沒有跟 GPU 並列的對照。　看儀表板上 AMD 與同級 NVIDIA 顯卡的 tokens/s 對照，以及 AMD 專用分支是否併回 llama.cpp 主線；補抓到 Inkling 2 Mini 那篇內文後，看加速前後的數字。　看 Shirudo 的開源儲存庫是否公開，有沒有第三方安全團隊的獨立評測。 看 Azure 新虛擬機器的實際規格、供應區域與上市日期；看 Performance Factory 有沒有公布修復數量、延遲改善幅度或人工介入比例；看 RTX Spark 各機型定價與可跑的模型大小，以及 MoE 專家串流的 tokens/s。 看 Rubin HPC 的規格與出貨時間；看 MLPerf Training v6.1 其他廠商的送件情形；看 Lambda 公布的 CPO 部署規模、故障率與功耗；看 vLLM 新模型支援的實測吞吐，以及 KV cache 預設改動有沒有引發記憶體回報；看 llama.cpp v1.0.0 有沒有穩定承諾。",
+    "current_now": "今天新增一則。Arm 在 Hugging Face 部落格發表〈Edge AI in wonderland〉，主題從標題看與邊緣端 AI 有關；手上只有標題與來源說明，支援的模型、硬體與效能數字都沒有。",
+    "current_next": "看 Arm 那篇有沒有列出支援的硬體與實測效能，以及有沒有跟既有端側方案的對照。",
     "events": [
+      {
+        "slug": "nvidia-expands-its-genesis-mission-work-with-new-fusion-tech-10ac",
+        "date": "2026-12-01",
+        "company": "NVIDIA",
+        "title": "NVIDIA Expands Its Genesis Mission Work With New Fusion Technology to Advance Discovery of New Energy Sources",
+        "summary": "NVIDIA 推出 cuPlasma，把 CUDA-X 帶進核融合模擬。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "nvidia-advances-wireless-networks-as-platforms-for-physical--6c27",
+        "date": "2026-12-01",
+        "company": "NVIDIA",
+        "title": "NVIDIA Advances Wireless Networks as Platforms for Physical AI",
+        "summary": "NVIDIA Aerial Sense 開源，用 5G 訊號偵測與定位物體，不靠專用雷達。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "nvidia-and-aws-bring-vera-rubin-to-general-availability-on-a-6ce0",
+        "date": "2026-12-01",
+        "company": "NVIDIA",
+        "title": "NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI",
+        "summary": "Vera Rubin 在 Amazon EC2 正式上市，含 NVL72 系統。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "nvidia-s-ian-buck-america-s-si-infrastructure-is-being-built-f4ab",
+        "date": "2026-12-01",
+        "company": "NVIDIA",
+        "title": "NVIDIA’s Ian Buck: America’s SI Infrastructure Is Being Built at Home, and Headed to Orbit",
+        "summary": "NVIDIA 宣布 Vera Rubin 明年上軌道，Kyber Galaxy 與 SpaceX 合作，2027 發射。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
       {
         "slug": "edge-ai-in-wonderland-8bbc",
         "date": "2026-11-30",
@@ -4440,9 +5232,27 @@
     "slug": "capital-evolution",
     "name": "資本與公司演化",
     "current_thesis": "唯一一則資本訊號是 Google 以 4,000 萬美元 token 與額度綁 Genesis Mission——象徵意義大於金額，代表雲廠開始用『算力額度』而非現金當投資工具。",
-    "current_now": "今天新增一則。Anthropic 公告首次公開募股（IPO）已定價，標題為〈Anthropic Prices Initial Public Offering〉；這個來源依授權只放標題與連結，定價與發行規模我們不轉述，請看原文。 前一輪：11-16 LVMH 旗下媒體部門與 OpenAI 宣布策略合作，要用 AI 支援新聞業並讓刊物能透過 ChatGPT 取得，金額、期限與授權範圍證據裡都沒有；NVIDIA 在 SC26 紀念 CUDA 二十週年，是紀念稿，沒有新產品或新數字。11-13 Anthropic 三篇新聞頁文章（美國選舉準備、支持 SB 53、對美國 AI 行動計畫的看法）依授權只放標題與連結。11-09 NVIDIA 與韓國科學技術資訊通訊部宣布對韓國新創的新投資計畫，投資對象與金額證據不足。11-05 Anthropic 發表〈The Long Term Benefit Trust〉，同樣只有標題與連結。11-04 OpenAI 宣布收購 Pierre Computer Company, Inc.，金額與業務目前看不到。",
-    "current_next": "看 Anthropic 原文公布的定價與發行規模，以及掛牌後的交易表現與其他媒體的獨立報導；看 ChatGPT 內出現 LVMH 刊物的呈現方式，以及雙方是否公布授權與分潤條件；看 SB 53 的後續立法進度與其他業者是否表態；看 NVIDIA 或被投資新創公開具體投資對象與金額；看 OpenAI 或 Pierre 是否公布交易金額與交割時間。",
+    "current_now": "今天新增一則。OpenAI 發表〈People must remain in control of the future〉，這個來源依授權只放標題與連結，內文不轉述，請看原文 https://openai.com/index/people-must-remain-in-control-of-the-future 。",
+    "current_next": "看原文是否提出具體承諾或政策主張，以及後續有沒有對應的產品或制度動作；看 Anthropic IPO 定價與發行規模的原文，以及掛牌後的交易表現。",
     "events": [
+      {
+        "slug": "openai-and-aws-expand-partnership-at-re-invent-2739",
+        "date": "2026-12-01",
+        "company": "OpenAI",
+        "title": "OpenAI and AWS expand partnership at re:Invent",
+        "summary": "OpenAI 與 AWS 在 re:Invent 擴大合作，主打資安與企業導入。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "america-s-industrial-expansion-accelerates-with-nvidia-and-p-883f",
+        "date": "2026-12-01",
+        "company": "NVIDIA",
+        "title": "America’s Industrial Expansion Accelerates With NVIDIA and Partners, Supporting Chip Production, Jobs and Local Suppliers",
+        "summary": "NVIDIA 與夥伴擴大美國製造產能，涵蓋晶片生產與工業軟體。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
       {
         "slug": "people-must-remain-in-control-of-the-future-5ccb",
         "date": "2026-11-30",

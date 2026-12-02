@@ -1,6 +1,44 @@
-# 已發布事件（716）
+# 已發布事件（733）
 
 > 由 pulse-dashboard.py 自動產生，只列 status: published。
+
+## 2026-12-02
+- **[[Events/evt-2026-12-02-0a3f24|Claude Design Anthropic Labs]]** — Anthropic · product · conf 73 · heat 未量測
+  Anthropic 發布 Claude Design，來自 Anthropic Labs。
+- **[[Events/evt-2026-12-02-1a4603|Finance Agents]]** — Anthropic · product · conf 73 · heat 未量測
+  Anthropic 發布 Finance Agents。
+- **[[Events/evt-2026-12-02-e67bac|NVIDIA’s Rev Lebaredian: America’s Factory Comeback Pairs Humans With Machines]]** — NVIDIA · product · conf 73 · heat 未量測
+  NVIDIA 在 GTC DC 發表人形機器人開放模型、安全認證機器人晶片與研究用人形機器人。
+
+## 2026-12-01
+- **[[Events/evt-2026-12-01-10acf5|NVIDIA Expands Its Genesis Mission Work With New Fusion Technology to Advance Discovery of New Energy Sources]]** — NVIDIA · infra · conf 73 · heat 未量測
+  NVIDIA 推出 cuPlasma，把 CUDA-X 帶進核融合模擬。
+- **[[Events/evt-2026-12-01-22d553|From Factory Floors to Farm Fields, Robots Take On the Heavy Lifting With NVIDIA Technologies]]** — NVIDIA · product · conf 73 · heat 未量測
+  NVIDIA 以 Halos 安全平台為賣點，推機器人進工廠與農場。
+- **[[Events/evt-2026-12-01-2739d1|OpenAI and AWS expand partnership at re:Invent]]** — OpenAI · capital · conf 73 · heat 未量測
+  OpenAI 與 AWS 在 re:Invent 擴大合作，主打資安與企業導入。
+- **[[Events/evt-2026-12-01-3739b5|Accurate scientific data curation and citation verification with Google Antigravity]]** — Google · product · conf 73 · heat 未量測
+  Google 為 Antigravity 加上科學文獻客製功能，處理資料整理與引用驗證。
+- **[[Events/evt-2026-12-01-3a3a10|Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments]]** — Ai2 · model-capability · conf 73 · heat 未量測
+  Ai2 發表 DR Tulu 2，開放的深度研究 agent，用多樣模擬環境訓練。
+- **[[Events/evt-2026-12-01-6c27a2|NVIDIA Advances Wireless Networks as Platforms for Physical AI]]** — NVIDIA · infra · conf 73 · heat 未量測
+  NVIDIA Aerial Sense 開源，用 5G 訊號偵測與定位物體，不靠專用雷達。
+- **[[Events/evt-2026-12-01-6ce09d|NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI]]** — NVIDIA · infra · conf 73 · heat 未量測
+  Vera Rubin 在 Amazon EC2 正式上市，含 NVL72 系統。
+- **[[Events/evt-2026-12-01-8433f2|NVIDIA Announces Model Risk Bench to Help Identify and Mitigate Safety Risks]]** — NVIDIA · policy · conf 73 · heat 未量測
+  NVIDIA 推出 Model Risk Bench，評估模型風險與緩解方式。
+- **[[Events/evt-2026-12-01-883fdf|America’s Industrial Expansion Accelerates With NVIDIA and Partners, Supporting Chip Production, Jobs and Local Suppliers]]** — NVIDIA · capital · conf 73 · heat 未量測
+  NVIDIA 與夥伴擴大美國製造產能，涵蓋晶片生產與工業軟體。
+- **[[Events/evt-2026-12-01-9dd75e|NVIDIA’s Justin Boitano: Building the Technology Foundation for Safe, Secure Agents]]** — NVIDIA · product · conf 73 · heat 未量測
+  NVIDIA 的 Justin Boitano 在 GTC DC 談 agent 需要安全可信的基礎設施。
+- **[[Events/evt-2026-12-01-9e4f9f|NVIDIA GeoNeMo Helps Developers Build Agents to Speed Geospatial Intelligence from Earth to Orbit]]** — NVIDIA · product · conf 73 · heat 未量測
+  NVIDIA GeoNeMo 開放工具包，幫開發者做地理空間 agent。
+- **[[Events/evt-2026-12-01-a45acf|NVIDIA’s Kari Briski: Open Models Are Driving a ‘Fundamental Shift in Developing and Building Software’]]** — NVIDIA · product · conf 73 · heat 未量測
+  NVIDIA 的 Kari Briski 稱開放模型帶來軟體開發的根本轉變。
+- **[[Events/evt-2026-12-01-becf0b|NVIDIA Local AI Systems Give America Private, Secure Access to Open Source Models, Agents and Operating Systems Running on Device]]** — NVIDIA · product · conf 73 · heat 未量測
+  NVIDIA 推本機 AI 系統，主打私密與在裝置上執行開源模型與 agent。
+- **[[Events/evt-2026-12-01-f4ab16|NVIDIA’s Ian Buck: America’s SI Infrastructure Is Being Built at Home, and Headed to Orbit]]** — NVIDIA · infra · conf 73 · heat 未量測
+  NVIDIA 宣布 Vera Rubin 明年上軌道，Kyber Galaxy 與 SpaceX 合作，2027 發射。
 
 ## 2026-11-30
 - **[[Events/evt-2026-11-30-01d84f|Netomi unlocks the agentic web for the enterprise]]** — OpenAI · product · conf 73 · heat 未量測

@@ -39,6 +39,11 @@
     "src_hash": "ce0a0f0009d1",
     "zh": "mihomo（Clash Meta）跨平台原生用戶端，不用 Electron，內建 MCP server"
   },
+  "Aenvo/MuseLink": {
+    "at": "2026-12-02T13:24:32+00:00",
+    "src_hash": "15aee455c08f",
+    "zh": "讓 Muse 遠端連到 Windows、Linux、macOS 裝置，可設權限並安全讀寫授權檔案"
+  },
   "Agent-Field/CodeAF": {
     "at": "2026-10-08T20:58:31+00:00",
     "src_hash": "f9700f13ee25",
@@ -488,6 +493,11 @@
     "at": "2026-11-29T22:22:02+00:00",
     "src_hash": "034a0e88e028",
     "zh": "用程式碼做電影感的產品發表影片與動態設計，由你的 coding agent 導演"
+  },
+  "Leonxlnx/cook": {
+    "at": "2026-12-02T13:24:32+00:00",
+    "src_hash": "3d416f4b0186",
+    "zh": "給 agent 目標、標準與時間讓它自己做，用於要對照參考圖或影片的視覺製作 agent skill"
   },
   "Leonxlnx/earshot": {
     "at": "2026-11-21T21:18:30+00:00",
@@ -1290,9 +1300,9 @@
     "zh": "Agent skill：用一句話描述你的技術堆疊，產出附官方 logo 的架構圖"
   },
   "cathrynlavery/diagram-design": {
-    "at": "2026-11-24T02:42:56+00:00",
-    "src_hash": "592be8e6cf7c",
-    "zh": "給 Claude Code、Codex 等工具的編輯級圖表設計，52 種圖型，純 HTML＋SVG"
+    "at": "2026-12-02T13:24:32+00:00",
+    "src_hash": "b023e79dbc5d",
+    "zh": "給 Claude Code、Codex 等工具的編輯級圖表設計，54 種圖型，純 HTML 加 SVG，無陰影"
   },
   "cayu-dev/cayu": {
     "at": "2026-10-09T20:27:19+00:00",
@@ -1504,6 +1514,11 @@
     "src_hash": "7a9f95b62d2e",
     "zh": "開源的代理 bot 提示詞目錄，適用 Grok Bot、Rakazo 與其他代理"
   },
+  "elie222/rakazo": {
+    "at": "2026-12-02T13:24:32+00:00",
+    "src_hash": "a33df577ea46",
+    "zh": "開源的 Grok Bot 替代品，可自選模型與沙箱"
+  },
   "elizaOS/eliza": {
     "at": "2026-09-25T19:17:07+00:00",
     "src_hash": "d678b6f74cbf",
@@ -1538,6 +1553,11 @@
     "at": "2026-12-01T06:18:11+00:00",
     "src_hash": "009b5d201ca3",
     "zh": "程式碼與 AI agent 的資安審查工具：110 條規則、9 種語言、15 種鎖定檔格式，純 Rust"
+  },
+  "erkamyaman/unslop-anything": {
+    "at": "2026-12-02T13:24:32+00:00",
+    "src_hash": "4ec29a2b964b",
+    "zh": "找出並修正行動 App、網頁與網站上帶有 AI 味的 UI 與 UX 的 agent skill"
   },
   "eust-w/opengeniemaster": {
     "at": "2026-11-14T20:16:18+00:00",
@@ -1920,9 +1940,9 @@
     "zh": "用 Rust 寫的多執行緒 Redis 與 Valkey 替代品，相容直接替換，內建全文與向量搜尋"
   },
   "koala73/worldmonitor": {
-    "at": "2026-07-27T19:23:58+00:00",
-    "src_hash": "4fd40cb6ef54",
-    "zh": "即時全球情報儀表板：AI 新聞彙整、地緣政治與基礎設施監看"
+    "at": "2026-12-02T13:24:32+00:00",
+    "src_hash": "8a4094916299",
+    "zh": "開源即時全球情報儀表板、REST API 與 MCP server，涵蓋地緣政治、衝突、航運要道、市場與國家風險"
   },
   "konlu/story-studio": {
     "at": "2026-11-13T21:46:45+00:00",
@@ -2800,9 +2820,9 @@
     "zh": "作者每天在用的 agent skills，支援 Claude Code 與 Codex"
   },
   "t8y2/dbx": {
-    "at": "2026-09-26T19:13:11+00:00",
-    "src_hash": "7db02f43c54c",
-    "zh": "25 MB 輕量跨平台資料庫客戶端，支援 100+ 種資料庫，內建 AI 助手、MCP Server 與 CLI"
+    "at": "2026-12-02T13:24:32+00:00",
+    "src_hash": "07d501e84e9c",
+    "zh": "輕量跨平台資料庫客戶端，支援 100+ 種資料庫，內建 AI、MCP Server、CLI，有桌面版與 Docker"
   },
   "tettethu/VibeGame": {
     "at": "2026-11-02T23:19:22+00:00",
@@ -3083,6 +3103,11 @@
     "at": "2026-10-08T20:58:31+00:00",
     "src_hash": "58211d0efc4e",
     "zh": "逆向工程、授權滲透測試與資安研究的 skill 路由包，可自動路由並按需準備工具鏈"
+  },
+  "zhouxiaoka/autoclip": {
+    "at": "2026-12-02T13:24:32+00:00",
+    "src_hash": "79fbfd3e24e7",
+    "zh": "開源 OpusClip 替代品，本機優先的 AI 剪輯與 MCP server，把長影片剪成短影片並產生字幕、封面與文案"
   },
   "zilliztech/VectorDBBench": {
     "at": "2026-10-06T20:41:13+00:00",

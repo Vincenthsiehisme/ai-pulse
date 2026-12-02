@@ -1,26 +1,11 @@
-# 被門禁擋下（108）
+# 被門禁擋下（91）
 
 > status: review，未通過 readiness gate。多為行銷 PR 或非 AI 政策噪音。
 
-- **[[Events/evt-2026-12-02-0a3f24|Claude Design Anthropic Labs]]** — Anthropic — blockers: placeholder_content, thin_by_policy, missing_category, missing_track
-- **[[Events/evt-2026-12-02-e67bac|NVIDIA’s Rev Lebaredian: America’s Factory Comeback Pairs Humans With ]]** — NVIDIA — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-01-10acf5|NVIDIA Expands Its Genesis Mission Work With New Fusion Technology to ]]** — NVIDIA — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-01-22d553|From Factory Floors to Farm Fields, Robots Take On the Heavy Lifting W]]** — NVIDIA — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-01-2739d1|OpenAI and AWS expand partnership at re:Invent]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-01-28014a|Harness Engineering Through Configuration: What VAKRA Taught CUGA]]** — Hugging Face — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-01-3739b5|Accurate scientific data curation and citation verification with Googl]]** — Google — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-01-3a3a10|Introducing DR Tulu 2: An open deep research agent trained in diverse ]]** — Hugging Face — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-01-6c27a2|NVIDIA Advances Wireless Networks as Platforms for Physical AI]]** — NVIDIA — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-01-6ce09d|NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2,]]** — NVIDIA — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-01-8433f2|NVIDIA Announces Model Risk Bench to Help Identify and Mitigate Safety]]** — Microsoft — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-01-883fdf|America’s Industrial Expansion Accelerates With NVIDIA and Partners, S]]** — NVIDIA — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-01-9dd75e|NVIDIA’s Justin Boitano: Building the Technology Foundation for Safe, ]]** — NVIDIA — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-01-9e4f9f|NVIDIA GeoNeMo Helps Developers Build Agents to Speed Geospatial Intel]]** — NVIDIA — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-01-a45acf|NVIDIA’s Kari Briski: Open Models Are Driving a ‘Fundamental Shift in ]]** — NVIDIA — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-01-becf0b|NVIDIA Local AI Systems Give America Private, Secure Access to Open So]]** — NVIDIA — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-01-d6c9d7|NVIDIA Strengthens US Quantum Leadership With Groq 3 LPX Breakthrough ]]** — NVIDIA — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-01-f4ab16|NVIDIA’s Ian Buck: America’s SI Infrastructure Is Being Built at Home,]]** — NVIDIA — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-01-fb4d04|Patients Move Closer to Better Treatments as NVIDIA and Healthcare Lea]]** — NVIDIA — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-01-28014a|Harness Engineering Through Configuration: What VAKRA Taught CUGA]]** — IBM — blockers: thin_research_analysis
+- **[[Events/evt-2026-12-01-caa95e|CellGemma: Predicting cell responses to help accelerate cancer researc]]** — Google — blockers: thin_research_analysis
+- **[[Events/evt-2026-12-01-d6c9d7|NVIDIA Strengthens US Quantum Leadership With Groq 3 LPX Breakthrough ]]** — NVIDIA — blockers: thin_research_analysis
+- **[[Events/evt-2026-12-01-fb4d04|Patients Move Closer to Better Treatments as NVIDIA and Healthcare Lea]]** — NVIDIA — blockers: thin_research_analysis
 - **[[Events/evt-2026-11-30-0cf9ea|State of Open Source on Hugging Face: Fall 2026]]** — Hugging Face — blockers: thin_research_analysis
 - **[[Events/evt-2026-11-30-ddd659|AutoFA: Towards Targeted AI Improvement]]** — NVIDIA — blockers: thin_research_analysis
 - **[[Events/evt-2026-11-26-44661e|Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent s]]** — Hugging Face — blockers: thin_research_analysis
@@ -97,8 +82,6 @@
 - **[[Events/evt-2026-05-21-814d64|We’re launching the Google DeepMind Accelerator program in Asia Pacifi]]** — Google DeepMind — blockers: stale_backfill
 - **[[Events/evt-2026-05-17-c9a5ce|Introducing Google Antigravity 2.0]]** — Google — blockers: stale_backfill
 - **[[Events/evt-2026-05-17-feeb57|Introducing Gemini Omni]]** — Google — blockers: stale_backfill
-- **[[Events/evt-2026-12-02-1a4603|Finance Agents]]** — industry — blockers: placeholder_content, thin_by_policy, generic_entity, missing_category, missing_track
-- **[[Events/evt-2026-12-01-caa95e|CellGemma: Predicting cell responses to help accelerate cancer researc]]** — industry — blockers: placeholder_content, thin_by_policy, generic_entity, missing_category, missing_track
 - **[[Events/evt-2026-11-20-e737a1|Welcome Inkling 2 Mini, Cutting-edge Performance for your Local Setup]]** — industry — blockers: generic_entity
 - **[[Events/evt-2026-11-20-fffc1c|Introducing harness adapters: adapt your favorite model to your harnes]]** — industry — blockers: generic_entity
 - **[[Events/evt-2026-11-05-f5fc9d|A Closer Look at Phonon TTS. Launching High-Quality On-Device Speech T]]** — industry — blockers: thin_research_analysis, generic_entity
