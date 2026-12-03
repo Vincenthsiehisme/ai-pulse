@@ -3256,9 +3256,9 @@ mutations:
     why: ""
 
   - id: M520
-    title: "寫作端不帶 --bare（repo 的 hook 照跑；寫作端改寫那支 Python，它在快照比對之前帶著 API key 被執行）"
+    title: "寫作端載入 repo 的設定（repo 的 hook 照跑；寫作端改寫那支 Python，它在快照比對之前帶著 API key 被執行）"
     file: nightly-shell.sh
-    find: "\" --bare --allowedTools"
+    find: "\" --setting-sources user --allowedTools"
     replace: "\" --allowedTools"
     survives: false
     why: ""

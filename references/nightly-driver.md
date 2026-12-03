@@ -271,7 +271,9 @@ Edit 是 2026-12-04 補的：退件退回重寫那一棒要改已經寫好的交
 
 - **它執行的程式**：工具只有 `Read Write Edit Glob Grep`，沒有 Bash、沒有網路。Claude Code 自己會在
   工具前後跑 settings 裡的 hook，而 repo 的 `.claude/settings.json` 掛著跑 repo 內 Python 的 hook：寫作端
-  先改寫那支，它就會在快照比對之前帶著 API key 被執行。所以寫作端一律 `--bare`，不跑任何 settings 的 hook。
+  先改寫那支，它就會在快照比對之前帶著 API key 被執行。所以寫作端一律 `--setting-sources user`，不載入
+  repo 的設定（Actions 上沒有 user 設定）。不用 `--bare`：它連工具組都換成極簡版（只剩 Bash、Edit、Read，沒有
+  Write），寫作端建不了交棒檔，分支實跑 run `47223481053` 交棒 8 次全空轉。
 - **它寫得到的地方**：repo 工作樹與 `.git/config`、`.git/hooks/`，由上面的快照比對擋。
 - **它讀得到的祕密**：行程環境裡的 `ANTHROPIC_API_KEY`、actions/checkout 存在 `.git/config` 的 GitHub token。
   沒有網路，唯一的外流路徑是寫進交棒檔、被 commit 進公開 repo，所以比對同時掃交棒檔有沒有這兩樣的

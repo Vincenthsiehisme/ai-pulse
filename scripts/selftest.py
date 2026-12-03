@@ -7124,10 +7124,12 @@ acase("外殼守寫作端：快照在交出去之前拍、比對在接回 driver
                                               _na_idx["pulse-nightly.py writer-check --before"] + 2])],
       [True, True])
 
-acase("外殼守寫作端：寫作端用 --bare 跑，不執行 settings 裡的 hook"
+acase("外殼守寫作端：寫作端只載入 user 設定，不載入 repo 的 .claude/settings.json，也不用 --bare"
       "（repo 的 hook 跑 repo 內的 Python；寫作端先改寫那支，它會在快照比對之前帶著 API key 被執行，"
-      "PR #117 Codex 審查）",
-      " --bare " in next((ln for ln in _na_sh_lines if "--allowedTools" in ln), ""), True)
+      "PR #117 Codex 審查。--bare 會把工具組換成沒有 Write 的極簡版，分支實跑交棒 8 次全空轉）",
+      [" --setting-sources user " in next((ln for ln in _na_sh_lines if "--allowedTools" in ln), ""),
+       " --bare " in next((ln for ln in _na_sh_lines if "--allowedTools" in ln), "")],
+      [True, False])
 import base64 as _na_b64  # noqa: E402
 _na_fake_key = "fake-key-for-selftest-0123456789"
 _na_fake_tok = "ghs_faketokenforselftest0123456789"
