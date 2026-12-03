@@ -45,9 +45,13 @@ export VAULT_DIR="$PWD"
 
 command -v claude >/dev/null || { echo "[fatal] 找不到 claude CLI" >&2; exit 2; }
 
-# 每一棒的工作樹快照放在 repo 外，跑完就刪。
+# 每一棒的工作樹快照放在 repo 外，跑完就刪。比對用的腳本在第一棒之前複製一份到這裡、之後一律跑副本：
+# 寫作端寫得到整個 repo，比對要是跑 repo 裡的碼，寫作端改過的碼會在比對抓到之前被執行
+# （scripts/nightly-writer-check.py 開頭寫了是哪幾條路）。
 SNAPDIR="$(mktemp -d)" || { echo "[fatal] 開不了快照用的暫存目錄" >&2; exit 2; }
 trap 'rm -rf "$SNAPDIR"' EXIT
+CHECK="$SNAPDIR/nightly-writer-check.py"
+cp scripts/nightly-writer-check.py "$CHECK" || { echo "[fatal] 複製不了寫作端比對腳本" >&2; exit 2; }
 
 for i in $(seq 1 "$MAX_HANDOFF"); do
   out="$("$PY" scripts/pulse-nightly.py run "$@" 2>&1)"
@@ -66,7 +70,7 @@ for i in $(seq 1 "$MAX_HANDOFF"); do
   # nightly-guard 擋，Actions 上那支 hook 認不得寫作端，這一關由外殼守
   # （references/nightly-driver.md〈外殼〉）。
   snap="$SNAPDIR/before-$i.json"
-  "$PY" scripts/pulse-nightly.py snapshot --out "$snap" \
+  "$PY" -I "$CHECK" snapshot "$PWD" "$snap" \
     || { echo "[fatal] 第 $i 棒交出去之前拍不到工作樹快照，不交" >&2; exit 2; }
   # 第一行的身分句是它判斷自己是誰的唯一線索：沒有那一行，全域 CLAUDE.md 的啟動
   # 序列會讓它去讀 vault 的 profile 與日誌，而那一段工作一個字都用不到。
@@ -87,8 +91,8 @@ $out
     echo "[fatal] 寫作端第 $i 棒失敗（rc=$crc）" >&2
     exit 2
   fi
-  "$PY" scripts/pulse-nightly.py writer-check --before "$snap" \
-    || { echo "[fatal] 寫作端第 $i 棒改了交棒檔以外的檔，停在這裡、不交回 driver" >&2; exit 2; }
+  "$PY" -I "$CHECK" check "$PWD" "$snap" \
+    || { echo "[fatal] 寫作端第 $i 棒沒過比對（原因見上一行），停在這裡、不交回 driver" >&2; exit 2; }
   # 把回覆印出來給人看，順手把這一棒的花費記進狀態檔。**一晚花多少錢，在此之前
   # 沒有任何地方在記**——而「這條鏈很便宜」跟「沒有人在量」長得一模一樣。
   usd="$(printf '%s' "$resp" | "$PY" -c "

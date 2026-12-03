@@ -307,7 +307,8 @@ jobs:
       || inputs.nightly_only)
     runs-on: ubuntu-latest
     # 雲端那幾晚一班 2～10 分鐘；交棒上限 8 棒。卡住就在這裡斷，不燒到 6 小時。
-    timeout-minutes: 60
+    # job 的鐘從 checkout 開始走：安裝最多 25 分（下面各步自己的上限）＋外殼 45 分＋收尾 20 分。
+    timeout-minutes: 90
     permissions:
       contents: write
     steps:
@@ -320,11 +321,13 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
+        timeout-minutes: 10
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       # 釘版本：CLI 換版可能換掉 --output-format json 的欄位，成本帳就量不到。
       - run: npm install -g @anthropic-ai/claude-code@2.1.336
+        timeout-minutes: 10
       - name: Configure git identity
         run: |
           git config user.name  "ai-pulse-bot"
@@ -386,6 +389,7 @@ jobs:
       # 推了 main）就把整個 HEAD 推到 nightly/<日>-<sha> 備援分支，跟 driver 的做法同一個形狀，
       # 不 rebase、不強推，死人開關的 --alert-unmerged-branches 會叫人併回。
       - name: Commit nightly cost & run state
+        id: wrapup
         if: always() && steps.shell.outcome != 'skipped' && !inputs.nightly_only
         env:
           VAULT_DIR: ${{ github.workspace }}
@@ -403,6 +407,13 @@ jobs:
             printf '%s\n' "$dirty"
             half=1
           fi
+          # 推之前先把要推的東西包一份到 runner 外（下一步上傳成 artifact）：push 失敗多半是網路或
+          # GitHub 那邊，同一條路的備援 push 也會一起失敗，runner 一收就沒了。
+          rescue="$RUNNER_TEMP/nightly-rescue"
+          mkdir -p "$rescue"
+          git bundle create "$rescue/head.bundle" origin/main..HEAD 2>/dev/null || true
+          cp _probe/nightly-run.json "$rescue/" 2>/dev/null || true
+          cp "$NIGHTLY_COST_ROWS" "$rescue/" 2>/dev/null || true
           pushed=0
           for i in 1 2 3; do
             if git push origin HEAD:main; then
@@ -414,10 +425,19 @@ jobs:
           if [ "$pushed" -ne 1 ]; then
             br="nightly/$(date -u +%F)-$(git rev-parse --short=7 HEAD)"
             echo "[fatal] 推不上 main：成本與狀態 commit 改推 ${br}，要人併回" | tee -a "$GITHUB_STEP_SUMMARY"
-            git push origin "HEAD:refs/heads/${br}"
+            git push origin "HEAD:refs/heads/${br}" \
+              || echo "[fatal] 備援分支也推不上去：成本列、狀態檔與 commit bundle 在這一班的 artifact nightly-rescue" | tee -a "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
           exit "$half"
+      # 收尾那一步紅了（推不上 main）就把 bundle、狀態檔、成本列留成 artifact，保留 14 天。
+      - name: Upload rescue bundle
+        if: always() && steps.wrapup.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightly-rescue
+          path: ${{ runner.temp }}/nightly-rescue/
+          retention-days: 14
 
   # ── 收尾：部署與死人開關 ───────────────────────────────────────────────
   finish:

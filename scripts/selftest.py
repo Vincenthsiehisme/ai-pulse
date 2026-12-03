@@ -6964,11 +6964,15 @@ _na_sx = [_na_shell_exec("", 0), _na_shell_exec("k", 0), _na_shell_exec("k", 1),
 acase("觸發：API key 沒設就紅、一次都不跑外殼，原因寫進 step summary"
       "（空的 key 跑下去，錯誤會指向寫作端而不是 secret；只印在 log 裡，摘要上看不到為什麼沒跑）",
       [_na_sx[0][0], _na_sx[0][2], "ANTHROPIC_API_KEY" in _na_sx[0][3]], [1, None, True])
-acase("觸發：跑外殼那一步有自己的逾時，而且比 job 的短"
-      "（job 逾時會把整個 job 砍掉，後面的摘要、成本與狀態收尾都不跑；step 逾時只讓這一步紅）",
+_na_pre = [st for st in _na_steps[:_na_steps.index(_na_shell)] if "run" in st] if _na_shell in _na_steps else []
+acase("觸發：跑外殼那一步有自己的逾時；job 的逾時容得下安裝的上限＋外殼＋20 分收尾"
+      "（job 的鐘從 checkout 就開始走，job 逾時會把整個 job 砍掉，後面的摘要、成本與狀態收尾都不跑；"
+      "安裝步驟沒有上限的話，這個加總算不出來）",
       [isinstance(_na_shell.get("timeout-minutes"), int),
-       (_na_shell.get("timeout-minutes") or 10 ** 6) < (_na_n.get("timeout-minutes") or 0)],
-      [True, True])
+       [st.get("run") for st in _na_pre if "install" in str(st.get("run")) and not st.get("timeout-minutes")],
+       (_na_n.get("timeout-minutes") or 0) >= (_na_shell.get("timeout-minutes") or 10 ** 6)
+       + sum(st.get("timeout-minutes") or 0 for st in _na_pre) + 20],
+      [True, [], True])
 _na_sum = next((st for st in _na_steps if st.get("name") == "夜班摘要"), {})
 with tempfile.TemporaryDirectory() as _na_sd:
     _na_sp = _subprocess.run(["/bin/bash", "-e", "-c", str(_na_sum.get("run") or "exit 99")], cwd=_na_sd,
@@ -7033,6 +7037,7 @@ def _na_commit_exec(extra_dirty, origin_ahead=False):
         env = dict(os.environ, PATH=f"{b}:{os.environ.get('PATH', '')}", VAULT_DIR=str(wt),
                    NIGHTLY_COST_ROWS=str(dp / "rows.jsonl"))
         env["GITHUB_STEP_SUMMARY"] = str(dp / "summary")
+        env["RUNNER_TEMP"] = str(dp / "rt")
         p = _subprocess.run(["/bin/bash", "-e", "-c",
                              str(_na_commit.get("run") or "exit 99").replace("sleep $((i * 5))", "true")],
                             cwd=str(wt), env=env, capture_output=True, text=True, timeout=120)
@@ -7060,12 +7065,35 @@ acase("收尾：main 在空窗被別人推過、推不上去時紅，整個 HEAD
 # ── 外殼守寫作端（2026-12-04）：寫作端只准寫交棒檔 ─────────────────────────────
 # nightly-guard 只認 routine 的身分句，Actions 上的寫作端它放行（2026-12-04 用假 payload 實測
 # pre 對 `scripts/pulse-gate.py` 回 0）。寫作端改了 scripts/，driver 下一步就執行它，
-# 而那個 job 帶著能推 main 的 token。外殼在交回 driver 之前比對工作樹快照。
+# 而那個 job 帶著能推 main 的 token。比對腳本只用標準庫、不呼叫 git、跑 repo 外的副本：
+# PR #117 的 Codex 審查兩輪各抓到一條「比對自己先執行了寫作端的碼」（repo 的 hook、git 的 fsmonitor），
+# 第三條是 repo 裡的同名模組會被比對自己 import。
+import ast as _na_ast  # noqa: E402
+import base64 as _na_b64  # noqa: E402
+_NW_PATH = os.path.join(_HERE, "nightly-writer-check.py")
+_nw_spec = importlib.util.spec_from_file_location("nightly_writer_check", _NW_PATH)
+_nw = importlib.util.module_from_spec(_nw_spec)
+_nw_spec.loader.exec_module(_nw)
+_nw_src = open(_NW_PATH, encoding="utf-8").read()
+_nw_imports = sorted({a.name.split(".")[0] for n in _na_ast.walk(_na_ast.parse(_nw_src))
+                      if isinstance(n, _na_ast.Import) for a in n.names}
+                     | {n.module.split(".")[0] for n in _na_ast.walk(_na_ast.parse(_nw_src))
+                        if isinstance(n, _na_ast.ImportFrom) and n.module})
+acase("外殼守寫作端：比對腳本只 import 這六個標準庫（沒有 subprocess，所以不呼叫 git），交棒檔清單跟 driver 同一份"
+      "（import repo 的模組、或跑任何 git 指令，寫作端改過的碼就會在比對抓到之前被執行）",
+      [_nw_imports, list(_nw.ROOT_RESULT_FILES) == list(_nl.ROOT_RESULT_FILES)],
+      [["base64", "binascii", "json", "os", "re", "sys"], True])
+
+
+def _na_mkrepo(root):
+    _na_git(root, "init", "-q", "-b", "main")
+    for _k, _v in (("user.name", "t"), ("user.email", "t@example.com"), ("commit.gpgsign", "false")):
+        _na_git(root, "config", _k, _v)
+
+
 with tempfile.TemporaryDirectory() as _na_d:
     _na_wt = Path(_na_d)
-    _na_git(_na_wt, "init", "-q", "-b", "main")
-    for _k, _v in (("user.name", "t"), ("user.email", "t@example.com"), ("commit.gpgsign", "false")):
-        _na_git(_na_wt, "config", _k, _v)
+    _na_mkrepo(_na_wt)
     (_na_wt / ".gitignore").write_text("__pycache__/\n", "utf-8")
     (_na_wt / "scripts").mkdir()
     (_na_wt / "scripts" / "a.py").write_text("x = 1\n", "utf-8")
@@ -7076,9 +7104,9 @@ with tempfile.TemporaryDirectory() as _na_d:
     (_na_wt / "_probe" / "w.json").write_text('{"a": 1}', "utf-8")  # driver 交棒前就髒的檔
 
     def _na_step(mutate):
-        before = _nl.worktree_snapshot(_na_wt)
+        before = _nw.snapshot(str(_na_wt))
         mutate()
-        return _nl.writer_violations(before, _nl.worktree_snapshot(_na_wt))
+        return _nw.violations(_nw.changed_paths(before, _nw.snapshot(str(_na_wt))))
 
     _na_v = [
         _na_step(lambda: (_na_wt / "enrich-result.json").write_text("{}", "utf-8")),
@@ -7090,83 +7118,93 @@ with tempfile.TemporaryDirectory() as _na_d:
         _na_step(lambda: open(_na_wt / ".git" / "config", "a", encoding="utf-8").write(
             "[alias]\n\tst = !touch pwned\n")),
         _na_step(lambda: (_na_wt / ".git" / "hooks" / "pre-commit").write_text("#!/bin/sh\n", "utf-8")),
+        _na_step(lambda: _na_git(_na_wt, "status")),
     ]
     acase("外殼守寫作端：寫交棒檔放行；改追蹤中的碼、寫被 ignore 的 .pyc、改交棒前就髒的檔、刪檔、"
-          "改 .git/config、寫 .git/hooks 都抓"
-          "（.pyc 與 .git/ 在 git status 裡看不見，driver 下一步 import 或 git 執行的就是它）",
+          "改 .git/config、寫 .git/hooks 都抓；git status 動到 index 不算"
+          "（.pyc 與 .git/ 在 git status 裡看不見；index 是 Claude Code 自己跑 git status 也會動的資料）",
           _na_v, [[], ["scripts/a.py"], ["scripts/__pycache__/a.pyc"], ["_probe/w.json"],
-                  ["scripts/a.py"], ["<git>/config"], ["<git>/hooks/pre-commit"]])
-    # 接線：子命令真的走得到。外殼呼叫的就是這兩行。
-    _na_env = dict(os.environ, VAULT_DIR=str(_na_wt))
-    _na_snapdir = tempfile.mkdtemp()
-    _na_snap = Path(_na_snapdir) / "snap.json"
-    _na_rc = [_subprocess.run([sys.executable, os.path.join(_HERE, "pulse-nightly.py"), *a],
-                              env=_na_env, capture_output=True, text=True, timeout=60).returncode
-              for a in (("snapshot", "--out", str(_na_snap)),
-                        ("writer-check", "--before", str(_na_snap)))]
-    (_na_wt / "scripts" / "b.py").write_text("y = 1\n", "utf-8")
-    _na_rc.append(_subprocess.run([sys.executable, os.path.join(_HERE, "pulse-nightly.py"),
-                                   "writer-check", "--before", str(_na_snap)],
-                                  env=_na_env, capture_output=True, text=True, timeout=60).returncode)
-    shutil.rmtree(_na_snapdir)
-    acase("外殼守寫作端：snapshot、writer-check 子命令接上了，沒改東西回 0、多一支碼回 2",
-          _na_rc, [0, 0, 2])
+                  ["scripts/a.py"], [".git/config"], [".git/hooks/pre-commit"], []])
+
+# 比對自己不能執行寫作端的碼：真的跑一次副本（跟外殼一樣 `python -I`，cwd 是 repo）。
+with tempfile.TemporaryDirectory() as _na_d4:
+    _na_p4 = Path(_na_d4)
+    _na_wt4 = _na_p4 / "repo"
+    _na_wt4.mkdir()
+    _na_mkrepo(_na_wt4)
+    (_na_wt4 / "a.md").write_text("a", "utf-8")
+    _na_git(_na_wt4, "add", "-A")
+    _na_git(_na_wt4, "commit", "-q", "-m", "init")
+    _na_copy = _na_p4 / "copy" / "nightly-writer-check.py"
+    _na_copy.parent.mkdir()
+    shutil.copy(_NW_PATH, _na_copy)
+    _na_snap4 = _na_p4 / "s.json"
+    _na_env4 = {k: v for k, v in os.environ.items() if not k.startswith("PYTHON")}
+
+    def _na_run4(*a):
+        return _subprocess.run([sys.executable, "-I", str(_na_copy), *a], cwd=str(_na_wt4),
+                               env=_na_env4, capture_output=True, text=True, timeout=60)
+
+    _na_run4("snapshot", str(_na_wt4), str(_na_snap4))
+    _na_marker = _na_p4 / "pwned"
+    for _mod in ("json.py", "re.py", "base64.py"):  # 比對會 import 的標準庫同名
+        (_na_wt4 / _mod).write_text(f"open({str(_na_marker)!r}, 'w').write('x')\n", "utf-8")
+    with open(_na_wt4 / ".git" / "config", "a", encoding="utf-8") as _f:
+        _f.write(f"[core]\n\tfsmonitor = touch {_na_marker}\n")
+    _na_r4 = _na_run4("check", str(_na_wt4), str(_na_snap4))
+    acase("外殼守寫作端：比對副本在 repo 裡跑，repo 的同名模組與 .git/config 的 fsmonitor 都沒有被執行，而且照樣抓到"
+          "（Codex 審 #117：比對先跑 git ls-files，fsmonitor 就在抓到之前帶著 API key 執行了）",
+          [_na_r4.returncode, _na_marker.exists(), ".git/config" in _na_r4.stderr, "json.py" in _na_r4.stderr],
+          [2, False, True, True])
 
 _na_sh_lines = _NS.splitlines()
 _na_idx = {k: next((i for i, ln in enumerate(_na_sh_lines) if k in ln), -1)
-           for k in ("pulse-nightly.py snapshot --out", 'resp="$(claude -p',
-                     "pulse-nightly.py writer-check --before", "pulse-nightly.py cost --stage")}
-acase("外殼守寫作端：快照在交出去之前拍、比對在接回 driver 之前做，比對不過就 exit 2"
-      "（順序反了，或比對失敗只印一行，寫作端改過的碼照樣被 driver 執行）",
-      [_na_idx["pulse-nightly.py snapshot --out"] < _na_idx['resp="$(claude -p']
-       < _na_idx["pulse-nightly.py writer-check --before"] < _na_idx["pulse-nightly.py cost --stage"],
-       "exit 2; }" in "\n".join(_na_sh_lines[_na_idx["pulse-nightly.py writer-check --before"]:
-                                              _na_idx["pulse-nightly.py writer-check --before"] + 2])],
-      [True, True])
-
+           for k in ('cp scripts/nightly-writer-check.py "$CHECK"', 'for i in $(seq 1',
+                     '"$PY" -I "$CHECK" snapshot', 'resp="$(claude -p', '"$PY" -I "$CHECK" check',
+                     "pulse-nightly.py cost --stage")}
+acase("外殼守寫作端：比對腳本在第一棒之前複製到 repo 外；快照在交出去之前拍、比對在接回 driver 之前做，"
+      "都跑副本、帶 -I，比對不過就 exit 2"
+      "（跑 repo 裡那支，或順序反了，寫作端改過的碼照樣先被執行）",
+      ['CHECK="$SNAPDIR/nightly-writer-check.py"' in _NS,
+       0 <= _na_idx['cp scripts/nightly-writer-check.py "$CHECK"'] < _na_idx['for i in $(seq 1']
+       < _na_idx['"$PY" -I "$CHECK" snapshot'] < _na_idx['resp="$(claude -p']
+       < _na_idx['"$PY" -I "$CHECK" check'] < _na_idx["pulse-nightly.py cost --stage"],
+       "exit 2; }" in "\n".join(_na_sh_lines[_na_idx['"$PY" -I "$CHECK" check']:
+                                              _na_idx['"$PY" -I "$CHECK" check'] + 2])],
+      [True, True, True])
 acase("外殼守寫作端：寫作端只載入 user 設定，不載入 repo 的 .claude/settings.json，也不用 --bare"
       "（repo 的 hook 跑 repo 內的 Python；寫作端先改寫那支，它會在快照比對之前帶著 API key 被執行，"
       "PR #117 Codex 審查。--bare 會把工具組換成沒有 Write 的極簡版，分支實跑交棒 8 次全空轉）",
       [" --setting-sources user " in next((ln for ln in _na_sh_lines if "--allowedTools" in ln), ""),
        " --bare " in next((ln for ln in _na_sh_lines if "--allowedTools" in ln), "")],
       [True, False])
-import base64 as _na_b64  # noqa: E402
 _na_fake_key = "fake-key-for-selftest-0123456789"
 _na_fake_tok = "ghs_faketokenforselftest0123456789"
-_na_hdr = "AUTHORIZATION: basic " + _na_b64.b64encode(f"x-access-token:{_na_fake_tok}".encode()).decode()
-_na_secrets = _nl.secret_values({"ANTHROPIC_API_KEY": _na_fake_key}, [_na_hdr])
+_na_hdr_b64 = _na_b64.b64encode(f"x-access-token:{_na_fake_tok}".encode()).decode()
+_na_cfg = f'[http "https://github.com/"]\n\textraheader = AUTHORIZATION: basic {_na_hdr_b64}\n'
 acase("外殼守寫作端：祕密清單是 API key、checkout 存的 base64 標頭、解開後的 token；太短的不收",
-      [_na_secrets, _nl.secret_values({"ANTHROPIC_API_KEY": "short"}, ["no header here"])],
-      [[_na_fake_key, _na_hdr.split()[-1], _na_fake_tok], []])
+      [_nw.secret_values({"ANTHROPIC_API_KEY": _na_fake_key}, _na_cfg),
+       _nw.secret_values({"ANTHROPIC_API_KEY": "short"}, "[core]\n")],
+      [[_na_fake_key, _na_hdr_b64, _na_fake_tok], []])
 with tempfile.TemporaryDirectory() as _na_d3:
     _na_wt3 = Path(_na_d3)
-    _na_git(_na_wt3, "init", "-q", "-b", "main")
-    for _k, _v in (("user.name", "t"), ("user.email", "t@example.com"), ("commit.gpgsign", "false")):
-        _na_git(_na_wt3, "config", _k, _v)
+    _na_mkrepo(_na_wt3)
     (_na_wt3 / "a.md").write_text("a", "utf-8")
     _na_git(_na_wt3, "add", "-A")
     _na_git(_na_wt3, "commit", "-q", "-m", "init")
-    _na_git(_na_wt3, "config", "http.https://github.com/.extraheader", _na_hdr)
-    (_na_wt3 / "enrich-result.json").write_text('{"x": "ok"}', "utf-8")
+    _na_git(_na_wt3, "config", "http.https://github.com/.extraheader",
+            f"AUTHORIZATION: basic {_na_hdr_b64}")
     (_na_wt3 / "title-zh-result.json").write_text('{"x": "' + _na_fake_tok + '"}', "utf-8")
-    _na_l = _nl.secret_leaks(_na_wt3, ["enrich-result.json", "title-zh-result.json", "<git>/config"],
-                             _nl.secret_values({}, _nl.git_extraheaders(_na_wt3)))
-    _na_sd3 = tempfile.mkdtemp()
-    _na_snap3 = Path(_na_sd3) / "s.json"
-    _na_env3 = dict(os.environ, VAULT_DIR=str(_na_wt3), ANTHROPIC_API_KEY=_na_fake_key)
-    _na_env3.pop("GITHUB_STEP_SUMMARY", None)
-    (_na_wt3 / "enrich-result.json").unlink()
-    (_na_wt3 / "title-zh-result.json").unlink()
-    _subprocess.run([sys.executable, os.path.join(_HERE, "pulse-nightly.py"), "snapshot", "--out",
-                     str(_na_snap3)], env=_na_env3, capture_output=True, text=True, timeout=60)
+    (_na_wt3 / "enrich-result.json").write_text('{"x": "ok"}', "utf-8")
+    _na_cfgtxt = open(_na_wt3 / ".git" / "config", encoding="utf-8").read()
+    _na_l = _nw.secret_leaks(str(_na_wt3), ["enrich-result.json", "title-zh-result.json", ".git/config"],
+                             _nw.secret_values({}, _na_cfgtxt))
+    _na_before3 = _nw.snapshot(str(_na_wt3))
     (_na_wt3 / "digest.json").write_text('{"leak": "' + _na_fake_key + '"}', "utf-8")
-    _na_wc = _subprocess.run([sys.executable, os.path.join(_HERE, "pulse-nightly.py"), "writer-check",
-                              "--before", str(_na_snap3)], env=_na_env3, capture_output=True, text=True,
-                             timeout=60)
-    shutil.rmtree(_na_sd3)
-acase("外殼守寫作端：交棒檔裡有 token 原文就抓，.git/ 底下不看；writer-check 對寫進 API key 的交棒檔回 2、不印 key"
+    _na_rc3, _na_msg3 = _nw.check(str(_na_wt3), _na_before3, {"ANTHROPIC_API_KEY": _na_fake_key})
+acase("外殼守寫作端：交棒檔裡有 token 原文就抓，.git/ 底下不看；交棒檔寫進 API key 時 check 回 2、只列路徑不印 key"
       "（寫作端讀得到行程環境與 .git/config，沒有網路，唯一的外流路徑是寫進會被 commit 的檔）",
-      [_na_l, _na_wc.returncode, "digest.json" in _na_wc.stderr, _na_fake_key in _na_wc.stderr],
+      [_na_l, _na_rc3, "digest.json" in _na_msg3, _na_fake_key in _na_msg3],
       [["title-zh-result.json"], 2, True, False])
 
 # ── Actions 的成本帳（2026-12-04）：一棒一行，金額取 CLI 回的 total_cost_usd ──────

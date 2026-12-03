@@ -259,27 +259,41 @@ Edit 是 2026-12-04 補的：退件退回重寫那一棒要改已經寫好的交
 因為某個沒想到的狀態一直回 10 的時候，整晚反覆叫 claude。那是會燒錢的失敗模式，
 而且它不會報錯。
 
-**寫作端只准寫交棒檔，外殼每一棒都比對。** 交出去之前 `pulse-nightly.py snapshot` 拍一張工作樹
-快照（已修改、未追蹤、**被 `.gitignore` 擋的**檔，加上 `.git/config` 與 `.git/hooks/`，各自的內容雜湊），寫完 `pulse-nightly.py writer-check`
-再拍一張比。變了、而且不是 `ROOT_RESULT_FILES` 的路徑，外殼 exit 2，不交回 driver。為什麼要這一關：
+**寫作端只准寫交棒檔，外殼每一棒都比對。** 比對是 `scripts/nightly-writer-check.py`：交出去之前
+`snapshot` 拍一張工作樹快照（repo 全部的檔，加上 `.git/` 的 config、hooks、info、HEAD，各自的大小、mtime、mode），
+寫完 `check` 再拍一張比。變了、而且不是 `ROOT_RESULT_FILES` 的路徑，外殼 exit 2，不交回 driver。為什麼要這一關：
 雲端 routine 有 `nightly-guard.py` 擋（`references/nightly-guard.md`），Actions 上那支 hook 不作用
 （它只認雲端 session 與 routine 的身分句）。寫作端改了 `scripts/` 底下任何一支、或寫一顆
 `__pycache__/*.pyc`（`git status` 看不見），driver 下一步就執行它，而那個 job 帶著能推 `main` 的 token。
-`Write` 寫不到啟動目錄之外是 Claude Code 自己的邊界，這一關只管 repo 裡。
+`Write` 寫不到啟動目錄之外是 Claude Code 自己的邊界，這一關只管 repo 與 `.git/`；比對副本放在 repo 外，
+靠的也是這條邊界。
 
-**寫作端碰得到什麼，這一份是封閉清單**（2026-12-04 PR #117 Codex 審查後列的）：
+**比對本身不能執行寫作端碰得到的任何東西。** 2026-12-04 PR #117 的 Codex 審查兩輪各抓到一條「比對抓到之前，
+寫作端的碼已經帶著 API key 執行了」，追下去還有第三條，所以比對腳本：
+
+- **不呼叫 git。** `.git/config` 的 `core.fsmonitor`、`core.hooksPath`、`filter.*`（配 `.gitattributes`）在
+  `git ls-files` 讀 index 時就會執行。只看檔案系統（`os.lstat`）。
+- **只 import 標準庫、跑副本、帶 `-I`。** 直接跑 repo 裡的腳本會把那個資料夾放進 `sys.path` 最前面，
+  寫作端在旁邊放一支跟標準庫同名的 `.py`，比對自己 import 時就執行了；寫作端改寫比對腳本本身，比對就永遠放行。
+  外殼在第一棒之前把它複製到 repo 外的暫存目錄，之後一律 `python -I <副本>`。
+- **比大小、mtime、mode，不比內容雜湊。** snapshot 與 check 之間只有寫作端在動（driver 不在這段時間跑），
+  Write／Edit 一定更新 mtime，寫作端沒有工具改回去。`.git/` 的 index、objects、logs 不比：Claude Code 自己跑
+  `git status` 也會動 index，而它們是資料、不會被執行。
+
+**寫作端碰得到什麼，這一份是封閉清單**：
 
 - **它執行的程式**：工具只有 `Read Write Edit Glob Grep`，沒有 Bash、沒有網路。Claude Code 自己會在
   工具前後跑 settings 裡的 hook，而 repo 的 `.claude/settings.json` 掛著跑 repo 內 Python 的 hook：寫作端
   先改寫那支，它就會在快照比對之前帶著 API key 被執行。所以寫作端一律 `--setting-sources user`，不載入
   repo 的設定（Actions 上沒有 user 設定）。不用 `--bare`：它連工具組都換成極簡版（只剩 Bash、Edit、Read，沒有
   Write），寫作端建不了交棒檔，分支實跑 run `47223481053` 交棒 8 次全空轉。
-- **它寫得到的地方**：repo 工作樹與 `.git/config`、`.git/hooks/`，由上面的快照比對擋。
+- **它寫得到、之後會被執行的地方**：repo 工作樹（driver 跑的 Python、外殼自己）、`.git/` 的設定與 hooks，
+  由上面的比對擋；比對自己不執行它們。
 - **它讀得到的祕密**：行程環境裡的 `ANTHROPIC_API_KEY`、actions/checkout 存在 `.git/config` 的 GitHub token。
-  沒有網路，唯一的外流路徑是寫進交棒檔、被 commit 進公開 repo，所以比對同時掃交棒檔有沒有這兩樣的
-  原文（`secret_values()`、`secret_leaks()`），有就 exit 2。**只抓原文**：被 prompt injection 的寫作端
-  把 key 編碼過再寫，掃描抓不到。這一層由使用者裁定接受（2026-12-04），止損靠 console 替這把 key 設的
-  每月花費上限；要防到編碼那一層，得把寫作端放進讀不到 secret 的隔離環境，沒做。
+  沒有網路，唯一的外流路徑是寫進交棒檔、被 commit 進公開 repo，所以比對同時掃變了的檔有沒有這兩樣的
+  原文，有就 exit 2、只列路徑。**只抓原文**：被 prompt injection 的寫作端把 key 編碼過再寫，掃描抓不到。
+  這一層由使用者裁定接受（2026-12-04），止損靠 console 替這把 key 設的每月花費上限；要防到編碼那一層，
+  得把寫作端放進讀不到 secret 的隔離環境，沒做。
 
 所以整條鏈的分工是：**迴圈是 shell 的、判斷是 driver 的、寫作才是 LLM 的**。
 這個 repo 對外的承諾（runtime 0 LLM 判斷）在這裡照樣成立：LLM 一個判斷都不做，只寫字。
@@ -352,7 +366,7 @@ claude.ai 組織的方案底下；2026-12-03 那個組織的 Claude Code 網頁�
 - **checkout `main`，不是觸發當下那顆。** 預設的 `github.sha` 是 `refresh` push 之前的 commit。
 - **API key 只掛在跑外殼那一步。** 掛在 job 層，同一個 job 裡每一步、包括跑 repo 腳本的那幾步都拿得到。
   key 沒設那一步直接紅，不跑外殼，原因寫進 step summary。
-- **外殼那一步有自己的逾時（45 分），比 job 的（60 分）短。** job 逾時會把整個 job 砍掉，後面的摘要、成本與
+- **外殼那一步有自己的逾時（45 分），job 的（90 分）容得下安裝上限、外殼與收尾。** job 逾時會把整個 job 砍掉，後面的摘要、成本與
   狀態收尾都不跑；step 逾時只讓這一步紅，收尾照樣跑。
 - **model 寫完整 id（`claude-sonnet-5-5`）、CLI 釘版本。** alias 或 latest 一漂，`--output-format json`
   的欄位與計價跟著漂，成本帳就量不到。
@@ -361,7 +375,8 @@ claude.ai 組織的方案底下；2026-12-03 那個組織的 Claude Code 網頁�
   （`chore: nightly run state <日>`，見〈狀態檔的最後一段不在同一顆 commit 裡〉），只准狀態檔一個檔；
   工作樹還有別的改動（driver 中途停下的半成品）就不 commit 狀態檔、紅燈，成本那顆照樣推。夜班紅了也照樣收尾。
   push 重試三次，還是推不上 main 就把整個 HEAD 推到 `nightly/<日>-<sha>` 備援分支，跟 driver 的備援同一個形狀
-  （〈push main 失敗時的備援〉），不 rebase、不強推。
+  （〈push main 失敗時的備援〉），不 rebase、不強推。推之前先把 commit bundle、狀態檔、成本列包一份，
+  收尾那一步紅了就上傳成 artifact `nightly-rescue`（保留 14 天）：推不上去多半是網路或 GitHub，備援 push 走同一條路。
   摘要（`pulse-nightly.py summary`）寫進那一班的 step summary。
 - **部署與死人開關在最後的 `finish` job。** 用 `GITHUB_TOKEN` 推的 commit 不觸發 `pages.yml`
   （GitHub 擋工作流互相觸發），所以 2026-12 以前站台其實靠雲端夜班的 push 才部署。`finish` 用
