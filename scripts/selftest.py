@@ -6964,15 +6964,12 @@ _na_sx = [_na_shell_exec("", 0), _na_shell_exec("k", 0), _na_shell_exec("k", 1),
 acase("觸發：API key 沒設就紅、一次都不跑外殼，原因寫進 step summary"
       "（空的 key 跑下去，錯誤會指向寫作端而不是 secret；只印在 log 裡，摘要上看不到為什麼沒跑）",
       [_na_sx[0][0], _na_sx[0][2], "ANTHROPIC_API_KEY" in _na_sx[0][3]], [1, None, True])
-_na_pre = [st for st in _na_steps[:_na_steps.index(_na_shell)] if "run" in st] if _na_shell in _na_steps else []
-acase("觸發：跑外殼那一步有自己的逾時；job 的逾時容得下安裝的上限＋外殼＋20 分收尾"
+acase("觸發：夜班 job 每一步都有自己的逾時，job 的逾時大於它們的總和"
       "（job 的鐘從 checkout 就開始走，job 逾時會把整個 job 砍掉，後面的摘要、成本與狀態收尾都不跑；"
-      "安裝步驟沒有上限的話，這個加總算不出來）",
-      [isinstance(_na_shell.get("timeout-minutes"), int),
-       [st.get("run") for st in _na_pre if "install" in str(st.get("run")) and not st.get("timeout-minutes")],
-       (_na_n.get("timeout-minutes") or 0) >= (_na_shell.get("timeout-minutes") or 10 ** 6)
-       + sum(st.get("timeout-minutes") or 0 for st in _na_pre) + 20],
-      [True, [], True])
+      "哪一步沒有上限，這個加總就保證不了收尾有時間跑，Codex 審 #117 兩輪各抓到一次）",
+      [[st.get("name") or st.get("uses") or st.get("run") for st in _na_steps if not st.get("timeout-minutes")],
+       (_na_n.get("timeout-minutes") or 0) > sum(st.get("timeout-minutes") or 0 for st in _na_steps)],
+      [[], True])
 _na_sum = next((st for st in _na_steps if st.get("name") == "夜班摘要"), {})
 with tempfile.TemporaryDirectory() as _na_sd:
     _na_sp = _subprocess.run(["/bin/bash", "-e", "-c", str(_na_sum.get("run") or "exit 99")], cwd=_na_sd,
@@ -7050,6 +7047,14 @@ def _na_commit_exec(extra_dirty, origin_ahead=False):
 
 
 _na_cx = [_na_commit_exec(False), _na_commit_exec(True)]
+_na_up = next((st for st in _na_steps if str(st.get("uses", "")).startswith("actions/upload-artifact")), {})
+_na_wr = str(_na_commit.get("run") or "")
+acase("收尾：救援包在收尾那一步的第一件事就建好，上傳時沒有檔案就紅"
+      "（建在中途的話，前面任一行失敗就沒有東西可傳，upload 只警告、artifact 是空的）",
+      [_na_wr.find('mkdir -p "$rescue"') < _na_wr.find("nightly-cost.py --commit-rows") != -1,
+       _na_wr.find('mkdir -p "$rescue"') != -1,
+       (_na_up.get("with") or {}).get("if-no-files-found"), "steps.wrapup.outcome == 'failure'" in str(_na_up.get("if"))],
+      [True, True, "error", True])
 acase("收尾：只有狀態檔有改動就 commit 成 `chore: nightly run state <日>` 並推上 main"
       "（以前由 routine agent 照 prompt 做，現在是確定性步驟）",
       list(_na_cx[0]), [0, "chore: nightly run state 2026-12-04"])
@@ -7160,14 +7165,15 @@ with tempfile.TemporaryDirectory() as _na_d4:
 _na_sh_lines = _NS.splitlines()
 _na_idx = {k: next((i for i, ln in enumerate(_na_sh_lines) if k in ln), -1)
            for k in ('cp scripts/nightly-writer-check.py "$CHECK"', 'for i in $(seq 1',
-                     '"$PY" -I "$CHECK" snapshot', 'resp="$(claude -p', '"$PY" -I "$CHECK" check',
+                     '"$PY" -I "$CHECK" snapshot', 'resp="$(GIT_DIR="$SNAPDIR/no-git" claude -p', '"$PY" -I "$CHECK" check',
                      "pulse-nightly.py cost --stage")}
-acase("外殼守寫作端：比對腳本在第一棒之前複製到 repo 外；快照在交出去之前拍、比對在接回 driver 之前做，"
-      "都跑副本、帶 -I，比對不過就 exit 2"
+acase("外殼守寫作端：比對腳本在第一棒之前複製到 repo 外；寫作端跑在找不到 repo 的 GIT_DIR 底下；"
+      "快照在交出去之前拍、比對在接回 driver 之前做，都跑副本、帶 -I，比對不過就 exit 2"
+      "（寫作端先改 .git/config，同一個 session 裡 Claude Code 自己跑的 git 就會執行它，等不到比對）"
       "（跑 repo 裡那支，或順序反了，寫作端改過的碼照樣先被執行）",
       ['CHECK="$SNAPDIR/nightly-writer-check.py"' in _NS,
        0 <= _na_idx['cp scripts/nightly-writer-check.py "$CHECK"'] < _na_idx['for i in $(seq 1']
-       < _na_idx['"$PY" -I "$CHECK" snapshot'] < _na_idx['resp="$(claude -p']
+       < _na_idx['"$PY" -I "$CHECK" snapshot'] < _na_idx['resp="$(GIT_DIR="$SNAPDIR/no-git" claude -p']
        < _na_idx['"$PY" -I "$CHECK" check'] < _na_idx["pulse-nightly.py cost --stage"],
        "exit 2; }" in "\n".join(_na_sh_lines[_na_idx['"$PY" -I "$CHECK" check']:
                                               _na_idx['"$PY" -I "$CHECK" check'] + 2])],

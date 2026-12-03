@@ -3302,10 +3302,26 @@ mutations:
     why: ""
 
   - id: M525
-    title: "夜班 job 逾時壓回 60 分（安裝慢一點，job 比外殼的 step 逾時先到，收尾一起被砍）"
+    title: "夜班 job 逾時壓回 60 分（小於各步上限的總和，job 比外殼的 step 逾時先到，收尾一起被砍）"
     file: ../.github/workflows/data-refresh.yml
-    find: "    timeout-minutes: 90\n"
+    find: "    timeout-minutes: 120\n"
     replace: "    timeout-minutes: 60\n"
+    survives: false
+    why: ""
+
+  - id: M526
+    title: "寫作端看得到 repo 的 .git（Claude Code 自己跑的 git 讀到寫作端改過的 config，在比對之前執行）"
+    file: nightly-shell.sh
+    find: "  resp=\"$(GIT_DIR=\"$SNAPDIR/no-git\" claude -p "
+    replace: "  resp=\"$(claude -p "
+    survives: false
+    why: ""
+
+  - id: M527
+    title: "救援包建在收尾中途（前面任一行失敗，artifact 是空的）"
+    file: ../.github/workflows/data-refresh.yml
+    find: "          rescue=\"$RUNNER_TEMP/nightly-rescue\"\n          mkdir -p \"$rescue\"\n"
+    replace: ""
     survives: false
     why: ""
 

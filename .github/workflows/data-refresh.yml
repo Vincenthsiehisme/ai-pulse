@@ -307,28 +307,33 @@ jobs:
       || inputs.nightly_only)
     runs-on: ubuntu-latest
     # 雲端那幾晚一班 2～10 分鐘；交棒上限 8 棒。卡住就在這裡斷，不燒到 6 小時。
-    # job 的鐘從 checkout 開始走：安裝最多 25 分（下面各步自己的上限）＋外殼 45 分＋收尾 20 分。
-    timeout-minutes: 90
+    # job 的鐘從 checkout 開始走，job 逾時會把整個 job 砍掉、收尾不跑。所以每一步都有自己的上限，
+    # job 的上限大於它們的總和（selftest 釘這個加總）。
+    timeout-minutes: 120
     permissions:
       contents: write
     steps:
       # 正常那班拿 refresh 剛推上去的 main（預設的 github.sha 是觸發當下、push 之前那顆）。
       - uses: actions/checkout@v4
+        timeout-minutes: 5
         with:
           ref: ${{ inputs.nightly_only && github.ref || 'main' }}
           fetch-depth: 0
       - uses: actions/setup-python@v5
+        timeout-minutes: 5
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
         timeout-minutes: 10
       - uses: actions/setup-node@v4
+        timeout-minutes: 5
         with:
           node-version: '22'
       # 釘版本：CLI 換版可能換掉 --output-format json 的欄位，成本帳就量不到。
       - run: npm install -g @anthropic-ai/claude-code@2.1.336
         timeout-minutes: 10
       - name: Configure git identity
+        timeout-minutes: 2
         run: |
           git config user.name  "ai-pulse-bot"
           git config user.email "ai-pulse-bot@users.noreply.github.com"
@@ -336,6 +341,7 @@ jobs:
       # 把分支的碼併上 origin/main，在本機叫 main；後面全程 --no-push。
       - name: "nightly_only：分支的碼配 main 的語料"
         if: inputs.nightly_only
+        timeout-minutes: 5
         run: |
           git fetch origin main
           git checkout -B main
@@ -368,6 +374,7 @@ jobs:
           exit "$rc"
       - name: 夜班摘要
         if: always() && steps.shell.outcome != 'skipped'
+        timeout-minutes: 5
         env:
           VAULT_DIR: ${{ github.workspace }}
         run: |
@@ -391,10 +398,18 @@ jobs:
       - name: Commit nightly cost & run state
         id: wrapup
         if: always() && steps.shell.outcome != 'skipped' && !inputs.nightly_only
+        timeout-minutes: 15
         env:
           VAULT_DIR: ${{ github.workspace }}
           NIGHTLY_COST_ROWS: ${{ runner.temp }}/nightly-cost-rows.jsonl
         run: |
+          # 第一件事就把原始的狀態檔與成本列留一份到 runner 外：這一步任何一行失敗（bash -e），
+          # 下一步都還有東西可以上傳成 artifact。
+          rescue="$RUNNER_TEMP/nightly-rescue"
+          mkdir -p "$rescue"
+          [ -f _probe/nightly-run.json ] && cp _probe/nightly-run.json "$rescue/"
+          [ -f "$NIGHTLY_COST_ROWS" ] && cp "$NIGHTLY_COST_ROWS" "$rescue/"
+          git status --porcelain > "$rescue/status.txt"
           python scripts/nightly-cost.py --commit-rows "$NIGHTLY_COST_ROWS"
           dirty="$(git status --porcelain)"
           half=0
@@ -407,13 +422,12 @@ jobs:
             printf '%s\n' "$dirty"
             half=1
           fi
-          # 推之前先把要推的東西包一份到 runner 外（下一步上傳成 artifact）：push 失敗多半是網路或
-          # GitHub 那邊，同一條路的備援 push 也會一起失敗，runner 一收就沒了。
-          rescue="$RUNNER_TEMP/nightly-rescue"
-          mkdir -p "$rescue"
-          git bundle create "$rescue/head.bundle" origin/main..HEAD 2>/dev/null || true
-          cp _probe/nightly-run.json "$rescue/" 2>/dev/null || true
-          cp "$NIGHTLY_COST_ROWS" "$rescue/" 2>/dev/null || true
+          # 推之前把要推的 commit 包成 bundle（下一步上傳成 artifact）：push 失敗多半是網路或
+          # GitHub 那邊，同一條路的備援 push 也會一起失敗，runner 一收就沒了。沒有新 commit 時
+          # git bundle 會拒絕建空包，那是合法的空。
+          if [ -n "$(git rev-list origin/main..HEAD)" ]; then
+            git bundle create "$rescue/head.bundle" origin/main..HEAD
+          fi
           pushed=0
           for i in 1 2 3; do
             if git push origin HEAD:main; then
@@ -433,11 +447,13 @@ jobs:
       # 收尾那一步紅了（推不上 main）就把 bundle、狀態檔、成本列留成 artifact，保留 14 天。
       - name: Upload rescue bundle
         if: always() && steps.wrapup.outcome == 'failure'
+        timeout-minutes: 5
         uses: actions/upload-artifact@v4
         with:
           name: nightly-rescue
           path: ${{ runner.temp }}/nightly-rescue/
           retention-days: 14
+          if-no-files-found: error
 
   # ── 收尾：部署與死人開關 ───────────────────────────────────────────────
   finish:

@@ -287,6 +287,8 @@ Edit 是 2026-12-04 補的：退件退回重寫那一棒要改已經寫好的交
   先改寫那支，它就會在快照比對之前帶著 API key 被執行。所以寫作端一律 `--setting-sources user`，不載入
   repo 的設定（Actions 上沒有 user 設定）。不用 `--bare`：它連工具組都換成極簡版（只剩 Bash、Edit、Read，沒有
   Write），寫作端建不了交棒檔，分支實跑 run `47223481053` 交棒 8 次全空轉。
+  寫作端的 `GIT_DIR` 指到不存在的地方：Claude Code 自己也會跑 git，寫作端先改 `.git/config` 的
+  `core.fsmonitor`，同一個 session 裡的 git 就會執行它，等不到比對。寫作端用不到 git。
 - **它寫得到、之後會被執行的地方**：repo 工作樹（driver 跑的 Python、外殼自己）、`.git/` 的設定與 hooks，
   由上面的比對擋；比對自己不執行它們。
 - **它讀得到的祕密**：行程環境裡的 `ANTHROPIC_API_KEY`、actions/checkout 存在 `.git/config` 的 GitHub token。
@@ -366,7 +368,7 @@ claude.ai 組織的方案底下；2026-12-03 那個組織的 Claude Code 網頁�
 - **checkout `main`，不是觸發當下那顆。** 預設的 `github.sha` 是 `refresh` push 之前的 commit。
 - **API key 只掛在跑外殼那一步。** 掛在 job 層，同一個 job 裡每一步、包括跑 repo 腳本的那幾步都拿得到。
   key 沒設那一步直接紅，不跑外殼，原因寫進 step summary。
-- **外殼那一步有自己的逾時（45 分），job 的（90 分）容得下安裝上限、外殼與收尾。** job 逾時會把整個 job 砍掉，後面的摘要、成本與
+- **夜班 job 每一步都有自己的逾時，job 的（120 分）大於它們的總和**（外殼那一步 45 分）。 job 逾時會把整個 job 砍掉，後面的摘要、成本與
   狀態收尾都不跑；step 逾時只讓這一步紅，收尾照樣跑。
 - **model 寫完整 id（`claude-sonnet-5-5`）、CLI 釘版本。** alias 或 latest 一漂，`--output-format json`
   的欄位與計價跟著漂，成本帳就量不到。
@@ -377,6 +379,7 @@ claude.ai 組織的方案底下；2026-12-03 那個組織的 Claude Code 網頁�
   push 重試三次，還是推不上 main 就把整個 HEAD 推到 `nightly/<日>-<sha>` 備援分支，跟 driver 的備援同一個形狀
   （〈push main 失敗時的備援〉），不 rebase、不強推。推之前先把 commit bundle、狀態檔、成本列包一份，
   收尾那一步紅了就上傳成 artifact `nightly-rescue`（保留 14 天）：推不上去多半是網路或 GitHub，備援 push 走同一條路。
+  救援包是收尾那一步的第一件事：狀態檔、成本列、`git status` 先存，bundle 在 commit 之後補上。
   摘要（`pulse-nightly.py summary`）寫進那一班的 step summary。
 - **部署與死人開關在最後的 `finish` job。** 用 `GITHUB_TOKEN` 推的 commit 不觸發 `pages.yml`
   （GitHub 擋工作流互相觸發），所以 2026-12 以前站台其實靠雲端夜班的 push 才部署。`finish` 用

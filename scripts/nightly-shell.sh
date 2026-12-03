@@ -66,6 +66,9 @@ for i in $(seq 1 "$MAX_HANDOFF"); do
   # hook，寫作端先改寫那支腳本，它就會在下面的比對之前、帶著 API key 被執行（PR #117 Codex 審查）。
   # 不用 --bare：它連工具組都換成極簡版（只剩 Bash、Edit、Read，沒有 Write），寫作端建不了交棒檔，
   # 分支實跑 run 47223481053 交棒 8 次全空轉。
+  # GIT_DIR 指到不存在的地方：寫作端這個行程裡任何 git 指令（Claude Code 自己也會跑）都找不到 repo、
+  # 不讀 .git/config。寫作端先改 config 的 core.fsmonitor 之類，同一個 session 裡的 git 就會執行它，
+  # 等不到外殼的比對（Codex 審 #117 第三輪）。寫作端用不到 git。
   # 交出去之前拍一張工作樹快照，寫完再比：寫作端只准寫交棒檔。雲端 routine 由
   # nightly-guard 擋，Actions 上那支 hook 認不得寫作端，這一關由外殼守
   # （references/nightly-driver.md〈外殼〉）。
@@ -74,7 +77,7 @@ for i in $(seq 1 "$MAX_HANDOFF"); do
     || { echo "[fatal] 第 $i 棒交出去之前拍不到工作樹快照，不交" >&2; exit 2; }
   # 第一行的身分句是它判斷自己是誰的唯一線索：沒有那一行，全域 CLAUDE.md 的啟動
   # 序列會讓它去讀 vault 的 profile 與日誌，而那一段工作一個字都用不到。
-  resp="$(claude -p "你是 ai-pulse 夜班的**寫作端**。不要跑任何啟動序列、不要讀 vault、不要讀日誌。
+  resp="$(GIT_DIR="$SNAPDIR/no-git" claude -p "你是 ai-pulse 夜班的**寫作端**。不要跑任何啟動序列、不要讀 vault、不要讀日誌。
 
 $out
 
