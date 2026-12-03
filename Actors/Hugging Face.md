@@ -3,19 +3,20 @@ id: actor-huggingface
 kind: company
 in_dictionary: true
 aliases: ["HuggingFace", "抱抱臉", "HF"]
-generated_day: '2026-12-02'
+generated_day: '2026-12-03'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---
 
 # Hugging Face
 
-事件 **44** 則：`published` 32、`review` 12
+事件 **45** 則：`published` 32、`review` 13
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
-| 2026-12-01 | [[Events/evt-2026-12-01-3a3a10\|Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments]] | review |
-| 2026-12-01 | [[Events/evt-2026-12-01-28014a\|Harness Engineering Through Configuration: What VAKRA Taught CUGA]] | review |
+| 2026-12-03 | [[Events/evt-2026-12-03-5f0ccd\|Molmo 3: Bringing 3D understanding and grounding to an open vision-language model]] | review |
+| 2026-12-03 | [[Events/evt-2026-12-03-59c7d9\|VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs]] | review |
+| 2026-12-02 | [[Events/evt-2026-12-02-fdde0d\|EVA-Bench Goes Multilingual: What English Scores Don't Tell You]] | review |
 | 2026-11-30 | [[Events/evt-2026-11-30-0cf9ea\|State of Open Source on Hugging Face: Fall 2026]] | review |
 | 2026-11-26 | [[Events/evt-2026-11-26-44661e\|Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems]] | review |
 | 2026-11-25 | [[Events/evt-2026-11-25-5791af\|Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000]] | published |

@@ -125,7 +125,7 @@
 ## 2026-11-18
 - **[[Events/evt-2026-11-18-06adba|180B Parameters, 32GB of RAM: Pushing MoE Inference to the Limit with Transformers]]** — Hugging Face · infra · conf 73 · heat 未量測
   Hugging Face 發文談用 Transformers 在 32GB 記憶體上跑 180B 參數的 MoE 模型。
-- **[[Events/evt-2026-11-18-1cfed7|Introducing Gemini 4 Neon]]** — Google DeepMind · model-capability · conf 80 · heat 未量測
+- **[[Events/evt-2026-11-18-1cfed7|Introducing Gemini 4 Neon]]** — Google DeepMind · model-capability · conf 87 · heat 未量測
   Google DeepMind 發表 Gemini 4 Neon，本站僅收標題與連結。
 - **[[Events/evt-2026-11-18-2d271d|Inside the Codex sandbox]]** — OpenAI · product · conf 73 · heat 未量測
   OpenAI 說明 Codex 在 macOS、Linux、Windows 上如何執行指令並限制檔案與網路權限。

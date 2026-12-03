@@ -3,18 +3,24 @@ id: actor-openai
 kind: company
 in_dictionary: true
 aliases: ["Open AI", "OpenAI Inc"]
-generated_day: '2026-12-02'
+generated_day: '2026-12-03'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---
 
 # OpenAI
 
-事件 **279** 則：`published` 267、`review` 12
+事件 **285** 則：`published` 268、`review` 17
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
-| 2026-12-01 | [[Events/evt-2026-12-01-2739d1\|OpenAI and AWS expand partnership at re:Invent]] | review |
+| 2026-12-03 | [[Events/evt-2026-12-03-f5050d\|Intuit and OpenAI build NightFalcon to secure complex workflows]] | review |
+| 2026-12-02 | [[Events/evt-2026-12-02-b49991\|How GoDaddy brings OpenAI Daybreak into everyday security work]] | review |
+| 2026-12-02 | [[Events/evt-2026-12-02-6c59a0\|OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots]] | review |
+| 2026-12-02 | [[Events/evt-2026-12-02-563a0b\|The demand for frontier intelligence]] | review |
+| 2026-12-02 | [[Events/evt-2026-12-02-505c5c\|Bringing dots to more people in ChatGPT]] | review |
+| 2026-12-02 | [[Events/evt-2026-12-02-3bd323\|Momentic builds software tests that adapt as products change]] | review |
+| 2026-12-01 | [[Events/evt-2026-12-01-2739d1\|OpenAI and AWS expand partnership at re:Invent]] | published |
 | 2026-11-30 | [[Events/evt-2026-11-30-5ccb08\|People must remain in control of the future]] | published |
 | 2026-11-30 | [[Events/evt-2026-11-30-201d2e\|Smart Biz iT builds a cyber coach for small businesses with dots]] | published |
 | 2026-11-30 | [[Events/evt-2026-11-30-01d84f\|Netomi unlocks the agentic web for the enterprise]] | published |

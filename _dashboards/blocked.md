@@ -1,7 +1,19 @@
-# 被門禁擋下（91）
+# 被門禁擋下（106）
 
 > status: review，未通過 readiness gate。多為行銷 PR 或非 AI 政策噪音。
 
+- **[[Events/evt-2026-12-03-59c7d9|VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs]]** — Hugging Face — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-03-5f0ccd|Molmo 3: Bringing 3D understanding and grounding to an open vision-lan]]** — Hugging Face — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-03-dcee14|NVIDIA’s Rory Kelleher: In Healthcare, AI Agents Head to the Bedside a]]** — NVIDIA — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-03-f5050d|Intuit and OpenAI build NightFalcon to secure complex workflows]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-02-3bd323|Momentic builds software tests that adapt as products change]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-02-505c5c|Bringing dots to more people in ChatGPT]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-02-563a0b|The demand for frontier intelligence]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-02-6c59a0|OpenAI and Salesforce expand partnership to bring Salesforce workflows]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-02-b49991|How GoDaddy brings OpenAI Daybreak into everyday security work]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-02-b960cc|‘What Matters Is Doing It’: US Department of Energy’s Darío Gil and NV]]** — NVIDIA — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-02-da52d9|Joint statement on transition to post-quantum cryptography]]** — Anthropic — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-02-fdde0d|EVA-Bench Goes Multilingual: What English Scores Don't Tell You]]** — Hugging Face — blockers: placeholder_content, thin_fact, missing_category, missing_track
 - **[[Events/evt-2026-12-01-28014a|Harness Engineering Through Configuration: What VAKRA Taught CUGA]]** — IBM — blockers: thin_research_analysis
 - **[[Events/evt-2026-12-01-caa95e|CellGemma: Predicting cell responses to help accelerate cancer researc]]** — Google — blockers: thin_research_analysis
 - **[[Events/evt-2026-12-01-d6c9d7|NVIDIA Strengthens US Quantum Leadership With Groq 3 LPX Breakthrough ]]** — NVIDIA — blockers: thin_research_analysis
@@ -82,6 +94,9 @@
 - **[[Events/evt-2026-05-21-814d64|We’re launching the Google DeepMind Accelerator program in Asia Pacifi]]** — Google DeepMind — blockers: stale_backfill
 - **[[Events/evt-2026-05-17-c9a5ce|Introducing Google Antigravity 2.0]]** — Google — blockers: stale_backfill
 - **[[Events/evt-2026-05-17-feeb57|Introducing Gemini Omni]]** — Google — blockers: stale_backfill
+- **[[Events/evt-2026-12-02-af52a1|Voice Code Bench joins the Open ASR Leaderboard]]** — industry — blockers: placeholder_content, thin_fact, generic_entity, missing_category, missing_track
+- **[[Events/evt-2026-12-02-e5543e|How Leave a Nest’s CIO caught an outdated slide with his dot]]** — industry — blockers: placeholder_content, thin_fact, generic_entity, missing_category, missing_track
+- **[[Events/evt-2026-11-28-9aa426|Evaluating agents entirely on the Hub]]** — industry — blockers: placeholder_content, thin_fact, generic_entity, missing_category, missing_track
 - **[[Events/evt-2026-11-20-e737a1|Welcome Inkling 2 Mini, Cutting-edge Performance for your Local Setup]]** — industry — blockers: generic_entity
 - **[[Events/evt-2026-11-20-fffc1c|Introducing harness adapters: adapt your favorite model to your harnes]]** — industry — blockers: generic_entity
 - **[[Events/evt-2026-11-05-f5fc9d|A Closer Look at Phonon TTS. Launching High-Quality On-Device Speech T]]** — industry — blockers: thin_research_analysis, generic_entity

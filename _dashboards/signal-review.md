@@ -1,5 +1,5 @@
 ---
-generated_day: "2026-12-02"
+generated_day: "2026-12-03"
 ---
 
 # 待回答：我上次說要看什麼，結果呢
@@ -9,7 +9,7 @@ generated_day: "2026-12-02"
 
 **這一頁不判定任何事。** 它只是把該問的問題整理出來讓人回答。為什麼不自動判定，見 `docs/design/2026-08-11-theme-tracking-revisited.md`。
 
-待回答 **702** 則／已裁決 **26** 則。
+待回答 **719** 則／已裁決 **26** 則。
 
 回答方式：
 
@@ -24,25 +24,25 @@ python scripts/pulse-signal-review.py --answer <sid> \
 
 ## 主線層（6）
 
-- **`infra-cost#69b597e8`** — infra-cost
-  > 看 Arm 那篇有沒有列出支援的硬體與實測效能，以及有沒有跟既有端側方案的對照。
+- **`infra-cost#fbc40210`** — infra-cost
+  > 看 P7 的定價、區域與配額開放速度；看 SpaceX 與 NVIDIA 公布的發射與成本細節；看 Aerial Sense 的偵測精度與電信業者試點，以及 cuPlasma 的基準數字。
 
-- **`model-research#f61c41ed`** — model-research
-  > 看 Granite Docling V2 的參數量、授權，以及第三方在表格與版面解析上的實測；看 Olmicro 的模型卡有沒有基準測試成績，訓練資料與程式碼是否一併釋出。
+- **`model-research#989b057b`** — model-research
+  > 看 DR Tulu 2 的基準成績與權重授權；看 Model Risk Bench 的評測項目、是否開源與有哪些採用方；Granite Docling V2 與 Olmicro 的參數量、授權與第三方實測仍待補。
 
-- **`product-market#d538a332`** — product-market
-  > 看 Netomi 或其客戶有沒有公布問題解決率、成本變化等數字；看 SecuriNav 是否正式推出，以及有沒有公開的客戶數。
+- **`product-market#787e8f88`** — product-market
+  > 看 NVIDIA 新模型與晶片的型號與供貨時間；看 Halos 的機器人廠商採用名單與認證進度；看本機 AI 硬體的規格與價格；Claude Design 的功能與定價請看原文。
 
-- **`capital-evolution#5e29b8f3`** — capital-evolution
-  > 看原文是否提出具體承諾或政策主張，以及後續有沒有對應的產品或制度動作；看 Anthropic IPO 定價與發行規模的原文，以及掛牌後的交易表現。
+- **`capital-evolution#bad44f63`** — capital-evolution
+  > 看 AWS 與 OpenAI 公布的具體產品、區域與計價；看 NVIDIA 是否給出廠址、產能與投資金額；〈People must remain in control of the future〉請看原文，另看 Anthropic IPO 定價與發行規模的原文及掛牌後表現。
 
-- **`agent-refactor#fc5aca71`** — agent-refactor
-  > 看 Mass Spec Skills 在公開質譜資料集上的辨識準確率，或有實驗室公開使用案例；看 CUGA 印度語系語音 agent 的支援語言清單與是否開源。　看 OpenAI 是否正式說明 dot 這個產品概念，以及 Intentful 案例有沒有公布可驗證的成效。　看 Richpanel 或其他客戶是否公布 50% 的算法，例如是否把轉人工的案件算進去。 看 PR scans 與 Codex Security Plugin 有沒有正式文件、可量測的偵測成效或第三方使用回報；看 Daybreak Red 全文的權限範圍與稽核紀錄機制。 看 Codex 沙箱原文是否列出各平台的隔離機制，以及外部資安研究者有沒有人驗證或繞過。 看 Sales 外掛清單是否涵蓋主要 CRM 廠商，有沒有企業公開導入後的流程數據；看 Revolut 是否公開 30 到 60% 的衡量方法；看哪些醫療機構公開採用 computer-use agent，有沒有臨床準確度的量化數字；看 dots 是否成為正式產品名稱；看 CUDA-X 各函式庫的基準數字，以及有沒有 agent 框架官方整合。
+- **`agent-refactor#231db80e`** — agent-refactor
+  > 看 Antigravity 引用驗證的第三方錯誤率；看 NVIDIA 是否公布 agent 安全的產品或參考架構；看 GeoNeMo 的開源範圍與首批使用單位；Finance Agents 的功能範圍請看原文。
 
 - **`global-map#7602049d`** — global-map
   > 看風險管理文章是否附可驗證的評估門檻，以及政策圈與第三方的回應；看 Dean Ball 那篇有沒有提出具體的制度建議。 看智利合作是否公布預算、參與的政府部門與首批新創名單；看北約合作是否公布參與機構與第一批可驗證的漏洞發現與修補成果；看 King's Trust 課程是否開跑、首批受訓人數；看 Anthropic 加拿大那篇原文是投資、合作還是據點；看 OpenAI 200 萬美元的受款團隊；看韓國業者後續是否公布與 NVIDIA 的機器人或實體 AI 專案。
 
-## 事件層（696）
+## 事件層（713）
 
 - **`evt-2026-07-07-81e525#9653fa46`** — evt-2026-07-07-81e525
   > 獨立的 agent 工作負載 benchmark、Vera 的實際規格與供貨時間。
@@ -2131,3 +2131,54 @@ python scripts/pulse-signal-review.py --answer <sid> \
 
 - **`evt-2026-11-30-b0d0e0#72db7b00`** — evt-2026-11-30-b0d0e0
   > 模型卡上的參數量、基準測試成績，以及訓練資料與程式碼是否一併釋出。
+
+- **`evt-2026-12-01-10acf5#8d4a5071`** — evt-2026-12-01-10acf5
+  > 公開的 cuPlasma 基準數字與第一批採用的研究機構。
+
+- **`evt-2026-12-01-22d553#9b8e9872`** — evt-2026-12-01-22d553
+  > 採用 Halos 的機器人廠商名單與安全認證進度。
+
+- **`evt-2026-12-01-2739d1#c1eb6404`** — evt-2026-12-01-2739d1
+  > AWS 與 OpenAI 公布的具體產品、區域與計價。
+
+- **`evt-2026-12-01-3739b5#a7c40099`** — evt-2026-12-01-3739b5
+  > 第三方對引用驗證錯誤率的實測。
+
+- **`evt-2026-12-01-3a3a10#7f0a7c67`** — evt-2026-12-01-3a3a10
+  > Ai2 公布的基準成績與權重授權條款。
+
+- **`evt-2026-12-01-6c27a2#4cd3e792`** — evt-2026-12-01-6c27a2
+  > 電信業者的試點與公開的偵測精度。
+
+- **`evt-2026-12-01-6ce09d#802e8c45`** — evt-2026-12-01-6ce09d
+  > P7 的定價、區域與配額開放速度。
+
+- **`evt-2026-12-01-8433f2#3ad7c6d3`** — evt-2026-12-01-8433f2
+  > Model Risk Bench 的評測項目、開源狀態與採用方。
+
+- **`evt-2026-12-01-883fdf#7c582ca5`** — evt-2026-12-01-883fdf
+  > 具體的廠址、產能與投資金額。
+
+- **`evt-2026-12-01-9dd75e#4dfc6b56`** — evt-2026-12-01-9dd75e
+  > NVIDIA 與夥伴發布的 agent 安全產品或參考架構。
+
+- **`evt-2026-12-01-9e4f9f#08e576f6`** — evt-2026-12-01-9e4f9f
+  > GeoNeMo 的開源範圍與首批使用單位。
+
+- **`evt-2026-12-01-a45acf#333ced98`** — evt-2026-12-01-a45acf
+  > NVIDIA 後續的開放模型發布節奏。
+
+- **`evt-2026-12-01-becf0b#05861d5c`** — evt-2026-12-01-becf0b
+  > RTX Spark 等硬體的規格、價格與出貨日期。
+
+- **`evt-2026-12-01-f4ab16#b32360ef`** — evt-2026-12-01-f4ab16
+  > SpaceX 與 NVIDIA 公布的發射時程與成本細節。
+
+- **`evt-2026-12-02-0a3f24#c431bfa8`** — evt-2026-12-02-0a3f24
+  > Anthropic 公布的功能、可用對象與定價。
+
+- **`evt-2026-12-02-1a4603#6f1fa1ba`** — evt-2026-12-02-1a4603
+  > 功能範圍、客戶與合規說明。
+
+- **`evt-2026-12-02-e67bac#495aa63b`** — evt-2026-12-02-e67bac
+  > 新模型與晶片的型號、供貨時間。

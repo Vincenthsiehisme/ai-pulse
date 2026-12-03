@@ -1,23 +1,23 @@
 [
   {
-    "full_name": "erkamyaman/unslop-anything",
-    "desc": "Your app looks AI-generated. Vincent Van Gogh noticed. An agent skill that finds and fixes AI-looking UI and UX in mobile apps, web apps, and websites.",
-    "language": "JavaScript",
+    "full_name": "flyhero/antumi",
+    "desc": "多Agent工作台，额度看得见、用完不断档、多个Agent相互协作，多任务并行开发。| Multi-agent workbench for Claude Code, Codex, Cursor and more. See your quota, keep working when it runs out, run tasks in parallel, let agents delegate.",
+    "language": "TypeScript",
     "topics": [
-      "accessibility",
-      "agent-skills",
-      "agent-skills-tools",
-      "agents",
-      "agentskills",
-      "ai-slop"
+      "acp",
+      "agent-orchestration",
+      "ai-agents",
+      "claude-code",
+      "codex",
+      "coding-assistant"
     ],
-    "stars": 2230,
-    "url": "https://github.com/erkamyaman/unslop-anything",
+    "stars": 748,
+    "url": "https://github.com/flyhero/antumi",
     "stale_zh": null
   },
   {
     "full_name": "Aenvo/MuseLink",
-    "desc": "Remotely connect Muse to your Windows, Linux, and macOS devices: target any computer by name, support multiple Muses with per-Muse tokens, scoped permissions, and folder trees, safely search/read/write authorized files, and optionally run Windows sandboxed commands with local approval.",
+    "desc": "Securely connect multiple Muses to Windows, Linux & macOS devices via Tailnet-only Serve or encrypted HTTPS tunnels — per-Muse folder-tree tokens, Windows write-restricted sandbox, out-of-band cross-device remote approval console with PIN, and memory-only timed auto-approve.",
     "language": "Rust",
     "topics": [
       "access-control",
@@ -27,103 +27,207 @@
       "file-access",
       "file-search"
     ],
-    "stars": 437,
+    "stars": 461,
     "url": "https://github.com/Aenvo/MuseLink",
+    "stale_zh": "讓 Muse 遠端連到 Windows、Linux、macOS 裝置，可設權限並安全讀寫授權檔案"
+  },
+  {
+    "full_name": "ankurmans/caldrin-search-oss",
+    "desc": "SEO and AI-visibility platform with an MCP server. Self-host on Cloudflare with your own provider keys.",
+    "language": "TypeScript",
+    "topics": [
+      "aeo",
+      "ai-visibility",
+      "cloudflare-workers",
+      "mcp",
+      "rank-tracking",
+      "self-hosted"
+    ],
+    "stars": 392,
+    "url": "https://github.com/ankurmans/caldrin-search-oss",
     "stale_zh": null
   },
   {
-    "full_name": "t8y2/dbx",
-    "desc": "lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。",
-    "language": "Rust",
+    "full_name": "cheaper-inference/OmniRoute",
+    "desc": "OmniRoute is a free, open-source (MIT) AI gateway: one OpenAI-compatible endpoint for 375 providers and 1,400+ models, with smart routing, quota-aware fallback, caching and token compression. Works with Claude Code, Codex, Cursor, Cline and Copilot. Created by Diego Souza.",
+    "language": "TypeScript",
     "topics": [
-      "ai",
-      "cli",
-      "clickhouse",
-      "database",
-      "database-client",
-      "database-management"
+      "a2a",
+      "ai-agents",
+      "ai-gateway",
+      "anthropic",
+      "claude",
+      "claude-code"
     ],
-    "stars": 32194,
-    "url": "https://github.com/t8y2/dbx",
-    "stale_zh": "25 MB 輕量跨平台資料庫客戶端，支援 100+ 種資料庫，內建 AI 助手、MCP Server 與 CLI"
+    "stars": 92004,
+    "url": "https://github.com/cheaper-inference/OmniRoute",
+    "stale_zh": "免費 MIT 授權 AI 閘道，單一端點串 375 家供應商、1,400 多個模型，支援自動切換"
   },
   {
-    "full_name": "cathrynlavery/diagram-design",
-    "desc": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
-    "language": "HTML",
-    "topics": [
-      "agent-skills",
-      "claude-code",
-      "codex",
-      "data-visualization",
-      "diagrams",
-      "drawio"
-    ],
-    "stars": 77567,
-    "url": "https://github.com/cathrynlavery/diagram-design",
-    "stale_zh": "給 Claude Code、Codex 等工具的編輯級圖表設計，52 種圖型，純 HTML＋SVG"
-  },
-  {
-    "full_name": "zhouxiaoka/autoclip",
-    "desc": "AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。",
+    "full_name": "mvanhorn/last30days-skill",
+    "desc": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.",
     "language": "Python",
     "topics": [
-      "ai-agent",
-      "ai-video-editor",
-      "claude-code",
-      "content-repurposing",
-      "desktop-app",
-      "douyin"
+      "agent-skills",
+      "artificial-intelligence",
+      "automation",
+      "bot",
+      "command-line",
+      "data-science"
     ],
-    "stars": 20706,
-    "url": "https://github.com/zhouxiaoka/autoclip",
-    "stale_zh": null
+    "stars": 80098,
+    "url": "https://github.com/mvanhorn/last30days-skill",
+    "stale_zh": "跨 Reddit、X、YouTube、HN 等查任何主題，再整理成有依據摘要的 agent skill"
   },
   {
-    "full_name": "Leonxlnx/cook",
-    "desc": "Give your agent a target, a bar and time, then let it cook. An agent skill for visual builds that have to match reference images or videos.",
-    "language": "JavaScript",
+    "full_name": "huaxialucaicaizi/ai-startup-skills",
+    "desc": "创业公司做 AI 产品的 7 步 Agent Skill 合集：验证 → BP → 政策 → 路演 → 获客 → 定价 → 注册。",
+    "language": "Python",
     "topics": [
       "agent-skills",
+      "ai",
+      "business-plan",
       "claude-code",
       "codex",
-      "prompting",
-      "threejs"
+      "cursor"
     ],
-    "stars": 983,
-    "url": "https://github.com/Leonxlnx/cook",
+    "stars": 902,
+    "url": "https://github.com/huaxialucaicaizi/ai-startup-skills",
     "stale_zh": null
   },
   {
-    "full_name": "koala73/worldmonitor",
-    "desc": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.",
-    "language": "TypeScript",
+    "full_name": "failsafe-security/artex",
+    "desc": "Autonomous multi-agent AI pentester that proves real exploits — the leading audited, source-built English edition of ARTEX with OAST, Repeater & browser tools.",
+    "language": "Go",
     "topics": [
-      "agent",
-      "ai",
-      "dashboard",
-      "gemini-cli-extension",
-      "geopolitics",
-      "mcp"
+      "ai-penetration-testing",
+      "ai-security",
+      "api-security",
+      "appsec",
+      "autonomous-agent",
+      "cybersecurity"
     ],
-    "stars": 91408,
-    "url": "https://github.com/koala73/worldmonitor",
-    "stale_zh": "即時全球情報儀表板：AI 新聞彙整、地緣政治與基礎設施監看"
+    "stars": 1122,
+    "url": "https://github.com/failsafe-security/artex",
+    "stale_zh": null
   },
   {
-    "full_name": "elie222/rakazo",
-    "desc": "Open-source Grok Bot alternative. Choose your own model and sandbox.",
+    "full_name": "hindsightai/hindsight",
+    "desc": "Hindsight: Agent Memory That Learns",
+    "language": "Python",
+    "topics": [
+      "agentic-ai",
+      "agents",
+      "ai-memory",
+      "memory"
+    ],
+    "stars": 64618,
+    "url": "https://github.com/hindsightai/hindsight",
+    "stale_zh": null
+  },
+  {
+    "full_name": "VanGong1999/FDE",
+    "desc": "中文 FDE（Forward Deployed Engineer）知识库：覆盖 AI 应用落地、RAG、Agent、LLM 系统设计、Palantir Ontology、MLOps、面试与可复用交付模板。｜收集FDE AI前线部署工程师相关全部内容｜从0到1｜ Ontology|AI Agent，Workflows，工作流 ,RAG,知识库，推理优化与部署，vllm与sglang，workflow,graph/loop/conext/prompt工程",
     "language": "TypeScript",
     "topics": [
+      "agentic-ai",
       "ai-agents",
-      "chatgpt",
-      "docker",
-      "electron",
-      "expo",
-      "grok"
+      "ai-engineering",
+      "ai-system-design",
+      "applied-ai",
+      "enterprise-ai"
     ],
-    "stars": 10765,
-    "url": "https://github.com/elie222/rakazo",
+    "stars": 484,
+    "url": "https://github.com/VanGong1999/FDE",
+    "stale_zh": null
+  },
+  {
+    "full_name": "infinitary-labs/infinitary-apps",
+    "desc": "Your own AI studio with a crew of AI agents. Open-source desktop app with an iPhone and iPad companion.",
+    "language": "TypeScript",
+    "topics": [
+      "agent-orchestration",
+      "ai-agents",
+      "claude",
+      "codex",
+      "desktop-app",
+      "multi-agent"
+    ],
+    "stars": 657,
+    "url": "https://github.com/infinitary-labs/infinitary-apps",
+    "stale_zh": null
+  },
+  {
+    "full_name": "mocasus/unprompted",
+    "desc": "Art-directed web design engine & anti-slop filter for AI coding agents: 6 WCAG archetypes, Tailwind v4 & shadcn exporters, 25-rule CLI gate + auto-fixer, and 5-tool MCP server.",
+    "language": "JavaScript",
+    "topics": [
+      "accessibility",
+      "agent-skills",
+      "ai-agents",
+      "anti-slop",
+      "antigravity",
+      "claude-code"
+    ],
+    "stars": 564,
+    "url": "https://github.com/mocasus/unprompted",
+    "stale_zh": null
+  },
+  {
+    "full_name": "beenuar/AiSOC",
+    "desc": "Open-source AI Security Operations Center: alert fusion, LLM-agent triage, MITRE ATT&CK investigation, and a replayable decision ledger for every agent step. Self-hostable, runs with no API keys, AGPL-3.0 licensed. Ships an MCP server for Claude, Cursor and Continue.",
+    "language": "Python",
+    "topics": [
+      "agentic-ai",
+      "ai-security",
+      "alert-triage",
+      "blue-team",
+      "cybersecurity",
+      "detection-engineering"
+    ],
+    "stars": 9138,
+    "url": "https://github.com/beenuar/AiSOC",
+    "stale_zh": "開源 AI 資安營運中心：告警融合、LLM agent 分流、MITRE ATT&CK 調查，可自架"
+  },
+  {
+    "full_name": "everyinfra/seo-skills",
+    "desc": "Free global SEO/GEO skill for Claude Code, Codex & 10 agent hosts — 18 market portals, 56 stdlib scripts, 672 golden tests, self-update intel loop, monitoring daemon, CI gates. Multilingual GEO, pSEO, CWV, penalty recovery.",
+    "language": "Python",
+    "topics": [
+      "agent-skills",
+      "ai-seo",
+      "answer-engine-optimization",
+      "backlinks",
+      "claude-code",
+      "claude-skills"
+    ],
+    "stars": 982,
+    "url": "https://github.com/everyinfra/seo-skills",
+    "stale_zh": null
+  },
+  {
+    "full_name": "zj-unicom-ai/UniEmployee",
+    "desc": "企业数字员工构建与运行平台，覆盖 Web 与桌面工作台、多平台 IM、OAuth/MCP 连接器与第三方 MCP 网关；支持知识检索、业务流程、数据分析、审批护栏和全链路观测。",
+    "language": "TypeScript",
+    "topics": [
+      "ai-agent",
+      "ai-platform",
+      "digital-employee",
+      "enterprise-ai",
+      "human-in-the-loop",
+      "knowledge-graph"
+    ],
+    "stars": 916,
+    "url": "https://github.com/zj-unicom-ai/UniEmployee",
+    "stale_zh": "企業用的數位員工建構與運行平台，把專業員工的經驗、流程與判斷標準固化成可配置、可審批、可觀測的 AI 數位員工"
+  },
+  {
+    "full_name": "sun168567/cc-desk-tunnel",
+    "desc": "在一台服务器上集中运行 Claude Code，让它在你的多台电脑上执行开发和操作，无公网的机器也能连入；会话在桌面、手机和终端之间共用 · Runs Claude Code centrally on a server and lets it work on your computers, including ones without a public IP; sessions are shared across desktop, phone and terminal",
+    "language": "TypeScript",
+    "topics": [],
+    "stars": 1531,
+    "url": "https://github.com/sun168567/cc-desk-tunnel",
     "stale_zh": null
   },
   {
@@ -131,24 +235,8 @@
     "desc": "",
     "language": "Rust",
     "topics": [],
-    "stars": 448,
+    "stars": 477,
     "url": "https://github.com/ldjx7/multi-agent-account-manager",
-    "stale_zh": null
-  },
-  {
-    "full_name": "AgriciDaniel/claude-seo",
-    "desc": "Universal SEO skill for Claude Code. 29 sub-skills + 20 sub-agents covering technical SEO, E-E-A-T, schema, GEO/AEO, agent readiness (Lighthouse Agentic Browsing, WebMCP, llms.txt), backlinks, local SEO, e-commerce, international SEO, Google APIs, and PDF/HTML/Excel reporting. 11 optional extensions for live SEO data.",
-    "language": "Python",
-    "topics": [
-      "ai",
-      "ai-seo",
-      "claude-code",
-      "claude-code-skill",
-      "marketing-automation",
-      "open-source"
-    ],
-    "stars": 34121,
-    "url": "https://github.com/AgriciDaniel/claude-seo",
     "stale_zh": null
   }
 ]

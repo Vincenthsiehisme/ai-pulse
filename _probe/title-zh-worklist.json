@@ -8,81 +8,9 @@
     "stale_zh": null
   },
   {
-    "id": "evt-2026-12-01-10acf5",
-    "title": "NVIDIA Expands Its Genesis Mission Work With New Fusion Technology to Advance Discovery of New Energy Sources",
-    "company": "NVIDIA",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-01-22d553",
-    "title": "From Factory Floors to Farm Fields, Robots Take On the Heavy Lifting With NVIDIA Technologies",
-    "company": "NVIDIA",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-01-2739d1",
-    "title": "OpenAI and AWS expand partnership at re:Invent",
-    "company": "OpenAI",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-01-28014a",
-    "title": "Harness Engineering Through Configuration: What VAKRA Taught CUGA",
-    "company": "Hugging Face",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-01-3739b5",
-    "title": "Accurate scientific data curation and citation verification with Google Antigravity",
-    "company": "Google",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-01-3a3a10",
-    "title": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
-    "company": "Hugging Face",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-01-6c27a2",
-    "title": "NVIDIA Advances Wireless Networks as Platforms for Physical AI",
-    "company": "NVIDIA",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-01-6ce09d",
-    "title": "NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI",
-    "company": "NVIDIA",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-01-8433f2",
-    "title": "NVIDIA Announces Model Risk Bench to Help Identify and Mitigate Safety Risks",
-    "company": "Microsoft",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-01-883fdf",
-    "title": "America’s Industrial Expansion Accelerates With NVIDIA and Partners, Supporting Chip Production, Jobs and Local Suppliers",
-    "company": "NVIDIA",
+    "id": "evt-2026-11-28-9aa426",
+    "title": "Evaluating agents entirely on the Hub",
+    "company": "industry",
     "track": null,
     "summary": "",
     "stale_zh": null
@@ -91,70 +19,134 @@
     "id": "evt-2026-12-01-9dd75e",
     "title": "NVIDIA’s Justin Boitano: Building the Technology Foundation for Safe, Secure Agents",
     "company": "NVIDIA",
+    "track": "Agent與軟體重構",
+    "summary": "NVIDIA 的 Justin Boitano 在 GTC DC 談 agent 需要安全可信的基礎設施。",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-02-1a4603",
+    "title": "Finance Agents",
+    "company": "Anthropic",
+    "track": "Agent與軟體重構",
+    "summary": "Anthropic 發布 Finance Agents。",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-02-3bd323",
+    "title": "Momentic builds software tests that adapt as products change",
+    "company": "OpenAI",
     "track": null,
     "summary": "",
     "stale_zh": null
   },
   {
-    "id": "evt-2026-12-01-9e4f9f",
-    "title": "NVIDIA GeoNeMo Helps Developers Build Agents to Speed Geospatial Intelligence from Earth to Orbit",
-    "company": "NVIDIA",
+    "id": "evt-2026-12-02-505c5c",
+    "title": "Bringing dots to more people in ChatGPT",
+    "company": "OpenAI",
     "track": null,
     "summary": "",
     "stale_zh": null
   },
   {
-    "id": "evt-2026-12-01-a45acf",
-    "title": "NVIDIA’s Kari Briski: Open Models Are Driving a ‘Fundamental Shift in Developing and Building Software’",
-    "company": "NVIDIA",
+    "id": "evt-2026-12-02-563a0b",
+    "title": "The demand for frontier intelligence",
+    "company": "OpenAI",
     "track": null,
     "summary": "",
     "stale_zh": null
   },
   {
-    "id": "evt-2026-12-01-becf0b",
-    "title": "NVIDIA Local AI Systems Give America Private, Secure Access to Open Source Models, Agents and Operating Systems Running on Device",
-    "company": "NVIDIA",
+    "id": "evt-2026-12-02-6c59a0",
+    "title": "OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots",
+    "company": "OpenAI",
     "track": null,
     "summary": "",
     "stale_zh": null
   },
   {
-    "id": "evt-2026-12-01-caa95e",
-    "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+    "id": "evt-2026-12-02-af52a1",
+    "title": "Voice Code Bench joins the Open ASR Leaderboard",
     "company": "industry",
     "track": null,
     "summary": "",
     "stale_zh": null
   },
   {
-    "id": "evt-2026-12-01-d6c9d7",
-    "title": "NVIDIA Strengthens US Quantum Leadership With Groq 3 LPX Breakthrough in Quantum Error Correction",
+    "id": "evt-2026-12-02-b49991",
+    "title": "How GoDaddy brings OpenAI Daybreak into everyday security work",
+    "company": "OpenAI",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-02-b960cc",
+    "title": "‘What Matters Is Doing It’: US Department of Energy’s Darío Gil and NVIDIA’s Ian Buck on Genesis Mission’s First Year",
     "company": "NVIDIA",
     "track": null,
     "summary": "",
     "stale_zh": null
   },
   {
-    "id": "evt-2026-12-01-f4ab16",
-    "title": "NVIDIA’s Ian Buck: America’s SI Infrastructure Is Being Built at Home, and Headed to Orbit",
-    "company": "NVIDIA",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-01-fb4d04",
-    "title": "Patients Move Closer to Better Treatments as NVIDIA and Healthcare Leaders Speed Research",
-    "company": "NVIDIA",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-02-0a3f24",
-    "title": "Claude Design Anthropic Labs",
+    "id": "evt-2026-12-02-da52d9",
+    "title": "Joint statement on transition to post-quantum cryptography",
     "company": "Anthropic",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-02-e5543e",
+    "title": "How Leave a Nest’s CIO caught an outdated slide with his dot",
+    "company": "industry",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-02-e67bac",
+    "title": "NVIDIA’s Rev Lebaredian: America’s Factory Comeback Pairs Humans With Machines",
+    "company": "NVIDIA",
+    "track": "產品與商業驗證",
+    "summary": "NVIDIA 在 GTC DC 發表人形機器人開放模型、安全認證機器人晶片與研究用人形機器人。",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-02-fdde0d",
+    "title": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You",
+    "company": "Hugging Face",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-03-59c7d9",
+    "title": "VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs",
+    "company": "Hugging Face",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-03-5f0ccd",
+    "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+    "company": "Hugging Face",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-03-dcee14",
+    "title": "NVIDIA’s Rory Kelleher: In Healthcare, AI Agents Head to the Bedside and the Bench",
+    "company": "NVIDIA",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-03-f5050d",
+    "title": "Intuit and OpenAI build NightFalcon to secure complex workflows",
+    "company": "OpenAI",
     "track": null,
     "summary": "",
     "stale_zh": null
