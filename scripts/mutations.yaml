@@ -3224,10 +3224,10 @@ mutations:
     why: ""
 
   - id: M516
-    title: "CLI 沒回 total_cost_usd 也照算（金額變成 0 或炸掉，量不到被當成很便宜）"
+    title: "CLI 沒回 total_cost_usd 就記 0（量不到被當成很便宜，那一晚的合計少一截而沒有原因）"
     file: lib/nightcost.py
-    find: "    if isinstance(cost, bool) or not isinstance(cost, (int, float)) or cost < 0:\n"
-    replace: "    if False:\n"
+    find: "        cost = None\n        notes.append(\"claude -p 的輸出沒有可用的 total_cost_usd\")\n"
+    replace: "        cost = 0.0\n"
     survives: false
     why: ""
 
