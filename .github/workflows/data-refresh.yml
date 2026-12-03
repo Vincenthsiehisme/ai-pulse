@@ -373,7 +373,8 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
       # 收尾：成本帳一顆（作者 ai-pulse-cost）、狀態檔一顆（driver commit 之後還會寫
       # monitor 段與 finished）。以前由 routine agent 照 prompt commit，現在是確定性步驟。
-      # 工作樹還有狀態檔以外的改動（driver 中途停下的半成品）就不 commit、紅燈。
+      # 工作樹還有狀態檔以外的改動（driver 中途停下的半成品）就不 commit 狀態檔、紅燈，
+      # 成本那顆照樣推（花掉的錢要記到）。
       - name: Commit nightly cost & run state
         if: always() && steps.shell.outcome != 'skipped' && !inputs.nightly_only
         env:
@@ -382,17 +383,18 @@ jobs:
         run: |
           python scripts/nightly-cost.py --commit-rows "$NIGHTLY_COST_ROWS"
           dirty="$(git status --porcelain)"
-          if [ -n "$dirty" ]; then
-            if [ "$dirty" != " M _probe/nightly-run.json" ]; then
-              echo "[fatal] 工作樹還有狀態檔以外的改動，不 commit："
-              printf '%s\n' "$dirty"
-              exit 1
-            fi
+          half=0
+          if [ "$dirty" = " M _probe/nightly-run.json" ]; then
             day="$(python -c 'import json; print(json.load(open("_probe/nightly-run.json"))["date"])')"
             git add _probe/nightly-run.json
             git commit -m "chore: nightly run state ${day}"
+          elif [ -n "$dirty" ]; then
+            echo "[fatal] 工作樹還有狀態檔以外的改動，狀態檔不 commit："
+            printf '%s\n' "$dirty"
+            half=1
           fi
           git push origin HEAD:main
+          exit "$half"
 
   # ── 收尾：部署與死人開關 ───────────────────────────────────────────────
   finish:

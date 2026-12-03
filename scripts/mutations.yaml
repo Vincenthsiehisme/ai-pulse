@@ -3178,8 +3178,8 @@ mutations:
   - id: M510
     title: "收尾把半成品一起 commit（driver 中途停下時，工作樹上的半套資料被推上 main）"
     file: ../.github/workflows/data-refresh.yml
-    find: "            if [ \"$dirty\" != \" M _probe/nightly-run.json\" ]; then\n"
-    replace: "            if false; then\n"
+    find: "          if [ \"$dirty\" = \" M _probe/nightly-run.json\" ]; then\n"
+    replace: "          if [ -n \"$dirty\" ]; then\n"
     survives: false
     why: ""
 
@@ -3244,6 +3244,14 @@ mutations:
     file: nightly-cost.py
     find: "        raise ValueError(f\"狀態檔 {guard().STATE_FILE} 讀不進來（{e}）\")\n"
     replace: "        return \"2026-01-01\"\n"
+    survives: false
+    why: ""
+
+  - id: M519
+    title: "快照不含 .git/config 與 hooks/（寫作端加一個 git alias 或 hook，driver 下一個 git 指令就執行它）"
+    file: pulse-nightly.py
+    find: "    for f in sorted([gitdir / \"config\", *(gitdir / \"hooks\").glob(\"*\")]):\n"
+    replace: "    for f in []:\n"
     survives: false
     why: ""
 

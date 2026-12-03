@@ -7047,11 +7047,15 @@ with tempfile.TemporaryDirectory() as _na_d:
                           (_na_wt / "scripts" / "__pycache__" / "a.pyc").write_bytes(b"\0"))),
         _na_step(lambda: (_na_wt / "_probe" / "w.json").write_text('{"a": 2}', "utf-8")),
         _na_step(lambda: (_na_wt / "scripts" / "a.py").unlink()),
+        _na_step(lambda: open(_na_wt / ".git" / "config", "a", encoding="utf-8").write(
+            "[alias]\n\tst = !touch pwned\n")),
+        _na_step(lambda: (_na_wt / ".git" / "hooks" / "pre-commit").write_text("#!/bin/sh\n", "utf-8")),
     ]
-    acase("外殼守寫作端：寫交棒檔放行；改追蹤中的碼、寫被 ignore 的 .pyc、改交棒前就髒的檔、刪檔都抓"
-          "（.pyc 在 git status 裡看不見，driver 下一步 import 的就是它）",
+    acase("外殼守寫作端：寫交棒檔放行；改追蹤中的碼、寫被 ignore 的 .pyc、改交棒前就髒的檔、刪檔、"
+          "改 .git/config、寫 .git/hooks 都抓"
+          "（.pyc 與 .git/ 在 git status 裡看不見，driver 下一步 import 或 git 執行的就是它）",
           _na_v, [[], ["scripts/a.py"], ["scripts/__pycache__/a.pyc"], ["_probe/w.json"],
-                  ["scripts/a.py"]])
+                  ["scripts/a.py"], ["<git>/config"], ["<git>/hooks/pre-commit"]])
     # 接線：子命令真的走得到。外殼呼叫的就是這兩行。
     _na_env = dict(os.environ, VAULT_DIR=str(_na_wt))
     _na_snapdir = tempfile.mkdtemp()

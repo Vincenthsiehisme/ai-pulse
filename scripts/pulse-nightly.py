@@ -600,6 +600,16 @@ def worktree_snapshot(vault):
     for rel in sorted(paths):
         f = vault / rel
         snap[rel] = hashlib.sha256(f.read_bytes()).hexdigest() if f.is_file() else None
+    # `.git/` 不在 ls-files 裡，而 driver 與這支比對下一步都跑 git：改了 config
+    # （alias、core.hooksPath、core.fsmonitor）或 hooks/，下一個 git 指令就執行它。
+    r = subprocess.run(["git", "-C", str(vault), "rev-parse", "--path-format=absolute",
+                        "--git-common-dir"], capture_output=True, text=True, timeout=30)
+    if r.returncode != 0:
+        raise RuntimeError(f"git rev-parse --git-common-dir 失敗 rc={r.returncode}：{r.stderr.strip()[:200]}")
+    gitdir = Path(r.stdout.strip())
+    for f in sorted([gitdir / "config", *(gitdir / "hooks").glob("*")]):
+        if f.is_file():
+            snap[f"<git>/{f.relative_to(gitdir).as_posix()}"] = hashlib.sha256(f.read_bytes()).hexdigest()
     return snap
 
 

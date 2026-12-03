@@ -260,7 +260,7 @@ Edit 是 2026-12-04 補的：退件退回重寫那一棒要改已經寫好的交
 而且它不會報錯。
 
 **寫作端只准寫交棒檔，外殼每一棒都比對。** 交出去之前 `pulse-nightly.py snapshot` 拍一張工作樹
-快照（已修改、未追蹤、**被 `.gitignore` 擋的**檔，各自的內容雜湊），寫完 `pulse-nightly.py writer-check`
+快照（已修改、未追蹤、**被 `.gitignore` 擋的**檔，加上 `.git/config` 與 `.git/hooks/`，各自的內容雜湊），寫完 `pulse-nightly.py writer-check`
 再拍一張比。變了、而且不是 `ROOT_RESULT_FILES` 的路徑，外殼 exit 2，不交回 driver。為什麼要這一關：
 雲端 routine 有 `nightly-guard.py` 擋（`references/nightly-guard.md`），Actions 上那支 hook 不作用
 （它只認雲端 session 與 routine 的身分句）。寫作端改了 `scripts/` 底下任何一支、或寫一顆
@@ -343,7 +343,7 @@ claude.ai 組織的方案底下；2026-12-03 那個組織的 Claude Code 網頁�
 - **外殼的離開碼照 driver 的判讀**：0 綠；1 是跑完但有事要人看，綠、標 warning；2 是壞了，紅。
 - **收尾是確定性步驟，不交給 LLM。** 成本帳一顆（〈一晚花多少錢〉）、狀態檔一顆
   （`chore: nightly run state <日>`，見〈狀態檔的最後一段不在同一顆 commit 裡〉），只准狀態檔一個檔；
-  工作樹還有別的改動（driver 中途停下的半成品）就不 commit、紅燈。夜班紅了也照樣收尾。
+  工作樹還有別的改動（driver 中途停下的半成品）就不 commit 狀態檔、紅燈，成本那顆照樣推。夜班紅了也照樣收尾。
   摘要（`pulse-nightly.py summary`）寫進那一班的 step summary。
 - **部署與死人開關在最後的 `finish` job。** 用 `GITHUB_TOKEN` 推的 commit 不觸發 `pages.yml`
   （GitHub 擋工作流互相觸發），所以 2026-12 以前站台其實靠雲端夜班的 push 才部署。`finish` 用
