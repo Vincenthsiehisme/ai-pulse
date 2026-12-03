@@ -339,8 +339,11 @@ jobs:
           git merge --no-ff --no-edit origin/main
       # 離開碼沿用 driver 的：0 跑完、1 跑完但有事要人看（不擋，標 warning）、2 壞了（紅）。
       # API key 只掛在這一步。
+      # step 逾時比 job 短：job 逾時會把整個 job 砍掉，後面的摘要、成本與狀態收尾都不跑；
+      # step 逾時只讓這一步紅，always() 的收尾照樣跑（花掉的錢要記到）。
       - name: Nightly enrich (claude -p)
         id: shell
+        timeout-minutes: 45
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           AI_PULSE_REPO: ${{ github.workspace }}
@@ -350,7 +353,7 @@ jobs:
           NIGHTLY_NO_PUSH: ${{ inputs.nightly_only && '--no-push' || '' }}
         run: |
           if [ -z "$ANTHROPIC_API_KEY" ]; then
-            echo "[fatal] secret ANTHROPIC_API_KEY 沒設：今晚的夜班不會跑"
+            echo "[fatal] secret ANTHROPIC_API_KEY 沒設：今晚的夜班不會跑" | tee -a "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
           rc=0
@@ -368,13 +371,20 @@ jobs:
           {
             echo '### 半夜潤稿'
             echo '```'
-            python scripts/pulse-nightly.py summary
+            # 狀態檔不存在＝driver 一次都沒跑到（例如 key 沒設），原因在上一步。
+            if [ -f _probe/nightly-run.json ]; then
+              python scripts/pulse-nightly.py summary
+            else
+              echo "沒有狀態檔：driver 這一班沒有開始，原因見 Nightly enrich 那一步"
+            fi
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
       # 收尾：成本帳一顆（作者 ai-pulse-cost）、狀態檔一顆（driver commit 之後還會寫
       # monitor 段與 finished）。以前由 routine agent 照 prompt commit，現在是確定性步驟。
       # 工作樹還有狀態檔以外的改動（driver 中途停下的半成品）就不 commit 狀態檔、紅燈，
-      # 成本那顆照樣推（花掉的錢要記到）。
+      # 成本那顆照樣推（花掉的錢要記到）。push 重試三次；還是推不上 main（有人在這段空窗
+      # 推了 main）就把整個 HEAD 推到 nightly/<日>-<sha> 備援分支，跟 driver 的做法同一個形狀，
+      # 不 rebase、不強推，死人開關的 --alert-unmerged-branches 會叫人併回。
       - name: Commit nightly cost & run state
         if: always() && steps.shell.outcome != 'skipped' && !inputs.nightly_only
         env:
@@ -393,7 +403,20 @@ jobs:
             printf '%s\n' "$dirty"
             half=1
           fi
-          git push origin HEAD:main
+          pushed=0
+          for i in 1 2 3; do
+            if git push origin HEAD:main; then
+              pushed=1
+              break
+            fi
+            sleep $((i * 5))
+          done
+          if [ "$pushed" -ne 1 ]; then
+            br="nightly/$(date -u +%F)-$(git rev-parse --short=7 HEAD)"
+            echo "[fatal] 推不上 main：成本與狀態 commit 改推 ${br}，要人併回" | tee -a "$GITHUB_STEP_SUMMARY"
+            git push origin "HEAD:refs/heads/${br}"
+            exit 1
+          fi
           exit "$half"
 
   # ── 收尾：部署與死人開關 ───────────────────────────────────────────────

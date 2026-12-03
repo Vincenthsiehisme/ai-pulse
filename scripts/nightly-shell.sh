@@ -58,6 +58,8 @@ for i in $(seq 1 "$MAX_HANDOFF"); do
   # 交棒訊息的第一行長這樣：`[narrative] <stage-id>`。記成本要知道記在哪一段。
   stage="$(printf '%s\n' "$out" | sed -n 's/^\[narrative\] \(.*\)$/\1/p' | head -1)"
   echo "[handoff $i] 交給寫作端（stage=$stage model=$MODEL）"
+  # --bare：寫作端不跑 settings 裡的 hook。repo 的 .claude/settings.json 掛著跑 repo 內 Python 的
+  # hook，寫作端先改寫那支腳本，它就會在下面的比對之前、帶著 API key 被執行（PR #117 Codex 審查）。
   # 交出去之前拍一張工作樹快照，寫完再比：寫作端只准寫交棒檔。雲端 routine 由
   # nightly-guard 擋，Actions 上那支 hook 認不得寫作端，這一關由外殼守
   # （references/nightly-driver.md〈外殼〉）。
@@ -77,7 +79,7 @@ $out
 - 判斷不由你決定：發不發是 gate 的規則決定，你不改 status、不改分數。
 - 只依證據寫，不編造。證據不足就照規則標，不要補一個看起來合理的說法。
 - 範圍外的事不要做（例如發現腳本有 bug、測試紅了）。把它寫進你的回覆，讓人白天看。
-" --allowedTools "Read Write Edit Glob Grep" --model "$MODEL" --output-format json)"
+" --bare --allowedTools "Read Write Edit Glob Grep" --model "$MODEL" --output-format json)"
   crc=$?
   if [ $crc -ne 0 ]; then
     echo "[fatal] 寫作端第 $i 棒失敗（rc=$crc）" >&2

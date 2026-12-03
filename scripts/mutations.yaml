@@ -3255,6 +3255,38 @@ mutations:
     survives: false
     why: ""
 
+  - id: M520
+    title: "寫作端不帶 --bare（repo 的 hook 照跑；寫作端改寫那支 Python，它在快照比對之前帶著 API key 被執行）"
+    file: nightly-shell.sh
+    find: "\" --bare --allowedTools"
+    replace: "\" --allowedTools"
+    survives: false
+    why: ""
+
+  - id: M521
+    title: "祕密掃描一律放行（寫作端把 API key 或 token 原文寫進交棒檔，被 commit 進公開 repo）"
+    file: pulse-nightly.py
+    find: "            hits.append(rel)\n    return hits\n"
+    replace: "            hits.append(rel)\n    return []\n"
+    survives: false
+    why: ""
+
+  - id: M522
+    title: "推不上 main 時不推備援分支（runner 一收，成本與狀態那兩顆 commit 就沒了）"
+    file: ../.github/workflows/data-refresh.yml
+    find: "            git push origin \"HEAD:refs/heads/${br}\"\n"
+    replace: "            true\n"
+    survives: false
+    why: ""
+
+  - id: M523
+    title: "外殼那一步沒有自己的逾時（job 逾時整個砍掉，摘要、成本與狀態收尾都不跑）"
+    file: ../.github/workflows/data-refresh.yml
+    find: "        timeout-minutes: 45\n"
+    replace: ""
+    survives: false
+    why: ""
+
   # ── 第七十輪：GitHub 榜算一次、存進版控，pages 只讀（references/github-board.md）──
 
   - id: M369

@@ -38,9 +38,12 @@
 依賴：標準函式庫 ＋ lib.clock（時區的單一真相源）、lib.atomicwrite。
 """
 import argparse
+import base64
+import binascii
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -616,6 +619,12 @@ def worktree_snapshot(vault):
 _ABSENT = object()
 
 
+def changed_paths(before, after):
+    """兩張快照之間變了的路徑（新增、改內容、刪掉），排序後回傳。純函式。"""
+    return sorted(p for p in set(before) | set(after)
+                  if before.get(p, _ABSENT) != after.get(p, _ABSENT))
+
+
 def writer_violations(before, after, allowed=ROOT_RESULT_FILES):
     """兩張快照之間變了、而且不是交棒檔的路徑，排序後回傳。純函式。
 
@@ -624,9 +633,66 @@ def writer_violations(before, after, allowed=ROOT_RESULT_FILES):
     所以由外殼在交回 driver 之前比對：寫作端改了 `scripts/` 底下任何一支，
     driver 接下來就會執行它，而那個 job 帶著能推 main 的 token。
     """
-    changed = (p for p in set(before) | set(after)
-               if before.get(p, _ABSENT) != after.get(p, _ABSENT))
+    changed = changed_paths(before, after)
     return sorted(p for p in changed if p not in allowed)
+
+
+SECRET_MIN_LEN = 16
+
+
+def secret_values(env, git_headers):
+    """寫作端不准寫進任何檔的祕密原文。純函式。
+
+    API key（`ANTHROPIC_API_KEY`），加上 actions/checkout 存進 `.git/config` 的 GitHub token
+    （`http.https://github.com/.extraheader` 的 `AUTHORIZATION: basic <base64>`：base64 本身與解開後
+    `x-access-token:` 後面那段都算）。寫作端讀得到行程的環境與 `.git/config`，沒有網路也沒有
+    Bash，唯一的外流路徑是寫進交棒檔、被 commit 進公開 repo。太短的值不收（會誤中一般內容）。
+    """
+    out = []
+    key = env.get("ANTHROPIC_API_KEY") or ""
+    if len(key) >= SECRET_MIN_LEN:
+        out.append(key)
+    for h in git_headers:
+        m = re.search(r"basic\s+(\S+)", h, re.I)
+        if not m:
+            continue
+        b64 = m.group(1)
+        if len(b64) >= SECRET_MIN_LEN:
+            out.append(b64)
+        try:
+            tok = base64.b64decode(b64, validate=True).decode("utf-8", "replace").split(":", 1)[-1]
+        except (ValueError, binascii.Error):
+            continue
+        if len(tok) >= SECRET_MIN_LEN:
+            out.append(tok)
+    return out
+
+
+def secret_leaks(vault, paths, secrets):
+    """這幾個路徑裡，內容含任何一個祕密原文的，排序後回傳。只回路徑，不印祕密。
+
+    `.git/` 底下的不看：`.git/config` 本來就存著 token，而它變了已經由 `writer_violations()` 擋。
+    只抓原文。編碼過（base64、倒過來寫）的抓不到，那一層靠 key 的花費上限止損
+    （references/nightly-driver.md〈外殼〉）。
+    """
+    hits = []
+    for rel in sorted(paths):
+        f = vault / rel
+        if rel.startswith("<git>/") or not f.is_file():
+            continue
+        data = f.read_bytes()
+        if any(s.encode("utf-8") in data for s in secrets):
+            hits.append(rel)
+    return hits
+
+
+def git_extraheaders(vault):
+    """checkout 存的 GitHub 認證標頭。沒有就是空清單（本機、或 persist-credentials: false）。"""
+    r = subprocess.run(["git", "-C", str(vault), "config", "--get-all",
+                        "http.https://github.com/.extraheader"], capture_output=True, text=True, timeout=30)
+    if r.returncode not in (0, 1):
+        raise RuntimeError(f"git config --get-all 失敗 rc={r.returncode}：{r.stderr.strip()[:200]}")
+    return [ln for ln in r.stdout.splitlines() if ln.strip()]
 
 
 def do_align(vault, target="main"):
@@ -880,12 +946,20 @@ def main():
         atomic_write_text(Path(args.out), json.dumps(worktree_snapshot(vault), ensure_ascii=False))
         return 0
     if args.cmd == "writer-check":
-        bad = writer_violations(json.loads(Path(args.before).read_text("utf-8")),
-                                worktree_snapshot(vault))
+        before = json.loads(Path(args.before).read_text("utf-8"))
+        after = worktree_snapshot(vault)
+        bad = writer_violations(before, after)
         if bad:
             print("寫作端改了交棒檔以外的檔，不交回 driver（references/nightly-driver.md"
                   "〈外殼〉）：\n" + "\n".join(f"  {p}" for p in bad[:20])
                   + (f"\n  …共 {len(bad)} 個" if len(bad) > 20 else ""), file=sys.stderr)
+            return 2
+        leaks = secret_leaks(vault, changed_paths(before, after),
+                             secret_values(os.environ, git_extraheaders(vault)))
+        if leaks:
+            print("寫作端寫的檔裡有 API key 或 GitHub token 的原文，不交回 driver、不會被 commit"
+                  "（references/nightly-driver.md〈外殼〉）：\n"
+                  + "\n".join(f"  {p}" for p in leaks), file=sys.stderr)
             return 2
         return 0
 

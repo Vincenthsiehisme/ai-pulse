@@ -6952,16 +6952,34 @@ def _na_shell_exec(key, inner_rc):
                         "utf-8")
         stub.chmod(0o755)
         env = dict(os.environ, PATH=f"{b}:{os.environ.get('PATH', '')}", ANTHROPIC_API_KEY=key,
-                   NIGHTLY_NO_PUSH="")
+                   NIGHTLY_NO_PUSH="", GITHUB_STEP_SUMMARY=str(dp / "summary"))
         p = _subprocess.run(["/bin/bash", "-e", "-c", str(_na_shell.get("run") or "exit 99")],
                             env=env, capture_output=True, text=True, timeout=30)
         called = (dp / "called").read_text("utf-8") if (dp / "called").exists() else None
-        return p.returncode, p.stdout + p.stderr, called
+        summ = (dp / "summary").read_text("utf-8") if (dp / "summary").exists() else ""
+        return p.returncode, p.stdout + p.stderr, called, summ
 
 
 _na_sx = [_na_shell_exec("", 0), _na_shell_exec("k", 0), _na_shell_exec("k", 1), _na_shell_exec("k", 2)]
-acase("觸發：API key 沒設就紅、一次都不跑外殼（空的 key 跑下去，錯誤會指向寫作端而不是 secret）",
-      [_na_sx[0][0], _na_sx[0][2]], [1, None])
+acase("觸發：API key 沒設就紅、一次都不跑外殼，原因寫進 step summary"
+      "（空的 key 跑下去，錯誤會指向寫作端而不是 secret；只印在 log 裡，摘要上看不到為什麼沒跑）",
+      [_na_sx[0][0], _na_sx[0][2], "ANTHROPIC_API_KEY" in _na_sx[0][3]], [1, None, True])
+acase("觸發：跑外殼那一步有自己的逾時，而且比 job 的短"
+      "（job 逾時會把整個 job 砍掉，後面的摘要、成本與狀態收尾都不跑；step 逾時只讓這一步紅）",
+      [isinstance(_na_shell.get("timeout-minutes"), int),
+       (_na_shell.get("timeout-minutes") or 10 ** 6) < (_na_n.get("timeout-minutes") or 0)],
+      [True, True])
+_na_sum = next((st for st in _na_steps if st.get("name") == "夜班摘要"), {})
+with tempfile.TemporaryDirectory() as _na_sd:
+    _na_sp = _subprocess.run(["/bin/bash", "-e", "-c", str(_na_sum.get("run") or "exit 99")], cwd=_na_sd,
+                             env=dict(os.environ, GITHUB_STEP_SUMMARY=os.path.join(_na_sd, "s"),
+                                      PATH=f"{_na_bin(Path(_na_sd))}:{os.environ.get('PATH', '')}"),
+                             capture_output=True, text=True, timeout=30)
+    _na_stxt = open(os.path.join(_na_sd, "s"), encoding="utf-8").read() if os.path.exists(
+        os.path.join(_na_sd, "s")) else ""
+acase("觸發：狀態檔不存在時摘要那一步照樣綠、寫明 driver 沒開始"
+      "（key 沒設那晚 summary 回 2，摘要只剩一個標題，看的人不知道為什麼空）",
+      [_na_sp.returncode, "driver 這一班沒有開始" in _na_stxt], [0, True])
 acase("觸發：外殼回 0 綠、回 1 綠但標 warning、回 2 紅"
       "（1 是跑完了但有事要人看，跟雲端那幾晚一樣不擋；2 是壞了，被吞掉的話那晚 Actions 全綠）",
       [_na_sx[1][0], _na_sx[2][0], "::warning::" in _na_sx[2][1], _na_sx[3][0],
@@ -6989,11 +7007,21 @@ def _na_repo(dp, state_date="2026-12-04"):
     return wt
 
 
-def _na_commit_exec(extra_dirty):
-    """真的跑收尾 commit 那一步：只有狀態檔髒就 commit、推；還有別的就紅、什麼都不推。"""
+def _na_commit_exec(extra_dirty, origin_ahead=False):
+    """真的跑收尾 commit 那一步：只有狀態檔髒就 commit、推；還有別的就紅、什麼都不推。
+    origin_ahead：別人在這段空窗推了 main，推不上去時要落到 nightly/ 備援分支。"""
     with tempfile.TemporaryDirectory() as d:
         dp = Path(d)
         wt = _na_repo(dp)
+        if origin_ahead:
+            other = dp / "other"
+            _na_git(dp, "clone", "-q", str(dp / "origin.git"), str(other))
+            for k, v in (("user.name", "t"), ("user.email", "t@example.com"), ("commit.gpgsign", "false")):
+                _na_git(other, "config", k, v)
+            (other / "x.md").write_text("x", "utf-8")
+            _na_git(other, "add", "-A")
+            _na_git(other, "commit", "-q", "-m", "someone else")
+            _na_git(other, "push", "-q", "origin", "main")
         b = _na_bin(dp)
         (wt / "scripts").symlink_to(_HERE)
         with open(wt / ".git" / "info" / "exclude", "a", encoding="utf-8") as f:
@@ -7004,10 +7032,16 @@ def _na_commit_exec(extra_dirty):
             (wt / "half-done.md").write_text("x", "utf-8")
         env = dict(os.environ, PATH=f"{b}:{os.environ.get('PATH', '')}", VAULT_DIR=str(wt),
                    NIGHTLY_COST_ROWS=str(dp / "rows.jsonl"))
-        p = _subprocess.run(["/bin/bash", "-e", "-c", str(_na_commit.get("run") or "exit 99")],
-                            cwd=str(wt), env=env, capture_output=True, text=True, timeout=60)
+        env["GITHUB_STEP_SUMMARY"] = str(dp / "summary")
+        p = _subprocess.run(["/bin/bash", "-e", "-c",
+                             str(_na_commit.get("run") or "exit 99").replace("sleep $((i * 5))", "true")],
+                            cwd=str(wt), env=env, capture_output=True, text=True, timeout=120)
         log = _na_git(dp / "origin.git", "log", "--format=%s", "main").stdout.split("\n")[0]
-        return p.returncode, log
+        if not origin_ahead:
+            return p.returncode, log
+        heads = _na_git(dp / "origin.git", "for-each-ref", "--format=%(refname:short) %(subject)",
+                        "refs/heads/nightly/").stdout.strip()
+        return p.returncode, log, heads
 
 
 _na_cx = [_na_commit_exec(False), _na_commit_exec(True)]
@@ -7016,6 +7050,12 @@ acase("收尾：只有狀態檔有改動就 commit 成 `chore: nightly run state
       list(_na_cx[0]), [0, "chore: nightly run state 2026-12-04"])
 acase("收尾：工作樹還有狀態檔以外的改動就紅、什麼都不推（driver 中途停下的半成品不能被收尾帶上去）",
       list(_na_cx[1]), [1, "init"])
+_na_ahead = _na_commit_exec(False, origin_ahead=True)
+acase("收尾：main 在空窗被別人推過、推不上去時紅，整個 HEAD 推到 nightly/<日>-<sha> 備援分支"
+      "（只推一次就結束的話，runner 一收，成本與狀態那兩顆 commit 就沒了）",
+      [_na_ahead[0], _na_ahead[1], bool(_na_re.fullmatch(
+          r"nightly/\d{4}-\d{2}-\d{2}-[0-9a-f]{7} chore: nightly run state 2026-12-04", _na_ahead[2]))],
+      [1, "someone else", True])
 
 # ── 外殼守寫作端（2026-12-04）：寫作端只准寫交棒檔 ─────────────────────────────
 # nightly-guard 只認 routine 的身分句，Actions 上的寫作端它放行（2026-12-04 用假 payload 實測
@@ -7083,6 +7123,49 @@ acase("外殼守寫作端：快照在交出去之前拍、比對在接回 driver
        "exit 2; }" in "\n".join(_na_sh_lines[_na_idx["pulse-nightly.py writer-check --before"]:
                                               _na_idx["pulse-nightly.py writer-check --before"] + 2])],
       [True, True])
+
+acase("外殼守寫作端：寫作端用 --bare 跑，不執行 settings 裡的 hook"
+      "（repo 的 hook 跑 repo 內的 Python；寫作端先改寫那支，它會在快照比對之前帶著 API key 被執行，"
+      "PR #117 Codex 審查）",
+      " --bare " in next((ln for ln in _na_sh_lines if "--allowedTools" in ln), ""), True)
+import base64 as _na_b64  # noqa: E402
+_na_fake_key = "fake-key-for-selftest-0123456789"
+_na_fake_tok = "ghs_faketokenforselftest0123456789"
+_na_hdr = "AUTHORIZATION: basic " + _na_b64.b64encode(f"x-access-token:{_na_fake_tok}".encode()).decode()
+_na_secrets = _nl.secret_values({"ANTHROPIC_API_KEY": _na_fake_key}, [_na_hdr])
+acase("外殼守寫作端：祕密清單是 API key、checkout 存的 base64 標頭、解開後的 token；太短的不收",
+      [_na_secrets, _nl.secret_values({"ANTHROPIC_API_KEY": "short"}, ["no header here"])],
+      [[_na_fake_key, _na_hdr.split()[-1], _na_fake_tok], []])
+with tempfile.TemporaryDirectory() as _na_d3:
+    _na_wt3 = Path(_na_d3)
+    _na_git(_na_wt3, "init", "-q", "-b", "main")
+    for _k, _v in (("user.name", "t"), ("user.email", "t@example.com"), ("commit.gpgsign", "false")):
+        _na_git(_na_wt3, "config", _k, _v)
+    (_na_wt3 / "a.md").write_text("a", "utf-8")
+    _na_git(_na_wt3, "add", "-A")
+    _na_git(_na_wt3, "commit", "-q", "-m", "init")
+    _na_git(_na_wt3, "config", "http.https://github.com/.extraheader", _na_hdr)
+    (_na_wt3 / "enrich-result.json").write_text('{"x": "ok"}', "utf-8")
+    (_na_wt3 / "title-zh-result.json").write_text('{"x": "' + _na_fake_tok + '"}', "utf-8")
+    _na_l = _nl.secret_leaks(_na_wt3, ["enrich-result.json", "title-zh-result.json", "<git>/config"],
+                             _nl.secret_values({}, _nl.git_extraheaders(_na_wt3)))
+    _na_sd3 = tempfile.mkdtemp()
+    _na_snap3 = Path(_na_sd3) / "s.json"
+    _na_env3 = dict(os.environ, VAULT_DIR=str(_na_wt3), ANTHROPIC_API_KEY=_na_fake_key)
+    _na_env3.pop("GITHUB_STEP_SUMMARY", None)
+    (_na_wt3 / "enrich-result.json").unlink()
+    (_na_wt3 / "title-zh-result.json").unlink()
+    _subprocess.run([sys.executable, os.path.join(_HERE, "pulse-nightly.py"), "snapshot", "--out",
+                     str(_na_snap3)], env=_na_env3, capture_output=True, text=True, timeout=60)
+    (_na_wt3 / "digest.json").write_text('{"leak": "' + _na_fake_key + '"}', "utf-8")
+    _na_wc = _subprocess.run([sys.executable, os.path.join(_HERE, "pulse-nightly.py"), "writer-check",
+                              "--before", str(_na_snap3)], env=_na_env3, capture_output=True, text=True,
+                             timeout=60)
+    shutil.rmtree(_na_sd3)
+acase("外殼守寫作端：交棒檔裡有 token 原文就抓，.git/ 底下不看；writer-check 對寫進 API key 的交棒檔回 2、不印 key"
+      "（寫作端讀得到行程環境與 .git/config，沒有網路，唯一的外流路徑是寫進會被 commit 的檔）",
+      [_na_l, _na_wc.returncode, "digest.json" in _na_wc.stderr, _na_fake_key in _na_wc.stderr],
+      [["title-zh-result.json"], 2, True, False])
 
 # ── Actions 的成本帳（2026-12-04）：一棒一行，金額取 CLI 回的 total_cost_usd ──────
 from lib import nightcost as _na_cost  # noqa: E402
