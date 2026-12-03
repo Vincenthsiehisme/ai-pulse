@@ -256,6 +256,14 @@ context 最小   每一棒只看到自己那一段的清單，看不到別段的
 因為某個沒想到的狀態一直回 10 的時候，整晚反覆叫 claude。那是會燒錢的失敗模式，
 而且它不會報錯。
 
+**寫作端只准寫交棒檔，外殼每一棒都比對。** 交出去之前 `pulse-nightly.py snapshot` 拍一張工作樹
+快照（已修改、未追蹤、**被 `.gitignore` 擋的**檔，各自的內容雜湊），寫完 `pulse-nightly.py writer-check`
+再拍一張比。變了、而且不是 `ROOT_RESULT_FILES` 的路徑，外殼 exit 2，不交回 driver。為什麼要這一關：
+雲端 routine 有 `nightly-guard.py` 擋（`references/nightly-guard.md`），Actions 上那支 hook 不作用
+（它只認雲端 session 與 routine 的身分句）。寫作端改了 `scripts/` 底下任何一支、或寫一顆
+`__pycache__/*.pyc`（`git status` 看不見），driver 下一步就執行它，而那個 job 帶著能推 `main` 的 token。
+`Write` 寫不到啟動目錄之外是 Claude Code 自己的邊界，這一關只管 repo 裡。
+
 所以整條鏈的分工是：**迴圈是 shell 的、判斷是 driver 的、寫作才是 LLM 的**。
 這個 repo 對外的承諾（runtime 0 LLM 判斷）在這裡照樣成立：LLM 一個判斷都不做，只寫字。
 
@@ -304,54 +312,54 @@ UTC 日之後再觸發一次，`precheck` 會重新判斷，不需要 `--reset`�
 收工之後才開跑，而 Actions 的 cron 是「最早不早於」，近半個月實際開跑落在 17:53–20:08Z，
 排在 16:00Z。固定時鐘挑哪個時間都是在賭誤點。
 
-### 觸發：Actions 推完語料才叫夜班
+### 觸發：Actions 推完語料，同一個 workflow 接著跑夜班
 
-**這是 2026-09-28 改的。** 雲端排程（routine）拿掉 cron，改由 `data-refresh.yml` 在
-`Commit & push data changes` 成功之後，POST 那個 routine 的 API trigger（`/fire`）。語料一定先在
-`main` 上，夜班才開始 clone。同一個 UTC 日之內，順序由因果決定，不由時鐘決定；跨過 UTC 午夜的
-那一種見本節最後。
+**這是 2026-12-04 改的。** 夜班是 `data-refresh.yml` 裡接在 `refresh` 後面的 `nightly` job：語料推上
+`main` 之後，同一個 workflow run 接著 checkout `main`、跑 `scripts/nightly-shell.sh`。寫作端的
+`claude -p` 吃 repo secret `ANTHROPIC_API_KEY`，按量計費，不屬於任何 claude.ai 組織。
 
-為什麼要改：2026-09-24 這一段先改成「語料沒到就停」，觸發卻還是 `0 19 * * *`。四晚裡 Actions
-有三晚晚於 19:08Z 推語料，09-27 那晚就是 19:08Z 開跑、precheck 停下，Actions 19:21Z 才到，
-那天的潤稿與每日精選沒做（driver 沒有指定日期的參數，換日之後補不回來）。
-
-原本想用 routine 的 GitHub trigger 接 `workflow_run` completed。**做不到**：routine 的 GitHub
-trigger 只支援 Pull request 與 Release 兩類事件（`code.claude.com/docs/en/routines`〈Supported
-events〉，2026-09-28 核對；`workflow_run` 送進去被拒）。所以改由 Actions 這一邊主動叫。
+為什麼要改：2026-09-28 起觸發是 `refresh` 最後一步 POST 雲端 routine 的 `/fire`。routine 掛在某個
+claude.ai 組織的方案底下；2026-12-03 那個組織的 Claude Code 網頁版停用，`/fire` 照樣回 HTTP 200
+與 session 網址，那個 session 卻沒有執行。那晚沒有潤稿，站停在前一天，而 Actions 全綠：`/fire`
+那一步只量得到「叫了」，量不到「跑了」。換成在 Actions 裡跑，叫跟跑是同一件事，沒跑就是那個 job 紅。
+2026-09-24 之前的時鐘觸發與 09-28 的 `/fire` 改道，經過在 git 歷史與 `BACKLOG.md`
+〈兩條夜間鏈只靠時鐘耦合〉。
 
 規則：
 
-- **只認 `schedule` 那一班，手動 Run 要明講。** 白天手動 `workflow_dispatch` 一次也叫夜班的話，
-  那個 UTC 日的一輪會在晚上真正那班之前就用掉。所以手動 Run 多一個 `fire_nightly` 選項，預設不叫；
-  要驗觸發這一步、或語料推上去之後補叫一晚，才勾它。只補叫夜班不用重跑抓取，到 routine 頁按 Run now。
-- **排在 push 成功之後、不掛 `always()`。** push 失敗（rebase 衝突、重試三次推不上去）時 `main`
-  上沒有今天的語料，叫了也只會停在 precheck。那一晚要紅的是 push 那一步，不是觸發這一步。
-- **叫不到就紅，不吞。** token 沒設、HTTP 不是 2xx、回應裡沒有 session id，一律 exit 1。
-  沒有這條的話，觸發斷掉那一晚的樣子就是「夜班沒跑」，而 Actions 全綠。
-- **不自動重試。** `/fire` 逾時但伺服器其實收到的話，重試會開出第二個夜班。driver 對同一個 UTC 日
-  做完的會說「已經跑完」，但兩個同時在跑的不會互相知道，後推的那個會被拒、落到 `nightly/` 備援分支。
-  叫不到就讓它紅，人按 Run now 比較便宜。
-- **token 放 GitHub Actions secret `AI_PULSE_ROUTINE_TOKEN`。** 它只能觸發這一個 routine。產生與撤銷
-  在 `claude.ai/code/routines` 那個 routine 的 API trigger 頁，不寫進任何檔案。routine 的 id 不是
-  憑證（沒有 token 叫不動），直接寫在 workflow 裡。
-- **停用觸發要刪掉 schedule，不要用 routine 頁的暫停開關。** 暫停中的 routine，`/fire` 回 400
-  （`platform.claude.com/docs/en/api/claude-code/routines-fire`，2026-09-28 核對），每晚這一步都會紅。
-  要整條夜班停掉時才用暫停，並且知道 Actions 會跟著紅。
+- **只認 `schedule` 那一班，手動 Run 要明講。** 白天手動 `workflow_dispatch` 一次也跑夜班的話，
+  那個 UTC 日的一輪會在晚上真正那班之前就用掉。手動 Run 要勾 `fire_nightly` 才跑，預設不勾。
+- **條件綁 `refresh` 的 push 那一步成功，不綁整個 job；掛 `always()`。** `refresh` 最後還有
+  selftest，它紅了語料照樣已經在 `main` 上，夜班照跑。push 失敗時 `main` 上沒有今天的語料，不跑：
+  那一晚要紅的是 push。`refresh` 用 job output `pushed`（push 那一步的 `outcome`）把這件事交出去。
+- **checkout `main`，不是觸發當下那顆。** 預設的 `github.sha` 是 `refresh` push 之前的 commit。
+- **API key 只掛在跑外殼那一步。** 掛在 job 層，同一個 job 裡每一步、包括跑 repo 腳本的那幾步都拿得到。
+  key 沒設那一步直接紅，不跑外殼。
+- **model 寫完整 id（`claude-sonnet-5-5`）、CLI 釘版本。** alias 或 latest 一漂，`--output-format json`
+  的欄位與計價跟著漂，成本帳就量不到。
+- **外殼的離開碼照 driver 的判讀**：0 綠；1 是跑完但有事要人看，綠、標 warning；2 是壞了，紅。
+- **收尾是確定性步驟，不交給 LLM。** 成本帳一顆（〈一晚花多少錢〉）、狀態檔一顆
+  （`chore: nightly run state <日>`，見〈狀態檔的最後一段不在同一顆 commit 裡〉），只准狀態檔一個檔；
+  工作樹還有別的改動（driver 中途停下的半成品）就不 commit、紅燈。夜班紅了也照樣收尾。
+  摘要（`pulse-nightly.py summary`）寫進那一班的 step summary。
+- **部署與死人開關在最後的 `finish` job。** 用 `GITHUB_TOKEN` 推的 commit 不觸發 `pages.yml`
+  （GitHub 擋工作流互相觸發），所以 2026-12 以前站台其實靠雲端夜班的 push 才部署。`finish` 用
+  `gh workflow run pages.yml`（workflow_dispatch 是例外）叫部署，再跑死人開關。它在夜班紅了也跑：
+  語料要部署，死人開關正是要在夜班壞的那晚叫。死人開關以前排在夜班之前，量到的永遠是「今晚還沒潤」。
+- **驗分支用 `nightly_only`。** 手動 Run 勾它：跳過 `refresh`，把分支的碼併上 `origin/main`、在本機叫
+  `main`（`align-main` 只肯在 `main` 上跑），driver 帶 `--no-push`，成本與狀態檔不 commit。花的是真的額度。
 
 已知不擋的兩種：
 
 - **Re-run。** 在 Actions 頁對 `schedule` 那一班按 Re-run，`github.event_name` 仍然是 `schedule`，
-  會再叫一次夜班。第一個跑完了，第二個會印「已經跑完」；第一個還在跑，就是上面那種兩個同時跑。
-  Re-run 是人的動作，人知道自己在補什麼。
-- **Actions 跨過 UTC 午夜。** probe 用開跑當下的 UTC 日寫 `_probe/<日>/`，driver 也用被叫起來當下的
-  UTC 日找報告。2026-08-27 那班 08-28 00:39Z 才收工、報告寫成 `2026-08-28`；08-28 那班又拖到
-  08-29 00:11Z。兩種壞法：整班都在午夜之後，夜班做的是 D+1，當晚 D+1 真正那班再叫起來時
-  driver 說「已經跑完」，那一班的語料沒潤；probe 在午夜前、push 在午夜後，夜班找不到 D+1 的報告，
-  停在 precheck。舊的 cron 觸發一樣會壞，不是這次改出來的。根治是讓 `/fire` 帶語料日期、driver
-  吃日期參數，這一版沒做，記在 `BACKLOG.md`〈兩條夜間鏈只靠時鐘耦合〉。近一個月（09-01 起）沒有再跨過。
-
-`/fire` 還在 research preview（beta header `experimental-cc-routine-2026-04-01`），格式可能會變。
-變了的樣子是這一步紅燈，不是夜班安靜地不跑。
+  會再跑一次夜班。第一次跑完了，第二次 driver 印「已經跑完」。Re-run 是人的動作，人知道自己在補什麼。
+- **Actions 跨過 UTC 午夜。** probe 用開跑當下的 UTC 日寫 `_probe/<日>/`，driver 也用跑起來當下的
+  UTC 日找報告。2026-08-27 那班 08-28 00:39Z 才收工、報告寫成 `2026-08-28`。兩種壞法：整班都在午夜
+  之後，夜班做的是 D+1，當晚 D+1 真正那班再跑時 driver 說「已經跑完」，那一班的語料沒潤（2026-11-25、
+  11-27 兩晚就是這樣：`refresh` 23:52Z、23:49Z 才跑，跟前一班落在同一個 UTC 日）；probe 在午夜前、
+  夜班在午夜後，夜班找不到 D+1 的報告，停在 precheck。同一個 workflow 裡兩個 job 隔幾分鐘，第二種的
+  機會比 `/fire` 時更小，但沒有消失。根治是 driver 吃語料日期參數，這一版沒做，記在 `BACKLOG.md`
+  〈兩條夜間鏈只靠時鐘耦合〉。
 
 ### 對齊 main：開跑前，不是 commit 前
 
@@ -426,8 +434,15 @@ health-alarms.md` 記過 9 支 `claude/*` 的舊命名殘留 ref 讓「未收分
 兩者長得一樣的話，「這條鏈很便宜」跟「沒有人在量」就分不出來，而那是這份文件
 從第一行講到現在的同一個形狀。所以量不到的那一格寫 `null`、印原因，不寫 `0`。
 
-數字有兩個來源，看夜班跑在哪裡：
+數字有三個來源，看夜班跑在哪裡：
 
+- **Actions（2026-12-04 起的正常路徑）。** 跟本機外殼一樣記回狀態檔，另外每一棒把 `claude -p` 的
+  JSON 回應交給 `nightly-cost.py --cli-row`，在 repo 外的暫存檔附加帳本一行（`lib/nightcost.cli_row()`）；
+  收尾由 workflow 跑 `nightly-cost.py --commit-rows` 一次併進帳本並 commit（作者 `ai-pulse-cost`，訊息
+  `chore: nightly cost <日>`，跟雲端那種同一個格式），push 由 workflow 那一步做。一棒一個 session、一行，
+  `date` 取狀態檔那一天（讀不到就不寫，不猜），金額直接取 `total_cost_usd`：API key 按量計費，CLI 回的
+  就是實際花費，`price_table` 記 `claude-cli-total_cost_usd`，跟照牌價換算的那種分得開。CLI 沒回
+  `total_cost_usd` 時 `usd_equiv` 是 `null`、`note` 寫原因。
 - **本機外殼。** 外殼用 `--output-format json` 叫寫作端，把 `total_cost_usd` 記回
   狀態檔那一段的 `cost_usd`，摘要印當晚總額。2026-09-15 實測（sonnet，一份 40 則
   Event 的 vault）：`title-write` 那一棒 3 筆標題翻譯花 `USD 0.2708`。
@@ -553,7 +568,7 @@ health-alarms.md` 記過 9 支 `claude/*` 的舊命名殘留 ref 讓「未收分
 - **不保證跑得完。** 中途 `stop` 就是停住，狀態檔留在那裡，明晚重跑。enrich 與敘事
   刷新都冪等，這是 runbook 原本就有的性質，driver 沒有改變它。
 - **不保證 Actions 那一班有跑。** `precheck` 只看今日 probe 報告在不在，不在就停。
-  排程在 Actions 收工之後才觸發夜班，是觸發那一層的責任（見〈觸發：Actions 推完語料才叫夜班〉），
+  排程在 Actions 收工之後才觸發夜班，是觸發那一層的責任（見〈觸發：Actions 推完語料，同一個 workflow 接著跑夜班〉），
   這一層只負責「沒到就不做」。
 - **不取代 runbook。** 寫的那一方仍然照 runbook 寫。這一層拿走的是順序、exit code
   判讀、摘要組裝這些不該由模型每晚重做一次的東西。

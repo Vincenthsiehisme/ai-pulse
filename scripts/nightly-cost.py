@@ -285,8 +285,86 @@ def is_cost_routine(first_text, marker):
     return bool(first_text) and first_text.lstrip().startswith(marker)
 
 
+def state_date(repo):
+    """狀態檔那一天（driver 這一輪的 UTC 日）。讀不到就 raise：帳本行不能猜日期。"""
+    p = Path(repo).joinpath(*guard().STATE_FILE.split("/"))
+    try:
+        d = json.loads(p.read_text("utf-8")).get("date")
+    except (OSError, ValueError) as e:
+        raise ValueError(f"狀態檔 {guard().STATE_FILE} 讀不進來（{e}）")
+    if not isinstance(d, str) or not d:
+        raise ValueError(f"狀態檔 {guard().STATE_FILE} 沒有 date")
+    return d
+
+
+def cli_row_main(argv, stdin, env):
+    """Actions 外殼每一棒呼叫一次：stdin 是 `claude -p --output-format json` 的回應，
+    把帳本一行附加到 `--out` 指的暫存檔（在 repo 外，收尾才一起 commit）。不碰 git。"""
+    if len(argv) != 2 or argv[0] != "--out":
+        print("nightly-cost --cli-row：用法 `--cli-row --out <暫存檔>`", file=sys.stderr)
+        return 2
+    repo = env.get("VAULT_DIR") or os.getcwd()
+    try:
+        row = nightcost.cli_row(json.load(stdin or sys.stdin), state_date(repo))
+    except ValueError as e:
+        print(f"nightly-cost --cli-row：這一棒沒有記（{e}）", file=sys.stderr)
+        return 2
+    with open(argv[1], "a", encoding="utf-8") as f:
+        f.write(json.dumps(row, ensure_ascii=False) + "\n")
+    usd = "量不到" if row["usd_equiv"] is None else f"USD {row['usd_equiv']:.4f}"
+    print(f"nightly-cost --cli-row：{row['date']} session {row['session_id']} {usd}", file=sys.stderr)
+    return 0
+
+
+def commit_rows_main(argv, env):
+    """Actions 收尾呼叫一次：把外殼累積的帳本行併進 `_probe/nightly-cost.jsonl` 並 commit
+    （作者 `COST_AUTHOR`，跟雲端那種同一個 commit 格式）。push 由 workflow 那一步做。
+
+    0：commit 了、帳本沒變、或這一晚沒有任何一棒（一棒都沒交出去是合法的空）。
+    1：站錯分支、帳本讀不進來、commit 失敗（帳本已還原）。"""
+    if len(argv) != 1:
+        print("nightly-cost --commit-rows：用法 `--commit-rows <暫存檔>`", file=sys.stderr)
+        return 2
+    repo = env.get("VAULT_DIR") or os.getcwd()
+    src = Path(argv[0])
+    try:
+        new = nightcost.parse_ledger(src.read_text("utf-8")) if src.exists() else []
+    except (ValueError, OSError) as e:
+        print(f"nightly-cost --commit-rows：暫存檔讀不進來（{e}），沒有記", file=sys.stderr)
+        return 1
+    if not new:
+        print("nightly-cost --commit-rows：這一晚沒有任何一棒交給寫作端，帳本不動", file=sys.stderr)
+        return 0
+    try:
+        branch = guard().GitFacts(repo).current_branch()
+    except (RuntimeError, OSError, subprocess.SubprocessError) as e:
+        print(f"nightly-cost --commit-rows：查不到 git 狀態（{e}），沒有記", file=sys.stderr)
+        return 1
+    if branch != "main":  # Actions 那一班 checkout 的就是 main，不是就是被叫錯地方
+        print(f"nightly-cost --commit-rows：站在 `{branch}`，不是 `main`，沒有記", file=sys.stderr)
+        return 1
+    p = Path(repo).joinpath(*nightcost.LEDGER_REL)
+    try:
+        rows = nightcost.parse_ledger(p.read_text("utf-8")) if p.exists() else []
+    except (ValueError, OSError) as e:
+        print(f"nightly-cost --commit-rows：{LEDGER} 讀不進來（{e}），不覆寫它", file=sys.stderr)
+        return 1
+    for row in new:
+        rows = nightcost.upsert(rows, row)
+    status, msg = commit_ledger(repo, nightcost.dump_ledger(rows), max(r["date"] for r in new))
+    print(f"nightly-cost --commit-rows：{status}｜{len(new)} 行｜{msg}", file=sys.stderr)
+    return 0 if status not in FAILED else 1
+
+
 def main(argv=None, stdin=None, env=None):
     env = os.environ if env is None else env
+    argv = sys.argv[1:] if argv is None else argv
+    # Actions 夜班的兩個入口（references/nightly-driver.md〈一晚花多少錢〉）。
+    # 不是 Stop hook，所以排在下面雲端那一段的判斷之前。
+    if argv[:1] == ["--cli-row"]:
+        return cli_row_main(argv[1:], stdin, env)
+    if argv[:1] == ["--commit-rows"]:
+        return commit_rows_main(argv[1:], env)
     if env.get("CLAUDE_CODE_REMOTE") != "true":
         return 0
     try:
@@ -331,6 +409,9 @@ def main(argv=None, stdin=None, env=None):
 
 
 if __name__ == "__main__":
+    # Actions 的兩個入口不是 hook：壞了要讓那一步紅，不吞成 exit 0。
+    if sys.argv[1:2] in (["--cli-row"], ["--commit-rows"]):
+        sys.exit(main())
     try:
         sys.exit(main())
     except SystemExit:

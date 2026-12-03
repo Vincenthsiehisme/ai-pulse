@@ -1823,8 +1823,8 @@ mutations:
   - id: M205
     title: "資料鏈重新綁上部署環境（一條部署保護規則就能讓 job 連 checkout 都不開始，而這條鏈所有的警報都住在它自己裡面——job 沒開始警報也沒開始）"
     file: ../.github/workflows/data-refresh.yml
-    find: "  refresh:\n    runs-on: ubuntu-latest\n"
-    replace: "  refresh:\n    runs-on: ubuntu-latest\n    environment:\n      name: github-pages\n"
+    find: "  refresh:\n    if: ${{ !inputs.nightly_only }}\n    runs-on: ubuntu-latest\n"
+    replace: "  refresh:\n    if: ${{ !inputs.nightly_only }}\n    runs-on: ubuntu-latest\n    environment:\n      name: github-pages\n"
     survives: false
     why: ""
 
@@ -3113,89 +3113,137 @@ mutations:
     survives: false
     why: ""
 
-  # ── 觸發：Actions 推完語料才叫夜班（2026-09-28）──
-  # routine 自己的 cron 跟 Actions 只靠時鐘耦合，09-27 夜班 19:08Z 到、語料 19:21Z 才到，
-  # 整晚停在 precheck。改成 data-refresh.yml push 成功之後叫 routine 的 /fire。
-  # 這一步壞掉的樣子是「夜班今晚沒跑」而 Actions 全綠，所以每一個「叫不到就紅」都要有人守。
-  # 規格 references/nightly-driver.md〈觸發：Actions 推完語料才叫夜班〉。
+  # ── 觸發：夜班在 data-refresh.yml 的 nightly job 跑（2026-12-04）──
+  # 取代第六十九輪的 M359–M368（那十條守的 /fire 步驟已經拿掉）。routine 掛在 claude.ai 的方案
+  # 底下，方案一停，/fire 照樣回 session 而 session 不執行，那晚沒潤稿、Actions 全綠。改成同一個
+  # workflow 的 nightly job 用 API key 跑。壞掉的樣子仍是「夜班今晚沒跑」或「寫作端改了碼」而全綠。
+  # 規格 references/nightly-driver.md〈觸發〉〈外殼〉。
 
-  - id: M359
-    title: "觸發改成 always()（push 失敗、main 上沒有今天的語料也叫，夜班只會停在 precheck，而該紅的 push 被一個看起來有做事的觸發蓋過去）"
+  - id: M503
+    title: "夜班條件拿掉 always()（refresh 最後的 selftest 一紅，那晚夜班就被跳過，而語料早已推上 main）"
     file: ../.github/workflows/data-refresh.yml
-    find: "        if: github.event_name == 'schedule' || inputs.fire_nightly\n"
-    replace: "        if: always()\n"
+    find: "      always() && (\n"
+    replace: "      (\n"
     survives: false
     why: ""
 
-  - id: M360
-    title: "手動 Run 預設也叫夜班（白天補抓一次就把那個 UTC 日的一輪用掉，晚上真正那班叫起來時 driver 說已經跑完）"
+  - id: M504
+    title: "push 失敗也跑夜班（main 上沒有今天的語料，夜班只會停在 precheck，該紅的 push 被蓋過去）"
     file: ../.github/workflows/data-refresh.yml
-    find: "        default: false\n"
-    replace: "        default: true\n"
+    find: "      (needs.refresh.outputs.pushed == 'success'\n"
+    replace: "      (true\n"
     survives: false
     why: ""
 
-  - id: M361
-    title: "token 寫死在 workflow 裡（憑證進版控，紅線 6）"
+  - id: M505
+    title: "手動 Run 預設也跑夜班（白天補抓一次就把那個 UTC 日的一輪用掉）"
     file: ../.github/workflows/data-refresh.yml
-    find: "          ROUTINE_FIRE_TOKEN: ${{ secrets.AI_PULSE_ROUTINE_TOKEN }}\n"
-    replace: "          ROUTINE_FIRE_TOKEN: sk-ant-oat01-hardcoded\n"
+    find: "        description: '推完語料後也跑半夜潤稿（預設不跑）'\n        type: boolean\n        default: false\n"
+    replace: "        description: '推完語料後也跑半夜潤稿（預設不跑）'\n        type: boolean\n        default: true\n"
     survives: false
     why: ""
 
-  - id: M362
-    title: "/fire 加自動重試（逾時但伺服器其實收到時開出第二個夜班，兩個同時跑，後推的落到備援分支）"
+  - id: M506
+    title: "API key 寫死在 workflow 裡（憑證進版控，紅線 6）"
     file: ../.github/workflows/data-refresh.yml
-    find: "          code=$(curl -sS --max-time 30 "
-    replace: "          code=$(curl -sS --retry 3 --max-time 30 "
+    find: "          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}\n"
+    replace: "          ANTHROPIC_API_KEY: hardcoded-not-a-real-value\n"
     survives: false
     why: ""
 
-  - id: M363
-    title: "拿掉 token 沒設的檢查（空字串照樣打 API，錯誤訊息指向伺服器而不是 secret）"
+  - id: M507
+    title: "拿掉 API key 沒設的檢查（空的 key 照樣跑外殼，錯誤指向寫作端而不是 secret）"
     file: ../.github/workflows/data-refresh.yml
-    find: "          if [ -z \"$ROUTINE_FIRE_TOKEN\" ]; then\n"
+    find: "          if [ -z \"$ANTHROPIC_API_KEY\" ]; then\n"
     replace: "          if false; then\n"
     survives: false
     why: ""
 
-  - id: M364
-    title: "5xx 當成叫到了（伺服器壞掉那晚夜班沒起來，而 Actions 全綠）"
+  - id: M508
+    title: "外殼回 2 也當成跑完（driver 壞了那晚 Actions 全綠）"
     file: ../.github/workflows/data-refresh.yml
-    find: "            2??) ;;\n"
-    replace: "            2??|5??) ;;\n"
+    find: "          if [ \"$rc\" -eq 1 ]; then\n"
+    replace: "          if [ \"$rc\" -ne 0 ]; then\n"
     survives: false
     why: ""
 
-  - id: M365
-    title: "回應裡沒有 session 也當成叫到了（2xx 但沒開出 session，印一個 None 就綠）"
+  - id: M509
+    title: "夜班 checkout 觸發當下那顆（refresh push 之前的 commit，拿不到今天的語料）"
     file: ../.github/workflows/data-refresh.yml
-    find: "print(u) if u else sys.exit(1)"
-    replace: "print(u)"
+    find: "          ref: ${{ inputs.nightly_only && github.ref || 'main' }}\n"
+    replace: "          ref: ${{ github.sha }}\n"
     survives: false
     why: ""
 
-  - id: M366
-    title: "curl 連不上時只剩一個 exit 7（bash -e 照樣會停，但 log 上分不出是網路還是 token）"
+  - id: M510
+    title: "收尾把半成品一起 commit（driver 中途停下時，工作樹上的半套資料被推上 main）"
     file: ../.github/workflows/data-refresh.yml
-    find: "            echo \"[fatal] 連不上 routine 的 /fire（curl 失敗），今晚的夜班沒被叫起來\"\n"
-    replace: "            true\n"
+    find: "            if [ \"$dirty\" != \" M _probe/nightly-run.json\" ]; then\n"
+    replace: "            if false; then\n"
     survives: false
     why: ""
 
-  - id: M367
-    title: "打錯 endpoint（/run 不是公開的觸發路徑，每晚 404）"
+  - id: M511
+    title: "finish 拿掉 always()（夜班一紅，站不部署、死人開關也不跑，正好是最需要它叫的那晚）"
     file: ../.github/workflows/data-refresh.yml
-    find: "/routines/$ROUTINE_ID/fire"
-    replace: "/routines/$ROUTINE_ID/run"
+    find: "    if: always() && needs.refresh.outputs.pushed == 'success'\n"
+    replace: "    if: needs.refresh.outputs.pushed == 'success'\n"
     survives: false
     why: ""
 
-  - id: M368
-    title: "拿掉必填的 anthropic-version header（每晚 400）"
+  - id: M512
+    title: "不觸發 pages.yml（GITHUB_TOKEN 推的 commit 不觸發部署，站停在前一天）"
     file: ../.github/workflows/data-refresh.yml
-    find: "            -H \"anthropic-version: 2023-06-01\" \\\n"
-    replace: ""
+    find: "        run: gh workflow run pages.yml --ref main -R \"$GITHUB_REPOSITORY\"\n"
+    replace: "        run: echo skip\n"
+    survives: false
+    why: ""
+
+  - id: M513
+    title: "外殼不做寫作端比對（寫作端改了 scripts/，driver 下一步就執行它）"
+    file: nightly-shell.sh
+    find: "  \"$PY\" scripts/pulse-nightly.py writer-check --before \"$snap\" \\\n"
+    replace: "  true \\\n"
+    survives: false
+    why: ""
+
+  - id: M514
+    title: "比對一律放行（快照照拍，判準永遠回空）"
+    file: pulse-nightly.py
+    find: "    return sorted(p for p in changed if p not in allowed)\n"
+    replace: "    return []\n"
+    survives: false
+    why: ""
+
+  - id: M515
+    title: "快照不含被 ignore 的檔（寫作端寫一顆 .pyc，git status 看不見，driver 下一步 import 它）"
+    file: pulse-nightly.py
+    find: "             | ls(\"--others\", \"--ignored\", \"--exclude-standard\"))\n"
+    replace: "             )\n"
+    survives: false
+    why: ""
+
+  - id: M516
+    title: "CLI 沒回 total_cost_usd 也照算（金額變成 0 或炸掉，量不到被當成很便宜）"
+    file: lib/nightcost.py
+    find: "    if isinstance(cost, bool) or not isinstance(cost, (int, float)) or cost < 0:\n"
+    replace: "    if False:\n"
+    survives: false
+    why: ""
+
+  - id: M517
+    title: "--commit-rows 不在 main 也 commit（成本 commit 落在別的分支）"
+    file: nightly-cost.py
+    find: "    if branch != \"main\":  # Actions 那一班 checkout 的就是 main，不是就是被叫錯地方\n"
+    replace: "    if False:\n"
+    survives: false
+    why: ""
+
+  - id: M518
+    title: "--cli-row 狀態檔讀不到時猜今天（帳本行記到別晚）"
+    file: nightly-cost.py
+    find: "        raise ValueError(f\"狀態檔 {guard().STATE_FILE} 讀不進來（{e}）\")\n"
+    replace: "        return \"2026-01-01\"\n"
     survives: false
     why: ""
 

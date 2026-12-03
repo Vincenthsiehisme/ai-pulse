@@ -37,6 +37,8 @@ PRICES = {
     "claude-sonnet-5-5": {"input": 2.00, "output": 10.00, "cache_read": 0.20,
                           "cache_write_5m": 2.50, "cache_write_1h": 4.00},
 }
+# Actions 夜班的帳本行不照牌價算，金額直接取 CLI 回的 total_cost_usd（API key 實際計費）。
+CLI_PRICE_TABLE = "claude-cli-total_cost_usd"
 FIELDS = ("input", "output", "cache_read", "cache_write_5m", "cache_write_1h")
 STANDARD_SPEED = "standard"
 ROW_KEYS = ("date", "session_id", "requests", "by_model", *FIELDS, "usd_equiv",
@@ -186,6 +188,41 @@ def ledger_row(entries, session_id, prices=PRICES, problems=(), date_from=None):
     src = entries if date_from is None else date_from
     t.update({"date": session_date(src), "session_id": session_id})
     return {k: t[k] for k in ROW_KEYS}
+
+
+def cli_row(resp, date_str):
+    """`claude -p --output-format json` 的回應 → 帳本一行。Actions 夜班用（2026-12-04 起）。
+
+    Actions 上寫作端用 API key 按量計費，CLI 回的 `total_cost_usd` 就是這一棒實際的花費，
+    不用再照牌價換算，`price_table` 記成 `CLI_PRICE_TABLE` 讓讀的人分得出這一行是哪一種。
+    一棒一個 session、一行，同一晚好幾行，讀的一方依 `date` 加總（跟雲端那種一樣）。
+
+    `date` 由呼叫端給（狀態檔的那一天），不從回應猜。沒有 `session_id` 就 raise：
+    帳本靠它當 key，對不上就不能寫。`total_cost_usd` 缺了或不是數字，`usd_equiv` 是 None、
+    `note` 寫原因，token 照記（量不到跟 0 不一樣）。
+    """
+    if not isinstance(resp, dict):
+        raise ValueError("claude -p 的輸出不是 JSON 物件")
+    sid = resp.get("session_id")
+    if not isinstance(sid, str) or not sid:
+        raise ValueError("claude -p 的輸出沒有 session_id，帳本的 key 對不上")
+    usage = resp.get("usage") if isinstance(resp.get("usage"), dict) else {}
+    cc = usage.get("cache_creation") if isinstance(usage.get("cache_creation"), dict) else {}
+    cost = resp.get("total_cost_usd")
+    notes = []
+    if isinstance(cost, bool) or not isinstance(cost, (int, float)) or cost < 0:
+        cost = None
+        notes.append("claude -p 的輸出沒有可用的 total_cost_usd")
+    else:
+        cost = round(float(cost), 6)
+    row = {"date": date_str, "session_id": sid, "requests": _int(resp.get("num_turns")),
+           "by_model": resp.get("modelUsage") if isinstance(resp.get("modelUsage"), dict) else {},
+           "input": _int(usage.get("input_tokens")), "output": _int(usage.get("output_tokens")),
+           "cache_read": _int(usage.get("cache_read_input_tokens")),
+           "cache_write_5m": _int(cc.get("ephemeral_5m_input_tokens")),
+           "cache_write_1h": _int(cc.get("ephemeral_1h_input_tokens")),
+           "usd_equiv": cost, "price_table": CLI_PRICE_TABLE, "note": "；".join(notes) or None}
+    return {k: row[k] for k in ROW_KEYS}
 
 
 def parse_ledger(text):

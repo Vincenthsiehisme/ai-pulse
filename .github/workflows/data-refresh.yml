@@ -2,9 +2,11 @@
 # 部署由 pages.yml 接手（它本來就在任何 push 到 main 時跑）。這條鏈曾經自己也部署一次，
 # 而部署要進 `github-pages` 這個 environment——2026-08-09 就是那個閘門把整條資料鏈
 # 擋了四天。經過見 references/incidents/2026-08-09-the-gate-that-stopped-the-chain.md。
-# 全程 0 LLM（判斷走規則）。潤稿（enrich）不在這條鏈上，由雲端排程（routine）另跑；
-# 它沒有自己的時鐘，由這條鏈推完語料後的最後一步叫起來（見 Fire nightly routine）。
-# 也可在 Actions 頁手動 Run（預設不叫夜班，要勾 fire_nightly）。
+# refresh 這個 job 全程 0 LLM（判斷走規則）。潤稿（enrich）是後面的 nightly job：語料推上 main 之後
+# 在同一個 workflow 接著跑，寫作端 `claude -p` 吃 repo secret ANTHROPIC_API_KEY（2026-12-04 起，
+# 取代 claude.ai routine 的 /fire；規格 references/nightly-driver.md〈觸發〉）。
+# 最後的 finish job 觸發部署、跑死人開關。
+# 也可在 Actions 頁手動 Run（預設不跑夜班，要勾 fire_nightly；只驗夜班勾 nightly_only）。
 #
 # 而「那個任務沒跑到」這件事，本身沒有任何東西會讓它變紅——一個只靠單次觸發的
 # 收班安排，就是這個 repo 一直在修的那種「警報自己把自己關掉」。所以另外排了一個
@@ -30,10 +32,16 @@ on:
     - cron: '0 16 * * *'   # 台北隔日 00:00
   workflow_dispatch:
     inputs:
-      # 手動 Run 預設不叫夜班：白天補跑一次抓取就叫的話，那個 UTC 日的一輪會在
-      # 晚上真正那班之前用掉。要驗觸發這一步、或補叫一晚，才勾這個。
+      # 手動 Run 預設不跑夜班：白天補跑一次抓取就跑的話，那個 UTC 日的一輪會在
+      # 晚上真正那班之前用掉。要補跑一晚，才勾這個。
       fire_nightly:
-        description: '推完語料後也叫半夜潤稿（預設不叫）'
+        description: '推完語料後也跑半夜潤稿（預設不跑）'
+        type: boolean
+        default: false
+      # 只跑夜班、什麼都不推：在分支上驗夜班 job 用。分支的碼配 main 的語料，
+      # driver 帶 --no-push，cost 與狀態檔也不 commit。花的是真的 API 額度。
+      nightly_only:
+        description: '只跑夜班、不抓取、不推（驗分支用）'
         type: boolean
         default: false
 
@@ -48,7 +56,12 @@ concurrency:
 
 jobs:
   refresh:
+    if: ${{ !inputs.nightly_only }}
     runs-on: ubuntu-latest
+    # nightly 與 finish 只看 push 那一步成功沒，不看整個 job：後面的 selftest 紅了，
+    # 語料照樣已經在 main 上，夜班照跑、站照樣部署。
+    outputs:
+      pushed: ${{ steps.push.outcome }}
     # 這一格以前是 `environment: github-pages`，掛在**整個 job** 上。那代表任何一條
     # 部署保護規則（wait timer／分支政策／必要審核）都會讓這個 job 連 checkout 都
     # 不開始，狀態停在 Waiting。2026-08-09 實際發生：#34 卡了三天，而
@@ -235,6 +248,7 @@ jobs:
       # 對面剛好也推了一版」不再是理論值，所以這裡重試而不是直接紅燈。
       # rebase 而非 merge：資料 commit 線性比較好讀，衝突時寧可失敗也不要自動合。
       - name: Commit & push data changes
+        id: push
         run: |
           git add -A
           if git diff --cached --quiet; then
@@ -255,55 +269,9 @@ jobs:
           done
           echo "[fatal] 重試三次仍推不上去"
           exit 1
-      # 叫半夜潤稿。它以前是 routine 自己的 cron `0 19 * * *`，跟這一班只靠時鐘耦合；
-      # 這一班實際開跑落在 17:53–20:08Z，2026-09-27 夜班 19:08Z 到、語料 19:21Z 才推上來，
-      # precheck 停下，那天沒有潤稿。改成語料推上 main 之後由這裡叫，順序由因果決定。
-      # routine 的 GitHub trigger 不支援 workflow_run，所以由這一邊主動叫它的 /fire。
-      # 規格 references/nightly-driver.md〈觸發：Actions 推完語料才叫夜班〉。
-      #
-      # 不掛 always()：push 失敗時 main 上沒有今天的語料，叫了只會停在 precheck，
-      # 那一晚該紅的是 push。叫不到就紅（token 沒設、非 2xx、回應沒有 session），
-      # 不然觸發斷掉的那一晚長得跟「夜班今晚沒事」一樣。
-      # 不加 --retry：逾時但伺服器其實收到的話，重試會開出第二個夜班，兩個同時跑，
-      # 後推的那個落到 nightly/ 備援分支。叫不到讓人到 routine 頁按 Run now。
-      - name: Fire nightly routine
-        if: github.event_name == 'schedule' || inputs.fire_nightly
-        env:
-          ROUTINE_FIRE_TOKEN: ${{ secrets.AI_PULSE_ROUTINE_TOKEN }}
-          # routine 的 id 不是憑證，沒有 token 叫不動。
-          ROUTINE_ID: trig_01Dd6bC1vd4ZWreNGMmnT7Dy
-        run: |
-          if [ -z "$ROUTINE_FIRE_TOKEN" ]; then
-            echo "[fatal] secret AI_PULSE_ROUTINE_TOKEN 沒設：今晚的夜班不會被叫起來"
-            exit 1
-          fi
-          resp="$RUNNER_TEMP/routine-fire.json"
-          code=$(curl -sS --max-time 30 -o "$resp" -w '%{http_code}' -X POST \
-            "https://api.anthropic.com/v1/claude_code/routines/$ROUTINE_ID/fire" \
-            -H "Authorization: Bearer $ROUTINE_FIRE_TOKEN" \
-            -H "anthropic-beta: experimental-cc-routine-2026-04-01" \
-            -H "anthropic-version: 2023-06-01" \
-            -H "Content-Type: application/json" \
-            -d '{}') || {
-            echo "[fatal] 連不上 routine 的 /fire（curl 失敗），今晚的夜班沒被叫起來"
-            exit 1
-          }
-          case "$code" in
-            2??) ;;
-            *)
-              echo "[fatal] /fire 回 HTTP ${code}，今晚的夜班沒被叫起來："
-              cat "$resp"
-              exit 1
-              ;;
-          esac
-          url=$(python -c 'import json, sys; u = json.load(open(sys.argv[1])).get("claude_code_session_url"); print(u) if u else sys.exit(1)' "$resp") || {
-            echo "[fatal] /fire 回 HTTP ${code}，但回應裡沒有 session："
-            cat "$resp"
-            exit 1
-          }
-          echo "夜班已觸發：$url" | tee -a "$GITHUB_STEP_SUMMARY"
       # 這裡以前是 upload-pages-artifact + deploy-pages。搬去 pages.yml 了：
-      # 那支本來就在 push 到 main 時跑，而這一步 push 完必然觸發它。
+      # 用 GITHUB_TOKEN 推的 commit 不會觸發它（GitHub 擋工作流互相觸發），所以改由
+      # 最後的 finish job 用 workflow_dispatch 叫，見那一步。
       # 兩支工作流同時宣告 `environment: github-pages` 是這次事故的形狀之一。
       # 設定檔不變式：機器這一班寫回 _config/ 的東西，還守不守得住規則。
       #
@@ -323,10 +291,140 @@ jobs:
         env:
           VAULT_DIR: ${{ github.workspace }}
         run: python scripts/selftest.py
+
+  # ── 半夜潤稿（2026-12-04 起在這裡跑，取代 claude.ai routine 的 /fire）──────────────
+  # routine 掛在某個 claude.ai 組織的方案底下，方案一停，/fire 照樣回 session 卻不執行，
+  # 12-03 那晚因此沒潤稿、站停在前一天，而 Actions 全綠。改在這裡用 API key 跑，
+  # 不屬於任何組織。規格 references/nightly-driver.md〈觸發〉〈外殼〉。
+  nightly:
+    needs: refresh
+    # always()：refresh 被跳過（nightly_only）或後面的 selftest 紅了都要能進來；
+    # 綁的是 push 那一步，不是 refresh 整個 job。push 失敗時 main 上沒有今天的語料，不跑。
+    if: >-
+      always() && (
+      (needs.refresh.outputs.pushed == 'success'
+      && (github.event_name == 'schedule' || inputs.fire_nightly))
+      || inputs.nightly_only)
+    runs-on: ubuntu-latest
+    # 雲端那幾晚一班 2～10 分鐘；交棒上限 8 棒。卡住就在這裡斷，不燒到 6 小時。
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      # 正常那班拿 refresh 剛推上去的 main（預設的 github.sha 是觸發當下、push 之前那顆）。
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.nightly_only && github.ref || 'main' }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      # 釘版本：CLI 換版可能換掉 --output-format json 的欄位，成本帳就量不到。
+      - run: npm install -g @anthropic-ai/claude-code@2.1.336
+      - name: Configure git identity
+        run: |
+          git config user.name  "ai-pulse-bot"
+          git config user.email "ai-pulse-bot@users.noreply.github.com"
+      # 驗分支用：driver 只肯在叫 main 的分支上跑（align-main），而且要今天的語料。
+      # 把分支的碼併上 origin/main，在本機叫 main；後面全程 --no-push。
+      - name: "nightly_only：分支的碼配 main 的語料"
+        if: inputs.nightly_only
+        run: |
+          git fetch origin main
+          git checkout -B main
+          git merge --no-ff --no-edit origin/main
+      # 離開碼沿用 driver 的：0 跑完、1 跑完但有事要人看（不擋，標 warning）、2 壞了（紅）。
+      # API key 只掛在這一步。
+      - name: Nightly enrich (claude -p)
+        id: shell
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          AI_PULSE_REPO: ${{ github.workspace }}
+          AI_PULSE_PYTHON: python
+          NIGHTLY_MODEL: claude-sonnet-5-5
+          NIGHTLY_COST_ROWS: ${{ runner.temp }}/nightly-cost-rows.jsonl
+          NIGHTLY_NO_PUSH: ${{ inputs.nightly_only && '--no-push' || '' }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "[fatal] secret ANTHROPIC_API_KEY 沒設：今晚的夜班不會跑"
+            exit 1
+          fi
+          rc=0
+          bash scripts/nightly-shell.sh $NIGHTLY_NO_PUSH || rc=$?
+          if [ "$rc" -eq 1 ]; then
+            echo "::warning::夜班跑完了，但有事要人看（見 step summary 的半夜潤稿摘要）"
+            exit 0
+          fi
+          exit "$rc"
+      - name: 夜班摘要
+        if: always() && steps.shell.outcome != 'skipped'
+        env:
+          VAULT_DIR: ${{ github.workspace }}
+        run: |
+          {
+            echo '### 半夜潤稿'
+            echo '```'
+            python scripts/pulse-nightly.py summary
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      # 收尾：成本帳一顆（作者 ai-pulse-cost）、狀態檔一顆（driver commit 之後還會寫
+      # monitor 段與 finished）。以前由 routine agent 照 prompt commit，現在是確定性步驟。
+      # 工作樹還有狀態檔以外的改動（driver 中途停下的半成品）就不 commit、紅燈。
+      - name: Commit nightly cost & run state
+        if: always() && steps.shell.outcome != 'skipped' && !inputs.nightly_only
+        env:
+          VAULT_DIR: ${{ github.workspace }}
+          NIGHTLY_COST_ROWS: ${{ runner.temp }}/nightly-cost-rows.jsonl
+        run: |
+          python scripts/nightly-cost.py --commit-rows "$NIGHTLY_COST_ROWS"
+          dirty="$(git status --porcelain)"
+          if [ -n "$dirty" ]; then
+            if [ "$dirty" != " M _probe/nightly-run.json" ]; then
+              echo "[fatal] 工作樹還有狀態檔以外的改動，不 commit："
+              printf '%s\n' "$dirty"
+              exit 1
+            fi
+            day="$(python -c 'import json; print(json.load(open("_probe/nightly-run.json"))["date"])')"
+            git add _probe/nightly-run.json
+            git commit -m "chore: nightly run state ${day}"
+          fi
+          git push origin HEAD:main
+
+  # ── 收尾：部署與死人開關 ───────────────────────────────────────────────
+  finish:
+    needs: [refresh, nightly]
+    # 夜班紅了也要跑：語料已經在 main 上要部署，死人開關正是要在夜班壞的那晚叫。
+    if: always() && needs.refresh.outputs.pushed == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      # 用 GITHUB_TOKEN 推的 commit 不觸發 pages.yml（GitHub 擋工作流互相觸發），所以
+      # 2026-12 以前站台其實靠雲端夜班的 push 才部署，夜班沒推的那晚站就停在前一天。
+      # workflow_dispatch 是 GITHUB_TOKEN 叫得動的例外。
+      - name: Deploy (dispatch pages.yml)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main -R "$GITHUB_REPOSITORY"
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
       # 死人開關：放在最後，紅燈不擋前面已經 push 出去的資料，但會寄失敗通知。
       # 觸發條件＝有事件「未 enrich 且放了 ≥2 天」——那代表半夜潤稿那條鏈連續兩晚沒跑到。
+      # 2026-12-04 從 refresh 搬到夜班之後：排在夜班前面時，它量到的永遠是「今晚還沒潤」，
+      # 每晚必紅，真的紅就被淹沒。
       - name: Health monitor (dead-man's switch)
-        if: always()
         env:
           VAULT_DIR: ${{ github.workspace }}
         run: |
@@ -362,10 +460,9 @@ jobs:
           # 那三個旗標**一條都沒叫**，因為判準各自對得上別的故障（未 enrich 是 0、
           # 中文覆蓋 31/35 不是 0、health 那一頁是這一邊自己寫的）。
           # 兩條鏈的失效模式不一樣，警報卻只長在其中一條上。
-          # --alert-digest-stale：每日精選那一段。**這一邊只抓得到跨日層**——
-          # Actions 跑的時候（16:09Z）夜班還沒開始，repo 裡的 worklist 還是昨天
-          # 那一份，所以「今晚有素材而沒寫」在這裡永遠不會觸發。同一晚要被看見
-          # 靠的是夜班摘要裡那一行（runbook 第 17 步）。兩邊各抓一半，是刻意的。
+          # --alert-digest-stale：每日精選那一段。這一步原本排在夜班之前、只抓得到跨日層；
+          # 2026-12-04 搬到夜班之後，量到的是當晚夜班跑完的結果。同一晚的細節仍在
+          # 夜班摘要那一行（runbook 第 17 步，nightly job 寫進 step summary）。
           # --alert-chain-gap：上面 --alert-enrich-stale 與 --alert-digest-stale 量的
           # 都是「最後一次是哪一天」，那個形狀抓不到「中間掉了一晚，隔天又好了」。
           # 2026-09-11 那晚的 commit 只落在 Cowork session 自己的分支上，隔天正常

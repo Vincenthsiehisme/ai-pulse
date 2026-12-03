@@ -19,6 +19,8 @@
 #   scripts/nightly-shell.sh              正常跑（會 commit 與 push）
 #   scripts/nightly-shell.sh --no-push    跑完 commit 但不推
 #   AI_PULSE_REPO=/path NIGHTLY_MODEL=opus scripts/nightly-shell.sh
+#   NIGHTLY_COST_ROWS=/tmp/rows.jsonl scripts/nightly-shell.sh  每一棒另記帳本一行
+#                    （Actions 夜班用，收尾由 nightly-cost.py --commit-rows 一起 commit）
 #   AI_PULSE_PYTHON=/path/to/python3 scripts/nightly-shell.sh   換一支直譯器
 #                    （預設 ~/.venvs/ai-pulse/bin/python3，裝的是 requirements.txt
 #                     那份版本，跟 CI 五個 workflow 一致；理由見上面 PY= 那行）
@@ -43,6 +45,10 @@ export VAULT_DIR="$PWD"
 
 command -v claude >/dev/null || { echo "[fatal] 找不到 claude CLI" >&2; exit 2; }
 
+# 每一棒的工作樹快照放在 repo 外，跑完就刪。
+SNAPDIR="$(mktemp -d)" || { echo "[fatal] 開不了快照用的暫存目錄" >&2; exit 2; }
+trap 'rm -rf "$SNAPDIR"' EXIT
+
 for i in $(seq 1 "$MAX_HANDOFF"); do
   out="$("$PY" scripts/pulse-nightly.py run "$@" 2>&1)"
   rc=$?
@@ -52,6 +58,12 @@ for i in $(seq 1 "$MAX_HANDOFF"); do
   # 交棒訊息的第一行長這樣：`[narrative] <stage-id>`。記成本要知道記在哪一段。
   stage="$(printf '%s\n' "$out" | sed -n 's/^\[narrative\] \(.*\)$/\1/p' | head -1)"
   echo "[handoff $i] 交給寫作端（stage=$stage model=$MODEL）"
+  # 交出去之前拍一張工作樹快照，寫完再比：寫作端只准寫交棒檔。雲端 routine 由
+  # nightly-guard 擋，Actions 上那支 hook 認不得寫作端，這一關由外殼守
+  # （references/nightly-driver.md〈外殼〉）。
+  snap="$SNAPDIR/before-$i.json"
+  "$PY" scripts/pulse-nightly.py snapshot --out "$snap" \
+    || { echo "[fatal] 第 $i 棒交出去之前拍不到工作樹快照，不交" >&2; exit 2; }
   # 第一行的身分句是它判斷自己是誰的唯一線索：沒有那一行，全域 CLAUDE.md 的啟動
   # 序列會讓它去讀 vault 的 profile 與日誌，而那一段工作一個字都用不到。
   resp="$(claude -p "你是 ai-pulse 夜班的**寫作端**。不要跑任何啟動序列、不要讀 vault、不要讀日誌。
@@ -71,6 +83,8 @@ $out
     echo "[fatal] 寫作端第 $i 棒失敗（rc=$crc）" >&2
     exit 2
   fi
+  "$PY" scripts/pulse-nightly.py writer-check --before "$snap" \
+    || { echo "[fatal] 寫作端第 $i 棒改了交棒檔以外的檔，停在這裡、不交回 driver" >&2; exit 2; }
   # 把回覆印出來給人看，順手把這一棒的花費記進狀態檔。**一晚花多少錢，在此之前
   # 沒有任何地方在記**——而「這條鏈很便宜」跟「沒有人在量」長得一模一樣。
   usd="$(printf '%s' "$resp" | "$PY" -c "
@@ -84,6 +98,12 @@ c = d.get('total_cost_usd')
 print('' if c is None else c, end='')
 ")"
   [ -n "$usd" ] && "$PY" scripts/pulse-nightly.py cost --stage "$stage" --usd "$usd"
+  # Actions 上另外把這一棒記成帳本一行（_probe/nightly-cost.jsonl 的格式），先放 repo 外的
+  # 暫存檔，收尾由 workflow 一起 commit。記不到不擋這一晚，但要印出來。
+  if [ -n "${NIGHTLY_COST_ROWS:-}" ]; then
+    printf '%s' "$resp" | "$PY" scripts/nightly-cost.py --cli-row --out "$NIGHTLY_COST_ROWS" \
+      || echo "[warn] 第 $i 棒的成本沒記進帳本暫存檔（原因見上一行）" >&2
+  fi
 done
 
 echo "[fatal] 交棒 $MAX_HANDOFF 次還沒跑完——driver 可能卡在某個狀態一直回 10" >&2

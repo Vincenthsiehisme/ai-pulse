@@ -38,6 +38,7 @@
 依賴：標準函式庫 ＋ lib.clock（時區的單一真相源）、lib.atomicwrite。
 """
 import argparse
+import hashlib
 import json
 import os
 import subprocess
@@ -577,6 +578,47 @@ def clean_stale_results(vault):
     return removed
 
 
+def worktree_snapshot(vault):
+    """工作樹裡 git 不當成乾淨的每一個檔 → 內容的 sha256（刪掉的記 None）。
+
+    外殼在每一棒交給寫作端之前、之後各拍一次，`writer_violations()` 比兩張。
+    含已修改、未追蹤、**被 .gitignore 擋的**檔：寫作端寫一顆 `__pycache__/*.pyc`，
+    下一步 driver 跑的就是它，而那種檔在 `git status` 裡看不見。
+    git 指令失敗就 raise：拍不到快照就判不了，判不了不交回 driver。
+    """
+    def ls(*args):
+        r = subprocess.run(["git", "-C", str(vault), "ls-files", "-z", *args],
+                           capture_output=True, timeout=120)
+        if r.returncode != 0:
+            raise RuntimeError(f"git ls-files {' '.join(args)} 失敗 rc={r.returncode}："
+                               + r.stderr.decode("utf-8", "replace").strip()[:200])
+        return {p for p in r.stdout.decode("utf-8", "surrogateescape").split("\0") if p}
+
+    paths = (ls("--modified") | ls("--others", "--exclude-standard")
+             | ls("--others", "--ignored", "--exclude-standard"))
+    snap = {}
+    for rel in sorted(paths):
+        f = vault / rel
+        snap[rel] = hashlib.sha256(f.read_bytes()).hexdigest() if f.is_file() else None
+    return snap
+
+
+_ABSENT = object()
+
+
+def writer_violations(before, after, allowed=ROOT_RESULT_FILES):
+    """兩張快照之間變了、而且不是交棒檔的路徑，排序後回傳。純函式。
+
+    寫作端只准寫根目錄的交棒檔（`ROOT_RESULT_FILES`）。雲端 routine 由
+    `nightly-guard.py` 擋，Actions 上那支 hook 認不得寫作端（它只認 routine 的身分句），
+    所以由外殼在交回 driver 之前比對：寫作端改了 `scripts/` 底下任何一支，
+    driver 接下來就會執行它，而那個 job 帶著能推 main 的 token。
+    """
+    changed = (p for p in set(before) | set(after)
+               if before.get(p, _ABSENT) != after.get(p, _ABSENT))
+    return sorted(p for p in changed if p not in allowed)
+
+
 def do_align(vault, target="main"):
     """回到 target 分支、跟 origin 對齊，再清掉根目錄殘留的敘述產物。
 
@@ -815,10 +857,27 @@ def main():
     c.add_argument("--usd", required=True, type=float)
     sub.add_parser("status", help="現在到哪")
     sub.add_parser("summary", help="印收尾摘要")
+    s = sub.add_parser("snapshot", help="拍工作樹快照（外殼在交給寫作端之前呼叫）")
+    s.add_argument("--out", required=True)
+    w = sub.add_parser("writer-check", help="寫作端只准改交棒檔（外殼在交回 driver 之前呼叫）")
+    w.add_argument("--before", required=True)
     args = ap.parse_args()
 
     vault = Path(os.environ["VAULT_DIR"])
     date_str = clock.utc_today().isoformat()
+
+    if args.cmd == "snapshot":
+        atomic_write_text(Path(args.out), json.dumps(worktree_snapshot(vault), ensure_ascii=False))
+        return 0
+    if args.cmd == "writer-check":
+        bad = writer_violations(json.loads(Path(args.before).read_text("utf-8")),
+                                worktree_snapshot(vault))
+        if bad:
+            print("寫作端改了交棒檔以外的檔，不交回 driver（references/nightly-driver.md"
+                  "〈外殼〉）：\n" + "\n".join(f"  {p}" for p in bad[:20])
+                  + (f"\n  …共 {len(bad)} 個" if len(bad) > 20 else ""), file=sys.stderr)
+            return 2
+        return 0
 
     state = load_state(vault)
     if args.cmd in ("status", "summary"):

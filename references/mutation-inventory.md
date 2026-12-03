@@ -3068,6 +3068,8 @@ selftest 有十一格純函式與端到端測試守著，改壞會紅。真正�
 
 ## 第六十九輪（2026-09-28，`fix/nightly-fired-by-refresh`）
 
+**2026-12-04 第七十六輪整組退役**：`Fire nightly routine` 那一步拿掉了，十條從清單刪除，編號不重用。
+
 M359–M368，十條。守的是 `data-refresh.yml` 新加的 `Fire nightly routine`：push 成功之後叫
 半夜潤稿那個 routine 的 `/fire`。規格 `references/nightly-driver.md`〈觸發：Actions 推完語料才叫夜班〉。
 
@@ -3328,3 +3330,26 @@ M502 是 Codex 審 #110 抓到的：原樣保留只在寫入時判一次，詞�
 
 487 → 497。分片 10 片（`mutation.yml`），依索引取模，前七片各 50 條、後三片各 49 條。
 分支上原本寫的是 478 跟 488 兩個數字，併 #109 之後改成上面這一行。
+
+## 第七十六輪（2026-12-04，`feat/nightly-runs-on-actions-with-api-key`）
+
+M503–M518，十六條；M359–M368 退役；M205 的 find 跟著改。守的是夜班改在 `data-refresh.yml` 的 `nightly` job
+用 API key 跑。規格 `references/nightly-driver.md`〈觸發〉〈外殼〉〈一晚花多少錢〉。
+
+壞掉的樣子還是兩種。夜班今晚沒跑而全綠：條件拿掉 `always()`（M503）、push 失敗也跑（M504）、手動 Run 預設跑
+（M505）、key 沒設不擋（M507）、外殼回 2 當跑完（M508）、checkout 觸發當下那顆（M509）、`finish` 跟著夜班一起
+不跑（M511）、不觸發部署（M512）。寫作端改了碼、driver 照樣執行：外殼不比對（M513）、判準永遠放行（M514）、
+快照看不見被 ignore 的 `.pyc`（M515）。另外守憑證與帳：key 寫死（M506）、收尾帶上半成品（M510）、CLI 沒回金額
+照算（M516）、不在 main 也 commit 成本（M517）、狀態檔讀不到就猜日期（M518）。
+
+selftest 從 yaml 取出外殼那一步與收尾那一步的 `run:` 實跑：外殼那步墊一支假的 `bash` 代替 `nightly-shell.sh`，
+收尾那步在一個帶 bare origin 的暫存 repo 裡真的 commit、push。工作樹快照在暫存 repo 裡真的改檔比對。
+
+### M205 的 find 跟著改
+
+`refresh` job 多了 `if: ${{ !inputs.nightly_only }}` 一行，原本的針腳不存在了。守的事不變。
+
+### 清單長度
+
+497 → 503。分片 10 片（`mutation.yml`），依索引取模，前三片各 51 條、後七片各 50 條。
+

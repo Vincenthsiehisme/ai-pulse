@@ -720,6 +720,10 @@ Use add_repo to request access.
 > 還沒解的一種：Actions 跨過 UTC 午夜時，probe 與 driver 各用自己當下的 UTC 日，觸發對了
 > 日期照樣錯開（2026-08-28、08-29 有前例）。根治要 `/fire` 帶語料日期、driver 吃日期參數，
 > 這一版沒做（〈觸發〉那一節最後）。這一件留在本條，其餘真跑過一晚之後刪掉。下面的量測留著當背景。
+> **2026-12-04 觸發再改道**：routine 掛的方案停用後 `/fire` 照樣回 session 卻不執行，夜班改成
+> `data-refresh.yml` 同一個 workflow 的 `nightly` job（`references/nightly-driver.md`〈觸發〉），
+> `AI_PULSE_ROUTINE_TOKEN` 不再使用。跨 UTC 午夜那一件仍在：2026-11-25、11-27 兩晚 `refresh`
+> 拖到 23:5xZ，跟前一班落在同一個 UTC 日，driver 說已經跑完，那兩班的語料沒潤。
 
 以下是 2026-09-28 以前的狀況：`data-refresh.yml`（cron `0 16 * * *`，台北 00:00）與半夜潤稿
 那條排程（`0 19 * * *`，台北 03:00）之間**沒有任何交握**，只有三小時的時鐘間隔。
