@@ -6467,8 +6467,10 @@ acase("夜班：摘要帶得出 prep 那一行"
 _NS = open(os.path.join(_HERE, "nightly-shell.sh"), encoding="utf-8").read()
 
 acase("夜班外殼：寫作端的工具白名單只有讀寫與搜尋"
-      "（拿不到 Bash 就跑不了 apply、commit、push；這一格是它能造成的傷害上限）",
-      '--allowedTools "Read Write Glob Grep"' in _NS, True)
+      "（拿不到 Bash 就跑不了 apply、commit、push；這一格是它能造成的傷害上限。"
+      "Edit 2026-12-04 補上：退件重寫那一棒要改既有的交棒檔，沒有 Edit 時寫作端 7 次 Edit 全被拒、"
+      "退件照舊；改得到哪些檔由外殼的快照比對守）",
+      '--allowedTools "Read Write Edit Glob Grep"' in _NS, True)
 acase("夜班外殼：不准出現跳過權限檢查的旗標"
       "（`--dangerously-skip-permissions` / `bypassPermissions` 會讓上面那條白名單失效，"
       "而失效的時候畫面上什麼都看不出來）",

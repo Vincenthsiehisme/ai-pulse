@@ -77,7 +77,7 @@ $out
 - 判斷不由你決定：發不發是 gate 的規則決定，你不改 status、不改分數。
 - 只依證據寫，不編造。證據不足就照規則標，不要補一個看起來合理的說法。
 - 範圍外的事不要做（例如發現腳本有 bug、測試紅了）。把它寫進你的回覆，讓人白天看。
-" --allowedTools "Read Write Glob Grep" --model "$MODEL" --output-format json)"
+" --allowedTools "Read Write Edit Glob Grep" --model "$MODEL" --output-format json)"
   crc=$?
   if [ $crc -ne 0 ]; then
     echo "[fatal] 寫作端第 $i 棒失敗（rc=$crc）" >&2

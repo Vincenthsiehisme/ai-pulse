@@ -242,7 +242,10 @@ context 最小   每一棒只看到自己那一段的清單，看不到別段的
 失敗隔離       某一棒寫壞了，driver 在對帳時擋下來，其餘的狀態還在
 ```
 
-**寫作端的工具白名單是它能造成的傷害上限**：`Read Write Glob Grep`，沒有 Bash。
+**寫作端的工具白名單是它能造成的傷害上限**：`Read Write Edit Glob Grep`，沒有 Bash。
+Edit 是 2026-12-04 補的：退件退回重寫那一棒要改已經寫好的交棒檔，寫作端會用 Edit，白名單沒有它時
+（分支實跑 run `47215093761` 的 title-write 第二棒）7 次 Edit 全被拒，退件照舊。Edit 跟 Write 一樣改得到
+任何檔，改了哪些由下面的快照比對守。
 拿不到 Bash 就跑不了 apply、commit、push，所以「判斷不由你決定」那條紅線不只是
 寫在 prompt 裡的一句話，是它辦不到的事。selftest 有一條擋 `bypassPermissions`
 與 `--dangerously-skip-permissions`：那兩個旗標會讓白名單失效，而失效的時候
