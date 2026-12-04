@@ -3,12 +3,12 @@
 # 依 speak-human-tw 重寫，且夾在兩道確定性關卡之間——prep 用事件簽章變化決定「哪條要重寫」（不由 LLM 判斷），
 # apply 過 voice_clean 機械清理、不新增語意。thesis、lenses 不由此流程動。
 version: 1
-updated: '2026-12-02'
+updated: '2026-12-04'
 tracks:
   infra-cost:
     thesis: 本週這條線的訊號幾乎全來自 NVIDIA 一家——主軸是把 agent 與後訓練時代的『每一塊錢算力』壓低，並從資料中心往機器人、邊緣、實體模擬延伸。
-    now: 今天新增四則，都跟 NVIDIA 有關。Vera Rubin 的 Amazon EC2 P7 執行個體正式上市，含 NVL72 系統，是這批裡唯一已可取得的供給，價格與區域摘要沒有。Kyber Galaxy 是與 SpaceX 重新設計的 Vera Rubin NVL72，預計 2027 年上軌道，時程出自 NVIDIA 自述。Aerial Sense 從 5G 訊號偵測物體，cuPlasma 用於核融合模擬，兩者都沒有效能數字。
-    next: 看 P7 的定價、區域與配額開放速度；看 SpaceX 與 NVIDIA 公布的發射與成本細節；看 Aerial Sense 的偵測精度與電信業者試點，以及 cuPlasma 的基準數字。
+    now: 12-03 新增三則，都是 NVIDIA 在 GTC DC 的訪談，都是主管自述、沒有數字。量子產品主管說加速運算正縮短量子處理器與實用機器的距離；網路部門主管把整個超級智慧工廠看成「單一運算單元」；另一篇主張下一代資料中心要像調光器，電網吃緊時降低用電。前一輪的 Vera Rubin Amazon EC2 P7 執行個體已上市，是這條線裡唯一已可取得的供給，價格與區域摘要沒有；Kyber Galaxy 預計 2027 年上軌道，時程出自 NVIDIA 自述。
+    next: 看 P7 的定價、區域與配額開放速度；看資料中心「調光」是否有電力業者或場址的實際試點與節電數字；看網路部門講的單一運算單元有沒有對應的產品與頻寬規格；量子那篇沒有時程與里程碑，等具體數字出現再判斷。
     lenses:
     - role: 經營者
       question: 算力成本下降會改變我哪個經營控制點？
@@ -24,8 +24,8 @@ tracks:
       watch: 第三方 harness 的複現結果。
   model-research:
     thesis: 訊號集中在 Google DeepMind 的 Gemini Flash 輕量線快速分化，NVIDIA Nemotron 從另一端逼近——主軸是『小而專、成本導向』的模型迭代，而非追單一最強模型。
-    now: 今天新增兩則。Ai2 發表 DR Tulu 2，標題稱為在多樣模擬環境訓練的開放深度研究 agent，模型大小與基準成績我們沒取得。NVIDIA 推出 Model Risk Bench，建立在與 Microsoft 的聯合風險管理與評估工作上，評測項目與開源狀態摘要沒有列。前一天的 Granite Docling V2 與 Olmicro 仍只有標題與一行說明。
-    next: 看 DR Tulu 2 的基準成績與權重授權；看 Model Risk Bench 的評測項目、是否開源與有哪些採用方；Granite Docling V2 與 Olmicro 的參數量、授權與第三方實測仍待補。
+    now: 12-03、12-04 新增四則，都只有標題與一行說明。Hugging Face 發文歡迎 Qwen 4，主打裝置端；Multiverse Computing 發表 Ash，定位是邊緣裝置用的實體 AI 模型；QVAC 的 VisionPsy2 瞄準 10 億參數以下的裝置端視覺語言模型；Ai2 的 Molmo 3 替開放視覺語言模型加上 3D 理解與定位。四則的參數量、基準成績與授權我們都沒取得。再前面的 DR Tulu 2（Ai2 的開放深度研究 agent）與 NVIDIA Model Risk Bench 同樣只有標題層級的資訊。
+    next: 看 Qwen 4 的尺寸、授權與裝置端實測；看 VisionPsy2 是否真的把規模壓在 10 億參數以下並附基準；看 Molmo 3 的權重是否開放、3D 定位有沒有量化成績；看 Ash 的硬體需求與可用方式；DR Tulu 2 的基準與 Model Risk Bench 的評測項目仍待補。
     lenses:
     - role: 產品
       question: 該選哪個輕量模型接進產品？
@@ -37,8 +37,8 @@ tracks:
       watch: 獨立評測是否支持廠商宣稱的定位差異。
   product-market:
     thesis: 本週產品訊號都是 Google DeepMind 把 Gemini 能力『接進具體產品入口』——資安（Flash Cyber 找修漏洞）與即時語音翻譯（接進 Meet、翻譯、AI Studio）。主軸是能力落地成可用功能，而非發表新模型。
-    now: 今天新增四則，多為廠商自述。NVIDIA 在 GTC DC 發表人形機器人與導航的開放模型、通過安全認證的機器人晶片與研究用人形機器人，型號與價格摘要沒有。Halos 被稱為完整堆疊的機器人安全平台，本機 AI 系統主打在自己的硬體上執行開源模型與 agent，規格同樣沒給。Anthropic 的 Claude Design 依授權只列標題與連結。
-    next: 看 NVIDIA 新模型與晶片的型號與供貨時間；看 Halos 的機器人廠商採用名單與認證進度；看本機 AI 硬體的規格與價格；Claude Design 的功能與定價請看原文。
+    now: 12-02 到 12-04 新增多則，多為廠商自述。OpenAI 讓加州符合資格的州與地方機關用 ChatGPT Enterprise，免每人月平台費、用量半價；ChatGPT Plus 在全球開放 dots，並與 Salesforce 擴大合作，把銷售與行銷流程帶進 ChatGPT 與 dots。Pillsbury 與 Leave a Nest 是使用者故事，前者談律師取用事務所過往成果，後者說資訊長靠 dot 在研討會前一天抓出過期投影片，兩則都沒有量化成效。NVIDIA 兩篇訪談，一篇稱 AI agent 正進入醫療的病床邊與實驗檯，一篇是 GTC DC 的人形機器人開放模型與安全認證晶片，型號與價格摘要沒有。Anthropic 的 Claude Design 依授權只列標題與連結。
+    next: 看加州方案有多少機關實際簽約、半價折扣的適用期限；看 dots 在 Plus 之外的開放範圍與定價；看 Salesforce 整合何時開放、哪些流程先上線；看 NVIDIA 新機器人模型與晶片的型號與供貨時間；Claude Design 的功能與定價請看原文。
     lenses:
     - role: 經營者
       question: 這會不會動到我的產品入口？
@@ -59,11 +59,11 @@ tracks:
       watch: 其他雲廠是否跟進同樣的形式。
   agent-refactor:
     thesis: 尚無足夠已發布事件可支撐判斷——等抓取鏈在這條主線收斂出事件後補上。
-    now: 今天新增四則。Google 為 Antigravity 加上科學文獻客製功能，處理資料整理與引用驗證，沒有準確率數字。NVIDIA 在 GTC DC 有兩篇演講整理：Justin Boitano 談 agent 需要安全可信的基礎設施，Kari Briski 稱開放模型帶來軟體開發的轉變，兩篇都沒有新產品細節。GeoNeMo 是給地理空間 agent 用的開放工具包。Anthropic 的 Finance Agents 依授權只列標題與連結，內文不轉述。
-    next: 看 Antigravity 引用驗證的第三方錯誤率；看 NVIDIA 是否公布 agent 安全的產品或參考架構；看 GeoNeMo 的開源範圍與首批使用單位；Finance Agents 的功能範圍請看原文。
+    now: 12-02、12-03 新增四則，全是廠商或客戶自述。Intuit 與 OpenAI 打造 NightFalcon，自動化資安調查並引導修補；GoDaddy 把 OpenAI Daybreak 用在日常資安工作；Momentic 用 OpenAI 模型讓測試程式跟著產品變動自行調整。三則都沒有誤報率、修補成功率或節省工時的數字。Anthropic 的 Finance Agents 依授權只列標題與連結，內文不轉述。
+    next: 看 NightFalcon 與 Daybreak 有沒有公布調查準確度、誤報率或人工複核比例；看 Momentic 的自適應測試在產品大改版時是否仍穩定；看資安這條 agent 用法是否出現 Intuit、GoDaddy 以外的採用方；Finance Agents 的功能範圍請看原文。
     lenses: []
   global-map:
     thesis: 尚無足夠已發布事件可支撐判斷——等抓取鏈在這條主線收斂出事件後補上。
-    now: 今天新增兩則，都是 OpenAI 的政策類文章。「Managing frontier AI risk」整理從訓練到部署的對齊、沙箱、封鎖防護與監控，各項門檻摘要沒有提；Dean Ball 的「The Silent Consensus」談更強的 AI 如何改變社會，是個人署名的觀點文。 前一輪：11-17 新增兩則，都是 OpenAI 與政府的合作。OpenAI for Chile 與智利政府合作，方向是負責任的 AI 採用、公部門技能培訓、協助當地新創，金額、期程與授權條件證據沒有。OpenAI 與北約及盟國網路機構合作，讓受信任的防禦方用 AI 找漏洞、測修補，參與國與使用的模型沒寫。前一輪：NVIDIA 的 AI Day Seoul 兩天吸引逾 2,000 人，主題是實體 AI 與 AI agent，沒有具體合作案或金額。The King's Trust 與 OpenAI 推出 100 萬英鎊合作，協助英國最多 25,000 名年輕人學 AI 技能。Anthropic 的〈Canadian AI Research〉與另外兩篇新聞稿只放標題與連結。11-12 OpenAI 出資 200 萬美元投入 AI 與兒童安全研究，受款單位與期程沒給。
-    next: 看風險管理文章是否附可驗證的評估門檻，以及政策圈與第三方的回應；看 Dean Ball 那篇有沒有提出具體的制度建議。 看智利合作是否公布預算、參與的政府部門與首批新創名單；看北約合作是否公布參與機構與第一批可驗證的漏洞發現與修補成果；看 King's Trust 課程是否開跑、首批受訓人數；看 Anthropic 加拿大那篇原文是投資、合作還是據點；看 OpenAI 200 萬美元的受款團隊；看韓國業者後續是否公布與 NVIDIA 的機器人或實體 AI 專案。
+    now: 12-02 新增一則：美國能源部的 Darío Gil 與 NVIDIA 的 Ian Buck 談 Genesis Mission 第一年，摘要稱一年內從行政命令走到數百個專案，專案清單、經費與成果摘要沒有。前一輪的內容仍是各國政府與 OpenAI 的合作：OpenAI for Chile、與北約及盟國網路機構合作、King's Trust 的 100 萬英鎊課程，以及 OpenAI 兩篇風險與政策類文章，金額、參與國與評估門檻證據都沒寫。NVIDIA AI Day Seoul 吸引逾 2,000 人，沒有具體合作案。Anthropic 的〈Canadian AI Research〉與另外兩篇新聞稿只放標題與連結。
+    next: 看 Genesis Mission 是否公布專案清單、經費與已產出的成果；看智利合作是否公布預算、參與的政府部門與首批新創名單；看北約合作是否公布參與機構與第一批可驗證的漏洞發現與修補成果；看 King's Trust 課程是否開跑、首批受訓人數；看 Anthropic 加拿大那篇原文是投資、合作還是據點；看韓國業者後續是否公布與 NVIDIA 的機器人或實體 AI 專案。
     lenses: []

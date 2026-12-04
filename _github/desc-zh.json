@@ -40,9 +40,9 @@
     "zh": "mihomo（Clash Meta）跨平台原生用戶端，不用 Electron，內建 MCP server"
   },
   "Aenvo/MuseLink": {
-    "at": "2026-12-02T13:24:32+00:00",
-    "src_hash": "15aee455c08f",
-    "zh": "讓 Muse 遠端連到 Windows、Linux、macOS 裝置，可設權限並安全讀寫授權檔案"
+    "at": "2026-12-04T22:56:45+00:00",
+    "src_hash": "755f4a72acba",
+    "zh": "經 Tailnet 或加密 HTTPS 讓多個 Muse 連到 Windows、Linux、macOS，含 PIN 核准"
   },
   "Agent-Field/CodeAF": {
     "at": "2026-10-08T20:58:31+00:00",
@@ -285,9 +285,9 @@
     "zh": "Claude Code 指南：agentic 工作流、hooks、skills、MCP、測驗與範本"
   },
   "Folkbench/folkbench": {
-    "at": "2026-11-21T21:18:30+00:00",
-    "src_hash": "2abbe4ecdc3f",
-    "zh": "AI API 中轉站評測排行與切換工具，實測可用率、延遲與價格，適用 Claude Code、Codex"
+    "at": "2026-12-04T22:56:45+00:00",
+    "src_hash": "12f2608eeea9",
+    "zh": "AI API 中轉站評測與排行榜，比較可用率、穩定性、延遲與成本，另有 Folkbench Switch"
   },
   "FrigadeHQ/hob": {
     "at": "2026-10-29T20:47:36+00:00",
@@ -445,9 +445,9 @@
     "zh": "iPad 優先的開源 iOS AI Agent，裝置端跑 Linux、Python、Git，自帶 API key"
   },
   "Johnson-Durui/Companion-Space": {
-    "at": "2026-11-28T22:20:25+00:00",
-    "src_hash": "e1280cc99e52",
-    "zh": "本機優先的二次元 AI 一對一家教，只需一組 API key 或本機訂閱，附互動數學白板"
+    "at": "2026-12-04T22:56:45+00:00",
+    "src_hash": "4755d20aeaf0",
+    "zh": "本地優先的二次元 1 對 1 AI 導師，一組 API key 或本機訂閱即可，16 位導師、Qwen3-TTS"
   },
   "JordyZomer/lemmalog": {
     "at": "2026-10-04T18:54:49+00:00",
@@ -869,6 +869,11 @@
     "src_hash": "7f4dcbcee9fa",
     "zh": "人機親密實驗室，收錄人機戀、成人 AI、Prompt、Memory、Agent 與模型測試紀錄"
   },
+  "VanGong1999/FDE": {
+    "at": "2026-12-04T22:56:45+00:00",
+    "src_hash": "cd8e3d2cf0e3",
+    "zh": "中文 FDE（Forward Deployed Engineer）知識庫：AI 應用落地、RAG、Agent、MLOps"
+  },
   "VectifyAI/PageIndex": {
     "at": "2026-09-28T21:28:17+00:00",
     "src_hash": "16a4bbfb8531",
@@ -1055,9 +1060,9 @@
     "zh": "讓 agent 一鍵產出商用等級的產品宣傳片，會作曲，指著畫面就能改"
   },
   "alesha-pro/llm.asm": {
-    "at": "2026-11-28T22:20:25+00:00",
-    "src_hash": "23c525317f60",
-    "zh": "純 x86-64 組合語言寫的 Qwen3-0.6B 推論、可開機系統與 Mini-GPT 訓練器，零依賴"
+    "at": "2026-12-04T22:56:45+00:00",
+    "src_hash": "0035b78ecf71",
+    "zh": "裸機 UEFI 自我演化 AI OS，純 x86-64 NASM，單張 RTX 3090 跑 Qwen4-35B-A3B"
   },
   "alexeyw/lot-map": {
     "at": "2026-11-21T21:18:30+00:00",
@@ -1118,6 +1123,11 @@
     "at": "2026-10-03T18:55:46+00:00",
     "src_hash": "e546473ae54d",
     "zh": "agent 原生的多平台逆向工程與 CWE-602 客戶端授權稽核工作台"
+  },
+  "ankurmans/caldrin-search-oss": {
+    "at": "2026-12-04T22:56:45+00:00",
+    "src_hash": "b14900cdc977",
+    "zh": "附 MCP server 的 SEO 與 AI 可見度平台，用自己的供應商 key 自架在 Cloudflare"
   },
   "anomalyco/browse": {
     "at": "2026-11-09T23:57:52+00:00",
@@ -1190,9 +1200,9 @@
     "zh": "給前沿 LLM 用的生產級高效 Agentic RL 框架，附經驗證的訓練配方"
   },
   "beenuar/AiSOC": {
-    "at": "2026-11-03T21:25:10+00:00",
-    "src_hash": "b96c5f3bc7ac",
-    "zh": "開源 AI 資安營運中心：告警融合、LLM agent 分流、MITRE ATT&CK 調查，可自架"
+    "at": "2026-12-04T22:56:45+00:00",
+    "src_hash": "e4a235772d58",
+    "zh": "開源 AI 資安營運中心：告警融合、LLM agent 分流、MITRE ATT&CK 調查；可自架、AGPL-3.0"
   },
   "benjitaylor/skills": {
     "at": "2026-11-04T21:40:11+00:00",
@@ -1315,9 +1325,9 @@
     "zh": "一份可透過 API 取用的免費 LLM 推論資源清單"
   },
   "cheaper-inference/OmniRoute": {
-    "at": "2026-10-22T19:40:44+00:00",
-    "src_hash": "b13c19619844",
-    "zh": "免費 MIT 授權 AI 閘道，單一端點串 375 家供應商、1,400 多個模型，支援自動切換"
+    "at": "2026-12-04T22:56:45+00:00",
+    "src_hash": "4c221ec51401",
+    "zh": "免費開源（MIT）AI 閘道，單一 OpenAI 相容端點串 375 家供應商、1,400+ 模型，含路由與備援"
   },
   "chengyi-ai/native-subtitle-quote-image": {
     "at": "2026-10-06T20:41:13+00:00",
@@ -1569,6 +1579,11 @@
     "src_hash": "563d0799b62b",
     "zh": "EveryInfra 的 MCP server 與 agent 外掛，110 個平台 750 支資料 API"
   },
+  "everyinfra/seo-skills": {
+    "at": "2026-12-04T22:56:45+00:00",
+    "src_hash": "4c3c35e6885b",
+    "zh": "免費 SEO/GEO skill，支援 Claude Code、Codex 等 10 種 agent，含 56 支腳本"
+  },
   "exa-labs/exa-mcp-server": {
     "at": "2026-10-01T20:41:09+00:00",
     "src_hash": "2557f3bff226",
@@ -1578,6 +1593,11 @@
     "at": "2026-11-28T22:20:25+00:00",
     "src_hash": "2a4918ce94d1",
     "zh": "Claude Code skills：用 three.js 與 Remotion 做 3D 卡通短影片與綠幕字幕"
+  },
+  "failsafe-security/artex": {
+    "at": "2026-12-04T22:56:45+00:00",
+    "src_hash": "79bd27540e88",
+    "zh": "自主多 agent AI 滲透測試，能證明真實漏洞可被利用；ARTEX 英文版，附 OAST 與 Repeater"
   },
   "farion1231/cc-switch": {
     "at": "2026-10-30T20:18:02+00:00",
@@ -1623,6 +1643,11 @@
     "at": "2026-10-30T20:18:02+00:00",
     "src_hash": "ba6b7d3c20da",
     "zh": "AI agent 用的 React 元件，涵蓋 agent 樹、tool call、trace 與核准"
+  },
+  "flyhero/antumi": {
+    "at": "2026-12-04T22:56:45+00:00",
+    "src_hash": "a5b7bd17df99",
+    "zh": "多 Agent 工作台，看得到額度、用完不斷線、任務可並行、Agent 互相委派"
   },
   "free-dam-man/agent-deploy-memory-muse": {
     "at": "2026-11-08T20:04:50+00:00",
@@ -1759,6 +1784,11 @@
     "src_hash": "899ff181356f",
     "zh": "把 DeepSeek Harness 變成自架的企業 agent 平台，含知識庫、深度研究、瀏覽器自動化與管理控制"
   },
+  "hindsightai/hindsight": {
+    "at": "2026-12-04T22:56:45+00:00",
+    "src_hash": "9ca67cf52b52",
+    "zh": "Hindsight：會學習的 Agent 記憶"
+  },
   "hitkeeen/blender-ai-mcp-addon": {
     "at": "2026-11-16T23:58:55+00:00",
     "src_hash": "8f084912b825",
@@ -1818,6 +1848,11 @@
     "at": "2026-11-02T23:19:22+00:00",
     "src_hash": "70a54a1b96c6",
     "zh": "RAGFlow：以 Agent 為核心的資料庫，由 RAG 引擎發展成 context 基礎設施"
+  },
+  "infinitary-labs/infinitary-apps": {
+    "at": "2026-12-04T22:56:45+00:00",
+    "src_hash": "25415ff0b41b",
+    "zh": "自己的 AI 工作室，帶一組 AI agent；開源桌面 app，附 iPhone 與 iPad 配套 app"
   },
   "intelligencedev/manifold": {
     "at": "2026-10-08T20:58:31+00:00",
@@ -2174,6 +2209,11 @@
     "src_hash": "cccdd0d6e025",
     "zh": "做行動裝置自動化與抓取的 MCP server，支援 iOS、Android、模擬器與實機"
   },
+  "mocasus/unprompted": {
+    "at": "2026-12-04T22:56:45+00:00",
+    "src_hash": "2a8633244be6",
+    "zh": "給 AI coding agent 的網頁設計引擎與反 slop 過濾器，含 WCAG、Tailwind v4"
+  },
   "modelcontextprotocol/python-sdk": {
     "at": "2026-10-05T22:18:12+00:00",
     "src_hash": "ad8a56084662",
@@ -2240,9 +2280,9 @@
     "zh": "讓人類和 AI agent 像同一個團隊一樣工作，開源、可自架"
   },
   "mvanhorn/last30days-skill": {
-    "at": "2026-07-27T19:23:58+00:00",
-    "src_hash": "43525ace4b73",
-    "zh": "跨 Reddit、X、YouTube、HN 等查任何主題，再整理成有依據摘要的 agent skill"
+    "at": "2026-12-04T22:56:45+00:00",
+    "src_hash": "eefb6e9ee596",
+    "zh": "agentic 社群搜尋 skill，跨 Reddit、X、YouTube、HN 等 15+ 來源研究主題"
   },
   "n8n-io/n8n": {
     "at": "2026-10-03T18:55:46+00:00",
@@ -2540,9 +2580,9 @@
     "zh": "免費開源的桌面打字貓與 AI 夥伴，Bongo Cat 替代品，支援 MCP 與多平台"
   },
   "qier222/YesPlayMusic": {
-    "at": "2026-11-25T00:15:41+00:00",
-    "src_hash": "a9d84ca4c020",
-    "zh": "外觀更好看的桌面音樂播放器，支援本機檔案、媒體伺服器與外掛，適用 macOS、Windows、Linux"
+    "at": "2026-12-04T22:56:45+00:00",
+    "src_hash": "3d9c84c483ec",
+    "zh": "精緻的開源桌面音樂播放器，支援 macOS、Windows、Linux，可裝外掛"
   },
   "qybaihe/bla": {
     "at": "2026-11-14T20:16:18+00:00",
@@ -2910,8 +2950,8 @@
     "zh": "會自己整理的 AI 第二大腦：Claude Code 與 Obsidian 的指南、vault 與腳本"
   },
   "unslothai/unsloth": {
-    "at": "2026-11-08T20:04:50+00:00",
-    "src_hash": "1e15f06193cb",
+    "at": "2026-12-04T22:56:45+00:00",
+    "src_hash": "f401bd5672a2",
     "zh": "本地 UI，可執行與訓練 LLM 與 diffusion 模型，支援 GGUF、MLX、Gemma 4、FLUX 等"
   },
   "unum-cloud/USearch": {
@@ -3029,6 +3069,11 @@
     "src_hash": "656c25e4b990",
     "zh": "給 Claude 的 MCP server，讓它能控制終端機、搜尋檔案系統並做 diff 檔案編輯"
   },
+  "wrong-nebula/forma": {
+    "at": "2026-12-04T22:56:45+00:00",
+    "src_hash": "babd5c60a91d",
+    "zh": "純 Rust 重寫的無頭 Blender，給 AI agent 用，含 3D B-rep 引擎、CLI、MCP"
+  },
   "xberg-io/xberg": {
     "at": "2026-10-31T19:40:39+00:00",
     "src_hash": "48de74b20940",
@@ -3120,9 +3165,14 @@
     "zh": "Any Time, Any Space：以世界狀態為核心的 agent 式影片生成框架"
   },
   "zj-unicom-ai/UniEmployee": {
-    "at": "2026-10-03T18:55:46+00:00",
-    "src_hash": "e34b53043674",
-    "zh": "企業用的數位員工建構與運行平台，把專業員工的經驗、流程與判斷標準固化成可配置、可審批、可觀測的 AI 數位員工"
+    "at": "2026-12-04T22:56:45+00:00",
+    "src_hash": "5190342d3b32",
+    "zh": "企業數位員工建構與運行平台，含 IM、OAuth/MCP 連接器，支援知識檢索、審批護欄與觀測"
+  },
+  "zuiho-kai/bothouse": {
+    "at": "2026-12-04T22:56:45+00:00",
+    "src_hash": "eb8f52110ce2",
+    "zh": "住在群聊裡的 AI 團隊：自己分工、記住學過的東西、把事做完；個人與團隊可用"
   },
   "zzzz7788990213-ops/EvoVLM": {
     "at": "2026-10-06T20:41:13+00:00",

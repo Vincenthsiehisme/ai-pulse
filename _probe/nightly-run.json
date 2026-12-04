@@ -1,174 +1,163 @@
 {
-  "date": "2026-12-02",
-  "started_at": "2026-12-02 13:22Z",
-  "finished": true,
+  "date": "2026-12-04",
+  "started_at": "2026-12-04 22:52Z",
+  "finished": false,
   "cost_prev": {
-    "date": "2026-12-01",
-    "rows": 1,
-    "usd_equiv": 0.686818,
+    "date": "2026-12-03",
+    "rows": 0,
+    "usd_equiv": null,
     "note": null,
-    "latest": "2026-12-01"
+    "latest": "2026-12-02"
   },
   "stages": [
     {
       "id": "align-main",
-      "status": "noted",
-      "note": "從 `claude/sleepy-albattani-nt9v5n` 切回 `main` 並 ff 到 origin/main",
-      "at": "2026-12-02 13:22Z",
-      "full_output": "From https://github.com/Vincenthsiehisme/ai-pulse\n * branch            main       -> FETCH_HEAD\n   268d4bf..8267a9c  main       -> origin/main\nYour branch is behind 'origin/main' by 5 commits, and can be fast-forwarded.\n  (use \"git pull\" to update your local branch)\nSwitched to branch 'main'\nUpdating 268d4bf..8267a9c\nFast-forward\n Actors/AMD.md                                      |    2 +-\n Actors/AWS.md                                      |    2 +-\n Actors/Ai2.md                                      |    5 +-\n Actors/Alibaba.md                                  |    2 +-\n Actors/Allen Institute for AI.md                   |    2 +-\n Actors/AllenAI.md                                  |    2 +-\n Actors/Amazon.md                                   |    2 +-\n Actors/Anthropic.md                                |    5 +-\n Actors/Anysphere.md                                |    2 +-\n Actors/Arm.md                                      |   19 +\n Actors/Baidu.md                                    |    2 +-\n Actors/Broadcom.md                                 |    2 +-\n Actors/ByteDance.md                                |    2 +-\n Actors/Cerebras.md                                 |    2 +-\n Actors/Cognition.md                                |    2 +-\n Actors/Cohere.md                                   |    2 +-\n Actors/CoreWeave.md                                |    2 +-\n Actors/DeepSeek.md                                 |    2 +-\n Actors/Dharma-AI.md                                |    2 +-\n Actors/Firebird.md                                 |    2 +-\n Actors/Fyxer.md                                    |    2 +-\n Actors/Gilbert + Tobin.md                          |    2 +-\n Actors/Google DeepMind.md                          |    2 +-\n Actors/Google.md                                   |    5 +-\n Actors/Groq.md                                     |    2 +-\n Actors/H company.md                                |    2 +-\n Actors/Hugging Face.md                             |   10 +-\n Actors/IBM Research.md                             |    2 +-\n Actors/IBM.md                                      |    5 +-\n \"Actors/Ita\\303\\272.md\"                            |    2 +-\n Actors/JioStar.md                                  |    2 +-\n Actors/Liquid AI.md                                |    2 +-\n Actors/LiquidAI.md                                 |    2 +-\n Actors/Meta.md                                     |    2 +-\n Actors/Microsoft.md                                |    5 +-\n Actors/MiniMax.md                                  |    2 +-\n Actors/Mistral AI.md                               |    2 +-\n Actors/Moonshot AI.md                              |    2 +-\n Actors/Multiverse Computing.md                     |    2 +-\n Actors/NTT DATA.md                                 |    2 +-\n Actors/NVIDIA.md                                   |   18 +-\n ...DIA\\343\\200\\201Google\\343\\200\\201Emerald AI.md\" |    2 +-\n Actors/Open Secure AI Alliance.md                  |    2 +-\n Actors/OpenAI.md                                   |   10 +-\n Actors/Perplexity.md                               |    2 +-\n Actors/QVAC.md                                     |    2 +-\n Actors/RadixArk.md                                 |    2 +-\n Actors/Reflection AI.md                            |    2 +-\n Actors/Safe Superintelligence.md                   |    2 +-\n Actors/Scale AI.md                                 |    2 +-\n Actors/ServiceNow.md                               |    2 +-\n Actors/Swiss AI Initiative.md                      |    2 +-\n Actors/TSMC.md                                     |    2 +-\n Actors/Technology Innovation Institute.md          |    2 +-\n Actors/Tencent.md                                  |    2 +-\n Actors/Thinking Machines Lab.md                    |    2 +-\n Actors/Virgin Atlantic.md                          |    2 +-\n Actors/Z.ai.md                                     |    2 +-\n Actors/Zapier.md                                   |    2 +-\n Actors/ggml-org.md                                 |    2 +-\n Actors/vLLM.md                                     |    2 +-\n Actors/xAI.md                                      |    2 +-\n Events/evt-2026-11-30-01d84f.md                    |   41 +-\n Events/evt-2026-11-30-0cf9ea.md                    |   35 +-\n Events/evt-2026-11-30-201d2e.md                    |   47 +-\n Events/evt-2026-11-30-22f116.md                    |   46 +-\n Events/evt-2026-11-30-5ccb08.md                    |   39 +-\n Events/evt-2026-11-30-8bbc1b.md                    |   40 +-\n Events/evt-2026-11-30-b0d0e0.md                    |   45 +-\n Events/evt-2026-11-30-ddd659.md                    |   36 +-\n Events/evt-2026-12-01-10acf5.md                    |   85 +\n Events/evt-2026-12-01-22d553.md                    |   85 +\n Events/evt-2026-12-01-2739d1.md                    |   81 +\n Events/evt-2026-12-01-28014a.md                    |   82 +\n Events/evt-2026-12-01-3739b5.md                    |   83 +\n Events/evt-2026-12-01-3a3a10.md                    |   85 +\n Events/evt-2026-12-01-6c27a2.md                    |   82 +\n Events/evt-2026-12-01-6ce09d.md                    |   85 +\n Events/evt-2026-12-01-8433f2.md                    |   83 +\n Events/evt-2026-12-01-883fdf.md                    |   85 +\n Events/evt-2026-12-01-9dd75e.md                    |   85 +\n Events/evt-2026-12-01-9e4f9f.md                    |   85 +\n Events/evt-2026-12-01-a45acf.md                    |   85 +\n Events/evt-2026-12-01-becf0b.md                    |   85 +\n Events/evt-2026-12-01-caa95e.md                    |   97 +\n Events/evt-2026-12-01-d6c9d7.md                    |   85 +\n Events/evt-2026-12-01-f4ab16.md                    |   85 +\n Events/evt-2026-12-01-fb4d04.md                    |   85 +\n Events/evt-2026-12-02-0a3f24.md                    |   79 +\n Events/evt-2026-12-02-1a4603.md                    |   78 +\n Events/evt-2026-12-02-e67bac.md                    |   83 +\n Sources/src-anthropic-news.md                      |    6 +-\n Sources/src-deepmind-blog.md                       |   10 +-\n Sources/src-gh-openai-codex.md                     |    4 +-\n Sources/src-gh-vllm-releases.md                    |    4 +-\n Sources/src-hf-blog.md                             |   14 +-\n Sources/src-hn-frontpage.md                        |   14 +-\n Sources/src-kol-importai.md                        |    4 +-\n Sources/src-kol-interconnects.md                   |    2 +-\n Sources/src-kol-karpathy.md                        |    2 +-\n Sources/src-kol-oneusefulthing.md                  |    2 +-\n Sources/src-kol-raschka.md                         |    2 +-\n Sources/src-kol-simonwillison.md                   |    6 +-\n Sources/src-kol-thezvi.md                          |    4 +-\n Sources/src-media-arstechnica.md                   |    6 +-\n Sources/src-media-ieee-spectrum.md                 |    6 +-\n Sources/src-media-mit-techreview.md                |    6 +-\n Sources/src-media-techcrunch.md                    |    6 +-\n Sources/src-media-theverge.md                      |    6 +-\n Sources/src-meta-research.md                       |    2 +-\n Sources/src-msr-blog.md                            |    2 +-\n Sources/src-nvidia-blog.md                         |   10 +-\n Sources/src-openai-blog.md                         |   14 +-\n Sources/src-xai-news.md                            |    2 +-\n ...273\\237\\351\\253\\224\\351\\207\\215\\346\\247\\213.md\" |    2 +-\n \"Tracks/_\\346\\234\\252\\346\\255\\270\\351\\241\\236.md\"  |   38 +-\n ...211\\265\\346\\226\\260\\347\\211\\210\\345\\234\\226.md\" |    5 +-\n ...226\\275\\350\\210\\207\\346\\210\\220\\346\\234\\254.md\" |    5 +-\n ...212\\233\\350\\210\\207\\347\\240\\224\\347\\251\\266.md\" |    7 +-\n ...225\\206\\346\\245\\255\\351\\251\\227\\350\\255\\211.md\" |    6 +-\n ...205\\254\\345\\217\\270\\346\\274\\224\\345\\214\\226.md\" |    5 +-\n _config/narratives.yaml                            |   20 +-\n _corpus/2026-12-02/src-anthropic-news.jsonl        |   40 +\n _corpus/2026-12-02/src-deepmind-blog.jsonl         |   30 +\n _corpus/2026-12-02/src-gh-vllm-releases.jsonl      |   20 +\n _corpus/2026-12-02/src-hf-blog.jsonl               |   20 +\n _corpus/2026-12-02/src-hn-frontpage.jsonl          |   29 +\n _corpus/2026-12-02/src-kol-interconnects.jsonl     |   20 +\n _corpus/2026-12-02/src-kol-karpathy.jsonl          |   10 +\n _corpus/2026-12-02/src-kol-oneusefulthing.jsonl    |   20 +\n _corpus/2026-12-02/src-kol-raschka.jsonl           |   20 +\n _corpus/2026-12-02/src-kol-simonwillison.jsonl     |   20 +\n _corpus/2026-12-02/src-media-arstechnica.jsonl     |   20 +\n _corpus/2026-12-02/src-media-ieee-spectrum.jsonl   |   20 +\n _corpus/2026-12-02/src-media-mit-techreview.jsonl  |   10 +\n _corpus/2026-12-02/src-media-techcrunch.jsonl      |   20 +\n _corpus/2026-12-02/src-media-theverge.jsonl        |   10 +\n _corpus/2026-12-02/src-meta-research.jsonl         |   10 +\n _corpus/2026-12-02/src-msr-blog.jsonl              |   10 +\n _corpus/2026-12-02/src-nvidia-blog.jsonl           |   18 +\n _corpus/2026-12-02/src-openai-blog.jsonl           |   50 +\n _corpus/2026-12-02/src-xai-news.jsonl              |   37 +\n _dashboards/backlog-status.md                      |   18 +-\n _dashboards/blocked.md                             |   33 +-\n _dashboards/coverage-gap.md                        |    2 +-\n _dashboards/dictionary-gaps.md                     |   54 +-\n _dashboards/digests.md                             |    2 +-\n _dashboards/health.md                              |  100 +-\n _dashboards/published.md                           |   16 +-\n _dashboards/signal-review.md                       |   40 +-\n _github/board.json                                 | 4831 ++++++++++---------\n _github/desc-coverage.json                         |   10 +-\n _github/desc-zh.json                               |   54 +-\n _github/state.json                                 | 3226 ++++++-------\n _probe/2026-12-02/report.md                        |  188 +\n _probe/2026-12-02/signals-scored.jsonl             |  340 ++\n _probe/coverage-gap.json                           |    2 +-\n _probe/digest-apply-last.json                      |   24 +-\n _probe/digest-worklist.json                        | 1799 ++++---\n _probe/enrich-worklist.json                        |  254 +-\n _probe/github-desc-worklist.json                   |  212 +-\n _probe/narrative-history.jsonl                     |    8 +\n _probe/narrative-signatures.json                   |    8 +-\n _probe/narrative-state.json                        |    8 +-\n _probe/narrative-worklist.json                     | 5025 +++++++++++++++++++-\n _probe/nightly-cost.jsonl                          |    1 +\n _probe/nightly-run.json                            |  125 +-\n _probe/seen.json                                   |   91 +-\n _probe/source-health.json                          |  256 +-\n _probe/source-runs.jsonl                           |    1 +\n _probe/state.json                                  |   60 +-\n _probe/title-zh-worklist.json                      |  130 +-\n 172 files changed, 14306 insertions(+), 5553 deletions(-)\n create mode 100644 Actors/Arm.md\n create mode 100644 Events/evt-2026-12-01-10acf5.md\n create mode 100644 Events/evt-2026-12-01-22d553.md\n create mode 100644 Events/evt-2026-12-01-2739d1.md\n create mode 100644 Events/evt-2026-12-01-28014a.md\n create mode 100644 Events/evt-2026-12-01-3739b5.md\n create mode 100644 Events/evt-2026-12-01-3a3a10.md\n create mode 100644 Events/evt-2026-12-01-6c27a2.md\n create mode 100644 Events/evt-2026-12-01-6ce09d.md\n create mode 100644 Events/evt-2026-12-01-8433f2.md\n create mode 100644 Events/evt-2026-12-01-883fdf.md\n create mode 100644 Events/evt-2026-12-01-9dd75e.md\n create mode 100644 Events/evt-2026-12-01-9e4f9f.md\n create mode 100644 Events/evt-2026-12-01-a45acf.md\n create mode 100644 Events/evt-2026-12-01-becf0b.md\n create mode 100644 Events/evt-2026-12-01-caa95e.md\n create mode 100644 Events/evt-2026-12-01-d6c9d7.md\n create mode 100644 Events/evt-2026-12-01-f4ab16.md\n create mode 100644 Events/evt-2026-12-01-fb4d04.md\n create mode 100644 Events/evt-2026-12-02-0a3f24.md\n create mode 100644 Events/evt-2026-12-02-1a4603.md\n create mode 100644 Events/evt-2026-12-02-e67bac.md\n create mode 100644 _corpus/2026-12-02/src-anthropic-news.jsonl\n create mode 100644 _corpus/2026-12-02/src-deepmind-blog.jsonl\n create mode 100644 _corpus/2026-12-02/src-gh-vllm-releases.jsonl\n create mode 100644 _corpus/2026-12-02/src-hf-blog.jsonl\n create mode 100644 _corpus/2026-12-02/src-hn-frontpage.jsonl\n create mode 100644 _corpus/2026-12-02/src-kol-interconnects.jsonl\n create mode 100644 _corpus/2026-12-02/src-kol-karpathy.jsonl\n create mode 100644 _corpus/2026-12-02/src-kol-oneusefulthing.jsonl\n create mode 100644 _corpus/2026-12-02/src-kol-raschka.jsonl\n create mode 100644 _corpus/2026-12-02/src-kol-simonwillison.jsonl\n create mode 100644 _corpus/2026-12-02/src-media-arstechnica.jsonl\n create mode 100644 _corpus/2026-12-02/src-media-ieee-spectrum.jsonl\n create mode 100644 _corpus/2026-12-02/src-media-mit-techreview.jsonl\n create mode 100644 _corpus/2026-12-02/src-media-techcrunch.jsonl\n create mode 100644 _corpus/2026-12-02/src-media-theverge.jsonl\n create mode 100644 _corpus/2026-12-02/src-meta-research.jsonl\n create mode 100644 _corpus/2026-12-02/src-msr-blog.jsonl\n create mode 100644 _corpus/2026-12-02/src-nvidia-blog.jsonl\n create mode 100644 _corpus/2026-12-02/src-openai-blog.jsonl\n create mode 100644 _corpus/2026-12-02/src-xai-news.jsonl\n create mode 100644 _probe/2026-12-02/report.md\n create mode 100644 _probe/2026-12-02/signals-scored.jsonl\n"
+      "status": "ok",
+      "note": "已在 `main`，根目錄沒有殘留的敘述產物",
+      "at": "2026-12-04 22:52Z"
     },
     {
       "id": "precheck",
       "status": "ok",
-      "note": "今日 probe 已就緒（_probe/2026-12-02/report.md）",
-      "at": "2026-12-02 13:22Z"
+      "note": "今日 probe 已就緒（_probe/2026-12-04/report.md）",
+      "at": "2026-12-04 22:52Z"
     },
     {
       "id": "enrich-prep",
       "status": "ok",
-      "note": "pulse-enrich-prep  待 enrich=21  已 enrich 跳過=87",
-      "at": "2026-12-02 13:22Z"
+      "note": "pulse-enrich-prep  待 enrich=23  已 enrich 跳過=91",
+      "at": "2026-12-04 22:52Z"
     },
     {
       "id": "enrich-write",
       "status": "ok",
-      "note": "收到 enrich-result.json（21 筆，清單 21 筆）",
-      "at": "2026-12-02 13:23Z",
+      "note": "收到 enrich-result.json（23 筆，清單 23 筆）",
+      "at": "2026-12-04 22:54Z",
       "worklist": {
         "path": "_probe/enrich-worklist.json",
-        "count": 21,
-        "mtime": 1796217744
-      }
+        "count": 23,
+        "mtime": 1796424755
+      },
+      "cost_usd": 0.240487
     },
     {
       "id": "enrich-apply",
       "status": "ok",
       "note": "rc=0",
-      "at": "2026-12-02 13:23Z"
+      "at": "2026-12-04 22:54Z"
     },
     {
       "id": "gate",
       "status": "ok",
       "note": "rc=0",
-      "at": "2026-12-02 13:23Z"
+      "at": "2026-12-04 22:54Z"
     },
     {
       "id": "dashboard",
       "status": "ok",
       "note": "rc=0",
-      "at": "2026-12-02 13:23Z"
+      "at": "2026-12-04 22:54Z"
     },
     {
       "id": "digest-prep",
       "status": "ok",
-      "note": "pulse-digest-prep  2026-12-02  mode=normal  素材=17 則  配對=136 組",
-      "at": "2026-12-02 13:23Z"
+      "note": "pulse-digest-prep  2026-12-04  mode=normal  素材=17 則  配對=136 組",
+      "at": "2026-12-04 22:54Z"
     },
     {
       "id": "digest-write",
       "status": "ok",
       "note": "收到 digest.json（素材 17 則）",
-      "at": "2026-12-02 13:24Z",
+      "at": "2026-12-04 22:55Z",
       "worklist": {
         "path": "_probe/digest-worklist.json",
         "count": 17,
-        "mtime": 1796217815
-      }
+        "mtime": 1796424859
+      },
+      "cost_usd": 0.187315
     },
     {
       "id": "digest-apply",
       "status": "ok",
       "note": "rc=0",
-      "at": "2026-12-02 13:24Z"
+      "at": "2026-12-04 22:55Z"
     },
     {
       "id": "digest-gate",
       "status": "ok",
-      "note": "pulse-digest-gate  draft=99  reviewed=0  rejected=0  共 99 份  → _dashboards/digests.md",
-      "at": "2026-12-02 13:24Z"
+      "note": "pulse-digest-gate  draft=100  reviewed=0  rejected=0  共 100 份  → _dashboards/digests.md",
+      "at": "2026-12-04 22:55Z"
     },
     {
       "id": "narrative-prep",
       "status": "ok",
       "note": "pulse-narrative-prep  有事件主線=6  待重寫(dirty)=5",
-      "at": "2026-12-02 13:24Z"
+      "at": "2026-12-04 22:55Z"
     },
     {
       "id": "narrative-write",
       "status": "ok",
       "note": "收到 narrative-result.json（5 筆，清單 5 筆）",
-      "at": "2026-12-02 13:24Z",
+      "at": "2026-12-04 22:55Z",
       "worklist": {
         "path": "_probe/narrative-worklist.json",
         "count": 5,
-        "mtime": 1796217845
-      }
+        "mtime": 1796424903
+      },
+      "cost_usd": 0.130222
     },
     {
       "id": "narrative-apply",
       "status": "ok",
       "note": "rc=0",
-      "at": "2026-12-02 13:24Z"
+      "at": "2026-12-04 22:55Z"
     },
     {
       "id": "github-desc-write",
       "status": "ok",
-      "note": "收到 github-desc-result.json（9 筆，清單 10 筆）｜dry-run 退件（rc=1）後退回重寫過 1 次",
-      "at": "2026-12-02 13:24Z",
+      "note": "收到 github-desc-result.json（20 筆，清單 21 筆）｜dry-run 退件（rc=1）後退回重寫過 1 次",
+      "at": "2026-12-04 22:56Z",
       "worklist": {
         "path": "_probe/github-desc-worklist.json",
-        "count": 10,
-        "mtime": 1796217738
+        "count": 21,
+        "mtime": 1796424744
       },
+      "cost_usd": 0.211147,
       "bounces": 1,
       "bounce_rc": 1
     },
     {
       "id": "github-desc-apply",
-      "status": "noted",
-      "note": "過關 8／退件 1；榜讀不到，這一班算不出覆蓋率（下一班 Actions 會算）",
-      "at": "2026-12-02 13:24Z",
-      "full_output": "pulse-github-desc-apply  收到 9 條譯文\n\n  [新增] erkamyaman/unslop-anything\n         「找出並修正行動 App、網頁與網站上帶有 AI 味的 UI 與 UX 的 agent skill」\n  [新增] Aenvo/MuseLink\n         「讓 Muse 遠端連到 Windows、Linux、macOS 裝置，可設權限並安全讀寫授權檔案」\n  [重譯] t8y2/dbx\n         「輕量跨平台資料庫客戶端，支援 100+ 種資料庫，內建 AI、MCP Server、CLI，有桌面版與 Docker」\n  [重譯] cathrynlavery/diagram-design\n         「給 Claude Code、Codex 等工具的編輯級圖表設計，54 種圖型，純 HTML 加 SVG，無陰影」\n  [新增] zhouxiaoka/autoclip\n         「開源 OpusClip 替代品，本機優先的 AI 剪輯與 MCP server，把長影片剪成短影片並產生字幕、封面與文案」\n  [新增] Leonxlnx/cook\n         「給 agent 目標、標準與時間讓它自己做，用於要對照參考圖或影片的視覺製作 agent skill」\n  [重譯] koala73/worldmonitor\n         「開源即時全球情報儀表板、REST API 與 MCP server，涵蓋地緣政治、衝突、航運要道、市場與國家風險」\n  [新增] elie222/rakazo\n         「開源的 Grok Bot 替代品，可自選模型與沙箱」\n  [退件] AgriciDaniel/claude-seo\n         超過 60 字（榜是一行字的版面）\n         「Claude Code 的通用 SEO skill，29 個子 skill 與 20 個子 agent，含技術 SEO 與報告輸出」\n\n  過關 8／退件 1；榜讀不到，這一班算不出覆蓋率（下一班 Actions 會算）\n  退件的不會靜靜消失——下次 prep 會原樣排回待譯清單。\n  已寫入 _github/desc-zh.json。榜讀不到，不生一份假的 dist/data/github.json——真正生效是下一班 Actions 從 desc-zh.json 掛回去。\n[note] 讀不到 dist/data/github.json（它不進版控），改用 _probe/github-desc-worklist.json 的原文比對。這是潤稿端的正常路徑，不是錯誤。\n"
+      "status": "ok",
+      "note": "過關 20／退件 0；榜讀不到，這一班算不出覆蓋率（下一班 Actions 會算）",
+      "at": "2026-12-04 22:56Z"
     },
     {
       "id": "title-write",
       "status": "ok",
       "note": "收到 title-zh-result.json（20 筆，清單 20 筆）｜dry-run 退件（rc=1）後退回重寫過 1 次",
-      "at": "2026-12-02 13:25Z",
+      "at": "2026-12-04 22:58Z",
       "worklist": {
         "path": "_probe/title-zh-worklist.json",
         "count": 20,
-        "mtime": 1796217738
+        "mtime": 1796424744
       },
+      "cost_usd": 0.207138,
       "bounces": 1,
       "bounce_rc": 1
     },
     {
       "id": "title-apply",
-      "status": "noted",
-      "note": "寫入 18 則，退件 2 則（原樣保留 1 則）",
-      "at": "2026-12-02 13:25Z",
-      "full_output": "pulse-title-apply  收到 20 條譯文\n\n  [退件] evt-2026-10-29-985dc6\n         超過 40 字（標題要跟原文並排，兩行都得看得完）\n         「Credit Saison 的 ChatGPT Enterprise 試辦達 954% ROI」\n  [新增] evt-2026-12-01-10acf5\n         「NVIDIA 擴大 Genesis Mission，以新核融合技術協助發掘新能源」\n         原文：NVIDIA Expands Its Genesis Mission Work With New Fusion Technology to Advance Discovery of New Energy Sources\n  [新增] evt-2026-12-01-22d553\n         「從工廠到農田，機器人靠 NVIDIA 技術扛起重活」\n         原文：From Factory Floors to Farm Fields, Robots Take On the Heavy Lifting With NVIDIA Technologies\n  [新增] evt-2026-12-01-2739d1\n         「OpenAI 與 AWS 在 re:Invent 擴大合作」\n         原文：OpenAI and AWS expand partnership at re:Invent\n  [新增] evt-2026-12-01-28014a\n         「以設定做 harness 工程：VAKRA 教給 CUGA 的事」\n         原文：Harness Engineering Through Configuration: What VAKRA Taught CUGA\n  [新增] evt-2026-12-01-3739b5\n         「用 Google Antigravity 做精準的科學資料整理與引用驗證」\n         原文：Accurate scientific data curation and citation verification with Google Antigravity\n  [新增] evt-2026-12-01-3a3a10\n         「DR Tulu 2 登場：在多樣模擬環境訓練的開放深度研究 agent」\n         原文：Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments\n  [新增] evt-2026-12-01-6c27a2\n         「NVIDIA 推動無線網路成為實體 AI 的平台」\n         原文：NVIDIA Advances Wireless Networks as Platforms for Physical AI\n  [新增] evt-2026-12-01-6ce09d\n         「NVIDIA 與 AWS 讓 Vera Rubin 在 EC2 正式上市」\n         原文：NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI\n  [新增] evt-2026-12-01-8433f2\n         「NVIDIA 發表 Model Risk Bench，協助辨識與降低安全風險」\n         原文：NVIDIA Announces Model Risk Bench to Help Identify and Mitigate Safety Risks\n  [新增] evt-2026-12-01-883fdf\n         「NVIDIA 與夥伴加速美國工業擴張，支援晶片生產、就業與在地供應商」\n         原文：America’s Industrial Expansion Accelerates With NVIDIA and Partners, Supporting Chip Production, Jobs and Local Suppliers\n  [退件] evt-2026-12-01-9dd75e\n         含 AI 腔套話：打造\n         「NVIDIA 的 Justin Boitano：打造安全可信 agent 的基礎」\n  [新增] evt-2026-12-01-9e4f9f\n         「NVIDIA GeoNeMo 協助開發者建 agent，加速地理空間情報」\n         原文：NVIDIA GeoNeMo Helps Developers Build Agents to Speed Geospatial Intelligence from Earth to Orbit\n  [新增] evt-2026-12-01-a45acf\n         「NVIDIA 的 Kari Briski：開放模型推動軟體開發的根本轉變」\n         原文：NVIDIA’s Kari Briski: Open Models Are Driving a ‘Fundamental Shift in Developing and Building Software’\n  [新增] evt-2026-12-01-becf0b\n         「NVIDIA 本機 AI 系統讓美國在裝置上私密安全使用開源模型與 agent」\n         原文：NVIDIA Local AI Systems Give America Private, Secure Access to Open Source Models, Agents and Operating Systems Running on Device\n  [新增] evt-2026-12-01-caa95e\n         「CellGemma：預測細胞反應，協助加速癌症研究」\n         原文：CellGemma: Predicting cell responses to help accelerate cancer research\n  [新增] evt-2026-12-01-d6c9d7\n         「NVIDIA 以 Groq 3 LPX 在量子錯誤更正上取得突破」\n         原文：NVIDIA Strengthens US Quantum Leadership With Groq 3 LPX Breakthrough in Quantum Error Correction\n  [新增] evt-2026-12-01-f4ab16\n         「NVIDIA 的 Ian Buck：美國 AI 基礎設施在本土建置，也將上軌道」\n         原文：NVIDIA’s Ian Buck: America’s SI Infrastructure Is Being Built at Home, and Headed to Orbit\n  [新增] evt-2026-12-01-fb4d04\n         「NVIDIA 與醫療業者加速研究，讓病患更接近更好的治療」\n         原文：Patients Move Closer to Better Treatments as NVIDIA and Healthcare Leaders Speed Research\n  [原樣保留] evt-2026-12-02-0a3f24\n         「Claude Design Anthropic Labs」\n         原文：Claude Design Anthropic Labs\n\n  寫入 18 則，退件 2 則（原樣保留 1 則）\n"
+      "status": "ok",
+      "note": "寫入 20 則，退件 0 則（原樣保留 1 則）",
+      "at": "2026-12-04 22:58Z"
     },
     {
       "id": "render",
       "status": "ok",
       "note": "rc=0",
-      "at": "2026-12-02 13:25Z"
-    },
-    {
-      "id": "commit",
-      "status": "ok",
-      "note": "commit ffd008d 已推上 origin",
-      "at": "2026-12-02 13:25Z"
-    },
-    {
-      "id": "monitor",
-      "status": "ok",
-      "note": "rc=0",
-      "at": "2026-12-02 13:25Z",
-      "full_output": "pulse-monitor  2026-12-02\n  最後一次 probe: 2026-12-02（0 天前）\n  已上線=733  review=91（待處理=76／設計上擋著=15）  未 enrich=0  待處理最久=125 天（進庫天數）\n  人工判定不追=2（理由見 _dashboards/dropped.md）\n  沒收的修碼分支：0 支\n  每日精選：最後一篇 2026-12-02（0 天前）\n  潤稿鏈缺日：**量不到**——這是淺 checkout（`fetch-depth: 1`），看不到 commit 歷史。`data-refresh.yml` 要設 `fetch-depth: 0`\n  ⚠ 每日精選缺日：**2026-12-01 這 1 天沒有產出**（窗內 1 天），而前後有——「最後一次是哪一天」那個形狀看不見這種洞。先去 origin 上找那幾天的分支：最可能是那一晚做完了、push 只落在 session 自己的分支上。每日精選只寫當天、不回頭補，所以補不補是人的決定\n  夜班成本（API 等價，帳本從 2026-10-01 起）\n    近 7 天 USD 3.2728｜有金額 5 天、量不到 0 天（null 0 行）、沒有帳本行 2 天\n    近 30 天 USD 20.1286｜有金額 27 天、量不到 0 天（null 0 行）、沒有帳本行 3 天\n  ── blocker 分佈 ──\n     67  thin_research_analysis\n     11  stale_backfill\n     11  generic_entity\n      4  thin_by_policy\n      1  thin_fact\n  ── 待處理卡最久的 5 則 ──\n    [125d/已enrich] Gemini Robotics 2 brings whole body intelligence to robots\n           thin_research_analysis\n    [125d/已enrich] GPU Management: Why Idle GPUs Are the New Grounded Aircraft\n           generic_entity\n    [124d/已enrich] Investigating Incidents Cybersecurity Evals\n           thin_research_analysis\n    [123d/已enrich] Ten advances in mathematics and theoretical computer science\n           thin_fact,thin_research_analysis\n    [113d/已enrich] Thinking of ACE? We Can Do It with Fewer Tokens\n           thin_research_analysis\n  ── 覆蓋範圍（近 30 天，實有語料 31 天）──\n     必盯實體                 來源   看見   事件   上線  最後看見\n     OpenAI                2 1018   85   81  0d 前\n     Anthropic             1  318   19   17  0d 前\n     Google DeepMind       1  115    7    6  0d 前\n     Google                1  334   11    9  0d 前\n     Meta                  1  280    0    0  0d 前\n     Microsoft             1  187    1    1  0d 前\n     NVIDIA                1  682   50   46  0d 前\n     Hugging Face          1  125   14   10  0d 前\n     xAI                   1    3    1    1  0d 前\n     Mistral AI            1    2    0    0  0d 前\n     Alibaba               1    4    0    0  10d 前\n     DeepSeek              0  264    0    0  0d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Safe Superintelligence    0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Thinking Machines Lab    0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Cohere                0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Perplexity            0   13    0    0  0d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Anysphere (Cursor)    0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Cognition             0    1    0    0  25d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Scale AI              0  175    0    0  0d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Z.ai                  0   12    0    0  1d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Moonshot AI           0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     MiniMax               0   62    0    0  0d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     ByteDance             0    1    0    0  29d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Baidu                 0    1    0    0  27d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Tencent               0    3    0    0  15d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     AMD                   1   32    0    0  0d 前\n     TSMC                  0   12    0    0  10d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Broadcom              0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Groq                  0    1    0    0  0d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Cerebras              0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     CoreWeave             0    1    0    0  21d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     AWS                   0   73    1    1  0d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     可跑來源 29 條，其中 6 條本窗口零產出：src-amd-ir, src-gh-openai-codex, src-media-theregister, src-media-venturebeat, src-mistral-news, src-qwen-blog\n     ⚠ 來源已死但每班照樣有貨 4 條：src-gh-vllm-releases（最新 2026-11-16，落後 16 天，門檻 14）、src-kol-lilianweng（最新 2026-07-04，落後 151 天，門檻 120）、src-meta-research（最新 2023-05-17，落後 1295 天，門檻 30）、src-xai-news（最新 2026-11-16，落後 16 天，門檻 14）\n     最新一筆 published 量不到：無\n"
+      "at": "2026-12-04 22:58Z"
     }
   ],
-  "updated_at": "2026-12-02 13:25Z"
+  "updated_at": "2026-12-04 22:58Z"
 }

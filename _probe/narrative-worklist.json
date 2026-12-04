@@ -3,9 +3,45 @@
     "slug": "model-research",
     "name": "模型能力與研究",
     "current_thesis": "訊號集中在 Google DeepMind 的 Gemini Flash 輕量線快速分化，NVIDIA Nemotron 從另一端逼近——主軸是『小而專、成本導向』的模型迭代，而非追單一最強模型。",
-    "current_now": "今天新增兩則，都發在 Hugging Face。IBM Granite 發表 Granite Docling V2，標題稱為端到端文件轉換的精簡視覺語言模型；Ai2 發表 Olmicro，標題稱為開放打造的小型高效率混合模型。兩篇我們手上只有標題與一行來源說明，參數量、評測與授權都沒取得。",
-    "current_next": "看 Granite Docling V2 的參數量、授權，以及第三方在表格與版面解析上的實測；看 Olmicro 的模型卡有沒有基準測試成績，訓練資料與程式碼是否一併釋出。",
+    "current_now": "今天新增兩則。Ai2 發表 DR Tulu 2，標題稱為在多樣模擬環境訓練的開放深度研究 agent，模型大小與基準成績我們沒取得。NVIDIA 推出 Model Risk Bench，建立在與 Microsoft 的聯合風險管理與評估工作上，評測項目與開源狀態摘要沒有列。前一天的 Granite Docling V2 與 Olmicro 仍只有標題與一行說明。",
+    "current_next": "看 DR Tulu 2 的基準成績與權重授權；看 Model Risk Bench 的評測項目、是否開源與有哪些採用方；Granite Docling V2 與 Olmicro 的參數量、授權與第三方實測仍待補。",
     "events": [
+      {
+        "slug": "welcome-qwen-4-cutting-edge-intelligence-on-device-0f1b",
+        "date": "2026-12-04",
+        "company": "Alibaba",
+        "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+        "summary": "Hugging Face 發文歡迎 Qwen 4，主打裝置端的尖端智慧。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "ash-a-leading-physical-ai-model-built-for-the-edge-dd3e",
+        "date": "2026-12-04",
+        "company": "Multiverse Computing",
+        "title": "Ash: a leading Physical AI model built for the edge",
+        "summary": "Multiverse Computing 發表 Ash，主打為邊緣裝置設計的實體 AI 模型。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "visionpsy2-pushing-the-sub-1b-frontier-for-on-device-vlms-59c7",
+        "date": "2026-12-03",
+        "company": "QVAC",
+        "title": "VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs",
+        "summary": "QVAC 發表 VisionPsy2，主打 10 億參數以下的裝置端視覺語言模型。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "molmo-3-bringing-3d-understanding-and-grounding-to-an-open-v-5f0c",
+        "date": "2026-12-03",
+        "company": "Ai2",
+        "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+        "summary": "Ai2 發表 Molmo 3，替開放視覺語言模型加上 3D 理解與定位。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
       {
         "slug": "introducing-dr-tulu-2-an-open-deep-research-agent-trained-in-3a3a",
         "date": "2026-12-01",
@@ -84,7 +120,7 @@
         "company": "Google DeepMind",
         "title": "Introducing Gemini 4 Neon",
         "summary": "Google DeepMind 發表 Gemini 4 Neon，本站僅收標題與連結。",
-        "confidence": 80,
+        "confidence": 87,
         "heat": "未量測"
       },
       {
@@ -1335,15 +1371,42 @@
     "slug": "agent-refactor",
     "name": "Agent 與軟體重構",
     "current_thesis": "尚無足夠已發布事件可支撐判斷——等抓取鏈在這條主線收斂出事件後補上。",
-    "current_now": "今天新增兩則。Google DeepMind 發表 Mass Spec Skills，讓 Google Antigravity 的使用者解讀串聯質譜；官方摘要沒有準確率、支援儀器或資料格式。IBM Research 在 Hugging Face 發表〈An Indic Voice Agent with CUGA〉，內文沒取得，只有標題，支援語言與效能證據不足。 前一輪：今天新增一則。OpenAI 客戶案例：Intentful 的 Marina Petrova 用名為 Aria 的 dot 研究網站、撰寫提案，並主動標出訊息與處理問題；dot 的定義與運作細節摘要沒有，成效數字也沒給，屬廠商自述。 前一輪：今天新增一則。Richpanel 的客戶案例頁稱用 OpenAI 模型，30 天內自動處理 50% 客服：GPT-6 Astra 與 GPT-6.1 Sol 讓客服代理取得工具與作業程序，GPT-6 Luna 負責對話。50% 的計算口徑摘要沒有交代，數字出自廠商自己的客戶故事。 前一輪：今天新增三則，全是 OpenAI 的安全工具素材。PR scans 示範如何在 pull request 流程檢視掃描結果；Codex Security Plugin 示範錄影從起步演到檢視結果；Daybreak Red 的參考架構談受監督的資安調查，含安全控制、設定與監控。三則的摘要都沒有偵測準確度、誤報率、支援範圍或價格。 前一輪：新增一則。OpenAI 說明 Codex 在 macOS、Linux、Windows 上如何執行指令，並依使用者設定限制檔案與網路權限；隔離機制的實作細節摘要沒有提。 前一輪：11-17 新增一則。OpenAI 推出 ChatGPT for Sales，含 Sales 外掛與 30 多個新增或擴充的夥伴外掛，用途是研究潛在客戶、準備提案、更新 CRM；外掛清單與寫回權限的控管方式證據裡沒有。前一輪：11-16 OpenAI 的 Revolut 案例宣稱用模型與 Codex 把寫程式時間縮短 30 到 60%，數字來自廠商自述，沒有基準線。ChatGPT for Healthcare 加上 computer-use agent、更好的臨床問答與跨醫療軟體的外掛，沒有功能細節與價格；同日另一篇談醫療團隊 computer-use agent 的文章只放標題與連結。Holiday Extras 案例說 dots 會在沒人要求時主動交出上線報告。NVIDIA 擴充 CUDA-X，新增 cuPhoton、cuPotential、cuSpa，加速倍數不在證據內。",
-    "current_next": "看 Mass Spec Skills 在公開質譜資料集上的辨識準確率，或有實驗室公開使用案例；看 CUGA 印度語系語音 agent 的支援語言清單與是否開源。　看 OpenAI 是否正式說明 dot 這個產品概念，以及 Intentful 案例有沒有公布可驗證的成效。　看 Richpanel 或其他客戶是否公布 50% 的算法，例如是否把轉人工的案件算進去。 看 PR scans 與 Codex Security Plugin 有沒有正式文件、可量測的偵測成效或第三方使用回報；看 Daybreak Red 全文的權限範圍與稽核紀錄機制。 看 Codex 沙箱原文是否列出各平台的隔離機制，以及外部資安研究者有沒有人驗證或繞過。 看 Sales 外掛清單是否涵蓋主要 CRM 廠商，有沒有企業公開導入後的流程數據；看 Revolut 是否公開 30 到 60% 的衡量方法；看哪些醫療機構公開採用 computer-use agent，有沒有臨床準確度的量化數字；看 dots 是否成為正式產品名稱；看 CUDA-X 各函式庫的基準數字，以及有沒有 agent 框架官方整合。",
+    "current_now": "今天新增四則。Google 為 Antigravity 加上科學文獻客製功能，處理資料整理與引用驗證，沒有準確率數字。NVIDIA 在 GTC DC 有兩篇演講整理：Justin Boitano 談 agent 需要安全可信的基礎設施，Kari Briski 稱開放模型帶來軟體開發的轉變，兩篇都沒有新產品細節。GeoNeMo 是給地理空間 agent 用的開放工具包。Anthropic 的 Finance Agents 依授權只列標題與連結，內文不轉述。",
+    "current_next": "看 Antigravity 引用驗證的第三方錯誤率；看 NVIDIA 是否公布 agent 安全的產品或參考架構；看 GeoNeMo 的開源範圍與首批使用單位；Finance Agents 的功能範圍請看原文。",
     "events": [
+      {
+        "slug": "intuit-and-openai-build-nightfalcon-to-secure-complex-workfl-f505",
+        "date": "2026-12-03",
+        "company": "OpenAI",
+        "title": "Intuit and OpenAI build NightFalcon to secure complex workflows",
+        "summary": "Intuit 與 OpenAI 合作打造 NightFalcon，自動化資安調查並引導修補。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
       {
         "slug": "finance-agents-1a46",
         "date": "2026-12-02",
         "company": "Anthropic",
         "title": "Finance Agents",
         "summary": "Anthropic 發布 Finance Agents。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "momentic-builds-software-tests-that-adapt-as-products-change-3bd3",
+        "date": "2026-12-02",
+        "company": "OpenAI",
+        "title": "Momentic builds software tests that adapt as products change",
+        "summary": "Momentic 用 OpenAI 模型讓測試程式跟著產品變動自行調整。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "how-godaddy-brings-openai-daybreak-into-everyday-security-wo-b499",
+        "date": "2026-12-02",
+        "company": "OpenAI",
+        "title": "How GoDaddy brings OpenAI Daybreak into everyday security work",
+        "summary": "GoDaddy 把 OpenAI Daybreak 用在日常資安工作。",
         "confidence": 73,
         "heat": "未量測"
       },
@@ -2037,15 +2100,69 @@
     "slug": "product-market",
     "name": "產品與商業驗證",
     "current_thesis": "本週產品訊號都是 Google DeepMind 把 Gemini 能力『接進具體產品入口』——資安（Flash Cyber 找修漏洞）與即時語音翻譯（接進 Meet、翻譯、AI Studio）。主軸是能力落地成可用功能，而非發表新模型。",
-    "current_now": "今天新增兩則 OpenAI 客戶案例，都是廠商自述。Netomi 的 Agentic Digital Experience Studio 使用 OpenAI 模型，依每位顧客的瀏覽方式調整品牌體驗；Smart Biz iT 的 dot 協調任務與後續追蹤，讓小團隊同時開發 SecuriNav。兩篇摘要都沒有用量、成效或價格數字。",
-    "current_next": "看 Netomi 或其客戶有沒有公布問題解決率、成本變化等數字；看 SecuriNav 是否正式推出，以及有沒有公開的客戶數。",
+    "current_now": "今天新增四則，多為廠商自述。NVIDIA 在 GTC DC 發表人形機器人與導航的開放模型、通過安全認證的機器人晶片與研究用人形機器人，型號與價格摘要沒有。Halos 被稱為完整堆疊的機器人安全平台，本機 AI 系統主打在自己的硬體上執行開源模型與 agent，規格同樣沒給。Anthropic 的 Claude Design 依授權只列標題與連結。",
+    "current_next": "看 NVIDIA 新模型與晶片的型號與供貨時間；看 Halos 的機器人廠商採用名單與認證進度；看本機 AI 硬體的規格與價格；Claude Design 的功能與定價請看原文。",
     "events": [
+      {
+        "slug": "expanding-ai-access-for-california-s-public-servants-6a71",
+        "date": "2026-12-04",
+        "company": "OpenAI",
+        "title": "Expanding AI access for California’s public servants",
+        "summary": "加州符合資格的州與地方機關可用 ChatGPT Enterprise，免每人月平台費、用量半價。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "pillsbury-is-rethinking-access-to-its-collective-legal-knowl-8fa8",
+        "date": "2026-12-03",
+        "company": "OpenAI",
+        "title": "Pillsbury is rethinking access to its collective legal knowledge",
+        "summary": "Pillsbury 的 AI 長談如何讓律師取用事務所累積的過往工作成果。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "nvidia-s-rory-kelleher-in-healthcare-ai-agents-head-to-the-b-dcee",
+        "date": "2026-12-03",
+        "company": "NVIDIA",
+        "title": "NVIDIA’s Rory Kelleher: In Healthcare, AI Agents Head to the Bedside and the Bench",
+        "summary": "NVIDIA 稱 AI agent 正進入病床邊與實驗檯，回應 2030 年醫護人力缺口。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
       {
         "slug": "claude-design-anthropic-labs-0a3f",
         "date": "2026-12-02",
         "company": "Anthropic",
         "title": "Claude Design Anthropic Labs",
         "summary": "Anthropic 發布 Claude Design，來自 Anthropic Labs。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "bringing-dots-to-more-people-in-chatgpt-505c",
+        "date": "2026-12-02",
+        "company": "OpenAI",
+        "title": "Bringing dots to more people in ChatGPT",
+        "summary": "ChatGPT Plus 在全球開放 dots。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "openai-and-salesforce-expand-partnership-to-bring-salesforce-6c59",
+        "date": "2026-12-02",
+        "company": "OpenAI",
+        "title": "OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots",
+        "summary": "OpenAI 與 Salesforce 擴大合作，銷售與行銷流程進入 ChatGPT 與 dots。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "how-leave-a-nest-s-cio-caught-an-outdated-slide-with-his-dot-e554",
+        "date": "2026-12-02",
+        "company": "OpenAI",
+        "title": "How Leave a Nest’s CIO caught an outdated slide with his dot",
+        "summary": "Leave a Nest 的資訊長靠 dot 在研討會前一天抓出過期投影片。",
         "confidence": 73,
         "heat": "未量測"
       },
@@ -4098,9 +4215,36 @@
     "slug": "infra-cost",
     "name": "基礎設施與成本",
     "current_thesis": "本週這條線的訊號幾乎全來自 NVIDIA 一家——主軸是把 agent 與後訓練時代的『每一塊錢算力』壓低，並從資料中心往機器人、邊緣、實體模擬延伸。",
-    "current_now": "今天新增一則。Arm 在 Hugging Face 部落格發表〈Edge AI in wonderland〉，主題從標題看與邊緣端 AI 有關；手上只有標題與來源說明，支援的模型、硬體與效能數字都沒有。",
-    "current_next": "看 Arm 那篇有沒有列出支援的硬體與實測效能，以及有沒有跟既有端側方案的對照。",
+    "current_now": "今天新增四則，都跟 NVIDIA 有關。Vera Rubin 的 Amazon EC2 P7 執行個體正式上市，含 NVL72 系統，是這批裡唯一已可取得的供給，價格與區域摘要沒有。Kyber Galaxy 是與 SpaceX 重新設計的 Vera Rubin NVL72，預計 2027 年上軌道，時程出自 NVIDIA 自述。Aerial Sense 從 5G 訊號偵測物體，cuPlasma 用於核融合模擬，兩者都沒有效能數字。",
+    "current_next": "看 P7 的定價、區域與配額開放速度；看 SpaceX 與 NVIDIA 公布的發射與成本細節；看 Aerial Sense 的偵測精度與電信業者試點，以及 cuPlasma 的基準數字。",
     "events": [
+      {
+        "slug": "nvidia-s-sam-stanwyck-super-intelligence-simulation-and-erro-71c7",
+        "date": "2026-12-03",
+        "company": "NVIDIA",
+        "title": "NVIDIA’s Sam Stanwyck: Super Intelligence, Simulation and Error-Correction Breakthroughs Accelerate the Quantum Timeline",
+        "summary": "NVIDIA 量子產品主管說，加速運算正在縮短量子處理器與實用機器的距離。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "nvidia-s-gilad-shainer-the-network-connects-racks-of-servers-875d",
+        "date": "2026-12-03",
+        "company": "NVIDIA",
+        "title": "NVIDIA’s Gilad Shainer: The Network Connects Racks of Servers Into ‘One Computer’",
+        "summary": "NVIDIA 網路部門主管把整個超級智慧工廠看成「單一運算單元」。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "light-switch-to-dimmer-nvidia-s-vladimir-troy-and-warren-bar-b3df",
+        "date": "2026-12-03",
+        "company": "NVIDIA",
+        "title": "Light Switch to Dimmer: NVIDIA’s Vladimir Troy and Warren Barkley on Data Centers That Work With the Grid",
+        "summary": "NVIDIA 主張下一代資料中心要像調光器，在電網吃緊時降低用電。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
       {
         "slug": "nvidia-expands-its-genesis-mission-work-with-new-fusion-tech-10ac",
         "date": "2026-12-01",
@@ -5229,603 +5373,828 @@
     ]
   },
   {
-    "slug": "capital-evolution",
-    "name": "資本與公司演化",
-    "current_thesis": "唯一一則資本訊號是 Google 以 4,000 萬美元 token 與額度綁 Genesis Mission——象徵意義大於金額，代表雲廠開始用『算力額度』而非現金當投資工具。",
-    "current_now": "今天新增一則。OpenAI 發表〈People must remain in control of the future〉，這個來源依授權只放標題與連結，內文不轉述，請看原文 https://openai.com/index/people-must-remain-in-control-of-the-future 。",
-    "current_next": "看原文是否提出具體承諾或政策主張，以及後續有沒有對應的產品或制度動作；看 Anthropic IPO 定價與發行規模的原文，以及掛牌後的交易表現。",
+    "slug": "global-map",
+    "name": "全球創新版圖",
+    "current_thesis": "尚無足夠已發布事件可支撐判斷——等抓取鏈在這條主線收斂出事件後補上。",
+    "current_now": "今天新增兩則，都是 OpenAI 的政策類文章。「Managing frontier AI risk」整理從訓練到部署的對齊、沙箱、封鎖防護與監控，各項門檻摘要沒有提；Dean Ball 的「The Silent Consensus」談更強的 AI 如何改變社會，是個人署名的觀點文。 前一輪：11-17 新增兩則，都是 OpenAI 與政府的合作。OpenAI for Chile 與智利政府合作，方向是負責任的 AI 採用、公部門技能培訓、協助當地新創，金額、期程與授權條件證據沒有。OpenAI 與北約及盟國網路機構合作，讓受信任的防禦方用 AI 找漏洞、測修補，參與國與使用的模型沒寫。前一輪：NVIDIA 的 AI Day Seoul 兩天吸引逾 2,000 人，主題是實體 AI 與 AI agent，沒有具體合作案或金額。The King's Trust 與 OpenAI 推出 100 萬英鎊合作，協助英國最多 25,000 名年輕人學 AI 技能。Anthropic 的〈Canadian AI Research〉與另外兩篇新聞稿只放標題與連結。11-12 OpenAI 出資 200 萬美元投入 AI 與兒童安全研究，受款單位與期程沒給。",
+    "current_next": "看風險管理文章是否附可驗證的評估門檻，以及政策圈與第三方的回應；看 Dean Ball 那篇有沒有提出具體的制度建議。 看智利合作是否公布預算、參與的政府部門與首批新創名單；看北約合作是否公布參與機構與第一批可驗證的漏洞發現與修補成果；看 King's Trust 課程是否開跑、首批受訓人數；看 Anthropic 加拿大那篇原文是投資、合作還是據點；看 OpenAI 200 萬美元的受款團隊；看韓國業者後續是否公布與 NVIDIA 的機器人或實體 AI 專案。",
     "events": [
       {
-        "slug": "openai-and-aws-expand-partnership-at-re-invent-2739",
-        "date": "2026-12-01",
-        "company": "OpenAI",
-        "title": "OpenAI and AWS expand partnership at re:Invent",
-        "summary": "OpenAI 與 AWS 在 re:Invent 擴大合作，主打資安與企業導入。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "america-s-industrial-expansion-accelerates-with-nvidia-and-p-883f",
-        "date": "2026-12-01",
+        "slug": "what-matters-is-doing-it-us-department-of-energy-s-dar-o-gil-b960",
+        "date": "2026-12-02",
         "company": "NVIDIA",
-        "title": "America’s Industrial Expansion Accelerates With NVIDIA and Partners, Supporting Chip Production, Jobs and Local Suppliers",
-        "summary": "NVIDIA 與夥伴擴大美國製造產能，涵蓋晶片生產與工業軟體。",
+        "title": "‘What Matters Is Doing It’: US Department of Energy’s Darío Gil and NVIDIA’s Ian Buck on Genesis Mission’s First Year",
+        "summary": "美國能源部 Genesis Mission 一年內從行政命令走到數百個專案。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "people-must-remain-in-control-of-the-future-5ccb",
-        "date": "2026-11-30",
-        "company": "OpenAI",
-        "title": "People must remain in control of the future",
-        "summary": "OpenAI 發表「People must remain in control of the future」，依授權限制只附標題與連結。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "anthropic-prices-initial-public-offering-91ed",
+        "slug": "managing-frontier-ai-risk-from-training-to-deployment-3c02",
         "date": "2026-11-18",
-        "company": "Anthropic",
-        "title": "Anthropic Prices Initial Public Offering",
-        "summary": "Anthropic 公告 IPO 定價；本站依授權限制只給標題與連結。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "lvmh-s-media-division-announces-strategic-partnership-with-o-465d",
-        "date": "2026-11-16",
         "company": "OpenAI",
-        "title": "LVMH’s Media Division announces strategic partnership with OpenAI",
-        "summary": "LVMH 旗下媒體部門與 OpenAI 合作，要用 AI 支援新聞業，並讓旗下刊物能透過 ChatGPT 取得。",
+        "title": "Managing frontier AI risk: From training to deployment",
+        "summary": "OpenAI 公開前沿 AI 風險從訓練到部署的管理做法，含對齊、沙箱、封鎖防護與監控。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "cuda-at-20-how-the-platform-transformed-scientific-computing-6575",
+        "slug": "the-silent-consensus-bb81",
+        "date": "2026-11-18",
+        "company": "OpenAI",
+        "title": "The Silent Consensus",
+        "summary": "OpenAI 的 Dean Ball 發表「The Silent Consensus」，談更強的 AI 如何改變社會，以及人如何保有對制度的掌控。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "strengthening-nato-and-allied-cyber-defenses-with-ai-56f2",
+        "date": "2026-11-17",
+        "company": "OpenAI",
+        "title": "Strengthening NATO and allied cyber defenses with AI",
+        "summary": "OpenAI 與北約及盟國網路機構合作，協助可信任的防禦方找漏洞、測修補。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "introducing-openai-for-chile-7f7d",
+        "date": "2026-11-17",
+        "company": "OpenAI",
+        "title": "Introducing OpenAI for Chile",
+        "summary": "OpenAI 與智利政府合作，推動公部門 AI 採用、技能培訓與在地新創。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "canadian-ai-research-7e64",
+        "date": "2026-11-16",
+        "company": "Anthropic",
+        "title": "Canadian Ai Research",
+        "summary": "Anthropic 發了一篇標題為「Canadian AI Research」的新聞稿，但來源政策不允許轉述，內容請看原文。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "ai-day-seoul-brings-together-korea-s-industry-leaders-startu-a13c",
         "date": "2026-11-16",
         "company": "NVIDIA",
-        "title": "CUDA at 20: How the Platform Transformed Scientific Computing",
-        "summary": "NVIDIA 在 SC26 紀念 CUDA 二十週年，表揚協助 GPU 運算成為科學與 AI 基礎的研究者與工程師。",
+        "title": "AI Day Seoul Brings Together Korea’s Industry Leaders, Startups and Developer Communities",
+        "summary": "NVIDIA 的 AI Day Seoul 兩天吸引逾 2,000 人，主題是實體 AI 與 AI agent。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "us-elections-readiness-4136",
-        "date": "2026-11-13",
-        "company": "Anthropic",
-        "title": "Us Elections Readiness",
-        "summary": "Anthropic 發布〈美國選舉準備〉，內文我們不轉述，請看原文。",
+        "slug": "the-king-s-trust-and-openai-launch-1m-partnership-f769",
+        "date": "2026-11-16",
+        "company": "OpenAI",
+        "title": "The King’s Trust and OpenAI launch £1m partnership",
+        "summary": "The King’s Trust 與 OpenAI 推出 100 萬英鎊合作，協助英國最多 25,000 名年輕人學會實用 AI 技能。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "anthropic-is-endorsing-sb-53-a73b",
+        "slug": "statement-comments-secretary-war-363c",
         "date": "2026-11-13",
         "company": "Anthropic",
-        "title": "Anthropic Is Endorsing Sb 53",
-        "summary": "Anthropic 發布〈Anthropic 支持 SB 53〉，內文我們不轉述，請看原文。",
+        "title": "Statement Comments Secretary War",
+        "summary": "Anthropic 新聞稿「Statement Comments Secretary War」，內文依授權限制不轉述。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "thoughts-on-america-s-ai-action-plan-fabd",
+        "slug": "election-safeguards-update-a319",
         "date": "2026-11-13",
         "company": "Anthropic",
-        "title": "Thoughts On America S Ai Action Plan",
-        "summary": "Anthropic 發布〈對美國 AI 行動計畫的看法〉，內文我們不轉述，請看原文。",
-        "confidence": 83,
+        "title": "Election Safeguards Update",
+        "summary": "Anthropic 新聞稿「Election Safeguards Update」，內文依授權限制不轉述。",
+        "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "nvidia-announces-new-planned-investments-in-korean-startups--2cba",
+        "slug": "supporting-research-on-ai-and-children-s-safety-afd9",
+        "date": "2026-11-12",
+        "company": "OpenAI",
+        "title": "Supporting research on AI and children’s safety",
+        "summary": "OpenAI 出資 200 萬美元，支持 AI 與兒少安全的研究。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "nemotron-personas-finance-japan-a-synthetic-dataset-capturin-2874",
         "date": "2026-11-09",
         "company": "NVIDIA",
-        "title": "NVIDIA Announces New Planned Investments in Korean Startups at the MSIT-NVIDIA AI Startup Partnership Forum",
-        "summary": "韓國科學技術資訊通訊部與 NVIDIA 在論壇上宣布對韓國新創的新投資計畫。",
+        "title": "Nemotron-Personas-Finance-Japan: A Synthetic Dataset Capturing Japan's Demographics and Financial Context",
+        "summary": "NVIDIA 在 Hugging Face 發布日本金融情境的合成人物資料集 Nemotron-Personas-Finance-Japan。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "the-long-term-benefit-trust-58d3",
-        "date": "2026-11-05",
-        "company": "Anthropic",
-        "title": "The Long Term Benefit Trust",
-        "summary": "Anthropic 發表〈The Long Term Benefit Trust〉，內文我們依政策不轉述。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "openai-to-acquire-pierre-computer-company-inc-7630",
-        "date": "2026-11-04",
-        "company": "OpenAI",
-        "title": "OpenAI to acquire Pierre Computer Company, Inc.",
-        "summary": "OpenAI 宣布收購 Pierre Computer Company, Inc.。",
-        "confidence": 80,
-        "heat": "未量測"
-      },
-      {
-        "slug": "openai-appoints-jill-hazelbaker-as-chief-corporate-affairs-o-8b52",
-        "date": "2026-11-03",
-        "company": "OpenAI",
-        "title": "OpenAI appoints Jill Hazelbaker as Chief Corporate Affairs Officer",
-        "summary": "OpenAI 任命 Jill Hazelbaker 為首席企業事務長。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "openai-appoints-dan-driscoll-as-senior-counselor-for-nationa-4390",
-        "date": "2026-11-02",
-        "company": "OpenAI",
-        "title": "OpenAI appoints Dan Driscoll as Senior Counselor for National Security Modernization",
-        "summary": "OpenAI 找來 Dan Driscoll 擔任國家安全現代化的資深顧問。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "fair-use-benefits-everyone-bc2e",
-        "date": "2026-10-30",
-        "company": "OpenAI",
-        "title": "Fair use benefits everyone",
-        "summary": "OpenAI 在官方部落格轉載創作者、學者與法律專家的法庭意見書節錄，主張合理使用支持 AI 訓練。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "leading-european-financial-services-organizations-embrace-op-5b47",
-        "date": "2026-10-22",
+        "slug": "korea-advances-physical-ai-across-industries-with-nvidia-c534",
+        "date": "2026-11-09",
         "company": "NVIDIA",
-        "title": "Leading European Financial Services Organizations Embrace Open Models to Build Proprietary Intelligence",
-        "summary": "GTC Berlin 上，歐洲金融業展示在自家基礎設施跑開放權重模型。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "partnernetworkannouncement-a19b",
-        "date": "2026-10-22",
-        "company": "xAI",
-        "title": "Partnernetworkannouncement",
-        "summary": "xAI 發布一則夥伴網路公告，內文我們不取。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "christopher-stubbs-joins-long-term-benefit-trust-32a6",
-        "date": "2026-10-21",
-        "company": "Anthropic",
-        "title": "Christopher Stubbs Joins Long Term Benefit Trust",
-        "summary": "Christopher Stubbs 加入 Anthropic 的 Long Term Benefit Trust，內文未取得。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "openai-models-are-coming-to-google-cloud-423d",
-        "date": "2026-10-21",
-        "company": "OpenAI",
-        "title": "OpenAI models are coming to Google Cloud",
-        "summary": "OpenAI 模型將上 Google Cloud，Ars Technica 說未來幾週提供 GPT 6.1 Astra、Sol、Luna。",
-        "confidence": 80,
-        "heat": "未量測"
-      },
-      {
-        "slug": "democratic-governance-of-frontier-ai-part-ii-empowering-cybe-5e6d",
-        "date": "2026-10-21",
-        "company": "OpenAI",
-        "title": "Democratic governance of frontier AI, part II: Empowering cyber defenders",
-        "summary": "OpenAI 提出藍圖：用前沿 AI、更強防護與更現代的資安，替網路防禦方賦能。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "openai-acquires-orchestra-bio-1188",
-        "date": "2026-10-20",
-        "company": "OpenAI",
-        "title": "OpenAI acquires Orchestra Bio",
-        "summary": "OpenAI 宣布收購 Orchestra Bio，切入生技製藥研發。",
-        "confidence": 80,
-        "heat": "未量測"
-      },
-      {
-        "slug": "public-benefit-fund-3f12",
-        "date": "2026-10-18",
-        "company": "Anthropic",
-        "title": "Public Benefit Fund",
-        "summary": "Anthropic 發布〈Public Benefit Fund〉一文，內容本站不轉述，請看原文。",
-        "confidence": 87,
-        "heat": "未量測"
-      },
-      {
-        "slug": "singapore-office-opening-5f2e",
-        "date": "2026-10-14",
-        "company": "Anthropic",
-        "title": "Singapore Office Opening",
-        "summary": "Anthropic 宣布新加坡辦公室開幕，內文我們不轉述。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "nvidia-announces-new-investments-in-france-s-startups-1b23",
-        "date": "2026-10-13",
-        "company": "NVIDIA",
-        "title": "NVIDIA Announces New Investments in France’s Startups",
-        "summary": "NVIDIA 宣布新一輪投資法國新創，聚焦 agentic computing。",
+        "title": "Korea Advances Physical AI Across Industries With NVIDIA",
+        "summary": "NVIDIA 兩篇文章盤點韓國製造業實體 AI 與代理 AI 安全的合作進展。",
         "confidence": 83,
         "heat": "未量測"
       },
       {
-        "slug": "genesis-mission-commitment-5f6a",
-        "date": "2026-10-08",
-        "company": "Anthropic",
-        "title": "Genesis Mission Commitment",
-        "summary": "Anthropic 發布 Genesis Mission Commitment，內文我們不轉述。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "anthropic-cyber-mission-8f53",
-        "date": "2026-10-08",
-        "company": "Anthropic",
-        "title": "Anthropic Cyber Mission",
-        "summary": "Anthropic 發布 Anthropic Cyber Mission，內文我們不轉述。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "our-approach-to-eu-text-provenance-rules-dbbb",
-        "date": "2026-10-05",
-        "company": "OpenAI",
-        "title": "Our approach to EU text provenance rules",
-        "summary": "OpenAI 發表〈Our approach to EU text provenance rules〉，談它對歐盟文字來源標示規則的做法；我們依授權限制只給標題與連結，不轉述內文。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "nvidia-opens-applications-for-2027-2028-graduate-fellowships-12d4",
-        "date": "2026-09-30",
+        "slug": "from-chips-to-skills-nvidia-and-korea-expand-sovereign-ai-co-ea1f",
+        "date": "2026-11-09",
         "company": "NVIDIA",
-        "title": "NVIDIA Opens Applications for 2027–2028 Graduate Fellowships With Awards Up to $60,000",
-        "summary": "NVIDIA 開放 2027–2028 年度研究生獎學金申請，獎助最高 6 萬美元。",
+        "title": "From Chips to Skills, NVIDIA and Korea Expand Sovereign AI Collaboration",
+        "summary": "NVIDIA 與韓國科技部擴大主權 AI 合作，範圍從晶片、資料中心到人才與資安。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "anthropic-infosys-4317",
-        "date": "2026-09-28",
-        "company": "Anthropic",
-        "title": "Anthropic Infosys",
-        "summary": "Anthropic 發布與 Infosys 相關的公告，內文我們依授權限制不轉述。",
+        "slug": "egyptian-and-nigerian-english-join-the-open-asr-leaderboard-7864",
+        "date": "2026-11-06",
+        "company": "Hugging Face",
+        "title": "Egyptian and Nigerian English join the Open ASR Leaderboard",
+        "summary": "Open ASR Leaderboard 新增埃及與奈及利亞口音的英語。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "the-lenfest-institute-grows-landmark-program-with-expanded-o-5136",
-        "date": "2026-09-28",
+        "slug": "things-that-go-beep-in-the-night-agentic-ai-joins-the-search-37ea",
+        "date": "2026-10-30",
+        "company": "NVIDIA",
+        "title": "Things That Go Beep in the Night: Agentic AI Joins the Search for Extraterrestrial Signals",
+        "summary": "NVIDIA 部落格介紹 AI 代理如何用在搜尋外星訊號的研究上。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "announcing-project-protostar-making-publicly-funded-science--ab82",
+        "date": "2026-10-29",
+        "company": "Hugging Face",
+        "title": "Announcing Project ProtoStar: Making Publicly Funded Science AI-Ready",
+        "summary": "Hugging Face 宣布 Project ProtoStar，目標是讓公共資助的科學資料能被 AI 使用。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "openai-and-poland-s-nask-partner-to-advance-ai-safety-and-se-439d",
+        "date": "2026-10-23",
         "company": "OpenAI",
-        "title": "The Lenfest Institute grows landmark program with expanded OpenAI support",
-        "summary": "OpenAI 擴大 Lenfest AI 合作計畫，出資 500 萬美元，另加最多 500 萬美元的軟體額度與工程支援。",
+        "title": "OpenAI and Poland’s NASK partner to advance AI safety and security",
+        "summary": "OpenAI 與波蘭 NASK 合作，做 AI 安全與資安研究。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "sakeena-fiza-helps-nvidia-hardware-succeed-at-scale-075f",
+        "slug": "kazakhstan-expands-compute-for-its-ai-future-4e18",
+        "date": "2026-10-23",
+        "company": "NVIDIA",
+        "title": "Kazakhstan Expands Compute for Its AI Future",
+        "summary": "NVIDIA 說哈薩克的 AI 生態系正從基礎設施規劃走向落地，黃仁勳到訪阿斯塔納。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "nvidia-open-models-power-a-new-wave-of-european-public-secto-61e6",
+        "date": "2026-10-22",
+        "company": "NVIDIA",
+        "title": "NVIDIA Open Models Power a New Wave of European Public Sector Projects",
+        "summary": "NVIDIA 說明歐洲公部門如何用開放模型，資料留在政府自己控制的基礎設施。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "pioneers-across-europe-deploy-nvidia-earth-2-open-models-to--6d60",
+        "date": "2026-10-22",
+        "company": "NVIDIA",
+        "title": "Pioneers Across Europe Deploy NVIDIA Earth-2 Open Models to Power Real-World Weather and Climate Prediction",
+        "summary": "歐洲氣象與能源業者部署 NVIDIA Earth-2 開放模型做天氣與氣候預測。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "europe-s-industrial-leaders-reinvent-engineering-and-manufac-3f3f",
+        "date": "2026-10-21",
+        "company": "NVIDIA",
+        "title": "Europe’s Industrial Leaders Reinvent Engineering and Manufacturing With NVIDIA",
+        "summary": "歐洲工業大廠在工程與製造流程中採用 NVIDIA CUDA-X、Omniverse、Cosmos 與 Nemotron。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "nvidia-cloud-partners-scale-across-europe-sovereign-open-and-af85",
+        "date": "2026-10-21",
+        "company": "NVIDIA",
+        "title": "NVIDIA Cloud Partners Scale Across Europe — Sovereign, Open and Built for Safe AI Agents",
+        "summary": "歐洲 NVIDIA 雲端夥伴擴張，同時 NVIDIA 擴充開放模型家族，含 Nemotron 3.5 Super VL。",
+        "confidence": 83,
+        "heat": "未量測"
+      },
+      {
+        "slug": "gtc-berlin-2026-live-updates-from-nvidia-ceo-jensen-huang-s--c7d6",
+        "date": "2026-10-21",
+        "company": "NVIDIA",
+        "title": "GTC Berlin 2026: Live Updates From NVIDIA CEO Jensen Huang’s Keynote",
+        "summary": "GTC Berlin 2026 開幕，為期三天、逾百場議程，Jensen Huang 主題演講同步直播。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "spain-based-startups-advance-regional-innovation-with-barcel-efa6",
+        "date": "2026-10-20",
+        "company": "NVIDIA",
+        "title": "Spain-Based Startups Advance Regional Innovation With Barcelona Supercomputing Center",
+        "summary": "巴塞隆納超算中心的 AI Factory 新創計畫從試辦轉為全面運作。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "testing-and-mitigating-elections-related-risks-7083",
+        "date": "2026-10-19",
+        "company": "Anthropic",
+        "title": "Testing And Mitigating Elections Related Risks",
+        "summary": "Anthropic 官網新聞頁出現《Testing And Mitigating Elections Related Risks》，內文未摘錄。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "germany-wants-to-lead-the-world-in-industrial-ai-how-nvidia--b6d1",
+        "date": "2026-10-19",
+        "company": "NVIDIA",
+        "title": "Germany Wants to Lead the World in Industrial AI: How NVIDIA Will Help",
+        "summary": "德國總理梅爾茲與黃仁勳在柏林對談德國 AI 路線，焦點放在工業應用。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "google-deepmind-and-singapore-government-collaborate-to-buil-518a",
+        "date": "2026-10-14",
+        "company": "Google DeepMind",
+        "title": "Google DeepMind and Singapore Government collaborate to build fine-tuned AI model for scam detection",
+        "summary": "DeepMind 與新加坡 GovTech 合作，用裝置端 Gemma 小模型攔截聊天詐騙。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "the-eu-s-next-chapter-in-ai-is-agentic-c891",
+        "date": "2026-10-14",
+        "company": "OpenAI",
+        "title": "The EU’s next chapter in AI is agentic",
+        "summary": "OpenAI 發表歐盟 agentic AI 採用分析，企業與中小企業用量在成長。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "disrupting-ai-enabled-false-front-operations-08bd",
+        "date": "2026-10-08",
+        "company": "OpenAI",
+        "title": "Disrupting AI-enabled “false front” operations",
+        "summary": "OpenAI 表示已瓦解兩個利用假記者與假智庫的 AI 影響力行動。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "falcon-emirati-when-an-llm-learns-the-dialect-the-culture-an-18e4",
+        "date": "2026-10-06",
+        "company": "Technology Innovation Institute",
+        "title": "Falcon-Emirati: When an LLM Learns the Dialect, the Culture, and the Nuance",
+        "summary": "阿布達比 TII 在 Hugging Face 發表 Falcon-Emirati，主打方言與文化語境。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "two-years-of-openai-academy-093b",
+        "date": "2026-09-23",
+        "company": "OpenAI",
+        "title": "Two years of OpenAI Academy",
+        "summary": "OpenAI Academy 屆滿兩年，宣布把 AI 技能教育計畫觸及更多社群。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "at-ai-day-singapore-nvidia-and-partners-showcase-ai-advancem-1142",
         "date": "2026-09-23",
         "company": "NVIDIA",
-        "title": "Sakeena Fiza Helps NVIDIA Hardware Succeed at Scale",
-        "summary": "NVIDIA 人物專訪：驗證工程師 Sakeena Fiza 談硬體規模化背後的除錯工作。",
+        "title": "At AI Day Singapore, NVIDIA and Partners Showcase AI Advancements Across Southeast Asia",
+        "summary": "NVIDIA 與夥伴在新加坡 AI Day 展示東南亞區域的 AI 應用進展。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "jun-kim-omlx-creator-and-maintainer-joins-hugging-face-to-su-c777",
-        "date": "2026-09-22",
-        "company": "Hugging Face",
-        "title": "Jun Kim, oMLX creator and maintainer, joins Hugging Face to support the MLX community",
-        "summary": "oMLX 創建者暨維護者 Jun Kim 加入 Hugging Face，支援 MLX 生態系。",
+        "slug": "openai-extends-cyber-access-to-ukraine-for-civilian-defense-3d46",
+        "date": "2026-09-23",
+        "company": "OpenAI",
+        "title": "OpenAI extends cyber access to Ukraine for civilian defense",
+        "summary": "OpenAI 把 Daybreak 網路防禦計畫開放給烏克蘭政府，用於保護民用基礎設施。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "rahul-patil-joins-anthropic-0738",
+        "slug": "sam-altman-s-remarks-at-the-united-nations-security-council-6c76",
+        "date": "2026-09-23",
+        "company": "OpenAI",
+        "title": "Sam Altman’s remarks at the United Nations Security Council",
+        "summary": "Sam Altman在聯合國安理會談AI安全、人類控制與國際合作。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "grab-and-openai-bring-practical-ai-skills-to-southeast-asia-785e",
+        "date": "2026-09-23",
+        "company": "OpenAI",
+        "title": "Grab and OpenAI bring practical AI skills to Southeast Asia",
+        "summary": "OpenAI 與 Grab 合推「GO Forward with AI」計畫，助三萬名東南亞夥伴建立實用 AI 技能。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "building-standards-for-the-next-phase-of-ai-a9d5",
+        "date": "2026-09-21",
+        "company": "OpenAI",
+        "title": "Building standards for the next phase of AI",
+        "summary": "OpenAI 倡議建立全球共通的 AI 標準，呼籲協調評估、通報與治理機制。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "expanding-openai-academy-with-new-learning-paths-d554",
+        "date": "2026-09-21",
+        "company": "OpenAI",
+        "title": "Expanding OpenAI Academy with new learning paths",
+        "summary": "OpenAI Academy 新增學習路徑，鎖定員工、開發者、教育工作者與學生等不同對象。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "from-enablement-to-execution-egypt-s-ai-ecosystem-reaches-pr-f8ec",
+        "date": "2026-09-21",
+        "company": "NVIDIA",
+        "title": "From Enablement to Execution, Egypt’s AI Ecosystem Reaches Production Scale",
+        "summary": "NVIDIA 在開羅活動上，點出埃及 AI 生態系正從扶植階段走向量產應用規模。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "introducing-the-australian-youth-safety-blueprint-dd20",
+        "date": "2026-09-18",
+        "company": "OpenAI",
+        "title": "Introducing the Australian Youth Safety Blueprint",
+        "summary": "OpenAI 推出「澳洲青少年安全藍圖」，用六大支柱規劃更安全的 AI 使用環境。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "university-of-manchester-uses-nvidia-earth-2-to-forecast-air-330f",
+        "date": "2026-09-16",
+        "company": "NVIDIA",
+        "title": "University of Manchester Uses NVIDIA Earth-2 to Forecast Air Pollution Across the UK",
+        "summary": "曼徹斯特大學用 NVIDIA Earth-2 模擬英國空氣污染。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "new-offices-in-paris-and-munich-expand-european-presence-2329",
         "date": "2026-09-10",
         "company": "Anthropic",
-        "title": "Rahul Patil Joins Anthropic",
-        "summary": "Anthropic 找來 Rahul Patil 加入公司，細節我們選擇不轉述。",
+        "title": "New Offices In Paris And Munich Expand European Presence",
+        "summary": "Anthropic新開巴黎與慕尼黑辦公室，具體規模我們選擇不轉述。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "updates-to-our-consumer-terms-3b03",
+        "slug": "statement-dario-amodei-american-ai-leadership-35f5",
         "date": "2026-09-10",
         "company": "Anthropic",
-        "title": "Updates To Our Consumer Terms",
-        "summary": "Anthropic 更新消費者服務條款，異動細節我們選擇不轉述。",
+        "title": "Statement Dario Amodei American Ai Leadership",
+        "summary": "Anthropic執行長Dario Amodei就美國AI領先地位發表聲明，具體內容我們選擇不轉述。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "snowflake-anthropic-expanded-partnership-5974",
+        "slug": "strengthening-our-safeguards-through-collaboration-with-us-c-4db5",
         "date": "2026-09-10",
         "company": "Anthropic",
-        "title": "Snowflake Anthropic Expanded Partnership",
-        "summary": "Anthropic與Snowflake擴大合作，具體內容我們選擇不轉述。",
-        "confidence": 83,
+        "title": "Strengthening Our Safeguards Through Collaboration With Us Caisi And Uk Aisi",
+        "summary": "Anthropic 與美國 CAISI、英國 AISI 合作強化安全防護，細節我們選擇不轉述。",
+        "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "microsoft-nvidia-anthropic-announce-strategic-partnerships-5b8a",
+        "slug": "protecting-well-being-of-users-71db",
         "date": "2026-09-10",
         "company": "Anthropic",
-        "title": "Microsoft Nvidia Anthropic Announce Strategic Partnerships",
-        "summary": "微軟、NVIDIA與Anthropic宣布策略合作，具體條款我們選擇不轉述。",
+        "title": "Protecting Well Being Of Users",
+        "summary": "Anthropic發布保護使用者身心健康的相關措施，具體內容我們選擇不轉述。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "anthropic-expands-global-leadership-in-enterprise-ai-naming--766c",
+        "slug": "expanding-ai-access-and-cyber-defense-for-federal-state-loca-8bfd",
+        "date": "2026-09-10",
+        "company": "OpenAI",
+        "title": "Expanding AI access and cyber defense for federal, state, local, and tribal governments",
+        "summary": "OpenAI與GSA合作，對美國聯邦、州、地方與部落政府免收授權費並打五折。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "seoul-becomes-third-anthropic-office-in-asia-pacific-b16d",
         "date": "2026-09-10",
         "company": "Anthropic",
-        "title": "Anthropic Expands Global Leadership In Enterprise Ai Naming Chris Ciauri As Managing Director Of",
-        "summary": "Anthropic 任命 Chris Ciauri 為企業業務 Managing Director，完整職稱我們手上的標題被截斷。",
+        "title": "Seoul Becomes Third Anthropic Office In Asia Pacific",
+        "summary": "首爾成為Anthropic亞太第三個辦公室，具體規模我們選擇不轉述。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "anthropic-raises-series-f-at-usd183b-post-money-valuation-88a1",
+        "slug": "developing-nuclear-safeguards-for-ai-through-public-private--cd2d",
         "date": "2026-09-10",
         "company": "Anthropic",
-        "title": "Anthropic Raises Series F At usd183b Post Money Valuation",
-        "summary": "Anthropic 完成 Series F 募資，投後估值達 1,830 億美元，細節我們選擇不轉述。",
+        "title": "Developing Nuclear Safeguards For Ai Through Public Private Partnership",
+        "summary": "Anthropic 與公部門合作發展 AI 核安全防護，細節我們選擇不轉述。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "updating-restrictions-of-sales-to-unsupported-regions-8e33",
+        "slug": "introducing-the-anthropic-national-security-and-public-secto-d90a",
         "date": "2026-09-10",
         "company": "Anthropic",
-        "title": "Updating Restrictions Of Sales To Unsupported Regions",
-        "summary": "Anthropic 調整未支援地區的銷售限制政策，異動細節我們選擇不轉述。",
+        "title": "Introducing The Anthropic National Security And Public Sector Advisory Council",
+        "summary": "Anthropic 成立國家安全與公部門諮詢委員會，細節我們選擇不轉述。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "anthropic-acquires-bun-as-claude-code-reaches-usd1b-mileston-a02a",
+        "slug": "political-even-handedness-dfb2",
         "date": "2026-09-10",
         "company": "Anthropic",
-        "title": "Anthropic Acquires Bun As Claude Code Reaches usd1b Milestone",
-        "summary": "Anthropic收購JS執行環境Bun，同時宣布Claude Code年化營收達10億美元。",
+        "title": "Political Even Handedness",
+        "summary": "Anthropic發布關於Claude政治中立性的說明，具體措施我們選擇不轉述。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "genesis-mission-partnership-db61",
+        "slug": "anthropic-higher-education-initiatives-ec91",
         "date": "2026-09-10",
         "company": "Anthropic",
-        "title": "Genesis Mission Partnership",
-        "summary": "Anthropic加入美國「創世紀任務」（Genesis Mission）合作，具體角色我們選擇不轉述。",
-        "confidence": 73,
+        "title": "Anthropic Higher Education Initiatives",
+        "summary": "Anthropic 推出高等教育計畫，具體內容我們選擇不轉述。",
+        "confidence": 80,
         "heat": "未量測"
       },
       {
-        "slug": "cognizant-partnership-f048",
-        "date": "2026-09-10",
-        "company": "Anthropic",
-        "title": "Cognizant Partnership",
-        "summary": "Anthropic分別與Cognizant、馬里蘭州達成合作，具體內容我們選擇不轉述。",
-        "confidence": 83,
-        "heat": "未量測"
-      },
-      {
-        "slug": "anthropic-invests-50-billion-in-american-ai-infrastructure-f6b8",
-        "date": "2026-09-10",
-        "company": "Anthropic",
-        "title": "Anthropic Invests 50 Billion In American Ai Infrastructure",
-        "summary": "Anthropic宣布在美國AI基礎設施投資500億美元，具體用途我們選擇不轉述。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "servicenow-anthropic-claude-308d",
-        "date": "2026-09-09",
-        "company": "Anthropic",
-        "title": "Servicenow Anthropic Claude",
-        "summary": "Anthropic與ServiceNow宣布合作，具體內容我們選擇不轉述。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "anthropic-acquires-stainless-3947",
-        "date": "2026-09-09",
-        "company": "Anthropic",
-        "title": "Anthropic Acquires Stainless",
-        "summary": "Anthropic 併購一家名為 Stainless 的公司，交易細節我們選擇不轉述。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "confidential-draft-s1-sec-7541",
-        "date": "2026-09-09",
-        "company": "Anthropic",
-        "title": "Confidential Draft s1 Sec",
-        "summary": "標題暗示 Anthropic 已遞交機密版 IPO 申報文件，內容我們選擇不轉述。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "ben-bernanke-cb0d",
-        "date": "2026-09-09",
-        "company": "Anthropic",
-        "title": "Ben Bernanke",
-        "summary": "前聯準會主席 Ben Bernanke 出現在 Anthropic 官網公告標題中，內容我們選擇不轉述。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "paul-christiano-joins-openai-foundation-board-d89d",
+        "slug": "the-ai-policy-window-is-open-we-need-to-act-2a16",
         "date": "2026-09-09",
         "company": "OpenAI",
-        "title": "Paul Christiano joins OpenAI Foundation Board",
-        "summary": "AI 對齊研究者 Paul Christiano 加入 OpenAI 基金會董事會與安全委員會。",
+        "title": "The AI policy window is open. We need to act.",
+        "summary": "OpenAI全球事務長：AI安全證據要跟得上能力成長，政策窗口不會一直開著。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "mariano-florentino-long-term-benefit-trust-ebca",
+        "slug": "chris-olah-pope-leo-encyclical-6850",
         "date": "2026-09-09",
         "company": "Anthropic",
-        "title": "Mariano Florentino Long Term Benefit Trust",
-        "summary": "Anthropic長期利益信託（LTBT）人事異動，具體內容我們選擇不轉述。",
+        "title": "Chris Olah Pope Leo Encyclical",
+        "summary": "Anthropic 研究員 Chris Olah 被提及與教宗良的通諭有關，內容我們選擇不轉述。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "funding-grants-for-new-research-into-ai-and-teen-development-7238",
+        "slug": "anthropic-appoints-irina-ghose-as-managing-director-of-india-6b22",
+        "date": "2026-09-09",
+        "company": "Anthropic",
+        "title": "Anthropic Appoints Irina Ghose As Managing Director Of India",
+        "summary": "Anthropic任命Irina Ghose為印度董事總經理，具體職責我們選擇不轉述。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "compliance-framework-sb53-ce33",
+        "date": "2026-09-09",
+        "company": "Anthropic",
+        "title": "Compliance Framework SB53",
+        "summary": "Anthropic發布因應加州SB53的合規框架，具體條款我們選擇不轉述。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "milan-office-opening-e8e9",
+        "date": "2026-09-09",
+        "company": "Anthropic",
+        "title": "Milan Office Opening",
+        "summary": "Anthropic 開設米蘭辦公室，具體規模我們選擇不轉述。",
+        "confidence": 83,
+        "heat": "未量測"
+      },
+      {
+        "slug": "donate-public-first-action-efee",
+        "date": "2026-09-09",
+        "company": "Anthropic",
+        "title": "Donate Public First Action",
+        "summary": "Anthropic宣布捐款「Public First Action」，具體金額與用途我們選擇不轉述。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "kiyoung-choi-representative-director-anthropic-korea-f4d0",
+        "date": "2026-09-09",
+        "company": "Anthropic",
+        "title": "Kiyoung Choi Representative Director Anthropic Korea",
+        "summary": "Kiyoung Choi 出任 Anthropic 韓國代表理事，具體職責我們選擇不轉述。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "the-work-now-within-reach-802f",
         "date": "2026-09-08",
         "company": "OpenAI",
-        "title": "Funding grants for new research into AI and teen development",
-        "summary": "OpenAI 撥 500 萬美元資助青少年 AI 影響獨立研究",
+        "title": "The Work Now Within Reach",
+        "summary": "OpenAI 發文：更強更便宜的 AI 讓經濟成長更划算",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "nvidia-to-acquire-hugging-face-4edf",
-        "date": "2026-09-03",
-        "company": "Hugging Face",
-        "title": "NVIDIA to Acquire Hugging Face",
-        "summary": "NVIDIA 宣布以近 130 億美元收購 Hugging Face，承諾維持平台開放",
-        "confidence": 87,
+        "slug": "openai-expands-initiatives-to-support-journalism-from-classr-9c9e",
+        "date": "2026-09-08",
+        "company": "OpenAI",
+        "title": "OpenAI expands initiatives to support journalism from classrooms to newsrooms",
+        "summary": "OpenAI 擴大新聞業支持，從課堂到新聞編輯室",
+        "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "a-milestone-in-expanding-access-to-ai-2738",
+        "slug": "supporting-independent-journalism-in-ukraine-68d1",
+        "date": "2026-09-07",
+        "company": "OpenAI",
+        "title": "Supporting independent journalism in Ukraine",
+        "summary": "OpenAI 攜 WAN-IFRA、AIRPPU 推烏克蘭獨立新聞 AI 扶植計畫",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "daybreak-for-frontline-defenders-1b-to-protect-essential-ser-f6b6",
+        "date": "2026-09-03",
+        "company": "OpenAI",
+        "title": "Daybreak for Frontline Defenders: $1B to protect essential services",
+        "summary": "OpenAI 砸 10 億美元啟動 Daybreak，把前沿網路安全 AI 能力開放給前線關鍵服務單位。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "openai-supports-california-s-bill-to-advance-youth-ai-safety-371b",
         "date": "2026-08-31",
         "company": "OpenAI",
-        "title": "A milestone in expanding access to AI",
-        "summary": "OpenAI 的 ChatGPT 廣告年化營收站上十億美元，同步擴大海外覆蓋。",
+        "title": "OpenAI supports California’s bill to advance youth AI safety",
+        "summary": "OpenAI 公開表態支持加州 SB 1119，主張為青少年設計分齡的 AI 防護措施。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "our-decision-on-cursor-following-its-acquisition-by-spacex-7a42",
+        "slug": "polimill-builds-japan-s-next-generation-public-ai-infrastruc-87b6",
+        "date": "2026-08-31",
+        "company": "OpenAI",
+        "title": "Polimill builds Japan's next-generation public AI infrastructure",
+        "summary": "日本新創 Polimill 用 OpenAI 的模型幫地方政府檢索行政知識、加快系統開發。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "supporting-thailand-s-next-generation-of-ai-startups-763f",
         "date": "2026-08-28",
         "company": "OpenAI",
-        "title": "Our decision on Cursor following its acquisition by SpaceX",
-        "summary": "OpenAI 因 Cursor 被 SpaceX 收購，宣布終止提供模型給 Cursor 的合約。",
+        "title": "Supporting Thailand’s next generation of AI startups",
+        "summary": "OpenAI 與泰國政府合辦八週加速器，扶植 10 家健康、康養、教育新創把 AI 原型做成產品。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "gates-foundation-partnership-3df3",
+        "slug": "rwandan-government-partnership-ai-education-0e0f",
         "date": "2026-08-27",
         "company": "Anthropic",
-        "title": "Gates Foundation Partnership",
-        "summary": "Anthropic發布與蓋茲基金會的合作公告，具體合作內容未轉載，僅留標題與連結。",
+        "title": "Rwandan Government Partnership Ai Education",
+        "summary": "Anthropic發布與盧安達政府的AI教育合作公告，具體合作內容未轉載，僅留標題與連結。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "anthropic-partners-with-allen-institute-and-howard-hughes-me-a3f0",
+        "slug": "anthropic-teach-for-all-49fd",
         "date": "2026-08-27",
         "company": "Anthropic",
-        "title": "Anthropic Partners With Allen Institute And Howard Hughes Medical Institute",
-        "summary": "Anthropic發布與艾倫研究所（Allen Institute）及霍華休斯醫學研究所（HHMI）的合作公告，具體內容未轉載，僅留標題與連結。",
+        "title": "Anthropic Teach For All",
+        "summary": "Anthropic發布與全球教育非營利組織Teach For All的合作公告，具體合作內容未轉載，僅留標題與連結。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "skt-partnership-announcement-a7cd",
+        "slug": "anthropic-rwanda-mou-6de8",
+        "date": "2026-08-27",
+        "company": "Anthropic",
+        "title": "Anthropic Rwanda Mou",
+        "summary": "Anthropic與盧安達簽署合作備忘錄（MOU），具體條款未轉載，僅留標題與連結。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "anthropic-and-iceland-announce-one-of-the-world-s-first-nati-786c",
+        "date": "2026-08-27",
+        "company": "Anthropic",
+        "title": "Anthropic And Iceland Announce One Of The World S First National Ai Education Pilots",
+        "summary": "Anthropic與冰島宣布全球首批國家級AI教育試點計畫之一，具體內容未轉載，僅留標題與連結。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "expanding-openai-s-presence-in-brazil-ac14",
+        "date": "2026-08-27",
+        "company": "OpenAI",
+        "title": "Expanding OpenAI’s presence in Brazil",
+        "summary": "OpenAI宣布擴大在巴西的市場布局，加深與當地開發者、企業及社群的合作，支援AI在該國的普及。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "anthropic-codepath-partnership-c82b",
+        "date": "2026-08-27",
+        "company": "Anthropic",
+        "title": "Anthropic Codepath Partnership",
+        "summary": "Anthropic發布與軟體工程教育非營利組織CodePath的合作公告，具體內容未轉載，僅留標題與連結。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "usage-policy-update-8c3b",
         "date": "2026-08-26",
         "company": "Anthropic",
-        "title": "Skt Partnership Announcement",
-        "summary": "Anthropic發布與SK電訊（SKT）的合作公告，具體合作內容未轉載，僅留標題與連結。",
+        "title": "Usage Policy Update",
+        "summary": "Anthropic發布使用政策更新公告，具體異動內容未轉載，僅留標題與連結。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "accenture-aws-anthropic-d149",
+        "slug": "detecting-and-countering-malicious-uses-of-claude-march-2025-c154",
         "date": "2026-08-26",
         "company": "Anthropic",
-        "title": "Accenture Aws Anthropic",
-        "summary": "Anthropic發布與埃森哲（Accenture）及AWS的三方合作公告，具體合作內容未轉載，僅留標題與連結。",
+        "title": "Detecting And Countering Malicious Uses Of Claude March 2025",
+        "summary": "Anthropic發布偵測與反制Claude遭惡意使用的報告，具體案例內容未轉載，僅留標題與連結。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "anthropic-partners-with-google-cloud-e998",
+        "slug": "the-hugging-face-incident-and-the-road-ahead-eabe",
+        "date": "2026-08-26",
+        "company": "OpenAI",
+        "title": "The Hugging Face incident and the road ahead",
+        "summary": "OpenAI公布Hugging Face資安事件的調查發現，以及強化AI模型安全、監控與對齊的因應措施。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "anthropic-signs-pledge-to-americas-youth-investing-in-ai-edu-f4f7",
         "date": "2026-08-26",
         "company": "Anthropic",
-        "title": "Anthropic Partners With Google Cloud",
-        "summary": "Anthropic發布與Google Cloud的合作公告，具體合作內容未轉載，僅留標題與連結。",
+        "title": "Anthropic Signs Pledge To Americas Youth Investing In Ai Education",
+        "summary": "Anthropic簽署投資美國青年AI教育的承諾書，具體投入內容未轉載，僅留標題與連結。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "the-full-stack-behind-abundant-intelligence-08b3",
+        "slug": "economic-futures-research-fund-agenda-4f2f",
+        "date": "2026-08-25",
+        "company": "Anthropic",
+        "title": "Economic Futures Research Fund Agenda",
+        "summary": "Anthropic 發布一則跟「Economic Futures Research Fund」議程有關的公告，我們的來源政策只留標題與連結，沒有轉述內文。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "disrupting-a-new-covert-influence-campaign-from-russia-6b30",
         "date": "2026-08-25",
         "company": "OpenAI",
-        "title": "The full stack behind abundant intelligence",
-        "summary": "OpenAI 財務長 Sarah Friar 說明晶片、算力、模型與產品四層進展如何疊加，讓智慧的規模擴大、成本下降。",
+        "title": "Disrupting a new covert influence campaign from Russia",
+        "summary": "OpenAI 表示已封鎖一批源自俄羅斯的帳號，這些帳號用 AI 生成內容冒充以色列智庫身分，並推廣吹捧俄羅斯、批評西方的「主權指數」。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "openai-appoints-dali-rajic-as-chief-revenue-officer-b967",
-        "date": "2026-08-13",
-        "company": "OpenAI",
-        "title": "OpenAI appoints Dali Rajic as Chief Revenue Officer",
-        "summary": "OpenAI 任命 Dali Rajic 為首席營收長，帶領全球營收組織",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "nvidia-ai-factory-compute-is-becoming-an-investable-asset-cl-a9d8",
-        "date": "2026-08-12",
-        "company": "NVIDIA",
-        "title": "NVIDIA AI Factory Compute Is Becoming an Investable Asset Class",
-        "summary": "NVIDIA 找上六家資產管理與投行建融資平台，目標動員逾 5,000 億美元第三方資本蓋 AI 基礎設施。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "testing-ads-in-chatgpt-5bb6",
-        "date": "2026-08-11",
-        "company": "OpenAI",
-        "title": "Testing ads in ChatGPT",
-        "summary": "OpenAI 開始在 ChatGPT 測試廣告，作為支撐免費使用的營收來源。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "tino-cuellar-b30a",
-        "date": "2026-08-04",
+        "slug": "economic-futures-uk-europe-7902",
+        "date": "2026-08-25",
         "company": "Anthropic",
-        "title": "Tino Cuellar",
-        "summary": "Anthropic 官網發布一則以「Tino Cuellar」為題的消息，內容細節證據不足。",
+        "title": "Economic Futures Uk Europe",
+        "summary": "Anthropic 發布一則跟「Economic Futures」在英國、歐洲落地有關的公告，我們的來源政策只留標題與連結，沒有轉述內文。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "apple-is-getting-this-wrong-c411",
-        "date": "2026-08-03",
+        "slug": "wellbeing-research-grants-d7f4",
+        "date": "2026-08-25",
+        "company": "Anthropic",
+        "title": "Wellbeing Research Grants",
+        "summary": "Anthropic 發布一則跟「Wellbeing Research Grants」有關的公告，我們的來源政策只留標題與連結，沒有轉述內文。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "introducing-ai-futures-e21d",
+        "date": "2026-08-20",
         "company": "OpenAI",
-        "title": "Apple is getting this wrong",
-        "summary": "OpenAI 公開反駁 Apple 的訴訟，稱對方指控毫無根據，並貼出往來訊息還原經過。",
+        "title": "Introducing AI Futures",
+        "summary": "OpenAI 開了新部落格系列「AI Futures」，主題是 AI 對權力、治理、經濟與個人自由的影響。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "accelerating-the-frontiers-of-scientific-discovery-google-s--5d5e",
+        "slug": "strengthening-democratic-oversight-in-national-security-22c8",
+        "date": "2026-08-18",
+        "company": "OpenAI",
+        "title": "Strengthening democratic oversight in national security",
+        "summary": "OpenAI 啟動一項計畫，協助政府機構在國安領域使用 AI 時維持民主監督機制。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "partnering-with-codeai-to-prepare-the-first-ai-generation-b3b5",
+        "date": "2026-08-18",
+        "company": "OpenAI",
+        "title": "Partnering with CodeAI to prepare the first AI generation",
+        "summary": "OpenAI 與 CodeAI 合作，鎖定學生族群推動 AI 素養教育，協助他們培養批判思考與負責任使用 AI 的能力。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "new-policy-ideas-for-the-intelligence-age-318e",
+        "date": "2026-08-17",
+        "company": "OpenAI",
+        "title": "New policy ideas for the Intelligence Age",
+        "summary": "OpenAI 宣布資助 14 個獨立專案，探索「智慧時代」的新政策構想。",
+        "confidence": 83,
+        "heat": "未量測"
+      },
+      {
+        "slug": "universitas-gadjah-mada-indosat-and-nvidia-open-indonesia-s--61f4",
+        "date": "2026-08-14",
+        "company": "NVIDIA",
+        "title": "Universitas Gadjah Mada, Indosat and NVIDIA Open Indonesia’s First University AI Center to Develop Local AI Talent",
+        "summary": "NVIDIA 與印尼電信商 Indosat、UGM 大學合開印尼第一座大學 AI 技術中心。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "into-the-omniverse-how-open-world-models-push-the-frontier-o-6c59",
+        "date": "2026-08-06",
+        "company": "NVIDIA",
+        "title": "Into the Omniverse: How Open World Models Push the Frontier of Physical AI",
+        "summary": "NVIDIA 在 Into the Omniverse 系列文章談開放世界模型如何推進物理 AI，並提到 7 月與 200 多個組織連署了一封 AI 領導力公開信。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "working-with-the-american-psychological-association-on-youth-d3c8",
+        "date": "2026-08-06",
+        "company": "OpenAI",
+        "title": "Working with the American Psychological Association on youth mental health and AI",
+        "summary": "OpenAI 與美國心理學會（APA）合作，針對青少年心理健康議題制定 AI 使用的實證指引與防護機制。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "nvidia-joins-nsf-state-and-regional-ai-hubs-program-to-expan-9f0a",
+        "date": "2026-08-04",
+        "company": "NVIDIA",
+        "title": "NVIDIA Joins NSF State and Regional AI Hubs Program to Expand AI Research and Education Across the US",
+        "summary": "NVIDIA 加入美國 NSF 的州與區域 AI 基礎設施中心計畫，要把算力、資料、軟體推向更多地區的研究與教育。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "position-open-weights-models-1cc9",
+        "date": "2026-07-28",
+        "company": "Anthropic",
+        "title": "Position Open Weights Models",
+        "summary": "Anthropic 發表對 open-weights 模型的官方立場文",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "industry-leaders-unite-in-open-secure-ai-alliance-for-ai-saf-22a7",
+        "date": "2026-07-27",
+        "company": "Open Secure AI Alliance",
+        "title": "Industry Leaders Unite in Open Secure AI Alliance for AI Safety and Security",
+        "summary": "產業多方組成 Open Secure AI Alliance，把開源 AI 的資安當共同治理題。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "at-ai-summit-south-korea-outlines-its-ai-future-with-nvidia--dd57",
+        "date": "2026-07-24",
+        "company": "NVIDIA",
+        "title": "At AI Summit, South Korea Outlines Its AI Future With NVIDIA and Partners",
+        "summary": "南韓總統李在明率企業界在 AI Summit 與 NVIDIA 及夥伴會談，勾勒南韓的 AI 發展路線。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "advancing-the-next-era-of-national-science-af77",
         "date": "2026-07-22",
-        "company": "Google",
-        "title": "Accelerating the frontiers of scientific discovery: Google’s $40M commitment to the Genesis Mission",
-        "summary": "Google 以 4,000 萬美元 token 與額度綁 Genesis Mission，象徵大於實質。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "david-v-lez-and-robin-vince-join-the-boards-of-the-openai-fo-f36b",
-        "date": "2026-07-21",
         "company": "OpenAI",
-        "title": "David Vélez and Robin Vince join the boards of the OpenAI Foundation and OpenAI Group PBC",
-        "summary": "OpenAI 董事會新增兩名金融重量級人物 David Vélez 與 Robin Vince。",
+        "title": "Advancing the next era of national science",
+        "summary": "OpenAI 宣布與美國能源部及國家實驗室合作，用前沿模型加速科學研究。",
         "confidence": 73,
         "heat": "未量測"
       }

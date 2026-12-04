@@ -1,12 +1,50 @@
-# 已發布事件（733）
+# 已發布事件（750）
 
 > 由 pulse-dashboard.py 自動產生，只列 status: published。
+
+## 2026-12-04
+- **[[Events/evt-2026-12-04-0f1bb4|Welcome Qwen 4: Cutting-edge intelligence on-device]]** — Alibaba · model-capability · conf 73 · heat 未量測
+  Hugging Face 發文歡迎 Qwen 4，主打裝置端的尖端智慧。
+- **[[Events/evt-2026-12-04-6a71bc|Expanding AI access for California’s public servants]]** — OpenAI · policy · conf 73 · heat 未量測
+  加州符合資格的州與地方機關可用 ChatGPT Enterprise，免每人月平台費、用量半價。
+- **[[Events/evt-2026-12-04-dd3eba|Ash: a leading Physical AI model built for the edge]]** — Multiverse Computing · model-capability · conf 73 · heat 未量測
+  Multiverse Computing 發表 Ash，主打為邊緣裝置設計的實體 AI 模型。
+
+## 2026-12-03
+- **[[Events/evt-2026-12-03-59c7d9|VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs]]** — QVAC · model-capability · conf 73 · heat 未量測
+  QVAC 發表 VisionPsy2，主打 10 億參數以下的裝置端視覺語言模型。
+- **[[Events/evt-2026-12-03-5f0ccd|Molmo 3: Bringing 3D understanding and grounding to an open vision-language model]]** — Ai2 · model-capability · conf 73 · heat 未量測
+  Ai2 發表 Molmo 3，替開放視覺語言模型加上 3D 理解與定位。
+- **[[Events/evt-2026-12-03-71c737|NVIDIA’s Sam Stanwyck: Super Intelligence, Simulation and Error-Correction Breakthroughs Accelerate the Quantum Timeline]]** — NVIDIA · infra · conf 73 · heat 未量測
+  NVIDIA 量子產品主管說，加速運算正在縮短量子處理器與實用機器的距離。
+- **[[Events/evt-2026-12-03-875dbc|NVIDIA’s Gilad Shainer: The Network Connects Racks of Servers Into ‘One Computer’]]** — NVIDIA · infra · conf 73 · heat 未量測
+  NVIDIA 網路部門主管把整個超級智慧工廠看成「單一運算單元」。
+- **[[Events/evt-2026-12-03-8fa8bf|Pillsbury is rethinking access to its collective legal knowledge]]** — OpenAI · product · conf 73 · heat 未量測
+  Pillsbury 的 AI 長談如何讓律師取用事務所累積的過往工作成果。
+- **[[Events/evt-2026-12-03-b3df8b|Light Switch to Dimmer: NVIDIA’s Vladimir Troy and Warren Barkley on Data Centers That Work With the Grid]]** — NVIDIA · infra · conf 73 · heat 未量測
+  NVIDIA 主張下一代資料中心要像調光器，在電網吃緊時降低用電。
+- **[[Events/evt-2026-12-03-dcee14|NVIDIA’s Rory Kelleher: In Healthcare, AI Agents Head to the Bedside and the Bench]]** — NVIDIA · product · conf 73 · heat 未量測
+  NVIDIA 稱 AI agent 正進入病床邊與實驗檯，回應 2030 年醫護人力缺口。
+- **[[Events/evt-2026-12-03-f5050d|Intuit and OpenAI build NightFalcon to secure complex workflows]]** — OpenAI · product · conf 73 · heat 未量測
+  Intuit 與 OpenAI 合作打造 NightFalcon，自動化資安調查並引導修補。
 
 ## 2026-12-02
 - **[[Events/evt-2026-12-02-0a3f24|Claude Design Anthropic Labs]]** — Anthropic · product · conf 73 · heat 未量測
   Anthropic 發布 Claude Design，來自 Anthropic Labs。
 - **[[Events/evt-2026-12-02-1a4603|Finance Agents]]** — Anthropic · product · conf 73 · heat 未量測
   Anthropic 發布 Finance Agents。
+- **[[Events/evt-2026-12-02-3bd323|Momentic builds software tests that adapt as products change]]** — OpenAI · product · conf 73 · heat 未量測
+  Momentic 用 OpenAI 模型讓測試程式跟著產品變動自行調整。
+- **[[Events/evt-2026-12-02-505c5c|Bringing dots to more people in ChatGPT]]** — OpenAI · product · conf 73 · heat 未量測
+  ChatGPT Plus 在全球開放 dots。
+- **[[Events/evt-2026-12-02-6c59a0|OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots]]** — OpenAI · product · conf 73 · heat 未量測
+  OpenAI 與 Salesforce 擴大合作，銷售與行銷流程進入 ChatGPT 與 dots。
+- **[[Events/evt-2026-12-02-b49991|How GoDaddy brings OpenAI Daybreak into everyday security work]]** — OpenAI · product · conf 73 · heat 未量測
+  GoDaddy 把 OpenAI Daybreak 用在日常資安工作。
+- **[[Events/evt-2026-12-02-b960cc|‘What Matters Is Doing It’: US Department of Energy’s Darío Gil and NVIDIA’s Ian Buck on Genesis Mission’s First Year]]** — NVIDIA · policy · conf 73 · heat 未量測
+  美國能源部 Genesis Mission 一年內從行政命令走到數百個專案。
+- **[[Events/evt-2026-12-02-e5543e|How Leave a Nest’s CIO caught an outdated slide with his dot]]** — OpenAI · product · conf 73 · heat 未量測
+  Leave a Nest 的資訊長靠 dot 在研討會前一天抓出過期投影片。
 - **[[Events/evt-2026-12-02-e67bac|NVIDIA’s Rev Lebaredian: America’s Factory Comeback Pairs Humans With Machines]]** — NVIDIA · product · conf 73 · heat 未量測
   NVIDIA 在 GTC DC 發表人形機器人開放模型、安全認證機器人晶片與研究用人形機器人。
 

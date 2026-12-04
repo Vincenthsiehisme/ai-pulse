@@ -1,31 +1,18 @@
-# 被門禁擋下（114）
+# 被門禁擋下（97）
 
 > status: review，未通過 readiness gate。多為行銷 PR 或非 AI 政策噪音。
 
-- **[[Events/evt-2026-12-04-0f1bb4|Welcome Qwen 4: Cutting-edge intelligence on-device]]** — Alibaba — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-04-6a71bc|Expanding AI access for California’s public servants]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-04-dd3eba|Ash: a leading Physical AI model built for the edge]]** — Hugging Face — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-03-59c7d9|VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs]]** — Hugging Face — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-03-5f0ccd|Molmo 3: Bringing 3D understanding and grounding to an open vision-lan]]** — Hugging Face — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-03-71c737|NVIDIA’s Sam Stanwyck: Super Intelligence, Simulation and Error-Correc]]** — NVIDIA — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-03-875dbc|NVIDIA’s Gilad Shainer: The Network Connects Racks of Servers Into ‘On]]** — NVIDIA — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-03-b3df8b|Light Switch to Dimmer: NVIDIA’s Vladimir Troy and Warren Barkley on D]]** — NVIDIA — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-03-dcee14|NVIDIA’s Rory Kelleher: In Healthcare, AI Agents Head to the Bedside a]]** — NVIDIA — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-03-f5050d|Intuit and OpenAI build NightFalcon to secure complex workflows]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-02-3bd323|Momentic builds software tests that adapt as products change]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-02-505c5c|Bringing dots to more people in ChatGPT]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-02-563a0b|The demand for frontier intelligence]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-02-6c59a0|OpenAI and Salesforce expand partnership to bring Salesforce workflows]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-02-b49991|How GoDaddy brings OpenAI Daybreak into everyday security work]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-02-b960cc|‘What Matters Is Doing It’: US Department of Energy’s Darío Gil and NV]]** — NVIDIA — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-02-da52d9|Joint statement on transition to post-quantum cryptography]]** — Anthropic — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-02-fdde0d|EVA-Bench Goes Multilingual: What English Scores Don't Tell You]]** — Hugging Face — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-03-13466a|How we measure alignment]]** — OpenAI — blockers: thin_research_analysis
+- **[[Events/evt-2026-12-02-563a0b|The demand for frontier intelligence]]** — OpenAI — blockers: thin_research_analysis
+- **[[Events/evt-2026-12-02-af52a1|Voice Code Bench joins the Open ASR Leaderboard]]** — Hugging Face — blockers: thin_research_analysis
+- **[[Events/evt-2026-12-02-fdde0d|EVA-Bench Goes Multilingual: What English Scores Don't Tell You]]** — ServiceNow-AI — blockers: thin_research_analysis
 - **[[Events/evt-2026-12-01-28014a|Harness Engineering Through Configuration: What VAKRA Taught CUGA]]** — IBM — blockers: thin_research_analysis
 - **[[Events/evt-2026-12-01-caa95e|CellGemma: Predicting cell responses to help accelerate cancer researc]]** — Google — blockers: thin_research_analysis
 - **[[Events/evt-2026-12-01-d6c9d7|NVIDIA Strengthens US Quantum Leadership With Groq 3 LPX Breakthrough ]]** — NVIDIA — blockers: thin_research_analysis
 - **[[Events/evt-2026-12-01-fb4d04|Patients Move Closer to Better Treatments as NVIDIA and Healthcare Lea]]** — NVIDIA — blockers: thin_research_analysis
 - **[[Events/evt-2026-11-30-0cf9ea|State of Open Source on Hugging Face: Fall 2026]]** — Hugging Face — blockers: thin_research_analysis
 - **[[Events/evt-2026-11-30-ddd659|AutoFA: Towards Targeted AI Improvement]]** — NVIDIA — blockers: thin_research_analysis
+- **[[Events/evt-2026-11-28-9aa426|Evaluating agents entirely on the Hub]]** — Hugging Face — blockers: thin_research_analysis
 - **[[Events/evt-2026-11-26-44661e|Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent s]]** — Hugging Face — blockers: thin_research_analysis
 - **[[Events/evt-2026-11-25-42d6b7|Where scientists draw the line on AI agents]]** — Ai2 — blockers: thin_research_analysis
 - **[[Events/evt-2026-11-24-bec7d1|GPT-6 models demonstrate intrinsic protein-design capabilities]]** — OpenAI — blockers: thin_research_analysis
@@ -100,11 +87,7 @@
 - **[[Events/evt-2026-05-21-814d64|We’re launching the Google DeepMind Accelerator program in Asia Pacifi]]** — Google DeepMind — blockers: stale_backfill
 - **[[Events/evt-2026-05-17-c9a5ce|Introducing Google Antigravity 2.0]]** — Google — blockers: stale_backfill
 - **[[Events/evt-2026-05-17-feeb57|Introducing Gemini Omni]]** — Google — blockers: stale_backfill
-- **[[Events/evt-2026-12-03-13466a|How we measure alignment]]** — industry — blockers: placeholder_content, thin_fact, generic_entity, missing_category, missing_track
-- **[[Events/evt-2026-12-03-8fa8bf|Pillsbury is rethinking access to its collective legal knowledge]]** — industry — blockers: placeholder_content, thin_fact, generic_entity, missing_category, missing_track
-- **[[Events/evt-2026-12-02-af52a1|Voice Code Bench joins the Open ASR Leaderboard]]** — industry — blockers: placeholder_content, thin_fact, generic_entity, missing_category, missing_track
-- **[[Events/evt-2026-12-02-e5543e|How Leave a Nest’s CIO caught an outdated slide with his dot]]** — industry — blockers: placeholder_content, thin_fact, generic_entity, missing_category, missing_track
-- **[[Events/evt-2026-11-28-9aa426|Evaluating agents entirely on the Hub]]** — industry — blockers: placeholder_content, thin_fact, generic_entity, missing_category, missing_track
+- **[[Events/evt-2026-12-02-da52d9|Joint statement on transition to post-quantum cryptography]]** — industry — blockers: generic_entity
 - **[[Events/evt-2026-11-20-e737a1|Welcome Inkling 2 Mini, Cutting-edge Performance for your Local Setup]]** — industry — blockers: generic_entity
 - **[[Events/evt-2026-11-20-fffc1c|Introducing harness adapters: adapt your favorite model to your harnes]]** — industry — blockers: generic_entity
 - **[[Events/evt-2026-11-05-f5fc9d|A Closer Look at Phonon TTS. Launching High-Quality On-Device Speech T]]** — industry — blockers: thin_research_analysis, generic_entity
