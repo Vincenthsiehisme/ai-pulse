@@ -3336,8 +3336,8 @@ mutations:
   - id: M529
     title: "交出去之前不立汙染標記（寫作端被逾時砍掉時沒有標記，收尾在被改過的 repo 裡跑 git）"
     file: nightly-shell.sh
-    find: "  [ -n \"${NIGHTLY_TAINT_MARKER:-}\" ] && : > \"$NIGHTLY_TAINT_MARKER\"\n"
-    replace: ""
+    find: "    : > \"$NIGHTLY_TAINT_MARKER\" || { echo \"[fatal] 第 $i 棒立不了汙染標記，不交\" >&2; exit 2; }\n"
+    replace: "    true\n"
     survives: false
     why: ""
 
@@ -3346,6 +3346,14 @@ mutations:
     file: pulse-nightly.py
     find: "        if os.environ.get(\"NIGHTLY_ALREADY_DONE_FAILS\") == \"1\":\n"
     replace: "        if False:\n"
+    survives: false
+    why: ""
+
+  - id: M531
+    title: "汙染標記立不起來照樣交（寫作端改壞 repo 後被逾時砍掉，收尾看不到標記、在被改過的 repo 裡跑 git）"
+    file: nightly-shell.sh
+    find: "    : > \"$NIGHTLY_TAINT_MARKER\" || { echo \"[fatal] 第 $i 棒立不了汙染標記，不交\" >&2; exit 2; }\n"
+    replace: "    : > \"$NIGHTLY_TAINT_MARKER\"\n"
     survives: false
     why: ""
 

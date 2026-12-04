@@ -61,7 +61,7 @@ for i in $(seq 1 "$MAX_HANDOFF"); do
 
   # 交棒訊息的第一行長這樣：`[narrative] <stage-id>`。記成本要知道記在哪一段。
   stage="$(printf '%s\n' "$out" | sed -n 's/^\[narrative\] \(.*\)$/\1/p' | head -1)"
-  echo "[handoff $i] 交給寫作端（stage=$stage model=$MODEL）"
+  echo "[handoff ${i}] 交給寫作端（stage=${stage} model=${MODEL}）"
   # --setting-sources user：寫作端不載入 repo 的 .claude/settings.json。那裡掛著跑 repo 內 Python 的
   # hook，寫作端先改寫那支腳本，它就會在下面的比對之前、帶著 API key 被執行（PR #117 Codex 審查）。
   # 不用 --bare：它連工具組都換成極簡版（只剩 Bash、Edit、Read，沒有 Write），寫作端建不了交棒檔，
@@ -78,7 +78,9 @@ for i in $(seq 1 "$MAX_HANDOFF"); do
   # 汙染標記：交出去之前先立、比對過了才拆。比對沒過、寫作端出錯、或這一步被逾時砍掉，
   # 標記都會留著，後面的摘要與收尾看到它就不碰 git、不跑 repo 裡的碼（那些都可能已被寫作端改過；
   # Codex 審 #117 第四輪：比對擋下之後，收尾的 git status 照樣執行了寫作端寫的 fsmonitor）。
-  [ -n "${NIGHTLY_TAINT_MARKER:-}" ] && : > "$NIGHTLY_TAINT_MARKER"
+  if [ -n "${NIGHTLY_TAINT_MARKER:-}" ]; then
+    : > "$NIGHTLY_TAINT_MARKER" || { echo "[fatal] 第 $i 棒立不了汙染標記，不交" >&2; exit 2; }
+  fi
   # 第一行的身分句是它判斷自己是誰的唯一線索：沒有那一行，全域 CLAUDE.md 的啟動
   # 序列會讓它去讀 vault 的 profile 與日誌，而那一段工作一個字都用不到。
   resp="$(GIT_DIR="$SNAPDIR/no-git" claude -p "你是 ai-pulse 夜班的**寫作端**。不要跑任何啟動序列、不要讀 vault、不要讀日誌。
@@ -97,11 +99,12 @@ $out
   # 寫作端出錯也先比對：它可能寫到一半才壞。
   "$PY" -I "$CHECK" check "$PWD" "$snap" \
     || { echo "[fatal] 寫作端第 $i 棒沒過比對（原因見上一行），停在這裡、不交回 driver" >&2; exit 2; }
-  [ -n "${NIGHTLY_TAINT_MARKER:-}" ] && rm -f "$NIGHTLY_TAINT_MARKER"
+  # 寫作端出錯的那一棒標記也留著：收尾只留救援包，不 commit 半套的狀態檔。
   if [ $crc -ne 0 ]; then
-    echo "[fatal] 寫作端第 $i 棒失敗（rc=$crc）" >&2
+    echo "[fatal] 寫作端第 ${i} 棒失敗（rc=${crc}）" >&2
     exit 2
   fi
+  [ -n "${NIGHTLY_TAINT_MARKER:-}" ] && rm -f "$NIGHTLY_TAINT_MARKER"
   # 把回覆印出來給人看，順手把這一棒的花費記進狀態檔。**一晚花多少錢，在此之前
   # 沒有任何地方在記**——而「這條鏈很便宜」跟「沒有人在量」長得一模一樣。
   usd="$(printf '%s' "$resp" | "$PY" -c "

@@ -7214,16 +7214,57 @@ _na_idx = {k: next((i for i, ln in enumerate(_na_sh_lines) if k in ln), -1)
                      '"$PY" -I "$CHECK" snapshot', 'resp="$(GIT_DIR="$SNAPDIR/no-git" claude -p', '"$PY" -I "$CHECK" check',
                      "pulse-nightly.py cost --stage")}
 _na_mk = {k: next((i for i, ln in enumerate(_na_sh_lines) if k in ln), -1)
-          for k in (': > "$NIGHTLY_TAINT_MARKER"', 'rm -f "$NIGHTLY_TAINT_MARKER"')}
+          for k in (': > "$NIGHTLY_TAINT_MARKER" || {', 'rm -f "$NIGHTLY_TAINT_MARKER"')}
 acase("外殼守寫作端：汙染標記在交出去之前立、比對過了才拆，寫作端出錯也先比對再退"
       "（標記留著，摘要與收尾就不碰 git、不跑 repo 的碼；逾時砍掉的那一棒也一樣留著）",
-      [_na_idx['"$PY" -I "$CHECK" snapshot'] < _na_mk[': > "$NIGHTLY_TAINT_MARKER"']
+      [_na_idx['"$PY" -I "$CHECK" snapshot'] < _na_mk[': > "$NIGHTLY_TAINT_MARKER" || {']
        < _na_idx['resp="$(GIT_DIR="$SNAPDIR/no-git" claude -p'] < _na_idx['"$PY" -I "$CHECK" check']
        < _na_mk['rm -f "$NIGHTLY_TAINT_MARKER"'],
        _na_idx['"$PY" -I "$CHECK" check'] < next((i for i, ln in enumerate(_na_sh_lines)
-                                                    if 'if [ $crc -ne 0 ]' in ln), -1),
+                                                    if 'if [ $crc -ne 0 ]' in ln), -1)
+       < _na_mk['rm -f "$NIGHTLY_TAINT_MARKER"'],
        "NIGHTLY_TAINT_MARKER" in str((_na_shell.get("env") or {}))],
       [True, True, True])
+
+
+def _na_shell_run(marker, claude_rc):
+    """真的跑 nightly-shell.sh：假的 driver（第一次回 10 交棒）、假的 claude（不寫檔、回 claude_rc），
+    比對用真的副本。回 (exit code, claude 有沒有被叫, 標記還在不在)。"""
+    with tempfile.TemporaryDirectory() as d:
+        dp = Path(d)
+        repo = dp / "repo"
+        repo.mkdir()
+        _na_mkrepo(repo)
+        (repo / "scripts").mkdir()
+        shutil.copy(_NW_PATH, repo / "scripts" / "nightly-writer-check.py")
+        (repo / "scripts" / "pulse-nightly.py").write_text("x = 1\n", "utf-8")
+        _na_git(repo, "add", "-A")
+        _na_git(repo, "commit", "-q", "-m", "init")
+        b = dp / "bin"
+        b.mkdir()
+        fakepy = b / "fakepy"
+        fakepy.write_text(
+            "#!/bin/sh\n"
+            f'if [ "$1" = "-I" ]; then exec {_shlex.quote(sys.executable)} "$@"; fi\n'
+            'if [ "$2" = "run" ]; then echo "[narrative] enrich-write"; exit 10; fi\n'
+            "exit 0\n", "utf-8")
+        claude = b / "claude"
+        claude.write_text(f"#!/bin/sh\ntouch {_shlex.quote(str(dp / 'claude-called'))}\n"
+                          f"echo '{{}}'\nexit {claude_rc}\n", "utf-8")
+        for f in (fakepy, claude):
+            f.chmod(0o755)
+        env = dict(os.environ, PATH=f"{b}:{os.environ.get('PATH', '')}", AI_PULSE_REPO=str(repo),
+                   AI_PULSE_PYTHON=str(fakepy), NIGHTLY_MAX_HANDOFF="1", NIGHTLY_TAINT_MARKER=str(marker(dp)))
+        p = _subprocess.run(["bash", os.path.join(_HERE, "nightly-shell.sh")], env=env,
+                            capture_output=True, text=True, errors="replace", timeout=60)
+        return p.returncode, (dp / "claude-called").exists(), Path(marker(dp)).exists()
+
+
+_na_s1 = _na_shell_run(lambda dp: dp / "no-such-dir" / "marker", 0)
+_na_s2 = _na_shell_run(lambda dp: dp / "marker", 1)
+acase("外殼守寫作端：汙染標記立不起來就不交（claude 一次都沒叫）；寫作端出錯時標記留著、外殼 exit 2"
+      "（Codex 審 #117 第五輪：標記建立失敗被忽略、出錯時提早拆標記，收尾就會在可能被改過的 repo 裡跑 git）",
+      [list(_na_s1[:2]), [_na_s2[0], _na_s2[2]]], [[2, False], [2, True]])
 acase("外殼守寫作端：比對腳本在第一棒之前複製到 repo 外；寫作端跑在找不到 repo 的 GIT_DIR 底下；"
       "快照在交出去之前拍、比對在接回 driver 之前做，都跑副本、帶 -I，比對不過就 exit 2"
       "（寫作端先改 .git/config，同一個 session 裡 Claude Code 自己跑的 git 就會執行它，等不到比對）"
