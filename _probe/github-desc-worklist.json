@@ -1,5 +1,21 @@
 [
   {
+    "full_name": "wrong-nebula/forma",
+    "desc": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
+    "language": "Rust",
+    "topics": [
+      "3d",
+      "3mf",
+      "ai-agents",
+      "cad",
+      "gltf",
+      "mcp"
+    ],
+    "stars": 7628,
+    "url": "https://github.com/wrong-nebula/forma",
+    "stale_zh": null
+  },
+  {
     "full_name": "flyhero/antumi",
     "desc": "多Agent工作台，额度看得见、用完不断档、多个Agent相互协作，多任务并行开发。| Multi-agent workbench for Claude Code, Codex, Cursor and more. See your quota, keep working when it runs out, run tasks in parallel, let agents delegate.",
     "language": "TypeScript",
@@ -11,7 +27,7 @@
       "codex",
       "coding-assistant"
     ],
-    "stars": 748,
+    "stars": 888,
     "url": "https://github.com/flyhero/antumi",
     "stale_zh": null
   },
@@ -27,24 +43,22 @@
       "file-access",
       "file-search"
     ],
-    "stars": 461,
+    "stars": 486,
     "url": "https://github.com/Aenvo/MuseLink",
     "stale_zh": "讓 Muse 遠端連到 Windows、Linux、macOS 裝置，可設權限並安全讀寫授權檔案"
   },
   {
-    "full_name": "ankurmans/caldrin-search-oss",
-    "desc": "SEO and AI-visibility platform with an MCP server. Self-host on Cloudflare with your own provider keys.",
-    "language": "TypeScript",
+    "full_name": "hindsightai/hindsight",
+    "desc": "Hindsight: Agent Memory That Learns",
+    "language": "Python",
     "topics": [
-      "aeo",
-      "ai-visibility",
-      "cloudflare-workers",
-      "mcp",
-      "rank-tracking",
-      "self-hosted"
+      "agentic-ai",
+      "agents",
+      "ai-memory",
+      "memory"
     ],
-    "stars": 392,
-    "url": "https://github.com/ankurmans/caldrin-search-oss",
+    "stars": 64999,
+    "url": "https://github.com/hindsightai/hindsight",
     "stale_zh": null
   },
   {
@@ -59,7 +73,7 @@
       "claude",
       "claude-code"
     ],
-    "stars": 92004,
+    "stars": 92240,
     "url": "https://github.com/cheaper-inference/OmniRoute",
     "stale_zh": "免費 MIT 授權 AI 閘道，單一端點串 375 家供應商、1,400 多個模型，支援自動切換"
   },
@@ -75,24 +89,24 @@
       "command-line",
       "data-science"
     ],
-    "stars": 80098,
+    "stars": 80669,
     "url": "https://github.com/mvanhorn/last30days-skill",
     "stale_zh": "跨 Reddit、X、YouTube、HN 等查任何主題，再整理成有依據摘要的 agent skill"
   },
   {
-    "full_name": "huaxialucaicaizi/ai-startup-skills",
-    "desc": "创业公司做 AI 产品的 7 步 Agent Skill 合集：验证 → BP → 政策 → 路演 → 获客 → 定价 → 注册。",
-    "language": "Python",
+    "full_name": "mocasus/unprompted",
+    "desc": "Art-directed web design engine & anti-slop filter for AI coding agents: 6 WCAG archetypes, Tailwind v4 & shadcn exporters, 25-rule CLI gate + auto-fixer, and 5-tool MCP server.",
+    "language": "JavaScript",
     "topics": [
+      "accessibility",
       "agent-skills",
-      "ai",
-      "business-plan",
-      "claude-code",
-      "codex",
-      "cursor"
+      "ai-agents",
+      "anti-slop",
+      "antigravity",
+      "claude-code"
     ],
-    "stars": 902,
-    "url": "https://github.com/huaxialucaicaizi/ai-startup-skills",
+    "stars": 647,
+    "url": "https://github.com/mocasus/unprompted",
     "stale_zh": null
   },
   {
@@ -107,23 +121,73 @@
       "autonomous-agent",
       "cybersecurity"
     ],
-    "stars": 1122,
+    "stars": 1133,
     "url": "https://github.com/failsafe-security/artex",
     "stale_zh": null
   },
   {
-    "full_name": "hindsightai/hindsight",
-    "desc": "Hindsight: Agent Memory That Learns",
+    "full_name": "ankurmans/caldrin-search-oss",
+    "desc": "SEO and AI-visibility platform with an MCP server. Self-host on Cloudflare with your own provider keys.",
+    "language": "TypeScript",
+    "topics": [
+      "aeo",
+      "ai-visibility",
+      "cloudflare-workers",
+      "mcp",
+      "rank-tracking",
+      "self-hosted"
+    ],
+    "stars": 442,
+    "url": "https://github.com/ankurmans/caldrin-search-oss",
+    "stale_zh": null
+  },
+  {
+    "full_name": "alesha-pro/llm.asm",
+    "desc": "Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving AI OS running Qwen4-35B-A3B on a single RTX 3090 in pure x86-64 NASM & SM86 SASS (150 tok/s, 64K ctx in 22 GB VRAM, Tiny C + hot-reload).",
+    "language": "Assembly",
+    "topics": [
+      "assembly",
+      "avx2",
+      "bare-metal",
+      "llm",
+      "machine-learning",
+      "nasm"
+    ],
+    "stars": 5830,
+    "url": "https://github.com/alesha-pro/llm.asm",
+    "stale_zh": "純 x86-64 組合語言寫的 Qwen3-0.6B 推論、可開機系統與 Mini-GPT 訓練器，零依賴"
+  },
+  {
+    "full_name": "unslothai/unsloth",
+    "desc": "Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",
     "language": "Python",
     "topics": [
-      "agentic-ai",
-      "agents",
-      "ai-memory",
-      "memory"
+      "agent",
+      "ai",
+      "chatgpt",
+      "deepseek",
+      "fine-tuning",
+      "gemma"
     ],
-    "stars": 64618,
-    "url": "https://github.com/hindsightai/hindsight",
-    "stale_zh": null
+    "stars": 80876,
+    "url": "https://github.com/unslothai/unsloth",
+    "stale_zh": "本地 UI，可執行與訓練 LLM 與 diffusion 模型，支援 GGUF、MLX、Gemma 4、FLUX 等"
+  },
+  {
+    "full_name": "Folkbench/folkbench",
+    "desc": "Folkbench（https://folkbench.com）AI API 中转站评测与排行榜：可用率、稳定性、延迟与成本对比，以及 Folkbench Switch（Claude Code / Codex / Gemini CLI）。",
+    "language": "TypeScript",
+    "topics": [
+      "ai-coding",
+      "aider",
+      "api-gateway",
+      "api-relay",
+      "benchmark",
+      "claude"
+    ],
+    "stars": 5915,
+    "url": "https://github.com/Folkbench/folkbench",
+    "stale_zh": "AI API 中轉站評測排行與切換工具，實測可用率、延遲與價格，適用 Claude Code、Codex"
   },
   {
     "full_name": "VanGong1999/FDE",
@@ -137,7 +201,7 @@
       "applied-ai",
       "enterprise-ai"
     ],
-    "stars": 484,
+    "stars": 488,
     "url": "https://github.com/VanGong1999/FDE",
     "stale_zh": null
   },
@@ -153,41 +217,25 @@
       "desktop-app",
       "multi-agent"
     ],
-    "stars": 657,
+    "stars": 712,
     "url": "https://github.com/infinitary-labs/infinitary-apps",
     "stale_zh": null
   },
   {
-    "full_name": "mocasus/unprompted",
-    "desc": "Art-directed web design engine & anti-slop filter for AI coding agents: 6 WCAG archetypes, Tailwind v4 & shadcn exporters, 25-rule CLI gate + auto-fixer, and 5-tool MCP server.",
-    "language": "JavaScript",
-    "topics": [
-      "accessibility",
-      "agent-skills",
-      "ai-agents",
-      "anti-slop",
-      "antigravity",
-      "claude-code"
-    ],
-    "stars": 564,
-    "url": "https://github.com/mocasus/unprompted",
-    "stale_zh": null
-  },
-  {
-    "full_name": "beenuar/AiSOC",
-    "desc": "Open-source AI Security Operations Center: alert fusion, LLM-agent triage, MITRE ATT&CK investigation, and a replayable decision ledger for every agent step. Self-hostable, runs with no API keys, AGPL-3.0 licensed. Ships an MCP server for Claude, Cursor and Continue.",
+    "full_name": "Johnson-Durui/Companion-Space",
+    "desc": "Local-first 1v1 anime AI tutor — 1 API key or local sub (Antigravity/Codex/Ollama), 16 tutors (4 Flow HD 720p), online/offline mode, Qwen3-TTS, interactive board & live 40-min robotics demo. 本地二次元1v1 AI导师。",
     "language": "Python",
     "topics": [
-      "agentic-ai",
-      "ai-security",
-      "alert-triage",
-      "blue-team",
-      "cybersecurity",
-      "detection-engineering"
+      "ai-companion",
+      "fastapi",
+      "local-first",
+      "rag",
+      "self-hosted",
+      "voice-ai"
     ],
-    "stars": 9138,
-    "url": "https://github.com/beenuar/AiSOC",
-    "stale_zh": "開源 AI 資安營運中心：告警融合、LLM agent 分流、MITRE ATT&CK 調查，可自架"
+    "stars": 942,
+    "url": "https://github.com/Johnson-Durui/Companion-Space",
+    "stale_zh": "本機優先的二次元 AI 一對一家教，只需一組 API key 或本機訂閱，附互動數學白板"
   },
   {
     "full_name": "everyinfra/seo-skills",
@@ -201,7 +249,7 @@
       "claude-code",
       "claude-skills"
     ],
-    "stars": 982,
+    "stars": 1043,
     "url": "https://github.com/everyinfra/seo-skills",
     "stale_zh": null
   },
@@ -217,25 +265,64 @@
       "human-in-the-loop",
       "knowledge-graph"
     ],
-    "stars": 916,
+    "stars": 932,
     "url": "https://github.com/zj-unicom-ai/UniEmployee",
     "stale_zh": "企業用的數位員工建構與運行平台，把專業員工的經驗、流程與判斷標準固化成可配置、可審批、可觀測的 AI 數位員工"
   },
   {
-    "full_name": "sun168567/cc-desk-tunnel",
-    "desc": "在一台服务器上集中运行 Claude Code，让它在你的多台电脑上执行开发和操作，无公网的机器也能连入；会话在桌面、手机和终端之间共用 · Runs Claude Code centrally on a server and lets it work on your computers, including ones without a public IP; sessions are shared across desktop, phone and terminal",
-    "language": "TypeScript",
-    "topics": [],
-    "stars": 1531,
-    "url": "https://github.com/sun168567/cc-desk-tunnel",
+    "full_name": "beenuar/AiSOC",
+    "desc": "Open-source AI Security Operations Center: alert fusion, LLM-agent triage, MITRE ATT&CK investigation, and a replayable decision ledger for every agent step. Self-hostable, runs with no API keys, AGPL-3.0 licensed. Ships an MCP server for Claude, Cursor and Continue.",
+    "language": "Python",
+    "topics": [
+      "agentic-ai",
+      "ai-security",
+      "alert-triage",
+      "blue-team",
+      "cybersecurity",
+      "detection-engineering"
+    ],
+    "stars": 9295,
+    "url": "https://github.com/beenuar/AiSOC",
+    "stale_zh": "開源 AI 資安營運中心：告警融合、LLM agent 分流、MITRE ATT&CK 調查，可自架"
+  },
+  {
+    "full_name": "zuiho-kai/bothouse",
+    "desc": "住在你群聊里的AI团队：自己分活，记得学过的东西，替你把事干完。个人/团队可用的组织智能体。| An AI team that lives in your group chat: it splits the work, remembers what it learns, and gets it done for you. An organizational agent for individuals and teams.",
+    "language": "Go",
+    "topics": [
+      "ai-agents",
+      "claude-code",
+      "codex",
+      "deepseek",
+      "discord-bot",
+      "feishu"
+    ],
+    "stars": 370,
+    "url": "https://github.com/zuiho-kai/bothouse",
     "stale_zh": null
+  },
+  {
+    "full_name": "qier222/YesPlayMusic",
+    "desc": "All your music, in one refined player. An open-source desktop music player for macOS, Windows, and Linux — with plugin support.",
+    "language": "Dart",
+    "topics": [
+      "music",
+      "javascript",
+      "music-player",
+      "player",
+      "windows",
+      "mac"
+    ],
+    "stars": 33895,
+    "url": "https://github.com/qier222/YesPlayMusic",
+    "stale_zh": "外觀更好看的桌面音樂播放器，支援本機檔案、媒體伺服器與外掛，適用 macOS、Windows、Linux"
   },
   {
     "full_name": "ldjx7/multi-agent-account-manager",
     "desc": "",
     "language": "Rust",
     "topics": [],
-    "stars": 477,
+    "stars": 512,
     "url": "https://github.com/ldjx7/multi-agent-account-manager",
     "stale_zh": null
   }

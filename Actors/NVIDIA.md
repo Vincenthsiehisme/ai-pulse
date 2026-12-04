@@ -3,18 +3,21 @@ id: actor-nvidia
 kind: company
 in_dictionary: true
 aliases: ["輝達", "英偉達"]
-generated_day: '2026-12-03'
+generated_day: '2026-12-04'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---
 
 # NVIDIA
 
-事件 **169** 則：`dropped` 1、`published` 155、`review` 13
+事件 **172** 則：`dropped` 1、`published` 155、`review` 16
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
 | 2026-12-03 | [[Events/evt-2026-12-03-dcee14\|NVIDIA’s Rory Kelleher: In Healthcare, AI Agents Head to the Bedside and the Bench]] | review |
+| 2026-12-03 | [[Events/evt-2026-12-03-b3df8b\|Light Switch to Dimmer: NVIDIA’s Vladimir Troy and Warren Barkley on Data Centers That Work With the Grid]] | review |
+| 2026-12-03 | [[Events/evt-2026-12-03-875dbc\|NVIDIA’s Gilad Shainer: The Network Connects Racks of Servers Into ‘One Computer’]] | review |
+| 2026-12-03 | [[Events/evt-2026-12-03-71c737\|NVIDIA’s Sam Stanwyck: Super Intelligence, Simulation and Error-Correction Breakthroughs Accelerate the Quantum Timeline]] | review |
 | 2026-12-02 | [[Events/evt-2026-12-02-e67bac\|NVIDIA’s Rev Lebaredian: America’s Factory Comeback Pairs Humans With Machines]] | published |
 | 2026-12-02 | [[Events/evt-2026-12-02-b960cc\|‘What Matters Is Doing It’: US Department of Energy’s Darío Gil and NVIDIA’s Ian Buck on Genesis Mission’s First Year]] | review |
 | 2026-12-01 | [[Events/evt-2026-12-01-fb4d04\|Patients Move Closer to Better Treatments as NVIDIA and Healthcare Leaders Speed Research]] | review |

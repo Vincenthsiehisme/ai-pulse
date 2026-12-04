@@ -1,9 +1,15 @@
-# 被門禁擋下（106）
+# 被門禁擋下（114）
 
 > status: review，未通過 readiness gate。多為行銷 PR 或非 AI 政策噪音。
 
+- **[[Events/evt-2026-12-04-0f1bb4|Welcome Qwen 4: Cutting-edge intelligence on-device]]** — Alibaba — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-04-6a71bc|Expanding AI access for California’s public servants]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-04-dd3eba|Ash: a leading Physical AI model built for the edge]]** — Hugging Face — blockers: placeholder_content, thin_fact, missing_category, missing_track
 - **[[Events/evt-2026-12-03-59c7d9|VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs]]** — Hugging Face — blockers: placeholder_content, thin_fact, missing_category, missing_track
 - **[[Events/evt-2026-12-03-5f0ccd|Molmo 3: Bringing 3D understanding and grounding to an open vision-lan]]** — Hugging Face — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-03-71c737|NVIDIA’s Sam Stanwyck: Super Intelligence, Simulation and Error-Correc]]** — NVIDIA — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-03-875dbc|NVIDIA’s Gilad Shainer: The Network Connects Racks of Servers Into ‘On]]** — NVIDIA — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-03-b3df8b|Light Switch to Dimmer: NVIDIA’s Vladimir Troy and Warren Barkley on D]]** — NVIDIA — blockers: placeholder_content, thin_fact, missing_category, missing_track
 - **[[Events/evt-2026-12-03-dcee14|NVIDIA’s Rory Kelleher: In Healthcare, AI Agents Head to the Bedside a]]** — NVIDIA — blockers: placeholder_content, thin_fact, missing_category, missing_track
 - **[[Events/evt-2026-12-03-f5050d|Intuit and OpenAI build NightFalcon to secure complex workflows]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
 - **[[Events/evt-2026-12-02-3bd323|Momentic builds software tests that adapt as products change]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
@@ -94,6 +100,8 @@
 - **[[Events/evt-2026-05-21-814d64|We’re launching the Google DeepMind Accelerator program in Asia Pacifi]]** — Google DeepMind — blockers: stale_backfill
 - **[[Events/evt-2026-05-17-c9a5ce|Introducing Google Antigravity 2.0]]** — Google — blockers: stale_backfill
 - **[[Events/evt-2026-05-17-feeb57|Introducing Gemini Omni]]** — Google — blockers: stale_backfill
+- **[[Events/evt-2026-12-03-13466a|How we measure alignment]]** — industry — blockers: placeholder_content, thin_fact, generic_entity, missing_category, missing_track
+- **[[Events/evt-2026-12-03-8fa8bf|Pillsbury is rethinking access to its collective legal knowledge]]** — industry — blockers: placeholder_content, thin_fact, generic_entity, missing_category, missing_track
 - **[[Events/evt-2026-12-02-af52a1|Voice Code Bench joins the Open ASR Leaderboard]]** — industry — blockers: placeholder_content, thin_fact, generic_entity, missing_category, missing_track
 - **[[Events/evt-2026-12-02-e5543e|How Leave a Nest’s CIO caught an outdated slide with his dot]]** — industry — blockers: placeholder_content, thin_fact, generic_entity, missing_category, missing_track
 - **[[Events/evt-2026-11-28-9aa426|Evaluating agents entirely on the Hub]]** — industry — blockers: placeholder_content, thin_fact, generic_entity, missing_category, missing_track

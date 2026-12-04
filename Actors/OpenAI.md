@@ -3,17 +3,18 @@ id: actor-openai
 kind: company
 in_dictionary: true
 aliases: ["Open AI", "OpenAI Inc"]
-generated_day: '2026-12-03'
+generated_day: '2026-12-04'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---
 
 # OpenAI
 
-事件 **285** 則：`published` 268、`review` 17
+事件 **286** 則：`published` 268、`review` 18
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
+| 2026-12-04 | [[Events/evt-2026-12-04-6a71bc\|Expanding AI access for California’s public servants]] | review |
 | 2026-12-03 | [[Events/evt-2026-12-03-f5050d\|Intuit and OpenAI build NightFalcon to secure complex workflows]] | review |
 | 2026-12-02 | [[Events/evt-2026-12-02-b49991\|How GoDaddy brings OpenAI Daybreak into everyday security work]] | review |
 | 2026-12-02 | [[Events/evt-2026-12-02-6c59a0\|OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots]] | review |

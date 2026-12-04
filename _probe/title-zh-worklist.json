@@ -120,6 +120,14 @@
     "stale_zh": null
   },
   {
+    "id": "evt-2026-12-03-13466a",
+    "title": "How we measure alignment",
+    "company": "industry",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
     "id": "evt-2026-12-03-59c7d9",
     "title": "VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs",
     "company": "Hugging Face",
@@ -136,17 +144,17 @@
     "stale_zh": null
   },
   {
-    "id": "evt-2026-12-03-dcee14",
-    "title": "NVIDIA’s Rory Kelleher: In Healthcare, AI Agents Head to the Bedside and the Bench",
+    "id": "evt-2026-12-03-71c737",
+    "title": "NVIDIA’s Sam Stanwyck: Super Intelligence, Simulation and Error-Correction Breakthroughs Accelerate the Quantum Timeline",
     "company": "NVIDIA",
     "track": null,
     "summary": "",
     "stale_zh": null
   },
   {
-    "id": "evt-2026-12-03-f5050d",
-    "title": "Intuit and OpenAI build NightFalcon to secure complex workflows",
-    "company": "OpenAI",
+    "id": "evt-2026-12-03-875dbc",
+    "title": "NVIDIA’s Gilad Shainer: The Network Connects Racks of Servers Into ‘One Computer’",
+    "company": "NVIDIA",
     "track": null,
     "summary": "",
     "stale_zh": null

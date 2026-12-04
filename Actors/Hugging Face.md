@@ -3,17 +3,18 @@ id: actor-huggingface
 kind: company
 in_dictionary: true
 aliases: ["HuggingFace", "抱抱臉", "HF"]
-generated_day: '2026-12-03'
+generated_day: '2026-12-04'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---
 
 # Hugging Face
 
-事件 **45** 則：`published` 32、`review` 13
+事件 **46** 則：`published` 32、`review` 14
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
+| 2026-12-04 | [[Events/evt-2026-12-04-dd3eba\|Ash: a leading Physical AI model built for the edge]] | review |
 | 2026-12-03 | [[Events/evt-2026-12-03-5f0ccd\|Molmo 3: Bringing 3D understanding and grounding to an open vision-language model]] | review |
 | 2026-12-03 | [[Events/evt-2026-12-03-59c7d9\|VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs]] | review |
 | 2026-12-02 | [[Events/evt-2026-12-02-fdde0d\|EVA-Bench Goes Multilingual: What English Scores Don't Tell You]] | review |
