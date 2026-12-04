@@ -290,7 +290,10 @@ Edit 是 2026-12-04 補的：退件退回重寫那一棒要改已經寫好的交
   寫作端的 `GIT_DIR` 指到不存在的地方：Claude Code 自己也會跑 git，寫作端先改 `.git/config` 的
   `core.fsmonitor`，同一個 session 裡的 git 就會執行它，等不到比對。寫作端用不到 git。
 - **它寫得到、之後會被執行的地方**：repo 工作樹（driver 跑的 Python、外殼自己）、`.git/` 的設定與 hooks，
-  由上面的比對擋；比對自己不執行它們。
+  由上面的比對擋；比對自己不執行它們。比對擋下之後也一樣：外殼交出去之前在 repo 外立一個汙染標記，
+  比對過了才拆；沒過、寫作端出錯或被逾時砍掉，標記留著，摘要與收尾就只用 `cp` 留救援包、上傳 artifact，
+  不碰 git、不跑 repo 的碼（Codex 審 #117 第四輪：比對擋下之後，收尾的 `git status` 照樣執行了寫作端寫的
+  fsmonitor，而這個 job 能推 main）。下一個 job（`finish`）是全新的 checkout，不受影響。
 - **它讀得到的祕密**：行程環境裡的 `ANTHROPIC_API_KEY`、actions/checkout 存在 `.git/config` 的 GitHub token。
   沒有網路，唯一的外流路徑是寫進交棒檔、被 commit 進公開 repo，所以比對同時掃變了的檔有沒有這兩樣的
   原文，有就 exit 2、只列路徑。**只抓原文**：被 prompt injection 的寫作端把 key 編碼過再寫，掃描抓不到。
@@ -395,7 +398,8 @@ claude.ai 組織的方案底下；2026-12-03 那個組織的 Claude Code 網頁�
 - **Actions 跨過 UTC 午夜。** probe 用開跑當下的 UTC 日寫 `_probe/<日>/`，driver 也用跑起來當下的
   UTC 日找報告。2026-08-27 那班 08-28 00:39Z 才收工、報告寫成 `2026-08-28`。兩種壞法：整班都在午夜
   之後，夜班做的是 D+1，當晚 D+1 真正那班再跑時 driver 說「已經跑完」，那一班的語料沒潤（2026-11-25、
-  11-27 兩晚就是這樣：`refresh` 23:52Z、23:49Z 才跑，跟前一班落在同一個 UTC 日）；probe 在午夜前、
+  11-27 兩晚就是這樣：`refresh` 23:52Z、23:49Z 才跑，跟前一班落在同一個 UTC 日）。排程班碰到這種情況
+  driver 回 2、`nightly` job 紅（workflow 只在 schedule 設 `NIGHTLY_ALREADY_DONE_FAILS=1`），不再整班綠；probe 在午夜前、
   夜班在午夜後，夜班找不到 D+1 的報告，停在 precheck。同一個 workflow 裡兩個 job 隔幾分鐘，第二種的
   機會比 `/fire` 時更小，但沒有消失。根治是 driver 吃語料日期參數，這一版沒做，記在 `BACKLOG.md`
   〈兩條夜間鏈只靠時鐘耦合〉。

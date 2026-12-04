@@ -359,7 +359,10 @@ jobs:
           AI_PULSE_PYTHON: python
           NIGHTLY_MODEL: claude-sonnet-5-5
           NIGHTLY_COST_ROWS: ${{ runner.temp }}/nightly-cost-rows.jsonl
+          NIGHTLY_TAINT_MARKER: ${{ runner.temp }}/nightly-writer-tainted
           NIGHTLY_NO_PUSH: ${{ inputs.nightly_only && '--no-push' || '' }}
+          # 排程班碰到同一個 UTC 日已經跑完：這一班的語料今晚不會潤，driver 回 2、這一步紅。
+          NIGHTLY_ALREADY_DONE_FAILS: ${{ github.event_name == 'schedule' && '1' || '' }}
         run: |
           if [ -z "$ANTHROPIC_API_KEY" ]; then
             echo "[fatal] secret ANTHROPIC_API_KEY 沒設：今晚的夜班不會跑" | tee -a "$GITHUB_STEP_SUMMARY"
@@ -377,12 +380,16 @@ jobs:
         timeout-minutes: 5
         env:
           VAULT_DIR: ${{ github.workspace }}
+          NIGHTLY_TAINT_MARKER: ${{ runner.temp }}/nightly-writer-tainted
         run: |
           {
             echo '### 半夜潤稿'
             echo '```'
+            # 汙染標記還在＝寫作端沒過比對、出錯或被逾時砍掉：repo 裡的碼可能已被改過，不跑。
             # 狀態檔不存在＝driver 一次都沒跑到（例如 key 沒設），原因在上一步。
-            if [ -f _probe/nightly-run.json ]; then
+            if [ -f "$NIGHTLY_TAINT_MARKER" ]; then
+              echo "寫作端沒過比對或中途停下：repo 可能已被改過，不跑 repo 裡的碼，原因見 Nightly enrich 那一步"
+            elif [ -f _probe/nightly-run.json ]; then
               python scripts/pulse-nightly.py summary
             else
               echo "沒有狀態檔：driver 這一班沒有開始，原因見 Nightly enrich 那一步"
@@ -402,13 +409,20 @@ jobs:
         env:
           VAULT_DIR: ${{ github.workspace }}
           NIGHTLY_COST_ROWS: ${{ runner.temp }}/nightly-cost-rows.jsonl
+          NIGHTLY_TAINT_MARKER: ${{ runner.temp }}/nightly-writer-tainted
         run: |
-          # 第一件事就把原始的狀態檔與成本列留一份到 runner 外：這一步任何一行失敗（bash -e），
-          # 下一步都還有東西可以上傳成 artifact。
+          # 第一件事就把原始的狀態檔與成本列留一份到 runner 外（只用 cp，不碰 git、不跑 repo 的碼）：
+          # 這一步任何一行失敗（bash -e），下一步都還有東西可以上傳成 artifact。
           rescue="$RUNNER_TEMP/nightly-rescue"
           mkdir -p "$rescue"
           [ -f _probe/nightly-run.json ] && cp _probe/nightly-run.json "$rescue/"
           [ -f "$NIGHTLY_COST_ROWS" ] && cp "$NIGHTLY_COST_ROWS" "$rescue/"
+          # 汙染標記還在：寫作端沒過比對、出錯或被逾時砍掉。.git/config 與 repo 裡的碼都可能已被改過，
+          # 任何 git 指令或 repo 的 Python 都會先執行寫作端寫的東西，而這個 job 能推 main。到此為止。
+          if [ -f "$NIGHTLY_TAINT_MARKER" ]; then
+            echo "[fatal] 寫作端沒過比對或中途停下：不碰 git、不 commit、不推，成本列與狀態檔在 artifact nightly-rescue" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
           git status --porcelain > "$rescue/status.txt"
           python scripts/nightly-cost.py --commit-rows "$NIGHTLY_COST_ROWS"
           dirty="$(git status --porcelain)"

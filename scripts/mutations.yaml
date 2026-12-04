@@ -3325,6 +3325,30 @@ mutations:
     survives: false
     why: ""
 
+  - id: M528
+    title: "收尾不看汙染標記（寫作端沒過比對，收尾的 git status 照樣執行它寫的 fsmonitor，而這個 job 能推 main）"
+    file: ../.github/workflows/data-refresh.yml
+    find: "          if [ -f \"$NIGHTLY_TAINT_MARKER\" ]; then\n            echo \"[fatal] 寫作端沒過比對或中途停下"
+    replace: "          if false; then\n            echo \"[fatal] 寫作端沒過比對或中途停下"
+    survives: false
+    why: ""
+
+  - id: M529
+    title: "交出去之前不立汙染標記（寫作端被逾時砍掉時沒有標記，收尾在被改過的 repo 裡跑 git）"
+    file: nightly-shell.sh
+    find: "  [ -n \"${NIGHTLY_TAINT_MARKER:-}\" ] && : > \"$NIGHTLY_TAINT_MARKER\"\n"
+    replace: ""
+    survives: false
+    why: ""
+
+  - id: M530
+    title: "排程班碰到同日已跑完照樣綠（那一班的語料今晚不會潤，整班綠、沒有夜班 commit）"
+    file: pulse-nightly.py
+    find: "        if os.environ.get(\"NIGHTLY_ALREADY_DONE_FAILS\") == \"1\":\n"
+    replace: "        if False:\n"
+    survives: false
+    why: ""
+
   # ── 第七十輪：GitHub 榜算一次、存進版控，pages 只讀（references/github-board.md）──
 
   - id: M369

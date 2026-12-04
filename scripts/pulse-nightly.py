@@ -849,6 +849,12 @@ def main():
         print(f"\n這一輪（UTC {date_str}）稍早已經跑完，沒有事情要做。"
               "台北 04:47 等於 UTC 前一天 20:47，所以同一個 UTC 日會被白天與當晚各碰一次。"
               "要重跑用 `run --reset`。")
+        # Actions 的排程班：這一班 refresh 剛推上來的語料今晚不會被潤，那是「沒跑成」，要紅
+        # （2026-11-25、11-27 兩班就是這樣整班綠、沒有夜班 commit）。手動 Run 不設這個變數。
+        if os.environ.get("NIGHTLY_ALREADY_DONE_FAILS") == "1":
+            print("排程班碰到同一個 UTC 日已經跑完的一輪：這一班的語料今晚不會潤，算沒跑成"
+                  "（references/nightly-driver.md〈觸發〉）", file=sys.stderr)
+            return 2
         return 1 if any(st["status"] == "noted" for st in state["stages"]) else 0
     return advance(vault, state, date_str, args.no_push)
 
