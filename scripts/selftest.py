@@ -8348,8 +8348,9 @@ acase("部署只有一個主人：宣告 environment: github-pages 的工作流�
 # 整份 workflow 以前一個 timeout-minutes 都沒有：卡住的那班燒滿預設 6 小時，
 # 而單槽 concurrency 讓後面每一班陪葬。實測正常一班 8～14 分鐘。
 acase("兩支工作流都有 timeout-minutes（沒有的話一次卡住會燒滿 6 小時，"
-      "而 concurrency 是單槽——後面每一班跟著排隊到期被砍）",
-      ["timeout-minutes" in _WF_DR_CODE, "timeout-minutes" in _WF_PG_CODE],
+      "而 concurrency 是單槽——後面每一班跟著排隊到期被砍）。data-refresh 看 refresh 那個 job 本身："
+      "2026-12-04 加了 nightly、finish 兩個 job 之後，整份文字裡找這個字找到的是別的 job（M206 因此活下來）",
+      [isinstance(_cp_wfdoc["jobs"]["refresh"].get("timeout-minutes"), int), "timeout-minutes" in _WF_PG_CODE],
       [True, True])
 # paths 清單跟 pulse-render 實際讀什麼會慢慢分岔，而分岔那天沒有任何東西會紅，
 # 網站只是靜靜停在舊版本。render 是確定性的、分鐘級，寧可多跑幾次。
