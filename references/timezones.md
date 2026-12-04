@@ -111,13 +111,13 @@ repo 一直在修的那種病。所以 `clock.misanchored_daily()` 釘住它：*
 |---|---|---|
 | Actions `data-refresh` | `0 16 * * *` | **00:00，隔日** |
 | Actions `mutation` | `0 3 * * 1` | 週一 11:00 |
-| 排程任務「半夜潤稿」 | 沒有 cron：`data-refresh` 推完語料後呼叫它 | 跟著 `data-refresh` 走 |
+| 半夜潤稿（`data-refresh` 的 `nightly` job） | 沒有自己的 cron：同一個 workflow 推完語料後接著跑 | 跟著 `data-refresh` 走 |
 | 排程任務「抓取頻率禮貌檢查」 | `0 16 * * 0` | **週一 00:00** |
 | 排程任務「情報庫雙週體檢」 | `0 1 1,15 * *` | 1／15 號 09:00 |
 
 抓取 → 潤稿這個順序是必要的，不是巧合：潤稿要讀當班產出的 worklist。2026-09-28 起
-潤稿不再有自己的時鐘，由 `data-refresh.yml` 推完語料後觸發，所以調抓取時間時潤稿會
-自己跟上。規格 `references/nightly-driver.md`〈觸發：Actions 推完語料才叫夜班〉。
+潤稿不再有自己的時鐘，由 `data-refresh.yml` 推完語料後觸發（2026-12-04 起是同一個 workflow 的
+`nightly` job），所以調抓取時間時潤稿會自己跟上。規格 `references/nightly-driver.md`〈觸發〉。
 
 2026-07-25~27 曾有一段 `0 */2 * * *`（一天 12 班）的暫時加密期，已收班。那段的
 來龍去脈與它留下的規則見 `references/crawl-politeness.md`——**這張表只寫現況，

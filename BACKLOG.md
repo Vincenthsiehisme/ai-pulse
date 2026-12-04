@@ -113,6 +113,7 @@ references/readiness-gate.md:112 負責人：BACKLOG P2 收在這裡
 | [`成本帳不看-service_tier`](#成本帳不看-service_tier) | 夜班成本帳只看 `speed` 不看 `service_tier`，priority tier 的 request 會照標準價算出一個金額 | 不會 | 否（還沒查到走 priority 的一晚；走到的那天就是） |
 | [`成本帳-收尾打磨`](#成本帳-收尾打磨) | 成本帳 hook 在逾時與還原失敗時的幾個邊角：第一晚還原判錯、status 逾時當乾淨、守門 git 逾時算跳過、一段逾時處理沒有測試、routine 觸發文字被包一層時不記 | 不會 | 否 |
 | [`github-池子-打磨`](#github-池子-打磨) | 分類與候選池審查挑出的打磨：stdout 看不到未分類數與各類池子大小、GraphQL 大批次失敗不對半重試、owner 大小寫不同時同一 repo 可能兩列、窄查詢 0 筆也算失敗、非必填欄位出錯的 repo 永遠量不到、幾處文件漂移 | 不會 | 否 |
+| [`另兩支-routine-跟著方案停了`](#另兩支-routine-跟著方案停了) | 抓取頻率禮貌檢查、情報庫雙週體檢兩支雲端 routine 應該跟半夜潤稿一起停了，而且沒有警報 | **會**（每週自癒的班次上限沒人守） | 否 |
 | [`分支刪不掉`](#分支刪不掉) | 只剩「我做完你來合」這個交棒介面不會叫（刪分支與推分支都已證實可行） | — | — |
 
 ---
@@ -720,6 +721,10 @@ Use add_repo to request access.
 > 還沒解的一種：Actions 跨過 UTC 午夜時，probe 與 driver 各用自己當下的 UTC 日，觸發對了
 > 日期照樣錯開（2026-08-28、08-29 有前例）。根治要 `/fire` 帶語料日期、driver 吃日期參數，
 > 這一版沒做（〈觸發〉那一節最後）。這一件留在本條，其餘真跑過一晚之後刪掉。下面的量測留著當背景。
+> **2026-12-04 觸發再改道**：routine 掛的方案停用後 `/fire` 照樣回 session 卻不執行，夜班改成
+> `data-refresh.yml` 同一個 workflow 的 `nightly` job（`references/nightly-driver.md`〈觸發〉），
+> `AI_PULSE_ROUTINE_TOKEN` 不再使用。跨 UTC 午夜那一件仍在：2026-11-25、11-27 兩晚 `refresh`
+> 拖到 23:5xZ，跟前一班落在同一個 UTC 日，driver 說已經跑完，那兩班的語料沒潤。
 
 以下是 2026-09-28 以前的狀況：`data-refresh.yml`（cron `0 16 * * *`，台北 00:00）與半夜潤稿
 那條排程（`0 19 * * *`，台北 03:00）之間**沒有任何交握**，只有三小時的時鐘間隔。
@@ -880,6 +885,18 @@ commit 的程式〉。
   traceback」，卻沒有一格會紅。
 - **T3-F3-2：routine 觸發文字被包一層時不記。** `is_cost_routine` 要第一則使用者訊息以身分句開頭；`/fire` 帶的
   text 要是被平台包在別的字前面，那一晚整個不記。上線後看 C3 那晚的 transcript 第一則訊息長什麼樣再決定。
+
+## `另兩支-routine-跟著方案停了`
+
+2026-12-04 查半夜潤稿沒跑時發現：三支 ai-pulse routine 掛在同一個 claude.ai 組織，那個組織的 Claude Code
+網頁版已停用。半夜潤稿那支 `/fire` 照樣回 session、session 不執行，已改到 `data-refresh.yml` 的 `nightly` job
+（`references/nightly-driver.md`〈觸發〉）。另兩支「抓取頻率禮貌檢查」（`trig_015SHn9yjL6LtA9TsbeyGCdo`，
+每週一台北 00:00）、「情報庫雙週體檢」（`trig_0166E2u7czk154F3JHCyvEqB`，1／15 號）照推論也一起停了，
+沒有逐支點開確認，也沒有任何東西會因此變紅。禮貌檢查停了的代價最大：`data-refresh.yml` 開頭那段說班次上限
+「每週自癒」，自癒靠的就是它。
+
+要做的事：先在那個組織確認兩支最近一班有沒有跑；停了就照半夜潤稿的做法搬到 Actions（兩支本來就只跑
+git、pip、Python，不需要 LLM 的部分可以直接變成 workflow 步驟），`references/timezones.md` 的排程表跟著改。
 
 ## `probe-與-enrich-本機手跑會把髒工作樹一起-commit`
 

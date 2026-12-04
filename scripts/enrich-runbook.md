@@ -105,15 +105,17 @@
 - prep 只挑「還有待編輯佔位」的 Event；apply 寫完後佔位消失、`enriched: true`，下次 prep 自動跳過。
 - 所以重跑不會重潤已潤的，成本只跟「新事件數」走。
 
-## 自動化模式（排程 Cowork 任務用）
+## 自動化模式（無人值守的夜班）
 
-這一節給無人值守的排程任務照著跑。呼叫端（scheduled task）會先用帶 token 的 URL clone 好 repo、cd 進去，再叫你「照這節做」。**token 只出現在 clone 指令裡，絕不寫進這個 repo 任何檔案。**
+**2026-12-04 起，無人值守的夜班是 `.github/workflows/data-refresh.yml` 的 `nightly` job**：語料推上 `main`
+之後，同一個 workflow 跑 `scripts/nightly-shell.sh`，順序、判讀與交棒由 `scripts/pulse-nightly.py` 決定，
+寫作端（`claude -p`）只拿到它那一棒的派工，照這份文件指名的那一節寫。環境（checkout、`pip install`、
+CLI、API key、git 身份）由 workflow 準備，規格在 `references/nightly-driver.md`〈觸發〉〈外殼〉。
+以前 Cowork 排程、雲端 routine 那種「clone 帶 token、照這節從頭跑」的前置不再適用，不要照抄。
 
-前置（呼叫端已完成）：
-`git clone https://<user>:<TOKEN>@github.com/<owner>/ai-pulse.git && cd ai-pulse`
-（clone 後 origin remote 已內含憑證，後面 push 不必再帶 token。）
-
-你依序做：
+下面的步驟是 driver 階段表的來源，也是寫作端讀規則的地方：步驟順序與「不在就停」由 driver 執行，
+各段寫作的規則（A、B、C、C2、C3）照舊在這裡。人手動跑一次夜班時，用 `scripts/nightly-shell.sh`，
+不要照這幾步手打。
 
 1. 環境：`pip install -r requirements.txt --quiet`。
    **不要只裝 `pyyaml`。** 這條鏈其餘四支腳本（`pulse-probe.py`、

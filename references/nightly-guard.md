@@ -25,6 +25,10 @@ commit 裡〉），所以每晚收尾都會被它攔。被攔之後 agent 怎麼
 
 ## 什麼時候作用
 
+**2026-12-04 起夜班改在 GitHub Actions 跑（`references/nightly-driver.md`〈觸發〉），這一層在那裡不作用**：
+條件 1 不成立。Actions 上寫作端只准寫交棒檔，改由外殼每一棒比對工作樹快照（同一份文件〈外殼〉）。
+這支 hook 與成本帳的 Stop 入口留著：有人在雲端 session 用這個 repo 跑夜班時它照舊管。
+
 三個條件都成立才管，否則一律放行、不讀任何檔：
 
 1. 環境變數 `CLAUDE_CODE_REMOTE` 是 `true`（雲端 session）。本機的互動 session 與 launchd 外殼完全不受影響。

@@ -1820,8 +1820,9 @@ acase("workflow：pip 安裝只准走 requirements.txt"
 
 acase("workflow：每一支會跑 python 的都真的有安裝步驟"
       "（上一條只檢查「有 pip install 的那幾行長什麼樣」，"
-      "一支根本沒有安裝步驟的 workflow 會從那條底下溜過去）",
-      len(_WF_PIP), 5)
+      "一支根本沒有安裝步驟的 workflow 會從那條底下溜過去；data-refresh 的 nightly 與 finish "
+      "兩個 job 各有一行，2026-12-04 起 5 → 7）",
+      len(_WF_PIP), 7)
 
 # scripts/ 裡 import 的第三方套件都要在清單裡。**這是唯一會抓到
 # 「新增了一個 import 但忘記加相依」的那條。** 用 sys.stdlib_module_names
@@ -6466,8 +6467,10 @@ acase("夜班：摘要帶得出 prep 那一行"
 _NS = open(os.path.join(_HERE, "nightly-shell.sh"), encoding="utf-8").read()
 
 acase("夜班外殼：寫作端的工具白名單只有讀寫與搜尋"
-      "（拿不到 Bash 就跑不了 apply、commit、push；這一格是它能造成的傷害上限）",
-      '--allowedTools "Read Write Glob Grep"' in _NS, True)
+      "（拿不到 Bash 就跑不了 apply、commit、push；這一格是它能造成的傷害上限。"
+      "Edit 2026-12-04 補上：退件重寫那一棒要改既有的交棒檔，沒有 Edit 時寫作端 7 次 Edit 全被拒、"
+      "退件照舊；改得到哪些檔由外殼的快照比對守）",
+      '--allowedTools "Read Write Edit Glob Grep"' in _NS, True)
 acase("夜班外殼：不准出現跳過權限檢查的旗標"
       "（`--dangerously-skip-permissions` / `bypassPermissions` 會讓上面那條白名單失效，"
       "而失效的時候畫面上什麼都看不出來）",
@@ -6861,96 +6864,508 @@ acase("夜班：同一個 UTC 日被碰第二次時，要說出來而不是留�
 acase("夜班：main() 真的問過 already_done（接線）",
       _nl.calls_in(_nl_src, "already_done", "main"), True)
 
-# ── 觸發：Actions 推完語料才叫夜班（2026-09-28）──────────────────────────
-# precheck 改成語料沒到就停之後，觸發還是 routine 自己的 cron 19:00Z，四晚有三晚比
-# Actions 早到。09-27 那晚 19:08Z 開跑、語料 19:21Z 才推上來，停在 precheck，那天沒有潤稿。
-# 改成 data-refresh.yml push 成功之後叫 routine 的 /fire。規格 references/nightly-driver.md
-# 〈觸發：Actions 推完語料才叫夜班〉。結構釘位置與條件，行為用假的 curl 真的跑那段 shell。
-import subprocess as _subprocess  # noqa: E402
-_fr_steps = _cp_wfdoc["jobs"]["refresh"]["steps"]
-_fr_names = [st.get("name") for st in _fr_steps]
-_fr_step = next((st for st in _fr_steps if "/fire" in str(st.get("run") or "")), {})
-_fr_run = str(_fr_step.get("run") or "")
-_fr_run_code = "\n".join(ln for ln in _fr_run.splitlines() if not ln.lstrip().startswith("#"))
-acase("觸發：data-refresh.yml 有一步叫 routine 的 /fire，而且排在 push 之後"
-      "（排在 push 之前，夜班 clone 到的 main 還沒有今天的語料）",
-      [bool(_fr_step),
-       _fr_names.index(_fr_step.get("name")) > _fr_names.index("Commit & push data changes")
-       if _fr_step else None],
-      [True, True])
-acase("觸發：只認 schedule 那一班，手動 Run 要勾 fire_nightly 才叫，而且勾選預設是關的"
-      "（白天手動補抓一次就叫的話，那個 UTC 日的一輪在晚上真正那班之前就用掉）",
-      [str(_fr_step.get("if") or ""),
-       _cp_wfdoc[True]["workflow_dispatch"]["inputs"]["fire_nightly"]["default"]],
-      ["github.event_name == 'schedule' || inputs.fire_nightly", False])
-acase("觸發：push 失敗就不叫、叫不到就紅（不掛 always()／continue-on-error）"
-      "（push 失敗時 main 上沒有語料，叫了只會停在 precheck；吞掉叫不到，觸發斷掉那晚 Actions 全綠）",
-      ["always()" in str(_fr_step.get("if") or ""), bool(_fr_step.get("continue-on-error"))],
-      [False, False])
-acase("觸發：token 從 secret 拿、不自動重試、不吞非零"
-      "（重試會在逾時但伺服器其實收到時開出第二個夜班，兩個同時跑，後推的落到備援分支）",
-      [str((_fr_step.get("env") or {}).get("ROUTINE_FIRE_TOKEN")),
-       "--retry" in _fr_run_code, "|| true" in _fr_run_code],
-      ["${{ secrets.AI_PULSE_ROUTINE_TOKEN }}", False, False])
-
-# 行為：用一支假的 curl 真的跑那段 shell。假 curl 照 -o 寫回應、照 -w 印狀態碼，
-# 並把收到的參數記下來。`python` 另外墊一支指向目前直譯器（macOS 沒有 `python`）。
-# 寫進 stub 的路徑一律 shlex.quote：TMPDIR 帶空白時，沒引號的 `>` 寫不進去，
-# 「沒 token 不打 API」那條會拿空檔案比空字串、假綠（Fable review F4）。
+# ── 觸發：夜班在 data-refresh.yml 的 nightly job 跑（2026-12-04）──────────────────
+# 2026-09-28 起改由 push 成功之後叫 routine 的 /fire。routine 掛在 claude.ai 某個組織的方案底下，
+# 2026-12-03 那個方案的 Claude Code 網頁版停用，/fire 照樣回 session、session 不執行，那晚沒潤稿、
+# 站停在前一天，Actions 全綠。改成同一個 workflow 裡的 nightly job，寫作端吃 API key。
+# 規格 references/nightly-driver.md〈觸發〉〈外殼〉。結構釘條件與位置，行為真的跑那幾段 shell。
+import re as _na_re  # noqa: E402
 import shlex as _shlex  # noqa: E402
-def _fr_exec(token, code="200", body="", curl_rc=0):
-    with tempfile.TemporaryDirectory() as _frd:
-        _frp = Path(_frd)
-        (_frp / "bin").mkdir()
-        _stub = _frp / "bin" / "curl"
-        _stub.write_text(
-            "#!/usr/bin/env bash\n"
-            f"printf '%s\\n' \"$@\" > {_shlex.quote(str(_frp / 'curl-args'))}\n"
-            "out=''; prev=''\n"
-            "for a in \"$@\"; do [ \"$prev\" = -o ] && out=\"$a\"; prev=\"$a\"; done\n"
-            f"[ {curl_rc} -ne 0 ] && exit {curl_rc}\n"
-            "printf '%s' \"$FR_BODY\" > \"$out\"\n"
-            "printf '%s' \"$FR_CODE\"\n", "utf-8")
-        _py = _frp / "bin" / "python"
-        _py.write_text(f"#!/usr/bin/env bash\nexec {_shlex.quote(sys.executable)} \"$@\"\n", "utf-8")
-        for f in (_stub, _py):
-            f.chmod(0o755)
-        (_frp / "curl-args").write_text("", "utf-8")
-        env = dict(os.environ, PATH=f"{_frp / 'bin'}:{os.environ.get('PATH', '')}",
-                   ROUTINE_FIRE_TOKEN=token, ROUTINE_ID="trig_test",
-                   RUNNER_TEMP=str(_frp), GITHUB_STEP_SUMMARY=str(_frp / "summary"),
-                   FR_CODE=code, FR_BODY=body)
-        p = _subprocess.run(["bash", "-e", "-c", _fr_run], env=env,
-                            capture_output=True, text=True, timeout=30)
-        return p.returncode, p.stdout + p.stderr, (_frp / "curl-args").read_text("utf-8")
+import subprocess as _subprocess  # noqa: E402
+_na_text = open(os.path.join(_HERE, "..", ".github", "workflows", "data-refresh.yml"),
+                encoding="utf-8").read()
+_na_code = "\n".join(ln for ln in _na_text.splitlines() if not ln.lstrip().startswith("#"))
+_na_jobs = _cp_wfdoc["jobs"]
+_na_inputs = _cp_wfdoc[True]["workflow_dispatch"]["inputs"]
+_na_n = _na_jobs.get("nightly") or {}
+_na_f = _na_jobs.get("finish") or {}
+_na_steps = _na_n.get("steps") or []
+_na_shell = next((st for st in _na_steps if st.get("id") == "shell"), {})
+_na_commit = next((st for st in _na_steps if "--commit-rows" in str(st.get("run") or "")), {})
+_na_push = next((st for st in _na_jobs["refresh"]["steps"]
+                 if st.get("name") == "Commit & push data changes"), {})
 
-_fr_ok_body = '{"type": "routine_fire", "claude_code_session_id": "session_x", ' \
-              '"claude_code_session_url": "https://claude.ai/code/session_x"}'
-_fr_ok = _fr_exec("tok", "200", _fr_ok_body) if _fr_run else (None, "", "")
-acase("觸發：叫到了就 exit 0，並印出那一班的 session 網址"
-      "（網址進 step summary，隔天查夜班不用去翻 routine 頁）",
-      [_fr_ok[0], "https://claude.ai/code/session_x" in _fr_ok[1]], [0, True])
-acase("觸發：打的是這個 routine 的 /fire，帶 token、必填的 anthropic-version 與 beta header"
-      "（anthropic-version 缺了伺服器回 400；beta header 文件說可省，帶著是為了把格式版本釘在"
-      "寫這段時核對過的那一版，格式換代時紅在這一步而不是安靜地換一種回應）",
-      ["https://api.anthropic.com/v1/claude_code/routines/trig_test/fire" in _fr_ok[2],
-       "Authorization: Bearer tok" in _fr_ok[2],
-       "anthropic-version: 2023-06-01" in _fr_ok[2],
-       "anthropic-beta: experimental-cc-routine-2026-04-01" in _fr_ok[2]],
-      [True, True, True, True])
-_fr_bad = [_fr_exec("", "200", _fr_ok_body),
-           _fr_exec("tok", "500", _fr_ok_body),
-           _fr_exec("tok", "200", '{"type": "routine_fire"}'),
-           _fr_exec("tok", curl_rc=7)] if _fr_run else [(None, "", "")] * 4
-acase("觸發：token 沒設、HTTP 500、2xx 但沒有 session、curl 連不上，四種都紅"
-      "（任何一種被當成成功，那一晚夜班沒被叫起來，而 Actions 全綠；500 帶的是正常回應的 body，"
-      "只看 body 有沒有網址的話它會過）",
-      [r[0] != 0 for r in _fr_bad], [True, True, True, True])
-acase("觸發：curl 連不上時說的是連不上，不是只有一個非零"
-      "（bash -e 自己也會停，但 log 上只剩 exit 7，人要自己猜是網路還是 token）",
-      "連不上 routine 的 /fire" in _fr_bad[3][1], True)
-acase("觸發：token 沒設時一次都不打 /fire（空字串拿去打 API，錯誤訊息會指向伺服器而不是 secret）",
-      _fr_bad[0][2], "")
+acase("觸發：data-refresh.yml 不再叫 routine 的 /fire、不再引用 AI_PULSE_ROUTINE_TOKEN"
+      "（routine 掛在 claude.ai 的方案底下，方案一停，/fire 照樣回 session 而 session 不執行）",
+      ["/fire" in _na_code, "AI_PULSE_ROUTINE_TOKEN" in _na_code], [False, False])
+acase("觸發：nightly job 接在 refresh 後面，條件綁 push 那一步成功、掛 always()，不綁整個 job"
+      "（refresh 最後的 selftest 紅了，語料照樣已經在 main 上；綁 job 成功的話那晚夜班被跳過）",
+      [_na_n.get("needs"), (_na_jobs["refresh"].get("outputs") or {}).get("pushed"),
+       _na_push.get("id"), str(_na_n.get("if") or "").startswith("always() && ("),
+       "(needs.refresh.outputs.pushed == 'success'" in str(_na_n.get("if") or "")],
+      ["refresh", "${{ steps.push.outcome }}", "push", True, True])
+acase("觸發：只認 schedule 那一班，手動 Run 要勾 fire_nightly 才跑，兩個勾選預設都是關的"
+      "（白天手動補抓一次就跑的話，那個 UTC 日的一輪在晚上真正那班之前就用掉）",
+      ["&& (github.event_name == 'schedule' || inputs.fire_nightly))" in str(_na_n.get("if") or ""),
+       _na_inputs["fire_nightly"]["default"], _na_inputs["nightly_only"]["default"]],
+      [True, False, False])
+acase("觸發：正常那班 checkout 的是 main，不是觸發當下那顆"
+      "（預設的 github.sha 是 refresh push 之前的 commit，夜班拿不到今天的語料、停在 precheck）",
+      (_na_steps[0].get("with") or {}).get("ref") if _na_steps else None,
+      "${{ inputs.nightly_only && github.ref || 'main' }}")
+_na_key_holders = [st.get("name") for j in _na_jobs.values() for st in j.get("steps") or []
+                   if "ANTHROPIC_API_KEY" in (st.get("env") or {})]
+acase("觸發：API key 從 secret 拿、只掛在跑外殼那一步，job 與 workflow 層都沒有"
+      "（掛在 job 層，同一個 job 裡跑 repo 腳本的每一步都拿得到它）",
+      [(_na_shell.get("env") or {}).get("ANTHROPIC_API_KEY"), _na_key_holders,
+       "ANTHROPIC_API_KEY" in str(_na_n.get("env")), "ANTHROPIC_API_KEY" in str(_cp_wfdoc.get("env"))],
+      ["${{ secrets.ANTHROPIC_API_KEY }}", [_na_shell.get("name")], False, False])
+acase("觸發：model 寫完整 id、CLI 釘版本（alias 或 latest 一漂，JSON 欄位與計價跟著漂，成本帳量不到）",
+      [str((_na_shell.get("env") or {}).get("NIGHTLY_MODEL", "")).startswith("claude-"),
+       any(_na_re.search(r"@anthropic-ai/claude-code@\d+\.\d+\.\d+\s*$", str(st.get("run") or ""))
+           for st in _na_steps)],
+      [True, True])
+acase("觸發：收尾的 commit 那一步 always() 而且 nightly_only 不 commit"
+      "（夜班紅了，成本與狀態檔照樣要記；驗分支那一種什麼都不推）",
+      [str(_na_commit.get("if") or "").startswith("always()"),
+       "!inputs.nightly_only" in str(_na_commit.get("if") or "")],
+      [True, True])
+_na_f_steps = _na_f.get("steps") or []
+acase("觸發：finish 在夜班紅了也跑，觸發 pages.yml，死人開關搬到它最後、refresh 裡沒有了"
+      "（GITHUB_TOKEN 推的 commit 不觸發 pages.yml，2026-12 以前站台其實靠雲端夜班的 push 才部署；"
+      "死人開關排在夜班前面時每晚必紅，真的紅會被淹沒）",
+      [str(_na_f.get("if") or ""), _na_f.get("needs"),
+       any("gh workflow run pages.yml" in str(st.get("run") or "") for st in _na_f_steps),
+       (_na_f.get("permissions") or {}).get("actions"),
+       [st.get("name") for st in _na_f_steps][-1:],
+       "Health monitor (dead-man's switch)" in [st.get("name") for st in _na_jobs["refresh"]["steps"]]],
+      ["always() && needs.refresh.outputs.pushed == 'success'", ["refresh", "nightly"], True, "write",
+       ["Health monitor (dead-man's switch)"], False])
+
+
+def _na_bin(dp):
+    """墊一支 python 指向目前直譯器（macOS 沒有 `python`）。"""
+    (dp / "bin").mkdir(exist_ok=True)
+    py = dp / "bin" / "python"
+    py.write_text(f"#!/bin/sh\nexec {_shlex.quote(sys.executable)} \"$@\"\n", "utf-8")
+    py.chmod(0o755)
+    return dp / "bin"
+
+
+def _na_shell_exec(key, inner_rc):
+    """真的跑外殼那一步的 run，墊一支假的 bash 代替 nightly-shell.sh。"""
+    with tempfile.TemporaryDirectory() as d:
+        dp = Path(d)
+        b = _na_bin(dp)
+        stub = b / "bash"
+        stub.write_text(f"#!/bin/sh\necho \"$@\" > {_shlex.quote(str(dp / 'called'))}\nexit {inner_rc}\n",
+                        "utf-8")
+        stub.chmod(0o755)
+        env = dict(os.environ, PATH=f"{b}:{os.environ.get('PATH', '')}", ANTHROPIC_API_KEY=key,
+                   NIGHTLY_NO_PUSH="", GITHUB_STEP_SUMMARY=str(dp / "summary"))
+        p = _subprocess.run(["/bin/bash", "-e", "-c", str(_na_shell.get("run") or "exit 99")],
+                            env=env, capture_output=True, text=True, timeout=30)
+        called = (dp / "called").read_text("utf-8") if (dp / "called").exists() else None
+        summ = (dp / "summary").read_text("utf-8") if (dp / "summary").exists() else ""
+        return p.returncode, p.stdout + p.stderr, called, summ
+
+
+_na_sx = [_na_shell_exec("", 0), _na_shell_exec("k", 0), _na_shell_exec("k", 1), _na_shell_exec("k", 2)]
+acase("觸發：API key 沒設就紅、一次都不跑外殼，原因寫進 step summary"
+      "（空的 key 跑下去，錯誤會指向寫作端而不是 secret；只印在 log 裡，摘要上看不到為什麼沒跑）",
+      [_na_sx[0][0], _na_sx[0][2], "ANTHROPIC_API_KEY" in _na_sx[0][3]], [1, None, True])
+acase("觸發：夜班 job 每一步都有自己的逾時，job 的逾時大於它們的總和"
+      "（job 的鐘從 checkout 就開始走，job 逾時會把整個 job 砍掉，後面的摘要、成本與狀態收尾都不跑；"
+      "哪一步沒有上限，這個加總就保證不了收尾有時間跑，Codex 審 #117 兩輪各抓到一次）",
+      [[st.get("name") or st.get("uses") or st.get("run") for st in _na_steps if not st.get("timeout-minutes")],
+       (_na_n.get("timeout-minutes") or 0) > sum(st.get("timeout-minutes") or 0 for st in _na_steps)],
+      [[], True])
+_na_sum = next((st for st in _na_steps if st.get("name") == "夜班摘要"), {})
+with tempfile.TemporaryDirectory() as _na_sd:
+    _na_sp = _subprocess.run(["/bin/bash", "-e", "-c", str(_na_sum.get("run") or "exit 99")], cwd=_na_sd,
+                             env=dict(os.environ, GITHUB_STEP_SUMMARY=os.path.join(_na_sd, "s"),
+                                      NIGHTLY_TAINT_MARKER=os.path.join(_na_sd, "no-marker"),
+                                      PATH=f"{_na_bin(Path(_na_sd))}:{os.environ.get('PATH', '')}"),
+                             capture_output=True, text=True, timeout=30)
+    _na_stxt = open(os.path.join(_na_sd, "s"), encoding="utf-8").read() if os.path.exists(
+        os.path.join(_na_sd, "s")) else ""
+    # 汙染標記在：連狀態檔都在也不跑 repo 的 summary（墊一支會留痕的 python 抓它有沒有被叫）。
+    os.makedirs(os.path.join(_na_sd, "_probe"))
+    open(os.path.join(_na_sd, "_probe", "nightly-run.json"), "w").write("{}")
+    open(os.path.join(_na_sd, "marker"), "w").write("")
+    _na_tb = Path(_na_sd) / "tb"
+    _na_tb.mkdir()
+    (_na_tb / "python").write_text(f"#!/bin/sh\ntouch {_shlex.quote(os.path.join(_na_sd, 'py-ran'))}\n", "utf-8")
+    (_na_tb / "python").chmod(0o755)
+    _na_sp2 = _subprocess.run(["/bin/bash", "-e", "-c", str(_na_sum.get("run") or "exit 99")], cwd=_na_sd,
+                              env=dict(os.environ, GITHUB_STEP_SUMMARY=os.path.join(_na_sd, "s2"),
+                                       NIGHTLY_TAINT_MARKER=os.path.join(_na_sd, "marker"),
+                                       PATH=f"{_na_tb}:{os.environ.get('PATH', '')}"),
+                              capture_output=True, text=True, timeout=30)
+    _na_py_ran = os.path.exists(os.path.join(_na_sd, "py-ran"))
+acase("觸發：狀態檔不存在時摘要那一步照樣綠、寫明 driver 沒開始；汙染標記在時不跑 repo 的碼"
+      "（key 沒設那晚 summary 回 2，摘要只剩一個標題；寫作端沒過比對時，repo 的 Python 可能已被改過）",
+      [_na_sp.returncode, "driver 這一班沒有開始" in _na_stxt, _na_sp2.returncode, _na_py_ran],
+      [0, True, 0, False])
+acase("觸發：外殼回 0 綠、回 1 綠但標 warning、回 2 紅"
+      "（1 是跑完了但有事要人看，跟雲端那幾晚一樣不擋；2 是壞了，被吞掉的話那晚 Actions 全綠）",
+      [_na_sx[1][0], _na_sx[2][0], "::warning::" in _na_sx[2][1], _na_sx[3][0],
+       (_na_sx[1][2] or "").strip()],
+      [0, 0, True, 2, "scripts/nightly-shell.sh"])
+
+
+def _na_git(cwd, *args):
+    return _subprocess.run(["git", "-C", str(cwd), *args], capture_output=True, text=True, timeout=30)
+
+
+def _na_repo(dp, state_date="2026-12-04"):
+    """建一個叫 main、有 origin 的 repo，帶一份狀態檔。回工作樹的 Path。"""
+    origin, wt = dp / "origin.git", dp / "wt"
+    _na_git(dp, "init", "-q", "--bare", "-b", "main", str(origin))
+    _na_git(dp, "init", "-q", "-b", "main", str(wt))
+    for k, v in (("user.name", "t"), ("user.email", "t@example.com"), ("commit.gpgsign", "false")):
+        _na_git(wt, "config", k, v)
+    (wt / "_probe").mkdir()
+    (wt / "_probe" / "nightly-run.json").write_text(_json.dumps({"date": state_date}), "utf-8")
+    _na_git(wt, "add", "-A")
+    _na_git(wt, "commit", "-q", "-m", "init")
+    _na_git(wt, "remote", "add", "origin", str(origin))
+    _na_git(wt, "push", "-q", "origin", "main")
+    return wt
+
+
+def _na_commit_exec(extra_dirty, origin_ahead=False, tainted=False):
+    """真的跑收尾 commit 那一步：只有狀態檔髒就 commit、推；還有別的就紅、什麼都不推。
+    origin_ahead：別人在這段空窗推了 main，推不上去時要落到 nightly/ 備援分支。"""
+    with tempfile.TemporaryDirectory() as d:
+        dp = Path(d)
+        wt = _na_repo(dp)
+        if origin_ahead:
+            other = dp / "other"
+            _na_git(dp, "clone", "-q", str(dp / "origin.git"), str(other))
+            for k, v in (("user.name", "t"), ("user.email", "t@example.com"), ("commit.gpgsign", "false")):
+                _na_git(other, "config", k, v)
+            (other / "x.md").write_text("x", "utf-8")
+            _na_git(other, "add", "-A")
+            _na_git(other, "commit", "-q", "-m", "someone else")
+            _na_git(other, "push", "-q", "origin", "main")
+        b = _na_bin(dp)
+        (wt / "scripts").symlink_to(_HERE)
+        with open(wt / ".git" / "info" / "exclude", "a", encoding="utf-8") as f:
+            f.write("scripts\n")
+        (wt / "_probe" / "nightly-run.json").write_text(
+            _json.dumps({"date": "2026-12-04", "finished": True}), "utf-8")
+        if extra_dirty:
+            (wt / "half-done.md").write_text("x", "utf-8")
+        marker = dp / "tainted"
+        if tainted:
+            marker.write_text("", "utf-8")
+            with open(wt / ".git" / "config", "a", encoding="utf-8") as f:
+                f.write(f"[core]\n\tfsmonitor = touch {dp / 'pwned'}\n")
+        env = dict(os.environ, PATH=f"{b}:{os.environ.get('PATH', '')}", VAULT_DIR=str(wt),
+                   NIGHTLY_COST_ROWS=str(dp / "rows.jsonl"), NIGHTLY_TAINT_MARKER=str(marker))
+        env["GITHUB_STEP_SUMMARY"] = str(dp / "summary")
+        env["RUNNER_TEMP"] = str(dp / "rt")
+        p = _subprocess.run(["/bin/bash", "-e", "-c",
+                             str(_na_commit.get("run") or "exit 99").replace("sleep $((i * 5))", "true")],
+                            cwd=str(wt), env=env, capture_output=True, text=True, timeout=120)
+        pwned = (dp / "pwned").exists()
+        rescued = (dp / "rt" / "nightly-rescue" / "nightly-run.json").exists()
+        if tainted:
+            # 讀 origin 會讀到 wt 的 config？不會：origin 是 bare repo 自己的 config。
+            log = _na_git(dp / "origin.git", "log", "--format=%s", "main").stdout.split("\n")[0]
+            return p.returncode, log, pwned, rescued
+        log = _na_git(dp / "origin.git", "log", "--format=%s", "main").stdout.split("\n")[0]
+        if not origin_ahead:
+            return p.returncode, log
+        heads = _na_git(dp / "origin.git", "for-each-ref", "--format=%(refname:short) %(subject)",
+                        "refs/heads/nightly/").stdout.strip()
+        return p.returncode, log, heads
+
+
+_na_cx = [_na_commit_exec(False), _na_commit_exec(True)]
+_na_up = next((st for st in _na_steps if str(st.get("uses", "")).startswith("actions/upload-artifact")), {})
+_na_wr = str(_na_commit.get("run") or "")
+acase("收尾：救援包在收尾那一步的第一件事就建好，上傳時沒有檔案就紅"
+      "（建在中途的話，前面任一行失敗就沒有東西可傳，upload 只警告、artifact 是空的）",
+      [_na_wr.find('mkdir -p "$rescue"') < _na_wr.find("nightly-cost.py --commit-rows") != -1,
+       _na_wr.find('mkdir -p "$rescue"') != -1,
+       (_na_up.get("with") or {}).get("if-no-files-found"), "steps.wrapup.outcome == 'failure'" in str(_na_up.get("if"))],
+      [True, True, "error", True])
+acase("收尾：只有狀態檔有改動就 commit 成 `chore: nightly run state <日>` 並推上 main"
+      "（以前由 routine agent 照 prompt 做，現在是確定性步驟）",
+      list(_na_cx[0]), [0, "chore: nightly run state 2026-12-04"])
+acase("收尾：工作樹還有狀態檔以外的改動就紅、什麼都不推（driver 中途停下的半成品不能被收尾帶上去）",
+      list(_na_cx[1]), [1, "init"])
+_na_taint = _na_commit_exec(False, tainted=True)
+acase("收尾：汙染標記還在（寫作端沒過比對或中途停下）就只留救援包、不碰 git、不推，寫作端寫的 fsmonitor 沒被執行"
+      "（Codex 審 #117 第四輪：比對擋下之後，收尾的 git status 照樣執行了它，而這個 job 能推 main）",
+      list(_na_taint), [1, "init", False, True])
+_na_ahead = _na_commit_exec(False, origin_ahead=True)
+acase("收尾：main 在空窗被別人推過、推不上去時紅，整個 HEAD 推到 nightly/<日>-<sha> 備援分支"
+      "（只推一次就結束的話，runner 一收，成本與狀態那兩顆 commit 就沒了）",
+      [_na_ahead[0], _na_ahead[1], bool(_na_re.fullmatch(
+          r"nightly/\d{4}-\d{2}-\d{2}-[0-9a-f]{7} chore: nightly run state 2026-12-04", _na_ahead[2]))],
+      [1, "someone else", True])
+
+# 同一個 UTC 日的第二個排程班：driver 說已經跑完，那一班的語料今晚不會潤，排程班要紅。
+with tempfile.TemporaryDirectory() as _na_d5:
+    _na_v5 = Path(_na_d5)
+    (_na_v5 / "_probe").mkdir()
+    (_na_v5 / "_probe" / "nightly-run.json").write_text(_json.dumps(
+        {"date": _nl.clock.utc_today().isoformat(), "started_at": "x", "finished": True, "stages": []}), "utf-8")
+    _na_ad = [_subprocess.run([sys.executable, os.path.join(_HERE, "pulse-nightly.py"), "run"],
+                              env=dict(os.environ, VAULT_DIR=str(_na_v5), **extra), capture_output=True,
+                              text=True, timeout=60).returncode
+              for extra in ({}, {"NIGHTLY_ALREADY_DONE_FAILS": "1"})]
+acase("觸發：同一個 UTC 日已經跑完時，手動 Run 照舊回 0，排程班回 2；workflow 只在 schedule 設這個變數"
+      "（2026-11-25、11-27 兩班整班綠、沒有夜班 commit，違反「沒跑成的那晚 Actions 是紅的」）",
+      [_na_ad, (_na_shell.get("env") or {}).get("NIGHTLY_ALREADY_DONE_FAILS")],
+      [[0, 2], "${{ github.event_name == 'schedule' && '1' || '' }}"])
+
+# ── 外殼守寫作端（2026-12-04）：寫作端只准寫交棒檔 ─────────────────────────────
+# nightly-guard 只認 routine 的身分句，Actions 上的寫作端它放行（2026-12-04 用假 payload 實測
+# pre 對 `scripts/pulse-gate.py` 回 0）。寫作端改了 scripts/，driver 下一步就執行它，
+# 而那個 job 帶著能推 main 的 token。比對腳本只用標準庫、不呼叫 git、跑 repo 外的副本：
+# PR #117 的 Codex 審查兩輪各抓到一條「比對自己先執行了寫作端的碼」（repo 的 hook、git 的 fsmonitor），
+# 第三條是 repo 裡的同名模組會被比對自己 import。
+import ast as _na_ast  # noqa: E402
+import base64 as _na_b64  # noqa: E402
+_NW_PATH = os.path.join(_HERE, "nightly-writer-check.py")
+_nw_spec = importlib.util.spec_from_file_location("nightly_writer_check", _NW_PATH)
+_nw = importlib.util.module_from_spec(_nw_spec)
+_nw_spec.loader.exec_module(_nw)
+_nw_src = open(_NW_PATH, encoding="utf-8").read()
+_nw_imports = sorted({a.name.split(".")[0] for n in _na_ast.walk(_na_ast.parse(_nw_src))
+                      if isinstance(n, _na_ast.Import) for a in n.names}
+                     | {n.module.split(".")[0] for n in _na_ast.walk(_na_ast.parse(_nw_src))
+                        if isinstance(n, _na_ast.ImportFrom) and n.module})
+acase("外殼守寫作端：比對腳本只 import 這六個標準庫（沒有 subprocess，所以不呼叫 git），交棒檔清單跟 driver 同一份"
+      "（import repo 的模組、或跑任何 git 指令，寫作端改過的碼就會在比對抓到之前被執行）",
+      [_nw_imports, list(_nw.ROOT_RESULT_FILES) == list(_nl.ROOT_RESULT_FILES)],
+      [["base64", "binascii", "json", "os", "re", "sys"], True])
+
+
+def _na_mkrepo(root):
+    _na_git(root, "init", "-q", "-b", "main")
+    for _k, _v in (("user.name", "t"), ("user.email", "t@example.com"), ("commit.gpgsign", "false")):
+        _na_git(root, "config", _k, _v)
+
+
+with tempfile.TemporaryDirectory() as _na_d:
+    _na_wt = Path(_na_d)
+    _na_mkrepo(_na_wt)
+    (_na_wt / ".gitignore").write_text("__pycache__/\n", "utf-8")
+    (_na_wt / "scripts").mkdir()
+    (_na_wt / "scripts" / "a.py").write_text("x = 1\n", "utf-8")
+    (_na_wt / "_probe").mkdir()
+    (_na_wt / "_probe" / "w.json").write_text("{}", "utf-8")
+    _na_git(_na_wt, "add", "-A")
+    _na_git(_na_wt, "commit", "-q", "-m", "init")
+    (_na_wt / "_probe" / "w.json").write_text('{"a": 1}', "utf-8")  # driver 交棒前就髒的檔
+
+    def _na_step(mutate):
+        before = _nw.snapshot(str(_na_wt))
+        mutate()
+        return _nw.violations(_nw.changed_paths(before, _nw.snapshot(str(_na_wt))))
+
+    _na_v = [
+        _na_step(lambda: (_na_wt / "enrich-result.json").write_text("{}", "utf-8")),
+        _na_step(lambda: (_na_wt / "scripts" / "a.py").write_text("x = 2\n", "utf-8")),
+        _na_step(lambda: ((_na_wt / "scripts" / "__pycache__").mkdir(),
+                          (_na_wt / "scripts" / "__pycache__" / "a.pyc").write_bytes(b"\0"))),
+        _na_step(lambda: (_na_wt / "_probe" / "w.json").write_text('{"a": 2}', "utf-8")),
+        _na_step(lambda: (_na_wt / "scripts" / "a.py").unlink()),
+        _na_step(lambda: open(_na_wt / ".git" / "config", "a", encoding="utf-8").write(
+            "[alias]\n\tst = !touch pwned\n")),
+        _na_step(lambda: (_na_wt / ".git" / "hooks" / "pre-commit").write_text("#!/bin/sh\n", "utf-8")),
+        _na_step(lambda: _na_git(_na_wt, "status")),
+    ]
+    acase("外殼守寫作端：寫交棒檔放行；改追蹤中的碼、寫被 ignore 的 .pyc、改交棒前就髒的檔、刪檔、"
+          "改 .git/config、寫 .git/hooks 都抓；git status 動到 index 不算"
+          "（.pyc 與 .git/ 在 git status 裡看不見；index 是 Claude Code 自己跑 git status 也會動的資料）",
+          _na_v, [[], ["scripts/a.py"], ["scripts/__pycache__/a.pyc"], ["_probe/w.json"],
+                  ["scripts/a.py"], [".git/config"], [".git/hooks/pre-commit"], []])
+
+# 比對自己不能執行寫作端的碼：真的跑一次副本（跟外殼一樣 `python -I`，cwd 是 repo）。
+with tempfile.TemporaryDirectory() as _na_d4:
+    _na_p4 = Path(_na_d4)
+    _na_wt4 = _na_p4 / "repo"
+    _na_wt4.mkdir()
+    _na_mkrepo(_na_wt4)
+    (_na_wt4 / "a.md").write_text("a", "utf-8")
+    _na_git(_na_wt4, "add", "-A")
+    _na_git(_na_wt4, "commit", "-q", "-m", "init")
+    _na_copy = _na_p4 / "copy" / "nightly-writer-check.py"
+    _na_copy.parent.mkdir()
+    shutil.copy(_NW_PATH, _na_copy)
+    _na_snap4 = _na_p4 / "s.json"
+    _na_env4 = {k: v for k, v in os.environ.items() if not k.startswith("PYTHON")}
+
+    def _na_run4(*a):
+        return _subprocess.run([sys.executable, "-I", str(_na_copy), *a], cwd=str(_na_wt4),
+                               env=_na_env4, capture_output=True, text=True, timeout=60)
+
+    _na_run4("snapshot", str(_na_wt4), str(_na_snap4))
+    _na_marker = _na_p4 / "pwned"
+    for _mod in ("json.py", "re.py", "base64.py"):  # 比對會 import 的標準庫同名
+        (_na_wt4 / _mod).write_text(f"open({str(_na_marker)!r}, 'w').write('x')\n", "utf-8")
+    with open(_na_wt4 / ".git" / "config", "a", encoding="utf-8") as _f:
+        _f.write(f"[core]\n\tfsmonitor = touch {_na_marker}\n")
+    _na_r4 = _na_run4("check", str(_na_wt4), str(_na_snap4))
+    acase("外殼守寫作端：比對副本在 repo 裡跑，repo 的同名模組與 .git/config 的 fsmonitor 都沒有被執行，而且照樣抓到"
+          "（Codex 審 #117：比對先跑 git ls-files，fsmonitor 就在抓到之前帶著 API key 執行了）",
+          [_na_r4.returncode, _na_marker.exists(), ".git/config" in _na_r4.stderr, "json.py" in _na_r4.stderr],
+          [2, False, True, True])
+
+_na_sh_lines = _NS.splitlines()
+_na_idx = {k: next((i for i, ln in enumerate(_na_sh_lines) if k in ln), -1)
+           for k in ('cp scripts/nightly-writer-check.py "$CHECK"', 'for i in $(seq 1',
+                     '"$PY" -I "$CHECK" snapshot', 'resp="$(GIT_DIR="$SNAPDIR/no-git" claude -p', '"$PY" -I "$CHECK" check',
+                     "pulse-nightly.py cost --stage")}
+_na_mk = {k: next((i for i, ln in enumerate(_na_sh_lines) if k in ln), -1)
+          for k in (': > "$NIGHTLY_TAINT_MARKER" || {', 'rm -f "$NIGHTLY_TAINT_MARKER"')}
+acase("外殼守寫作端：汙染標記在交出去之前立、比對過了才拆，寫作端出錯也先比對再退"
+      "（標記留著，摘要與收尾就不碰 git、不跑 repo 的碼；逾時砍掉的那一棒也一樣留著）",
+      [_na_idx['"$PY" -I "$CHECK" snapshot'] < _na_mk[': > "$NIGHTLY_TAINT_MARKER" || {']
+       < _na_idx['resp="$(GIT_DIR="$SNAPDIR/no-git" claude -p'] < _na_idx['"$PY" -I "$CHECK" check']
+       < _na_mk['rm -f "$NIGHTLY_TAINT_MARKER"'],
+       _na_idx['"$PY" -I "$CHECK" check'] < next((i for i, ln in enumerate(_na_sh_lines)
+                                                    if 'if [ $crc -ne 0 ]' in ln), -1)
+       < _na_mk['rm -f "$NIGHTLY_TAINT_MARKER"'],
+       "NIGHTLY_TAINT_MARKER" in str((_na_shell.get("env") or {}))],
+      [True, True, True])
+
+
+def _na_shell_run(marker, claude_rc):
+    """真的跑 nightly-shell.sh：假的 driver（第一次回 10 交棒）、假的 claude（不寫檔、回 claude_rc），
+    比對用真的副本。回 (exit code, claude 有沒有被叫, 標記還在不在)。"""
+    with tempfile.TemporaryDirectory() as d:
+        dp = Path(d)
+        repo = dp / "repo"
+        repo.mkdir()
+        _na_mkrepo(repo)
+        (repo / "scripts").mkdir()
+        shutil.copy(_NW_PATH, repo / "scripts" / "nightly-writer-check.py")
+        (repo / "scripts" / "pulse-nightly.py").write_text("x = 1\n", "utf-8")
+        _na_git(repo, "add", "-A")
+        _na_git(repo, "commit", "-q", "-m", "init")
+        b = dp / "bin"
+        b.mkdir()
+        fakepy = b / "fakepy"
+        fakepy.write_text(
+            "#!/bin/sh\n"
+            f'if [ "$1" = "-I" ]; then exec {_shlex.quote(sys.executable)} "$@"; fi\n'
+            'if [ "$2" = "run" ]; then echo "[narrative] enrich-write"; exit 10; fi\n'
+            "exit 0\n", "utf-8")
+        claude = b / "claude"
+        claude.write_text(f"#!/bin/sh\ntouch {_shlex.quote(str(dp / 'claude-called'))}\n"
+                          f"echo '{{}}'\nexit {claude_rc}\n", "utf-8")
+        for f in (fakepy, claude):
+            f.chmod(0o755)
+        env = dict(os.environ, PATH=f"{b}:{os.environ.get('PATH', '')}", AI_PULSE_REPO=str(repo),
+                   AI_PULSE_PYTHON=str(fakepy), NIGHTLY_MAX_HANDOFF="1", NIGHTLY_TAINT_MARKER=str(marker(dp)))
+        p = _subprocess.run(["bash", os.path.join(_HERE, "nightly-shell.sh")], env=env,
+                            capture_output=True, text=True, errors="replace", timeout=60)
+        return p.returncode, (dp / "claude-called").exists(), Path(marker(dp)).exists()
+
+
+_na_s1 = _na_shell_run(lambda dp: dp / "no-such-dir" / "marker", 0)
+_na_s2 = _na_shell_run(lambda dp: dp / "marker", 1)
+acase("外殼守寫作端：汙染標記立不起來就不交（claude 一次都沒叫）；寫作端出錯時標記留著、外殼 exit 2"
+      "（Codex 審 #117 第五輪：標記建立失敗被忽略、出錯時提早拆標記，收尾就會在可能被改過的 repo 裡跑 git）",
+      [list(_na_s1[:2]), [_na_s2[0], _na_s2[2]]], [[2, False], [2, True]])
+acase("外殼守寫作端：比對腳本在第一棒之前複製到 repo 外；寫作端跑在找不到 repo 的 GIT_DIR 底下；"
+      "快照在交出去之前拍、比對在接回 driver 之前做，都跑副本、帶 -I，比對不過就 exit 2"
+      "（寫作端先改 .git/config，同一個 session 裡 Claude Code 自己跑的 git 就會執行它，等不到比對）"
+      "（跑 repo 裡那支，或順序反了，寫作端改過的碼照樣先被執行）",
+      ['CHECK="$SNAPDIR/nightly-writer-check.py"' in _NS,
+       0 <= _na_idx['cp scripts/nightly-writer-check.py "$CHECK"'] < _na_idx['for i in $(seq 1']
+       < _na_idx['"$PY" -I "$CHECK" snapshot'] < _na_idx['resp="$(GIT_DIR="$SNAPDIR/no-git" claude -p']
+       < _na_idx['"$PY" -I "$CHECK" check'] < _na_idx["pulse-nightly.py cost --stage"],
+       "exit 2; }" in "\n".join(_na_sh_lines[_na_idx['"$PY" -I "$CHECK" check']:
+                                              _na_idx['"$PY" -I "$CHECK" check'] + 2])],
+      [True, True, True])
+acase("外殼守寫作端：寫作端只載入 user 設定，不載入 repo 的 .claude/settings.json，也不用 --bare"
+      "（repo 的 hook 跑 repo 內的 Python；寫作端先改寫那支，它會在快照比對之前帶著 API key 被執行，"
+      "PR #117 Codex 審查。--bare 會把工具組換成沒有 Write 的極簡版，分支實跑交棒 8 次全空轉）",
+      [" --setting-sources user " in next((ln for ln in _na_sh_lines if "--allowedTools" in ln), ""),
+       " --bare " in next((ln for ln in _na_sh_lines if "--allowedTools" in ln), "")],
+      [True, False])
+_na_fake_key = "fake-key-for-selftest-0123456789"
+_na_fake_tok = "ghs_faketokenforselftest0123456789"
+_na_hdr_b64 = _na_b64.b64encode(f"x-access-token:{_na_fake_tok}".encode()).decode()
+_na_cfg = f'[http "https://github.com/"]\n\textraheader = AUTHORIZATION: basic {_na_hdr_b64}\n'
+acase("外殼守寫作端：祕密清單是 API key、checkout 存的 base64 標頭、解開後的 token；太短的不收",
+      [_nw.secret_values({"ANTHROPIC_API_KEY": _na_fake_key}, _na_cfg),
+       _nw.secret_values({"ANTHROPIC_API_KEY": "short"}, "[core]\n")],
+      [[_na_fake_key, _na_hdr_b64, _na_fake_tok], []])
+with tempfile.TemporaryDirectory() as _na_d3:
+    _na_wt3 = Path(_na_d3)
+    _na_mkrepo(_na_wt3)
+    (_na_wt3 / "a.md").write_text("a", "utf-8")
+    _na_git(_na_wt3, "add", "-A")
+    _na_git(_na_wt3, "commit", "-q", "-m", "init")
+    _na_git(_na_wt3, "config", "http.https://github.com/.extraheader",
+            f"AUTHORIZATION: basic {_na_hdr_b64}")
+    (_na_wt3 / "title-zh-result.json").write_text('{"x": "' + _na_fake_tok + '"}', "utf-8")
+    (_na_wt3 / "enrich-result.json").write_text('{"x": "ok"}', "utf-8")
+    _na_cfgtxt = open(_na_wt3 / ".git" / "config", encoding="utf-8").read()
+    _na_l = _nw.secret_leaks(str(_na_wt3), ["enrich-result.json", "title-zh-result.json", ".git/config"],
+                             _nw.secret_values({}, _na_cfgtxt))
+    _na_before3 = _nw.snapshot(str(_na_wt3))
+    (_na_wt3 / "digest.json").write_text('{"leak": "' + _na_fake_key + '"}', "utf-8")
+    _na_rc3, _na_msg3 = _nw.check(str(_na_wt3), _na_before3, {"ANTHROPIC_API_KEY": _na_fake_key})
+acase("外殼守寫作端：交棒檔裡有 token 原文就抓，.git/ 底下不看；交棒檔寫進 API key 時 check 回 2、只列路徑不印 key"
+      "（寫作端讀得到行程環境與 .git/config，沒有網路，唯一的外流路徑是寫進會被 commit 的檔）",
+      [_na_l, _na_rc3, "digest.json" in _na_msg3, _na_fake_key in _na_msg3],
+      [["title-zh-result.json"], 2, True, False])
+
+# ── Actions 的成本帳（2026-12-04）：一棒一行，金額取 CLI 回的 total_cost_usd ──────
+from lib import nightcost as _na_cost  # noqa: E402
+_na_r = _na_cost.cli_row({"session_id": "s1", "total_cost_usd": 0.1234567, "num_turns": 3,
+                          "usage": {"input_tokens": 10, "output_tokens": 20,
+                                    "cache_read_input_tokens": 30,
+                                    "cache_creation": {"ephemeral_5m_input_tokens": 4,
+                                                       "ephemeral_1h_input_tokens": 5}}},
+                         "2026-12-04")
+acase("成本帳（Actions）：CLI 的 JSON → 帳本一行，欄位跟雲端那種同一套、金額取 total_cost_usd",
+      [list(_na_r), _na_r["date"], _na_r["session_id"], _na_r["usd_equiv"], _na_r["price_table"],
+       [_na_r[k] for k in ("requests", "input", "output", "cache_read", "cache_write_5m",
+                           "cache_write_1h")], _na_r["note"]],
+      [list(_na_cost.ROW_KEYS), "2026-12-04", "s1", 0.123457, "claude-cli-total_cost_usd",
+       [3, 10, 20, 30, 4, 5], None])
+_na_r2 = [_na_cost.cli_row({"session_id": "s2"}, "2026-12-04"),
+          _na_cost.cli_row({"session_id": "s3", "total_cost_usd": True}, "2026-12-04")]
+acase("成本帳（Actions）：沒有 total_cost_usd、或它是布林，金額是 None 並寫原因，不是 0",
+      [[r["usd_equiv"] for r in _na_r2], ["total_cost_usd" in (r["note"] or "") for r in _na_r2]],
+      [[None, None], [True, True]])
+try:
+    _na_cost.cli_row({"total_cost_usd": 1.0}, "2026-12-04")
+    _na_nosid = "沒有 raise"
+except ValueError as _e:
+    _na_nosid = "session_id" in str(_e)
+acase("成本帳（Actions）：沒有 session_id 就不寫（帳本靠它當 key）", _na_nosid, True)
+
+_na_ncs = importlib.util.spec_from_file_location("nightly_cost_na", os.path.join(_HERE, "nightly-cost.py"))
+_na_nc = importlib.util.module_from_spec(_na_ncs)
+_na_ncs.loader.exec_module(_na_nc)
+with tempfile.TemporaryDirectory() as _na_d2:
+    _na_p = Path(_na_d2)
+    _na_wt2 = _na_repo(_na_p)
+    _na_rows = _na_p / "rows.jsonl"
+    _na_resp = _json.dumps({"session_id": "sx", "total_cost_usd": 0.5})
+    _na_a = _na_nc.main(["--cli-row", "--out", str(_na_rows)], io.StringIO(_na_resp),
+                        {"VAULT_DIR": str(_na_wt2)})
+    _na_rowtxt = _na_rows.read_text("utf-8") if _na_rows.exists() else ""
+    _na_b = _na_nc.main(["--commit-rows", str(_na_rows)], None, {"VAULT_DIR": str(_na_wt2)})
+    _na_log = _na_git(_na_wt2, "log", "-1", "--format=%an|%s").stdout.strip()
+    _na_led = (_na_wt2 / "_probe" / "nightly-cost.jsonl")
+    _na_ledger = _na_cost.parse_ledger(_na_led.read_text("utf-8")) if _na_led.exists() else []
+    _na_empty = _na_nc.main(["--commit-rows", str(_na_p / "none.jsonl")], None,
+                            {"VAULT_DIR": str(_na_wt2)})
+    _na_git(_na_wt2, "checkout", "-q", "-b", "other")
+    _na_off = _na_nc.main(["--commit-rows", str(_na_rows)], None, {"VAULT_DIR": str(_na_wt2)})
+    (_na_wt2 / "_probe" / "nightly-run.json").unlink()
+    _na_nostate = _na_nc.main(["--cli-row", "--out", str(_na_p / "r2.jsonl")], io.StringIO(_na_resp),
+                              {"VAULT_DIR": str(_na_wt2)})
+acase("成本帳（Actions）：--cli-row 的日期取狀態檔那天；--commit-rows 用成本作者 commit 進帳本",
+      [_na_a, _json.loads(_na_rowtxt or "{}").get("date"), _na_b, _na_log,
+       [(r["session_id"], r["usd_equiv"]) for r in _na_ledger]],
+      [0, "2026-12-04", 0, f"{_na_cost.COST_AUTHOR}|chore: nightly cost 2026-12-04", [("sx", 0.5)]])
+acase("成本帳（Actions）：一棒都沒交出去是合法的空、回 0；不在 main 上回 1；狀態檔讀不到回 2、不寫"
+      "（帳本行不能猜日期，猜錯就記到別晚）",
+      [_na_empty, _na_off, _na_nostate, (_na_p / "r2.jsonl").exists()], [0, 1, 2, False])
 
 # ── 對齊 main（2026-09-20）─────────────────────────────────────────────
 # 雲端排程把 session 的工作樹 checkout 在一支臨時分支上，不是 main。commit 那一關
@@ -7933,8 +8348,9 @@ acase("部署只有一個主人：宣告 environment: github-pages 的工作流�
 # 整份 workflow 以前一個 timeout-minutes 都沒有：卡住的那班燒滿預設 6 小時，
 # 而單槽 concurrency 讓後面每一班陪葬。實測正常一班 8～14 分鐘。
 acase("兩支工作流都有 timeout-minutes（沒有的話一次卡住會燒滿 6 小時，"
-      "而 concurrency 是單槽——後面每一班跟著排隊到期被砍）",
-      ["timeout-minutes" in _WF_DR_CODE, "timeout-minutes" in _WF_PG_CODE],
+      "而 concurrency 是單槽——後面每一班跟著排隊到期被砍）。data-refresh 看 refresh 那個 job 本身："
+      "2026-12-04 加了 nightly、finish 兩個 job 之後，整份文字裡找這個字找到的是別的 job（M206 因此活下來）",
+      [isinstance(_cp_wfdoc["jobs"]["refresh"].get("timeout-minutes"), int), "timeout-minutes" in _WF_PG_CODE],
       [True, True])
 # paths 清單跟 pulse-render 實際讀什麼會慢慢分岔，而分岔那天沒有任何東西會紅，
 # 網站只是靜靜停在舊版本。render 是確定性的、分鐘級，寧可多跑幾次。
