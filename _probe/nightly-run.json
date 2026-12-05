@@ -1,176 +1,163 @@
 {
-  "date": "2026-12-04",
-  "started_at": "2026-12-04 22:52Z",
-  "finished": true,
+  "date": "2026-12-05",
+  "started_at": "2026-12-05 22:33Z",
+  "finished": false,
   "cost_prev": {
-    "date": "2026-12-03",
-    "rows": 0,
-    "usd_equiv": null,
+    "date": "2026-12-04",
+    "rows": 7,
+    "usd_equiv": 0.976309,
     "note": null,
-    "latest": "2026-12-02"
+    "latest": "2026-12-04"
   },
   "stages": [
     {
       "id": "align-main",
       "status": "ok",
       "note": "已在 `main`，根目錄沒有殘留的敘述產物",
-      "at": "2026-12-04 22:52Z"
+      "at": "2026-12-05 22:33Z"
     },
     {
       "id": "precheck",
       "status": "ok",
-      "note": "今日 probe 已就緒（_probe/2026-12-04/report.md）",
-      "at": "2026-12-04 22:52Z"
+      "note": "今日 probe 已就緒（_probe/2026-12-05/report.md）",
+      "at": "2026-12-05 22:33Z"
     },
     {
       "id": "enrich-prep",
       "status": "ok",
-      "note": "pulse-enrich-prep  待 enrich=23  已 enrich 跳過=91",
-      "at": "2026-12-04 22:52Z"
+      "note": "pulse-enrich-prep  待 enrich=2  已 enrich 跳過=97",
+      "at": "2026-12-05 22:33Z"
     },
     {
       "id": "enrich-write",
       "status": "ok",
-      "note": "收到 enrich-result.json（23 筆，清單 23 筆）",
-      "at": "2026-12-04 22:54Z",
+      "note": "收到 enrich-result.json（2 筆，清單 2 筆）",
+      "at": "2026-12-05 22:34Z",
       "worklist": {
         "path": "_probe/enrich-worklist.json",
-        "count": 23,
-        "mtime": 1796424755
+        "count": 2,
+        "mtime": 1796510035
       },
-      "cost_usd": 0.240487
+      "cost_usd": 0.087174
     },
     {
       "id": "enrich-apply",
       "status": "ok",
       "note": "rc=0",
-      "at": "2026-12-04 22:54Z"
+      "at": "2026-12-05 22:34Z"
     },
     {
       "id": "gate",
       "status": "ok",
       "note": "rc=0",
-      "at": "2026-12-04 22:54Z"
+      "at": "2026-12-05 22:34Z"
     },
     {
       "id": "dashboard",
       "status": "ok",
       "note": "rc=0",
-      "at": "2026-12-04 22:54Z"
+      "at": "2026-12-05 22:34Z"
     },
     {
       "id": "digest-prep",
       "status": "ok",
-      "note": "pulse-digest-prep  2026-12-04  mode=normal  素材=17 則  配對=136 組",
-      "at": "2026-12-04 22:54Z"
+      "note": "pulse-digest-prep  2026-12-05  mode=normal  素材=2 則  配對=1 組",
+      "at": "2026-12-05 22:34Z"
     },
     {
       "id": "digest-write",
       "status": "ok",
-      "note": "收到 digest.json（素材 17 則）",
-      "at": "2026-12-04 22:55Z",
+      "note": "收到 digest.json（素材 2 則）",
+      "at": "2026-12-05 22:35Z",
       "worklist": {
         "path": "_probe/digest-worklist.json",
-        "count": 17,
-        "mtime": 1796424859
+        "count": 2,
+        "mtime": 1796510076
       },
-      "cost_usd": 0.187315
+      "cost_usd": 0.174826
     },
     {
       "id": "digest-apply",
       "status": "ok",
       "note": "rc=0",
-      "at": "2026-12-04 22:55Z"
+      "at": "2026-12-05 22:35Z"
     },
     {
       "id": "digest-gate",
       "status": "ok",
-      "note": "pulse-digest-gate  draft=100  reviewed=0  rejected=0  共 100 份  → _dashboards/digests.md",
-      "at": "2026-12-04 22:55Z"
+      "note": "pulse-digest-gate  draft=101  reviewed=0  rejected=0  共 101 份  → _dashboards/digests.md",
+      "at": "2026-12-05 22:35Z"
     },
     {
       "id": "narrative-prep",
       "status": "ok",
-      "note": "pulse-narrative-prep  有事件主線=6  待重寫(dirty)=5",
-      "at": "2026-12-04 22:55Z"
+      "note": "pulse-narrative-prep  有事件主線=6  待重寫(dirty)=2",
+      "at": "2026-12-05 22:35Z"
     },
     {
       "id": "narrative-write",
       "status": "ok",
-      "note": "收到 narrative-result.json（5 筆，清單 5 筆）",
-      "at": "2026-12-04 22:55Z",
+      "note": "收到 narrative-result.json（2 筆，清單 2 筆）",
+      "at": "2026-12-05 22:35Z",
       "worklist": {
         "path": "_probe/narrative-worklist.json",
-        "count": 5,
-        "mtime": 1796424903
+        "count": 2,
+        "mtime": 1796510113
       },
-      "cost_usd": 0.130222
+      "cost_usd": 0.1526
     },
     {
       "id": "narrative-apply",
       "status": "ok",
       "note": "rc=0",
-      "at": "2026-12-04 22:55Z"
+      "at": "2026-12-05 22:35Z"
     },
     {
       "id": "github-desc-write",
       "status": "ok",
-      "note": "收到 github-desc-result.json（20 筆，清單 21 筆）｜dry-run 退件（rc=1）後退回重寫過 1 次",
-      "at": "2026-12-04 22:56Z",
+      "note": "收到 github-desc-result.json（10 筆，清單 11 筆）｜dry-run 退件（rc=1）後退回重寫過 1 次",
+      "at": "2026-12-05 22:36Z",
       "worklist": {
         "path": "_probe/github-desc-worklist.json",
-        "count": 21,
-        "mtime": 1796424744
+        "count": 11,
+        "mtime": 1796510023
       },
-      "cost_usd": 0.211147,
+      "cost_usd": 0.178269,
       "bounces": 1,
       "bounce_rc": 1
     },
     {
       "id": "github-desc-apply",
       "status": "ok",
-      "note": "過關 20／退件 0；榜讀不到，這一班算不出覆蓋率（下一班 Actions 會算）",
-      "at": "2026-12-04 22:56Z"
+      "note": "過關 10／退件 0；榜讀不到，這一班算不出覆蓋率（下一班 Actions 會算）",
+      "at": "2026-12-05 22:36Z"
     },
     {
       "id": "title-write",
       "status": "ok",
-      "note": "收到 title-zh-result.json（20 筆，清單 20 筆）｜dry-run 退件（rc=1）後退回重寫過 1 次",
-      "at": "2026-12-04 22:58Z",
+      "note": "收到 title-zh-result.json（9 筆，清單 9 筆）｜dry-run 退件（rc=1）後退回重寫過 1 次",
+      "at": "2026-12-05 22:37Z",
       "worklist": {
         "path": "_probe/title-zh-worklist.json",
-        "count": 20,
-        "mtime": 1796424744
+        "count": 9,
+        "mtime": 1796510023
       },
-      "cost_usd": 0.207138,
+      "cost_usd": 0.128926,
       "bounces": 1,
       "bounce_rc": 1
     },
     {
       "id": "title-apply",
       "status": "ok",
-      "note": "寫入 20 則，退件 0 則（原樣保留 1 則）",
-      "at": "2026-12-04 22:58Z"
+      "note": "寫入 9 則，退件 0 則",
+      "at": "2026-12-05 22:37Z"
     },
     {
       "id": "render",
       "status": "ok",
       "note": "rc=0",
-      "at": "2026-12-04 22:58Z"
-    },
-    {
-      "id": "commit",
-      "status": "ok",
-      "note": "commit 0a94a496 已推上 origin",
-      "at": "2026-12-04 22:58Z"
-    },
-    {
-      "id": "monitor",
-      "status": "ok",
-      "note": "rc=0",
-      "at": "2026-12-04 22:58Z",
-      "full_output": "pulse-monitor  2026-12-04\n  最後一次 probe: 2026-12-04（0 天前）\n  已上線=750  review=97（待處理=82／設計上擋著=15）  未 enrich=0  待處理最久=127 天（進庫天數）\n  人工判定不追=2（理由見 _dashboards/dropped.md）\n  沒收的修碼分支：0 支\n  每日精選：最後一篇 2026-12-04（0 天前）\n  ⚠ 潤稿鏈缺日：**2026-12-03 這 1 天沒有產出**（窗內 1 天），而前後有——「最後一次是哪一天」那個形狀看不見這種洞。先去 origin 上找那幾天的分支：最可能是那一晚做完了、push 只落在 session 自己的分支上。每日精選只寫當天、不回頭補，所以補不補是人的決定\n  ⚠ 每日精選缺日：**2026-12-03 這 1 天沒有產出**（窗內 1 天），而前後有——「最後一次是哪一天」那個形狀看不見這種洞。先去 origin 上找那幾天的分支：最可能是那一晚做完了、push 只落在 session 自己的分支上。每日精選只寫當天、不回頭補，所以補不補是人的決定\n  夜班成本（API 等價，帳本從 2026-10-01 起）\n    近 7 天 USD 3.5992｜有金額 5 天、量不到 0 天（null 0 行）、沒有帳本行 2 天\n    近 30 天 USD 19.5404｜有金額 26 天、量不到 0 天（null 0 行）、沒有帳本行 4 天\n  ── blocker 分佈 ──\n     72  thin_research_analysis\n     12  generic_entity\n     11  stale_backfill\n      4  thin_by_policy\n      1  thin_fact\n  ── 待處理卡最久的 5 則 ──\n    [127d/已enrich] Gemini Robotics 2 brings whole body intelligence to robots\n           thin_research_analysis\n    [127d/已enrich] GPU Management: Why Idle GPUs Are the New Grounded Aircraft\n           generic_entity\n    [126d/已enrich] Investigating Incidents Cybersecurity Evals\n           thin_research_analysis\n    [125d/已enrich] Ten advances in mathematics and theoretical computer science\n           thin_fact,thin_research_analysis\n    [115d/已enrich] Thinking of ACE? We Can Do It with Fewer Tokens\n           thin_research_analysis\n  ── 覆蓋範圍（近 30 天，實有語料 31 天）──\n     必盯實體                 來源   看見   事件   上線  最後看見\n     OpenAI                2  997   84   78  0d 前\n     Anthropic             1  327   19   17  0d 前\n     Google DeepMind       1  109    7    6  0d 前\n     Google                1  329   10    8  0d 前\n     Meta                  1  283    0    0  0d 前\n     Microsoft             1  198    1    1  0d 前\n     NVIDIA                1  714   53   49  0d 前\n     Hugging Face          1  125   15    9  0d 前\n     xAI                   1    4    1    1  0d 前\n     Mistral AI            1    2    0    0  2d 前\n     Alibaba               1    4    1    1  12d 前\n     DeepSeek              0  264    0    0  0d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Safe Superintelligence    0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Thinking Machines Lab    0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Cohere                0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Perplexity            0   15    0    0  0d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Anysphere (Cursor)    0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Cognition             0    1    0    0  27d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Scale AI              0  168    0    0  0d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Z.ai                  0   12    0    0  3d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Moonshot AI           0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     MiniMax               0   66    0    0  0d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     ByteDance             0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Baidu                 0    1    0    0  29d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Tencent               0    3    0    0  17d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     AMD                   1   34    0    0  0d 前\n     TSMC                  0   13    0    0  0d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Broadcom              0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Groq                  0    3    0    0  0d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Cerebras              0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     CoreWeave             0    1    0    0  23d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     AWS                   0   79    1    1  0d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     可跑來源 29 條，其中 6 條本窗口零產出：src-amd-ir, src-gh-openai-codex, src-media-theregister, src-media-venturebeat, src-mistral-news, src-qwen-blog\n     ⚠ 來源已死但每班照樣有貨 4 條：src-gh-vllm-releases（最新 2026-11-16，落後 18 天，門檻 14）、src-kol-lilianweng（最新 2026-07-04，落後 153 天，門檻 120）、src-meta-research（最新 2023-05-17，落後 1297 天，門檻 30）、src-xai-news（最新 2026-11-16，落後 18 天，門檻 14）\n     最新一筆 published 量不到：無\n"
+      "at": "2026-12-05 22:37Z"
     }
   ],
-  "updated_at": "2026-12-04 22:58Z"
+  "updated_at": "2026-12-05 22:37Z"
 }

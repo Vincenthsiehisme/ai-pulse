@@ -250,9 +250,9 @@
     "zh": "把任何程式碼轉成可互動探索、搜尋與提問的知識圖譜，支援 Claude Code、Codex、Cursor 等"
   },
   "Evil0ctal/Douyin_TikTok_Download_API": {
-    "at": "2026-10-21T19:47:16+00:00",
-    "src_hash": "42ab820d020b",
-    "zh": "自架的抖音、TikTok、B 站資料擷取與無浮水印影片下載 API，支援 MCP、離線語音轉文字與 Docker"
+    "at": "2026-12-05T22:36:28+00:00",
+    "src_hash": "934b8091ba70",
+    "zh": "自架的抖音、TikTok 資料擷取與無浮水印下載 API，含 MCP server、離線語音轉文字"
   },
   "FareedKhan-dev/kimi-k3-in-c": {
     "at": "2026-08-10T19:09:33+00:00",
@@ -298,6 +298,11 @@
     "at": "2026-10-02T20:16:53+00:00",
     "src_hash": "6f6b0db29424",
     "zh": "白箱 AGI 架構探索：後設認知、持續學習、世界模型、自我改進，以及不用 LLM 的可稽核管線與信任護欄"
+  },
+  "FutureMLS-Lab/FlashStates": {
+    "at": "2026-12-05T22:36:28+00:00",
+    "src_hash": "cf119488bad6",
+    "zh": "替 agentic LLM 推論做彈性的混合狀態管理"
   },
   "GabrieleLozupone/kokon": {
     "at": "2026-11-08T20:04:50+00:00",
@@ -559,6 +564,11 @@
     "src_hash": "0a978634acfe",
     "zh": "個人圖書館員 agent：在你的電腦上問任何事、整理檔案、記住重要資訊與檔案"
   },
+  "MaryCache/imozuru": {
+    "at": "2026-12-05T22:36:28+00:00",
+    "src_hash": "cdb9962bfc62",
+    "zh": "Claude Code 的 skill：從不熟的領域一路往下挖，直到找到原文"
+  },
   "MemPalace/mempalace": {
     "at": "2026-10-03T18:55:46+00:00",
     "src_hash": "29a79ebcd2bd",
@@ -749,6 +759,11 @@
     "src_hash": "c96115a1a7ac",
     "zh": "高效 RSI（遞迴自我改進）研究的統一框架"
   },
+  "RinDig/icm-architect": {
+    "at": "2026-12-05T22:36:28+00:00",
+    "src_hash": "67e0af12dbcd",
+    "zh": "Agent skill：把流程、想法或問題設計成 ICM 工作區（資料夾結構即 agent 架構），或改造現有資料夾"
+  },
   "RunanywhereAI/trnrt": {
     "at": "2026-11-11T22:25:07+00:00",
     "src_hash": "0da090c8d834",
@@ -815,9 +830,9 @@
     "zh": "0.8B 到 27B 的開放決策模型，一次輸出各選項的校準機率，沒把握才補一段短思考"
   },
   "TauricResearch/TradingAgents": {
-    "at": "2026-08-10T00:35:39+00:00",
-    "src_hash": "07fb9f695eda",
-    "zh": "TradingAgents：多 agent LLM 金融交易框架"
+    "at": "2026-12-05T22:36:28+00:00",
+    "src_hash": "58cddc38c4cc",
+    "zh": "TradingAgents：邁向 agentic 的金融研究"
   },
   "Tejashmakwana/motionmaxxing": {
     "at": "2026-10-31T19:40:39+00:00",
@@ -1379,6 +1394,11 @@
     "src_hash": "9b4d064a6baf",
     "zh": "給 Claude Code 與 AI agent 用的行銷技能：轉換率優化、文案、SEO 與成長工程分析"
   },
+  "corvo-technology/corvo-nfse": {
+    "at": "2026-12-05T22:36:28+00:00",
+    "src_hash": "ce425137305a",
+    "zh": "開立巴西發票（NFS-e、NF-e、NFC-e）的開源 API，可自架或雲端，附 MCP server"
+  },
   "cporter202/agentic-ai-starters": {
     "at": "2026-10-29T20:47:36+00:00",
     "src_hash": "653aa417c718",
@@ -1794,6 +1814,11 @@
     "src_hash": "8f084912b825",
     "zh": "Blender 的 AI 助手與 MCP server，有視覺化對話與多 agent 流程"
   },
+  "hridaya423/phonedriver": {
+    "at": "2026-12-05T22:36:28+00:00",
+    "src_hash": "b894d11a3885",
+    "zh": "讓 AI agent 看見並控制 Android、iPhone 的 MCP server 與 CLI，付款前先問"
+  },
   "huawei-csl/MACaQ": {
     "at": "2026-11-16T23:58:55+00:00",
     "src_hash": "9e903c065849",
@@ -2144,6 +2169,11 @@
     "src_hash": "6f9c671048a4",
     "zh": "AI agent 的記憶層，可直接套用的記憶基礎設施，讓上下文持續保留，為正式環境設計"
   },
+  "microsoft/FreeHand": {
+    "at": "2026-12-05T22:36:28+00:00",
+    "src_hash": "91ceae3b9fb8",
+    "zh": "把決定交給模型的 agent harness：約 200 字 prompt、一個 bash 工具、自編 context"
+  },
   "microsoft/TokenEconomizer": {
     "at": "2026-10-31T19:40:39+00:00",
     "src_hash": "886d73278ee7",
@@ -2210,9 +2240,9 @@
     "zh": "做行動裝置自動化與抓取的 MCP server，支援 iOS、Android、模擬器與實機"
   },
   "mocasus/unprompted": {
-    "at": "2026-12-04T22:56:45+00:00",
-    "src_hash": "2a8633244be6",
-    "zh": "給 AI coding agent 的網頁設計引擎與反 slop 過濾器，含 WCAG、Tailwind v4"
+    "at": "2026-12-05T22:36:28+00:00",
+    "src_hash": "f0322dfad420",
+    "zh": "給 AI coding agent 的網頁設計引擎與反 slop 過濾器：7 種 WCAG 風格、67 項檢查"
   },
   "modelcontextprotocol/python-sdk": {
     "at": "2026-10-05T22:18:12+00:00",
@@ -2258,6 +2288,11 @@
     "at": "2026-07-27T19:23:58+00:00",
     "src_hash": "f6970773b060",
     "zh": "一整間 AI 代理商在你手上：從前端高手到 Reddit 社群專家，每個 agent 都是有個性的專才"
+  },
+  "mttydev/miao": {
+    "at": "2026-12-05T22:36:28+00:00",
+    "src_hash": "c639f622ff6c",
+    "zh": "在終端機與你協作的開源 AI agent。自選模型、持久 session、成本可見，可搭配 mtty"
   },
   "muaaz9329/cheap-ag": {
     "at": "2026-11-09T23:57:52+00:00",

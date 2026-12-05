@@ -1,9 +1,7 @@
-# 被門禁擋下（99）
+# 被門禁擋下（97）
 
 > status: review，未通過 readiness gate。多為行銷 PR 或非 AI 政策噪音。
 
-- **[[Events/evt-2026-12-05-23fbaa|Joint statement from OpenAI and Anthropic on recent advances in crypto]]** — Anthropic — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-04-932c4a|Sierra completes 3 months of work in 2 days with Codex]]** — Scale AI — blockers: placeholder_content, thin_fact, missing_category, missing_track
 - **[[Events/evt-2026-12-03-13466a|How we measure alignment]]** — OpenAI — blockers: thin_research_analysis
 - **[[Events/evt-2026-12-02-563a0b|The demand for frontier intelligence]]** — OpenAI — blockers: thin_research_analysis
 - **[[Events/evt-2026-12-02-af52a1|Voice Code Bench joins the Open ASR Leaderboard]]** — Hugging Face — blockers: thin_research_analysis

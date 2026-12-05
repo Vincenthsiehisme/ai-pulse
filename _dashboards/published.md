@@ -1,12 +1,18 @@
-# 已發布事件（750）
+# 已發布事件（752）
 
 > 由 pulse-dashboard.py 自動產生，只列 status: published。
+
+## 2026-12-05
+- **[[Events/evt-2026-12-05-23fbaa|Joint statement from OpenAI and Anthropic on recent advances in cryptography]]** — OpenAI、Anthropic · research · conf 80 · heat 未量測
+  OpenAI 與 Anthropic 聯合聲明：各自測試未發布模型時，發現網路上部分密碼學存在弱點。
 
 ## 2026-12-04
 - **[[Events/evt-2026-12-04-0f1bb4|Welcome Qwen 4: Cutting-edge intelligence on-device]]** — Alibaba · model-capability · conf 73 · heat 未量測
   Hugging Face 發文歡迎 Qwen 4，主打裝置端的尖端智慧。
 - **[[Events/evt-2026-12-04-6a71bc|Expanding AI access for California’s public servants]]** — OpenAI · policy · conf 73 · heat 未量測
   加州符合資格的州與地方機關可用 ChatGPT Enterprise，免每人月平台費、用量半價。
+- **[[Events/evt-2026-12-04-932c4a|Sierra completes 3 months of work in 2 days with Codex]]** — OpenAI · product · conf 73 · heat 未量測
+  OpenAI 客戶案例稱，Sierra 用 Codex 把原本三個月的工作壓到兩天做完。
 - **[[Events/evt-2026-12-04-dd3eba|Ash: a leading Physical AI model built for the edge]]** — Multiverse Computing · model-capability · conf 73 · heat 未量測
   Multiverse Computing 發表 Ash，主打為邊緣裝置設計的實體 AI 模型。
 

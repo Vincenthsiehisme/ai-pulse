@@ -3,7 +3,7 @@
 # 依 speak-human-tw 重寫，且夾在兩道確定性關卡之間——prep 用事件簽章變化決定「哪條要重寫」（不由 LLM 判斷），
 # apply 過 voice_clean 機械清理、不新增語意。thesis、lenses 不由此流程動。
 version: 1
-updated: '2026-12-04'
+updated: '2026-12-05'
 tracks:
   infra-cost:
     thesis: 本週這條線的訊號幾乎全來自 NVIDIA 一家——主軸是把 agent 與後訓練時代的『每一塊錢算力』壓低，並從資料中心往機器人、邊緣、實體模擬延伸。
@@ -24,8 +24,8 @@ tracks:
       watch: 第三方 harness 的複現結果。
   model-research:
     thesis: 訊號集中在 Google DeepMind 的 Gemini Flash 輕量線快速分化，NVIDIA Nemotron 從另一端逼近——主軸是『小而專、成本導向』的模型迭代，而非追單一最強模型。
-    now: 12-03、12-04 新增四則，都只有標題與一行說明。Hugging Face 發文歡迎 Qwen 4，主打裝置端；Multiverse Computing 發表 Ash，定位是邊緣裝置用的實體 AI 模型；QVAC 的 VisionPsy2 瞄準 10 億參數以下的裝置端視覺語言模型；Ai2 的 Molmo 3 替開放視覺語言模型加上 3D 理解與定位。四則的參數量、基準成績與授權我們都沒取得。再前面的 DR Tulu 2（Ai2 的開放深度研究 agent）與 NVIDIA Model Risk Bench 同樣只有標題層級的資訊。
-    next: 看 Qwen 4 的尺寸、授權與裝置端實測；看 VisionPsy2 是否真的把規模壓在 10 億參數以下並附基準；看 Molmo 3 的權重是否開放、3D 定位有沒有量化成績；看 Ash 的硬體需求與可用方式；DR Tulu 2 的基準與 Model Risk Bench 的評測項目仍待補。
+    now: 12-05 新增一則：OpenAI 與 Anthropic 發表聯合聲明，說兩家各自測試未發布模型時，發現網路上部分密碼學存在弱點。我們手上只有標題與一行說明，哪些演算法、弱點多嚴重、是否已通知維護方，都沒取得。12-03、12-04 的四則同樣只有標題層級：Hugging Face 發文歡迎 Qwen 4，主打裝置端；Multiverse Computing 發表 Ash，定位是邊緣裝置用的實體 AI 模型；QVAC 的 VisionPsy2 瞄準 10 億參數以下的裝置端視覺語言模型；Ai2 的 Molmo 3 替開放視覺語言模型加上 3D 理解與定位。這四則的參數量、基準成績與授權我們都沒拿到。再前面的 DR Tulu 2（Ai2 的開放深度研究 agent）與 NVIDIA Model Risk Bench 也只有標題層級的資訊。
+    next: 看聯合聲明有沒有附技術細節：受影響的密碼學元件、是否有修補或緩解建議；看兩家是否說明測的是哪些未發布模型。其餘照舊：Qwen 4 的尺寸、授權與裝置端實測；VisionPsy2 是否真的把規模壓在 10 億參數以下並附基準；Molmo 3 的權重是否開放、3D 定位有沒有量化成績；Ash 的硬體需求與可用方式；DR Tulu 2 的基準與 Model Risk Bench 的評測項目仍待補。
     lenses:
     - role: 產品
       question: 該選哪個輕量模型接進產品？
@@ -59,8 +59,8 @@ tracks:
       watch: 其他雲廠是否跟進同樣的形式。
   agent-refactor:
     thesis: 尚無足夠已發布事件可支撐判斷——等抓取鏈在這條主線收斂出事件後補上。
-    now: 12-02、12-03 新增四則，全是廠商或客戶自述。Intuit 與 OpenAI 打造 NightFalcon，自動化資安調查並引導修補；GoDaddy 把 OpenAI Daybreak 用在日常資安工作；Momentic 用 OpenAI 模型讓測試程式跟著產品變動自行調整。三則都沒有誤報率、修補成功率或節省工時的數字。Anthropic 的 Finance Agents 依授權只列標題與連結，內文不轉述。
-    next: 看 NightFalcon 與 Daybreak 有沒有公布調查準確度、誤報率或人工複核比例；看 Momentic 的自適應測試在產品大改版時是否仍穩定；看資安這條 agent 用法是否出現 Intuit、GoDaddy 以外的採用方；Finance Agents 的功能範圍請看原文。
+    now: 12-04 新增一則：OpenAI 客戶案例稱 Sierra 用 Codex 把原本三個月的工作壓到兩天做完。這是廠商案例的自述，任務內容、驗收方式與人力投入我們都沒看到。12-02、12-03 的幾則也全是廠商或客戶自述：Intuit 與 OpenAI 打造 NightFalcon，自動化資安調查並引導修補；GoDaddy 把 OpenAI Daybreak 用在日常資安工作；Momentic 用 OpenAI 模型讓測試程式跟著產品變動自行調整。這幾則都沒有誤報率、修補成功率或節省工時的數字。Anthropic 的 Finance Agents 依授權只列標題與連結，內文不轉述。
+    next: 看 Sierra 那則「三個月變兩天」有沒有說明比較基準與品質檢查；看 NightFalcon 與 Daybreak 有沒有公布調查準確度、誤報率或人工複核比例；看 Momentic 的自適應測試在產品大改版時是否仍穩定；看資安這條 agent 用法是否出現 Intuit、GoDaddy 以外的採用方。Finance Agents 的功能範圍請看原文。
     lenses: []
   global-map:
     thesis: 尚無足夠已發布事件可支撐判斷——等抓取鏈在這條主線收斂出事件後補上。
