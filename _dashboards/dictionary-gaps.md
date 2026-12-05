@@ -1,11 +1,11 @@
 ---
-generated_day: '2026-12-04'
+generated_day: '2026-12-05'
 generator: scripts/pulse-dictionary-gaps.py
 ---
 
 # 字典補漏候選（跨天累積）
 
-語料範圍：**127 天**（2026-07-24 … 2026-12-04），去重後 **8480** 列。
+語料範圍：**128 天**（2026-07-24 … 2026-12-05），去重後 **8532** 列。
 晉升門檻：跨 ≥2 來源、≥3 次（`gate.yaml` 的 `clustering.unknown_entity`，與 `_probe/<日>/report.md`
 的當班區塊讀同一份）。
 
@@ -17,14 +17,14 @@ generator: scripts/pulse-dictionary-gaps.py
 
 | 候選 | 次數 | 來源數 |
 |---|---|---|
-| Show HN | 266 | 2 |
+| Show HN | 268 | 2 |
 | Apple | 183 | 6 |
 | Amazon | 146 | 7 |
-| Jensen Huang | 89 | 7 |
-| Here | 84 | 9 |
-| LLMs | 77 | 14 |
+| Jensen Huang | 90 | 7 |
+| Here | 85 | 9 |
+| LLMs | 78 | 14 |
+| CEO | 77 | 7 |
 | There | 76 | 10 |
-| CEO | 76 | 7 |
 | September | 71 | 8 |
 | LLM | 71 | 13 |
 | They | 70 | 9 |
@@ -36,24 +36,24 @@ generator: scripts/pulse-dictionary-gaps.py
 | Muse | 62 | 6 |
 | One | 60 | 10 |
 | October | 58 | 8 |
-| Huang | 55 | 6 |
-| Python | 53 | 5 |
+| Huang | 57 | 6 |
+| Python | 54 | 5 |
 | Pro | 53 | 8 |
+| When | 50 | 13 |
 | With | 50 | 10 |
-| When | 49 | 13 |
 | Chinese | 49 | 8 |
 | Linux | 49 | 6 |
 | San Francisco | 48 | 9 |
+| Rust | 47 | 3 |
 | AI-powered | 46 | 10 |
-| Rust | 46 | 3 |
 | Android | 44 | 4 |
 | July | 43 | 9 |
+| AI-generated | 42 | 9 |
 | IPO | 42 | 9 |
-| AI-generated | 41 | 9 |
 | Windows | 41 | 6 |
 | Astra | 41 | 7 |
+| These | 40 | 8 |
 | Last | 40 | 7 |
-| These | 38 | 8 |
 | Wednesday | 37 | 5 |
 | SpaceX | 37 | 9 |
 | August | 37 | 8 |
@@ -64,18 +64,18 @@ generator: scripts/pulse-dictionary-gaps.py
 | Best Buy | 35 | 2 |
 | Monday | 34 | 7 |
 | Learn | 34 | 6 |
+| Friday | 34 | 4 |
 | Research | 33 | 6 |
 | Elon Musk | 33 | 5 |
-| Friday | 33 | 4 |
 | Some | 32 | 8 |
+| YouTube | 32 | 7 |
 | Samsung | 32 | 5 |
 | Europe | 31 | 8 |
 | Thursday | 31 | 6 |
 | While | 31 | 4 |
-| YouTube | 30 | 7 |
+| Over | 30 | 7 |
 | Mac | 29 | 4 |
 | Fable | 29 | 8 |
-| Over | 29 | 7 |
 | America | 28 | 8 |
 
 ## 單來源高頻（觀察用，不列入晉升）
@@ -92,9 +92,9 @@ generator: scripts/pulse-dictionary-gaps.py
 | Tags | 44 | src-kol-simonwillison |
 | A Blog | 40 | src-hf-blog |
 | Hi HN | 37 | src-hn-frontpage |
+| Datasette | 32 | src-kol-simonwillison |
 | Register | 32 | src-media-techcrunch |
 | Launch HN | 31 | src-hn-frontpage |
-| Datasette | 31 | src-kol-simonwillison |
 | The Verge | 28 | src-media-theverge |
 | MIT Technology Review | 28 | src-media-mit-techreview |
 | Opt | 27 | src-media-theverge |
@@ -105,18 +105,18 @@ generator: scripts/pulse-dictionary-gaps.py
 | Hey HN | 20 | src-hn-frontpage |
 | GeForce NOW | 19 | src-nvidia-blog |
 | The Stepback | 17 | src-media-theverge |
-| Installer No | 15 | src-media-theverge |
-| Verge-iest | 15 | src-media-theverge |
-| Installer | 15 | src-media-theverge |
+| Installer No | 16 | src-media-theverge |
+| Verge-iest | 16 | src-media-theverge |
+| Installer | 16 | src-media-theverge |
 | The Algorithm | 14 | src-media-mit-techreview |
 | Roundtables | 14 | src-media-mit-techreview |
 | Verge | 13 | src-media-theverge |
 | FCC | 12 | src-media-theverge |
+| PlayStation | 12 | src-media-theverge |
 | Disrupt | 12 | src-media-techcrunch |
 | VCs | 12 | src-media-techcrunch |
 | TechCrunch Founder Summit | 12 | src-media-techcrunch |
 | YC S26 | 11 | src-hn-frontpage |
-| PlayStation | 11 | src-media-theverge |
 | Victoria Song | 11 | src-media-theverge |
 | Apple TV | 10 | src-media-theverge |
 | Series A | 10 | src-media-techcrunch |
@@ -130,15 +130,15 @@ generator: scripts/pulse-dictionary-gaps.py
 | European Biotech Act | 9 | src-ep-itre |
 | Code | 9 | src-hn-frontpage |
 | Open-source | 9 | src-hn-frontpage |
+| Datasette Agent | 9 | src-kol-simonwillison |
 | At TechCrunch Disrupt | 8 | src-media-techcrunch |
-| Datasette Agent | 8 | src-kol-simonwillison |
+| Decoder | 8 | src-media-theverge |
 | Bose | 8 | src-media-theverge |
 | Thankfully | 8 | src-media-theverge |
 | Nintendo Switch | 8 | src-media-theverge |
 | Woot | 7 | src-media-theverge |
 | Galaxy Z Fold | 7 | src-media-theverge |
 | Spider-Man | 7 | src-media-theverge |
-| Decoder | 7 | src-media-theverge |
 | Innovators Under | 7 | src-media-mit-techreview |
 | IBM Granite | 7 | src-hf-blog |
 | YC S23 | 7 | src-hn-frontpage |

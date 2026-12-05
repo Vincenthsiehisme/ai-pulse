@@ -14,9 +14,9 @@ lifecycle: "probing"
 robots_ok: true
 license_note: "titles + links only"
 endpoint: "https://deepmind.google/blog/rss.xml"
-robots_checked_day: "2026-11-27"
+robots_checked_day: "2026-12-05"
 first_fetch_at: "2026-07-23"
-last_observed_day: "2026-12-04"
+last_observed_day: "2026-12-05"
 items_observed: 77
 events_bound: 48
 events_published: 35

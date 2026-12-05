@@ -16,11 +16,11 @@ robots_ok: true
 license_note: "titles + excerpt + link"
 can_satisfy_primary: false
 endpoint: "https://simonwillison.net/atom/everything/"
-robots_checked_day: "2026-11-27"
+robots_checked_day: "2026-12-05"
 first_fetch_at: "2026-07-25"
-last_observed_day: "2026-12-04"
-items_observed: 390
-events_bound: 14
+last_observed_day: "2026-12-05"
+items_observed: 394
+events_bound: 15
 events_published: 12
 health_score: 100
 consecutive_failures: 0
@@ -36,8 +36,8 @@ last_status: 200
 | 層 | 數字 | 這一格是 0 代表什麼 |
 |---|---|---|
 | 收錄 | `probing` | 會被抓 |
-| 已觀測 | 390 筆 | 抓到了，但站方那陣子沒發東西 |
-| 有效產出 | 14 則事件 | 抓到了但聚類沒把它綁成證據 |
+| 已觀測 | 394 筆 | 抓到了，但站方那陣子沒發東西 |
+| 有效產出 | 15 則事件 | 抓到了但聚類沒把它綁成證據 |
 | 已發布 | 12 則 | 綁上了但門禁擋著——那是設計，不是故障 |
 
 > 這條來源不能單獨作為一手證據（`can_satisfy_primary: false`）。它的角色是佐證與獨立性，不是「事情發生了」的來源。

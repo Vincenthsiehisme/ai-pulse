@@ -3,7 +3,7 @@ id: track-agent-refactor
 kind: track
 slug: agent-refactor
 color: '#4ee4ba'
-generated_day: '2026-12-04'
+generated_day: '2026-12-05'
 generator: scripts/pulse-entity-notes.py
 tags: [track]
 ---
@@ -14,16 +14,20 @@ tags: [track]
 
 上面這句是 `_config/narratives.yaml` 的編輯層 `thesis`。每夜重寫的 `now` / `next` **刻意不抄過來**——抄過來會出現兩份可能不一致的同一段話，要讀就去看那個檔。
 
-事件 **92** 則：`published` 77、`review` 15
+事件 **96** 則：`published` 80、`review` 16
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
+| 2026-12-03 | [[Events/evt-2026-12-03-f5050d\|Intuit and OpenAI build NightFalcon to secure complex workflows]] | published |
+| 2026-12-02 | [[Events/evt-2026-12-02-b49991\|How GoDaddy brings OpenAI Daybreak into everyday security work]] | published |
+| 2026-12-02 | [[Events/evt-2026-12-02-3bd323\|Momentic builds software tests that adapt as products change]] | published |
 | 2026-12-02 | [[Events/evt-2026-12-02-1a4603\|Finance Agents]] | published |
 | 2026-12-01 | [[Events/evt-2026-12-01-a45acf\|NVIDIA’s Kari Briski: Open Models Are Driving a ‘Fundamental Shift in Developing and Building Software’]] | published |
 | 2026-12-01 | [[Events/evt-2026-12-01-9e4f9f\|NVIDIA GeoNeMo Helps Developers Build Agents to Speed Geospatial Intelligence from Earth to Orbit]] | published |
 | 2026-12-01 | [[Events/evt-2026-12-01-9dd75e\|NVIDIA’s Justin Boitano: Building the Technology Foundation for Safe, Secure Agents]] | published |
 | 2026-12-01 | [[Events/evt-2026-12-01-3739b5\|Accurate scientific data curation and citation verification with Google Antigravity]] | published |
 | 2026-12-01 | [[Events/evt-2026-12-01-28014a\|Harness Engineering Through Configuration: What VAKRA Taught CUGA]] | review |
+| 2026-11-28 | [[Events/evt-2026-11-28-9aa426\|Evaluating agents entirely on the Hub]] | review |
 | 2026-11-26 | [[Events/evt-2026-11-26-44661e\|Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems]] | review |
 | 2026-11-25 | [[Events/evt-2026-11-25-b19121\|An Indic Voice Agent with CUGA]] | published |
 | 2026-11-25 | [[Events/evt-2026-11-25-42d6b7\|Where scientists draw the line on AI agents]] | review |

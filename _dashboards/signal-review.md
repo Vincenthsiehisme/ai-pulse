@@ -1,5 +1,5 @@
 ---
-generated_day: "2026-12-04"
+generated_day: "2026-12-05"
 ---
 
 # 待回答：我上次說要看什麼，結果呢
@@ -9,7 +9,7 @@ generated_day: "2026-12-04"
 
 **這一頁不判定任何事。** 它只是把該問的問題整理出來讓人回答。為什麼不自動判定，見 `docs/design/2026-08-11-theme-tracking-revisited.md`。
 
-待回答 **719** 則／已裁決 **26** 則。
+待回答 **736** 則／已裁決 **26** 則。
 
 回答方式：
 
@@ -24,25 +24,25 @@ python scripts/pulse-signal-review.py --answer <sid> \
 
 ## 主線層（6）
 
-- **`infra-cost#fbc40210`** — infra-cost
-  > 看 P7 的定價、區域與配額開放速度；看 SpaceX 與 NVIDIA 公布的發射與成本細節；看 Aerial Sense 的偵測精度與電信業者試點，以及 cuPlasma 的基準數字。
+- **`infra-cost#f8497f9d`** — infra-cost
+  > 看 P7 的定價、區域與配額開放速度；看資料中心「調光」是否有電力業者或場址的實際試點與節電數字；看網路部門講的單一運算單元有沒有對應的產品與頻寬規格；量子那篇沒有時程與里程碑，等具體數字出現再判斷。
 
-- **`model-research#989b057b`** — model-research
-  > 看 DR Tulu 2 的基準成績與權重授權；看 Model Risk Bench 的評測項目、是否開源與有哪些採用方；Granite Docling V2 與 Olmicro 的參數量、授權與第三方實測仍待補。
+- **`model-research#07baf6fa`** — model-research
+  > 看 Qwen 4 的尺寸、授權與裝置端實測；看 VisionPsy2 是否真的把規模壓在 10 億參數以下並附基準；看 Molmo 3 的權重是否開放、3D 定位有沒有量化成績；看 Ash 的硬體需求與可用方式；DR Tulu 2 的基準與 Model Risk Bench 的評測項目仍待補。
 
-- **`product-market#787e8f88`** — product-market
-  > 看 NVIDIA 新模型與晶片的型號與供貨時間；看 Halos 的機器人廠商採用名單與認證進度；看本機 AI 硬體的規格與價格；Claude Design 的功能與定價請看原文。
+- **`product-market#2e313483`** — product-market
+  > 看加州方案有多少機關實際簽約、半價折扣的適用期限；看 dots 在 Plus 之外的開放範圍與定價；看 Salesforce 整合何時開放、哪些流程先上線；看 NVIDIA 新機器人模型與晶片的型號與供貨時間；Claude Design 的功能與定價請看原文。
 
 - **`capital-evolution#bad44f63`** — capital-evolution
   > 看 AWS 與 OpenAI 公布的具體產品、區域與計價；看 NVIDIA 是否給出廠址、產能與投資金額；〈People must remain in control of the future〉請看原文，另看 Anthropic IPO 定價與發行規模的原文及掛牌後表現。
 
-- **`agent-refactor#231db80e`** — agent-refactor
-  > 看 Antigravity 引用驗證的第三方錯誤率；看 NVIDIA 是否公布 agent 安全的產品或參考架構；看 GeoNeMo 的開源範圍與首批使用單位；Finance Agents 的功能範圍請看原文。
+- **`agent-refactor#db31727c`** — agent-refactor
+  > 看 NightFalcon 與 Daybreak 有沒有公布調查準確度、誤報率或人工複核比例；看 Momentic 的自適應測試在產品大改版時是否仍穩定；看資安這條 agent 用法是否出現 Intuit、GoDaddy 以外的採用方；Finance Agents 的功能範圍請看原文。
 
-- **`global-map#7602049d`** — global-map
-  > 看風險管理文章是否附可驗證的評估門檻，以及政策圈與第三方的回應；看 Dean Ball 那篇有沒有提出具體的制度建議。 看智利合作是否公布預算、參與的政府部門與首批新創名單；看北約合作是否公布參與機構與第一批可驗證的漏洞發現與修補成果；看 King's Trust 課程是否開跑、首批受訓人數；看 Anthropic 加拿大那篇原文是投資、合作還是據點；看 OpenAI 200 萬美元的受款團隊；看韓國業者後續是否公布與 NVIDIA 的機器人或實體 AI 專案。
+- **`global-map#f9cdfa66`** — global-map
+  > 看 Genesis Mission 是否公布專案清單、經費與已產出的成果；看智利合作是否公布預算、參與的政府部門與首批新創名單；看北約合作是否公布參與機構與第一批可驗證的漏洞發現與修補成果；看 King's Trust 課程是否開跑、首批受訓人數；看 Anthropic 加拿大那篇原文是投資、合作還是據點；看韓國業者後續是否公布與 NVIDIA 的機器人或實體 AI 專案。
 
-## 事件層（713）
+## 事件層（730）
 
 - **`evt-2026-07-07-81e525#9653fa46`** — evt-2026-07-07-81e525
   > 獨立的 agent 工作負載 benchmark、Vera 的實際規格與供貨時間。
@@ -2180,5 +2180,56 @@ python scripts/pulse-signal-review.py --answer <sid> \
 - **`evt-2026-12-02-1a4603#6f1fa1ba`** — evt-2026-12-02-1a4603
   > 功能範圍、客戶與合規說明。
 
+- **`evt-2026-12-02-3bd323#7cef8dc2`** — evt-2026-12-02-3bd323
+  > 看 Momentic 或其客戶是否公開測試維護工時、失敗診斷準確率這類可驗證數字。
+
+- **`evt-2026-12-02-505c5c#1cee1264`** — evt-2026-12-02-505c5c
+  > 看 dots 的使用限額、支援的應用程式清單，以及是否延伸到其他方案。
+
+- **`evt-2026-12-02-6c59a0#f21630d4`** — evt-2026-12-02-6c59a0
+  > 看外掛可執行的操作範圍、上線時程，以及 Salesforce 方是否同步公布客戶採用數。
+
+- **`evt-2026-12-02-b49991#99673ba3`** — evt-2026-12-02-b49991
+  > 看 GoDaddy 或 OpenAI 是否公布弱點分級的準確率、誤報率或審查時間變化。
+
+- **`evt-2026-12-02-b960cc#b7ee4f29`** — evt-2026-12-02-b960cc
+  > 看能源部是否公布專案清單、經費與算力來源，以及 NVIDIA 在其中提供的硬體規模。
+
+- **`evt-2026-12-02-e5543e#9cdae1d3`** — evt-2026-12-02-e5543e
+  > 看 dot 在 Slack 之外還接哪些工具，以及企業用戶是否公開使用規模。
+
 - **`evt-2026-12-02-e67bac#495aa63b`** — evt-2026-12-02-e67bac
   > 新模型與晶片的型號、供貨時間。
+
+- **`evt-2026-12-03-59c7d9#b2f54b53`** — evt-2026-12-03-59c7d9
+  > 看原文的基準成績、對照的同級模型，以及模型權重是否開放下載。
+
+- **`evt-2026-12-03-5f0ccd#07a73866`** — evt-2026-12-03-5f0ccd
+  > 看原文的 3D 基準成績、模型規格，以及權重與訓練資料是否一併開放。
+
+- **`evt-2026-12-03-71c737#1b76ab0d`** — evt-2026-12-03-71c737
+  > 看是否公布錯誤更正的實測指標，以及與量子硬體廠商的合作時程。
+
+- **`evt-2026-12-03-875dbc#3b1c1d88`** — evt-2026-12-03-875dbc
+  > 看 NVIDIA 後續是否發布對應的網路產品規格與出貨時程。
+
+- **`evt-2026-12-03-8fa8bf#883ff516`** — evt-2026-12-03-8fa8bf
+  > 看 Pillsbury 是否公布實際上線的範圍、資料隔離方式與律師使用率。
+
+- **`evt-2026-12-03-b3df8b#a6188a23`** — evt-2026-12-03-b3df8b
+  > 看是否出現電力公司或資料中心業者公布的負載調節試點與實測削減幅度。
+
+- **`evt-2026-12-03-dcee14#c95a0571`** — evt-2026-12-03-dcee14
+  > 看是否公布醫療機構的實際部署案例與臨床驗證結果。
+
+- **`evt-2026-12-03-f5050d#507c1dbe`** — evt-2026-12-03-f5050d
+  > 看 Intuit 是否公開調查時間縮短幅度或已處理的案件量。
+
+- **`evt-2026-12-04-0f1bb4#7ac935e2`** — evt-2026-12-04-0f1bb4
+  > 看模型尺寸、授權、基準成績，以及主要推論框架是否同步支援。
+
+- **`evt-2026-12-04-6a71bc#ce32cade`** — evt-2026-12-04-6a71bc
+  > 看有多少加州機關簽約，以及其他州或聯邦層級是否出現類似方案。
+
+- **`evt-2026-12-04-dd3eba#4c96d4d6`** — evt-2026-12-04-dd3eba
+  > 看原文的基準成績、模型大小與可否在實體機器人上實測。

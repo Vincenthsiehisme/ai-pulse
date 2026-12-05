@@ -3,7 +3,7 @@ id: actor-arm
 kind: company
 in_dictionary: false
 aliases: []
-generated_day: '2026-12-04'
+generated_day: '2026-12-05'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---

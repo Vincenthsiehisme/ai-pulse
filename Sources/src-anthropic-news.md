@@ -14,10 +14,10 @@ lifecycle: "probing"
 robots_ok: true
 license_note: "titles + links only"
 endpoint: "https://www.anthropic.com/sitemap.xml"
-robots_checked_day: "2026-11-27"
+robots_checked_day: "2026-12-05"
 first_fetch_at: "2026-07-25"
-last_observed_day: "2026-12-04"
-items_observed: 197
+last_observed_day: "2026-12-05"
+items_observed: 198
 events_bound: 157
 events_published: 147
 health_score: 100
@@ -34,7 +34,7 @@ last_status: 200
 | 層 | 數字 | 這一格是 0 代表什麼 |
 |---|---|---|
 | 收錄 | `probing` | 會被抓 |
-| 已觀測 | 197 筆 | 抓到了，但站方那陣子沒發東西 |
+| 已觀測 | 198 筆 | 抓到了，但站方那陣子沒發東西 |
 | 有效產出 | 157 則事件 | 抓到了但聚類沒把它綁成證據 |
 | 已發布 | 147 則 | 綁上了但門禁擋著——那是設計，不是故障 |
 

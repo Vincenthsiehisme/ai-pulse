@@ -3,22 +3,20 @@ id: actor-huggingface
 kind: company
 in_dictionary: true
 aliases: ["HuggingFace", "抱抱臉", "HF"]
-generated_day: '2026-12-04'
+generated_day: '2026-12-05'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---
 
 # Hugging Face
 
-事件 **46** 則：`published` 32、`review` 14
+事件 **44** 則：`published` 32、`review` 12
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
-| 2026-12-04 | [[Events/evt-2026-12-04-dd3eba\|Ash: a leading Physical AI model built for the edge]] | review |
-| 2026-12-03 | [[Events/evt-2026-12-03-5f0ccd\|Molmo 3: Bringing 3D understanding and grounding to an open vision-language model]] | review |
-| 2026-12-03 | [[Events/evt-2026-12-03-59c7d9\|VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs]] | review |
-| 2026-12-02 | [[Events/evt-2026-12-02-fdde0d\|EVA-Bench Goes Multilingual: What English Scores Don't Tell You]] | review |
+| 2026-12-02 | [[Events/evt-2026-12-02-af52a1\|Voice Code Bench joins the Open ASR Leaderboard]] | review |
 | 2026-11-30 | [[Events/evt-2026-11-30-0cf9ea\|State of Open Source on Hugging Face: Fall 2026]] | review |
+| 2026-11-28 | [[Events/evt-2026-11-28-9aa426\|Evaluating agents entirely on the Hub]] | review |
 | 2026-11-26 | [[Events/evt-2026-11-26-44661e\|Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems]] | review |
 | 2026-11-25 | [[Events/evt-2026-11-25-5791af\|Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000]] | published |
 | 2026-11-23 | [[Events/evt-2026-11-23-5de010\|How to build and maintain an agentic evaluation]] | review |
