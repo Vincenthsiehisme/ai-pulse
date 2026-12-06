@@ -809,6 +809,11 @@
     "src_hash": "9f48ffe0e6f8",
     "zh": "開源 AI agent harness，含迴圈、記憶、評測與常駐層，程式碼好讀"
   },
+  "ShinMegamiBoson/lookatmyquant": {
+    "at": "2026-12-06T22:35:47+00:00",
+    "src_hash": "a37ae0335480",
+    "zh": "trellis 量化 LLM 的量化編譯器，附 Apple Silicon 與 NVIDIA CUDA runtime"
+  },
   "SonicloudTech/mouse-mcp": {
     "at": "2026-11-14T20:16:18+00:00",
     "src_hash": "97fdd6873949",
@@ -1199,6 +1204,11 @@
     "src_hash": "5f68e4cff1e9",
     "zh": "11 個 Claude Code skills，不用素材就能做短影音動畫，含低多邊形、體素、火柴人、線稿等風格"
   },
+  "arwidcool/BetterSPICE": {
+    "at": "2026-12-06T22:35:47+00:00",
+    "src_hash": "467dd2d8ec93",
+    "zh": "免費開源電路模擬器，邊畫邊跑，導線即時顯示電壓，附 MCP server 給 AI agents"
+  },
   "asgeirtj/system_prompts_leaks": {
     "at": "2026-11-20T22:29:21+00:00",
     "src_hash": "1dd75592ba52",
@@ -1340,9 +1350,9 @@
     "zh": "一份可透過 API 取用的免費 LLM 推論資源清單"
   },
   "cheaper-inference/OmniRoute": {
-    "at": "2026-12-04T22:56:45+00:00",
-    "src_hash": "4c221ec51401",
-    "zh": "免費開源（MIT）AI 閘道，單一 OpenAI 相容端點串 375 家供應商、1,400+ 模型，含路由與備援"
+    "at": "2026-12-06T22:35:47+00:00",
+    "src_hash": "8f95bc479746",
+    "zh": "免費開源（MIT）AI 閘道，單一 OpenAI 相容端點串 412 家供應商，含路由與備援"
   },
   "chengyi-ai/native-subtitle-quote-image": {
     "at": "2026-10-06T20:41:13+00:00",
@@ -2419,6 +2429,11 @@
     "src_hash": "05bae11a2f39",
     "zh": "給 coding agent 的 Git 原生持久記憶，用 Go 寫成，內建 MCP server 與 BM25 搜尋"
   },
+  "okimesem1983/blender-ai-mcp-addon": {
+    "at": "2026-12-06T22:35:47+00:00",
+    "src_hash": "8f084912b825",
+    "zh": "Blender 的 AI 助手與 MCP server，含視覺聊天、場景工具、multi-agent 工作流程"
+  },
   "ollama/ollama": {
     "at": "2026-11-29T22:22:02+00:00",
     "src_hash": "155dd876355f",
@@ -2468,6 +2483,11 @@
     "at": "2026-11-19T22:52:21+00:00",
     "src_hash": "b9b791430d6e",
     "zh": "開源 AI 影片 agent，讓任何 coding agent 變成影片 agent，附編輯器可改它做的任何內容"
+  },
+  "openqodex/openqodex": {
+    "at": "2026-12-06T22:35:47+00:00",
+    "src_hash": "a0293722d765",
+    "zh": "開源 AI code review，推送前由獨立 reviewer 檢查，可用 GitHub Action 審 PR"
   },
   "opensec-git/Pi-Bolt": {
     "at": "2026-10-24T18:28:06+00:00",
@@ -3068,6 +3088,11 @@
     "at": "2026-08-11T19:12:15+00:00",
     "src_hash": "965322c3682f",
     "zh": "ARIS：純 Markdown 的自主 ML 研究技能，含跨模型審查、發想與實驗自動化，免框架、免綁定"
+  },
+  "weavon/weavon": {
+    "at": "2026-12-06T22:35:47+00:00",
+    "src_hash": "4ff3a2c451dd",
+    "zh": "用 safe Rust 寫的 Pandoc 3.13 替代品，支援 129 種格式、Lua 5.4"
   },
   "wenxuanzhang1209-cyber/meetdo": {
     "at": "2026-11-01T19:59:42+00:00",

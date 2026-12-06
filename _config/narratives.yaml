@@ -3,7 +3,7 @@
 # 依 speak-human-tw 重寫，且夾在兩道確定性關卡之間——prep 用事件簽章變化決定「哪條要重寫」（不由 LLM 判斷），
 # apply 過 voice_clean 機械清理、不新增語意。thesis、lenses 不由此流程動。
 version: 1
-updated: '2026-12-05'
+updated: '2026-12-06'
 tracks:
   infra-cost:
     thesis: 本週這條線的訊號幾乎全來自 NVIDIA 一家——主軸是把 agent 與後訓練時代的『每一塊錢算力』壓低，並從資料中心往機器人、邊緣、實體模擬延伸。
@@ -50,8 +50,8 @@ tracks:
       watch: 第二季後的留存或採用揭露。
   capital-evolution:
     thesis: 唯一一則資本訊號是 Google 以 4,000 萬美元 token 與額度綁 Genesis Mission——象徵意義大於金額，代表雲廠開始用『算力額度』而非現金當投資工具。
-    now: 今天新增兩則。OpenAI 與 AWS 在 re:Invent 宣布擴大合作，主打企業資安與導入正式環境，合作條款、價格與可用模型摘要沒有揭露。NVIDIA 稱它與夥伴正在美國擴大製造產能，涵蓋晶片生產與工業軟體，沒有量化承諾。OpenAI 前一天發表的〈People must remain in control of the future〉依授權只附標題與連結。
-    next: 看 AWS 與 OpenAI 公布的具體產品、區域與計價；看 NVIDIA 是否給出廠址、產能與投資金額；〈People must remain in control of the future〉請看原文，另看 Anthropic IPO 定價與發行規模的原文及掛牌後表現。
+    now: 今天新增一則。Anthropic 官方新聞頁出現標題為〈Ipo Close〉的文章，依授權只附標題與連結，內文我們不轉述，所以交割金額、時間與發行規模都無從判斷。這則之前的資本訊號還有：12 月 1 日 OpenAI 與 AWS 在 re:Invent 宣布擴大合作，主打企業資安與導入正式環境，條款、價格與可用模型沒有揭露；同日 NVIDIA 稱它與夥伴正在美國擴大製造產能，涵蓋晶片生產與工業軟體，沒有量化承諾。11 月 18 日 Anthropic 公告 IPO 定價，同樣只有標題與連結。
+    next: 〈Ipo Close〉請看原文，確認它講的是什麼、數字是多少；再對照 11 月 18 日的 IPO 定價公告，看發行規模與掛牌後表現。另看 AWS 與 OpenAI 公布的具體產品、區域與計價，以及 NVIDIA 是否給出廠址、產能與投資金額。
     lenses:
     - role: 投資人
       question: 算力額度當投資，意味什麼？

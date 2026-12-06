@@ -1,71 +1,34 @@
 [
   {
-    "id": "evt-2026-12-04-932c4a",
-    "path": "evt-2026-12-04-932c4a.md",
-    "title": "Sierra completes 3 months of work in 2 days with Codex",
+    "id": "evt-2026-12-06-011b2a",
+    "path": "evt-2026-12-06-011b2a.md",
+    "title": "Ipo Close",
     "fingerprint": null,
-    "facet": "update",
-    "company_guess": "Scale AI",
+    "facet": "capital",
+    "company_guess": "industry",
     "independent_sources": 1,
     "tier_evidence": 1,
     "evidence": [
       {
-        "source_id": "src-openai-blog",
-        "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
-        "title": "Sierra completes 3 months of work in 2 days with Codex",
-        "summary": "Sierra uses Codex to build and scale an internal AI platform that helps employees find answers, prepare for meetings, ship code, and more.",
-        "availability": "has_text",
-        "availability_reason": "",
-        "writing_hint": "內容在手上，照證據寫。"
+        "source_id": "src-anthropic-news",
+        "url": "https://www.anthropic.com/news/ipo-close",
+        "title": "Ipo Close",
+        "summary": "",
+        "availability": "withheld",
+        "availability_reason": "license_note 限「標題＋連結」，這是我們自己的保守約束",
+        "writing_hint": "寫出來並且給連結：說明為什麼我們不轉述、原文在哪裡。不要寫成「證據不足」——那會告訴讀者沒有更多可知道的，而那是假的。"
       }
     ],
     "availability": {
       "counts": {
-        "has_text": 1,
+        "has_text": 0,
         "unfetched": 0,
-        "withheld": 0
+        "withheld": 1
       },
-      "needs_source_link": false,
-      "reasons": []
-    }
-  },
-  {
-    "id": "evt-2026-12-05-23fbaa",
-    "path": "evt-2026-12-05-23fbaa.md",
-    "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
-    "fingerprint": null,
-    "facet": "update",
-    "company_guess": "Anthropic",
-    "independent_sources": 2,
-    "tier_evidence": 1,
-    "evidence": [
-      {
-        "source_id": "src-openai-blog",
-        "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
-        "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
-        "summary": "OpenAI and Anthropic report weaknesses in some cryptography used online and support faster adoption of NIST’s post-quantum standards, which are unaffected.",
-        "availability": "has_text",
-        "availability_reason": "",
-        "writing_hint": "內容在手上，照證據寫。"
-      },
-      {
-        "source_id": "src-kol-simonwillison",
-        "url": "https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/",
-        "title": "Quoting Joint statement from OpenAI and Anthropic",
-        "summary": "  In recent months, while testing unreleased models, researchers at OpenAI and Anthropic separately found weaknesses in some of the cryptography that protects the internet. The weaknesses are in the underlying mathematics and have always existed. These findings do not affect NIST’s post-quantum stan",
-        "availability": "has_text",
-        "availability_reason": "",
-        "writing_hint": "內容在手上，照證據寫。"
-      }
-    ],
-    "availability": {
-      "counts": {
-        "has_text": 2,
-        "unfetched": 0,
-        "withheld": 0
-      },
-      "needs_source_link": false,
-      "reasons": []
+      "needs_source_link": true,
+      "reasons": [
+        "license_note 限「標題＋連結」，這是我們自己的保守約束"
+      ]
     }
   }
 ]

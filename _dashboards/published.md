@@ -1,6 +1,10 @@
-# 已發布事件（752）
+# 已發布事件（753）
 
 > 由 pulse-dashboard.py 自動產生，只列 status: published。
+
+## 2026-12-06
+- **[[Events/evt-2026-12-06-011b2a|Ipo Close]]** — Anthropic · capital · conf 73 · heat 未量測
+  Anthropic 官方新聞頁出現一則標題為「Ipo Close」的文章，內文我們不轉述，請看原文。
 
 ## 2026-12-05
 - **[[Events/evt-2026-12-05-23fbaa|Joint statement from OpenAI and Anthropic on recent advances in cryptography]]** — OpenAI、Anthropic · research · conf 80 · heat 未量測
