@@ -3,18 +3,17 @@ id: actor-anthropic
 kind: company
 in_dictionary: true
 aliases: ["安索匹克"]
-generated_day: '2026-12-05'
+generated_day: '2026-12-06'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---
 
 # Anthropic
 
-事件 **155** 則：`published` 144、`review` 11
+事件 **154** 則：`published` 144、`review` 10
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
-| 2026-12-05 | [[Events/evt-2026-12-05-23fbaa\|Joint statement from OpenAI and Anthropic on recent advances in cryptography]] | review |
 | 2026-12-02 | [[Events/evt-2026-12-02-1a4603\|Finance Agents]] | published |
 | 2026-12-02 | [[Events/evt-2026-12-02-0a3f24\|Claude Design Anthropic Labs]] | published |
 | 2026-11-18 | [[Events/evt-2026-11-18-91ed0d\|Anthropic Prices Initial Public Offering]] | published |

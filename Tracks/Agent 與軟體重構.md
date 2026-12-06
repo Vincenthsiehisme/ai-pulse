@@ -3,7 +3,7 @@ id: track-agent-refactor
 kind: track
 slug: agent-refactor
 color: '#4ee4ba'
-generated_day: '2026-12-05'
+generated_day: '2026-12-06'
 generator: scripts/pulse-entity-notes.py
 tags: [track]
 ---
@@ -14,10 +14,11 @@ tags: [track]
 
 上面這句是 `_config/narratives.yaml` 的編輯層 `thesis`。每夜重寫的 `now` / `next` **刻意不抄過來**——抄過來會出現兩份可能不一致的同一段話，要讀就去看那個檔。
 
-事件 **96** 則：`published` 80、`review` 16
+事件 **97** 則：`published` 81、`review` 16
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
+| 2026-12-04 | [[Events/evt-2026-12-04-932c4a\|Sierra completes 3 months of work in 2 days with Codex]] | published |
 | 2026-12-03 | [[Events/evt-2026-12-03-f5050d\|Intuit and OpenAI build NightFalcon to secure complex workflows]] | published |
 | 2026-12-02 | [[Events/evt-2026-12-02-b49991\|How GoDaddy brings OpenAI Daybreak into everyday security work]] | published |
 | 2026-12-02 | [[Events/evt-2026-12-02-3bd323\|Momentic builds software tests that adapt as products change]] | published |

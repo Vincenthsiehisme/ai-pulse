@@ -1,72 +1,8 @@
 [
   {
-    "id": "evt-2026-12-03-8fa8bf",
-    "title": "Pillsbury is rethinking access to its collective legal knowledge",
-    "company": "OpenAI",
-    "track": "產品與商業驗證",
-    "summary": "Pillsbury 的 AI 長談如何讓律師取用事務所累積的過往工作成果。",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-03-b3df8b",
-    "title": "Light Switch to Dimmer: NVIDIA’s Vladimir Troy and Warren Barkley on Data Centers That Work With the Grid",
-    "company": "NVIDIA",
-    "track": "基礎設施與成本",
-    "summary": "NVIDIA 主張下一代資料中心要像調光器，在電網吃緊時降低用電。",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-03-dcee14",
-    "title": "NVIDIA’s Rory Kelleher: In Healthcare, AI Agents Head to the Bedside and the Bench",
-    "company": "NVIDIA",
-    "track": "產品與商業驗證",
-    "summary": "NVIDIA 稱 AI agent 正進入病床邊與實驗檯，回應 2030 年醫護人力缺口。",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-03-f5050d",
-    "title": "Intuit and OpenAI build NightFalcon to secure complex workflows",
-    "company": "OpenAI",
-    "track": "Agent與軟體重構",
-    "summary": "Intuit 與 OpenAI 合作打造 NightFalcon，自動化資安調查並引導修補。",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-04-0f1bb4",
-    "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
-    "company": "Alibaba",
-    "track": "模型能力與研究",
-    "summary": "Hugging Face 發文歡迎 Qwen 4，主打裝置端的尖端智慧。",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-04-6a71bc",
-    "title": "Expanding AI access for California’s public servants",
-    "company": "OpenAI",
-    "track": "產品與商業驗證",
-    "summary": "加州符合資格的州與地方機關可用 ChatGPT Enterprise，免每人月平台費、用量半價。",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-04-932c4a",
-    "title": "Sierra completes 3 months of work in 2 days with Codex",
-    "company": "Scale AI",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-04-dd3eba",
-    "title": "Ash: a leading Physical AI model built for the edge",
-    "company": "Multiverse Computing",
-    "track": "模型能力與研究",
-    "summary": "Multiverse Computing 發表 Ash，主打為邊緣裝置設計的實體 AI 模型。",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-05-23fbaa",
-    "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
-    "company": "Anthropic",
+    "id": "evt-2026-12-06-011b2a",
+    "title": "Ipo Close",
+    "company": "industry",
     "track": null,
     "summary": "",
     "stale_zh": null

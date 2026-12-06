@@ -1,43 +1,82 @@
 [
   {
-    "full_name": "RinDig/icm-architect",
-    "desc": "Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one",
-    "language": "Python",
-    "topics": [],
-    "stars": 5747,
-    "url": "https://github.com/RinDig/icm-architect",
-    "stale_zh": null
-  },
-  {
-    "full_name": "microsoft/FreeHand",
-    "desc": "Freehand is an agent harness that leaves the decisions to the model: a ~200-word prompt, one bash tool, a context the model edits itself, and a meter for context, cost and time. With frontier models it beats Codex, Claude Code, Gemini CLI, OpenCode, Pi and DeepSeek Harness, scoring highest at the lowest cost in every setting we ran.",
-    "language": "Python",
+    "full_name": "okimesem1983/blender-ai-mcp-addon",
+    "desc": "AI assistant and MCP server for Blender: visual chat, scene tools, multi-agent workflows. Works with ChatGPT/GPT, Claude, Gemini, Ollama, OpenCode. Blender AI addon, copilot for 3D, bpy Python scripting, MCP integration.",
+    "language": "",
     "topics": [
-      "agent-harness",
-      "agentopt",
       "ai-agents",
-      "cli",
-      "coding-agent",
-      "llm-agents"
+      "ai-assistant",
+      "blender",
+      "blender-addon",
+      "blender-ai",
+      "blender-automation"
     ],
-    "stars": 2464,
-    "url": "https://github.com/microsoft/FreeHand",
+    "stars": 1574,
+    "url": "https://github.com/okimesem1983/blender-ai-mcp-addon",
     "stale_zh": null
   },
   {
-    "full_name": "mttydev/miao",
-    "desc": "An open-source AI agent that works with you in the terminal. Your models, durable sessions, visible cost. Works with mtty for an integrated workspace.",
+    "full_name": "arwidcool/BetterSPICE",
+    "desc": "Free, open-source circuit simulator that runs while you draw. Wires show their voltage live, and full SPICE analyses match ngspice. Windows, macOS, Linux and the browser. KiCad, EasyEDA and LTspice import, MCP server for AI agents.",
+    "language": "Rust",
+    "topics": [
+      "analog",
+      "circuit-simulation",
+      "circuit-simulator",
+      "eda",
+      "electrical-engineering",
+      "electronics"
+    ],
+    "stars": 505,
+    "url": "https://github.com/arwidcool/BetterSPICE",
+    "stale_zh": null
+  },
+  {
+    "full_name": "weavon/weavon",
+    "desc": "Drop-in Pandoc 3.13 replacement in safe Rust. 129 formats, Lua 5.4, citeproc, embedded PDF 1.7, RAG chunker, semantic diff, lint, and WebAssembly.",
+    "language": "Rust",
+    "topics": [
+      "better-pandoc",
+      "citeproc",
+      "document-converter",
+      "docx",
+      "drop-in-replacement",
+      "epub"
+    ],
+    "stars": 775,
+    "url": "https://github.com/weavon/weavon",
+    "stale_zh": null
+  },
+  {
+    "full_name": "cheaper-inference/OmniRoute",
+    "desc": "~11.7B free tokens a month. 412 providers, 59 with free access. 278 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware fallback, caching, token compression, encrypted keys. Free and open source (MIT). Works with Claude Code, Codex, Cursor, Cline and Copilot.",
     "language": "TypeScript",
     "topics": [
-      "ai",
-      "ai-agent",
-      "cli",
-      "coding-agent",
-      "developer-tools",
-      "llm"
+      "a2a",
+      "ai-agents",
+      "ai-gateway",
+      "anthropic",
+      "claude",
+      "claude-code"
     ],
-    "stars": 395,
-    "url": "https://github.com/mttydev/miao",
+    "stars": 92621,
+    "url": "https://github.com/cheaper-inference/OmniRoute",
+    "stale_zh": "免費開源（MIT）AI 閘道，單一 OpenAI 相容端點串 375 家供應商、1,400+ 模型，含路由與備援"
+  },
+  {
+    "full_name": "openqodex/openqodex",
+    "desc": "Open source AI code review. A separate reviewer checks your change before you push, in Claude Code, Codex, Cursor, Cline and Goose. Reviews pull requests in your own CI with the GitHub Action. Self-hostable, no server of its own. Apache 2.0.",
+    "language": "TypeScript",
+    "topics": [
+      "agent-skills",
+      "ai-code-review",
+      "claude-code",
+      "claude-code-plugin",
+      "cline",
+      "code-graph"
+    ],
+    "stars": 1570,
+    "url": "https://github.com/openqodex/openqodex",
     "stale_zh": null
   },
   {
@@ -45,112 +84,24 @@
     "desc": "",
     "language": "Rust",
     "topics": [],
-    "stars": 602,
+    "stars": 661,
     "url": "https://github.com/ldjx7/multi-agent-account-manager",
     "stale_zh": null
   },
   {
-    "full_name": "corvo-technology/corvo-nfse",
-    "desc": "Open-source API to issue Brazilian invoices (NFS-e, NF-e and NFC-e). Self-hosted or cloud, with REST, webhooks and an MCP server for AI agents.",
-    "language": "TypeScript",
-    "topics": [
-      "api",
-      "brazil",
-      "corvo",
-      "e-invoicing",
-      "emissor-nfse",
-      "invoice"
-    ],
-    "stars": 466,
-    "url": "https://github.com/corvo-technology/corvo-nfse",
-    "stale_zh": null
-  },
-  {
-    "full_name": "FutureMLS-Lab/FlashStates",
-    "desc": "Unlocking Flexible Hybrid State Management for Agentic LLM Inference",
+    "full_name": "ShinMegamiBoson/lookatmyquant",
+    "desc": "Quantization compiler and Apple Silicon (MLX/Swift) + NVIDIA CUDA runtimes for trellis-quantized LLMs, flash-split mobile models, Turbo4 speculative decoding, and local Sentinel monitors",
     "language": "Python",
     "topics": [
-      "ai-agent",
-      "attention",
-      "blackwell",
+      "ai-safety",
+      "apple-silicon",
       "cuda",
-      "glm",
-      "kimi"
+      "inference",
+      "inkling",
+      "ios"
     ],
-    "stars": 415,
-    "url": "https://github.com/FutureMLS-Lab/FlashStates",
+    "stars": 803,
+    "url": "https://github.com/ShinMegamiBoson/lookatmyquant",
     "stale_zh": null
-  },
-  {
-    "full_name": "MaryCache/imozuru",
-    "desc": "知らない分野を、原文にたどりつくまで芋づる式に掘る Claude Code のスキル",
-    "language": "Python",
-    "topics": [],
-    "stars": 1723,
-    "url": "https://github.com/MaryCache/imozuru",
-    "stale_zh": null
-  },
-  {
-    "full_name": "hridaya423/phonedriver",
-    "desc": "MCP server and CLI that lets AI agents (Claude Code, Codex, Cursor) see and control Android phones and iPhones. Reads the screen as text. Asks before it pays.",
-    "language": "Rust",
-    "topics": [
-      "adb",
-      "agentic-ai",
-      "ai-agents",
-      "android",
-      "android-emulator",
-      "claude-code"
-    ],
-    "stars": 462,
-    "url": "https://github.com/hridaya423/phonedriver",
-    "stale_zh": null
-  },
-  {
-    "full_name": "mocasus/unprompted",
-    "desc": "Art-directed web design engine & anti-slop filter for AI coding agents: 7 WCAG-checked archetypes, Tailwind v4 & shadcn exporters, 67-check evidence gate + auto-fixer, and a 6-tool MCP server.",
-    "language": "JavaScript",
-    "topics": [
-      "accessibility",
-      "agent-skills",
-      "ai-agents",
-      "anti-slop",
-      "antigravity",
-      "claude-code"
-    ],
-    "stars": 678,
-    "url": "https://github.com/mocasus/unprompted",
-    "stale_zh": "給 AI coding agent 的網頁設計引擎與反 slop 過濾器，含 WCAG、Tailwind v4"
-  },
-  {
-    "full_name": "Evil0ctal/Douyin_TikTok_Download_API",
-    "desc": "🚀 自托管的抖音、TikTok 数据采集与无水印视频下载 API，支持 AI agent 通过 MCP 调用与离线语音转文字，Docker 一键部署。| Self-hosted TikTok & Douyin scraper and no-watermark video downloader — async REST API, MCP server for AI agents, CLI and web console, plus offline speech-to-text for downloaded videos. Self-healing identity pool, PostgreSQL archive, one docker compose up.",
-    "language": "Python",
-    "topics": [
-      "crawler",
-      "data-collection",
-      "douyin",
-      "douyin-api",
-      "downloader",
-      "fastapi"
-    ],
-    "stars": 21756,
-    "url": "https://github.com/Evil0ctal/Douyin_TikTok_Download_API",
-    "stale_zh": "自架的抖音、TikTok、B 站資料擷取與無浮水印影片下載 API，支援 MCP、離線語音轉文字與 Docker"
-  },
-  {
-    "full_name": "TauricResearch/TradingAgents",
-    "desc": "TradingAgents: Towards Agentic Finance Research",
-    "language": "TypeScript",
-    "topics": [
-      "agent",
-      "finance",
-      "llm",
-      "multiagent",
-      "trading"
-    ],
-    "stars": 125450,
-    "url": "https://github.com/TauricResearch/TradingAgents",
-    "stale_zh": "TradingAgents：多 agent LLM 金融交易框架"
   }
 ]

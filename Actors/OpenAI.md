@@ -3,17 +3,18 @@ id: actor-openai
 kind: company
 in_dictionary: true
 aliases: ["Open AI", "OpenAI Inc"]
-generated_day: '2026-12-05'
+generated_day: '2026-12-06'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---
 
 # OpenAI
 
-事件 **289** 則：`published` 276、`review` 13
+事件 **290** 則：`published` 277、`review` 13
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
+| 2026-12-04 | [[Events/evt-2026-12-04-932c4a\|Sierra completes 3 months of work in 2 days with Codex]] | published |
 | 2026-12-04 | [[Events/evt-2026-12-04-6a71bc\|Expanding AI access for California’s public servants]] | published |
 | 2026-12-03 | [[Events/evt-2026-12-03-f5050d\|Intuit and OpenAI build NightFalcon to secure complex workflows]] | published |
 | 2026-12-03 | [[Events/evt-2026-12-03-8fa8bf\|Pillsbury is rethinking access to its collective legal knowledge]] | published |
