@@ -1,39 +1,39 @@
 [
   {
-    "full_name": "okimesem1983/blender-ai-mcp-addon",
-    "desc": "AI assistant and MCP server for Blender: visual chat, scene tools, multi-agent workflows. Works with ChatGPT/GPT, Claude, Gemini, Ollama, OpenCode. Blender AI addon, copilot for 3D, bpy Python scripting, MCP integration.",
-    "language": "",
+    "full_name": "microsoft/FreeHand",
+    "desc": "An agent harness that leaves the decisions to the model: one bash tool, a ~200-word prompt, a context the model manages itself, and a meter for context, cost and time. Preset workflows help weaker models but hold frontier ones back; with frontier models, Freehand is better, cheaper and faster than mainstream harnesses.",
+    "language": "Python",
     "topics": [
+      "agent-harness",
+      "agentopt",
       "ai-agents",
-      "ai-assistant",
-      "blender",
-      "blender-addon",
-      "blender-ai",
-      "blender-automation"
+      "cli",
+      "coding-agent",
+      "llm-agents"
     ],
-    "stars": 1574,
-    "url": "https://github.com/okimesem1983/blender-ai-mcp-addon",
-    "stale_zh": null
+    "stars": 6250,
+    "url": "https://github.com/microsoft/FreeHand",
+    "stale_zh": "把決定交給模型的 agent harness：約 200 字 prompt、一個 bash 工具、自編 context"
   },
   {
-    "full_name": "arwidcool/BetterSPICE",
-    "desc": "Free, open-source circuit simulator that runs while you draw. Wires show their voltage live, and full SPICE analyses match ngspice. Windows, macOS, Linux and the browser. KiCad, EasyEDA and LTspice import, MCP server for AI agents.",
+    "full_name": "Aenvo/MuseLink",
+    "desc": "MuseLink connects Muse to your Windows, Linux, and macOS computers for controlled local file access and sandboxed command execution — per-Muse folder-tree tokens, native sandboxes (Windows / bwrap+Landlock / Seatbelt), out-of-band remote approval with PIN, and Tailnet-only Serve or encrypted HTTPS tunnels.",
     "language": "Rust",
     "topics": [
-      "analog",
-      "circuit-simulation",
-      "circuit-simulator",
-      "eda",
-      "electrical-engineering",
-      "electronics"
+      "access-control",
+      "cloudflare-tunnel",
+      "command-execution",
+      "desktop-app",
+      "file-access",
+      "file-search"
     ],
-    "stars": 505,
-    "url": "https://github.com/arwidcool/BetterSPICE",
-    "stale_zh": null
+    "stars": 559,
+    "url": "https://github.com/Aenvo/MuseLink",
+    "stale_zh": "經 Tailnet 或加密 HTTPS 讓多個 Muse 連到 Windows、Linux、macOS，含 PIN 核准"
   },
   {
     "full_name": "weavon/weavon",
-    "desc": "Drop-in Pandoc 3.13 replacement in safe Rust. 129 formats, Lua 5.4, citeproc, embedded PDF 1.7, RAG chunker, semantic diff, lint, and WebAssembly.",
+    "desc": "Drop-in Pandoc 3.14 replacement in safe Rust. 56 input and 83 output formats, Lua 5.4, citeproc, built-in PDF engine, RAG chunker, diff, lint, and WebAssembly.",
     "language": "Rust",
     "topics": [
       "better-pandoc",
@@ -43,13 +43,72 @@
       "drop-in-replacement",
       "epub"
     ],
-    "stars": 775,
+    "stars": 895,
     "url": "https://github.com/weavon/weavon",
+    "stale_zh": "用 safe Rust 寫的 Pandoc 3.13 替代品，支援 129 種格式、Lua 5.4"
+  },
+  {
+    "full_name": "ibelick/skills",
+    "desc": "Making things with agents.",
+    "language": "Markdown",
+    "topics": [
+      "skills"
+    ],
+    "stars": 2564,
+    "url": "https://github.com/ibelick/skills",
+    "stale_zh": null
+  },
+  {
+    "full_name": "Derrors/iphone-control",
+    "desc": "Let AI agents control real iPhones & iPads over USB or Wi-Fi (macOS & Linux). Single Rust binary, MCP server + live viewer — no Xcode, no jailbreak, no Apple ID on iOS 27+.",
+    "language": "Rust",
+    "topics": [
+      "ai-agent",
+      "automation",
+      "claude",
+      "claude-code",
+      "codex",
+      "computer-use"
+    ],
+    "stars": 491,
+    "url": "https://github.com/Derrors/iphone-control",
+    "stale_zh": null
+  },
+  {
+    "full_name": "agentvivekkumar/dontbemichael",
+    "desc": "A local multi-agent harness that works with your existing Claude Code subscription, allows you to run an office of agents",
+    "language": "TypeScript",
+    "topics": [
+      "agentic",
+      "agentic-ai",
+      "ai",
+      "ai-agents",
+      "ai-assistant",
+      "anthropic"
+    ],
+    "stars": 818,
+    "url": "https://github.com/agentvivekkumar/dontbemichael",
+    "stale_zh": "本機多 agent 工具，搭配現有 Claude Code、Codex 訂閱，跑一整間 agent 辦公室"
+  },
+  {
+    "full_name": "Aaryan1524/Visualize",
+    "desc": "An Agent Skill that turns a one-line request into a step-through visual explanation: a figure checked against a running model, a voice that explains it, and a reader who predicts and practises.",
+    "language": "HTML",
+    "topics": [
+      "3d",
+      "agent-skill",
+      "agent-skills",
+      "algorithms",
+      "animation",
+      "claude-code"
+    ],
+    "stars": 1335,
+    "url": "https://github.com/Aaryan1524/Visualize",
     "stale_zh": null
   },
   {
     "full_name": "cheaper-inference/OmniRoute",
-    "desc": "~11.7B free tokens a month. 412 providers, 59 with free access. 278 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware fallback, caching, token compression, encrypted keys. Free and open source (MIT). Works with Claude Code, Codex, Cursor, Cline and Copilot.",
+    "desc": "~11.8B free tokens a month. 423 providers, 66 with free access. 284 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware fallback, caching, token compression, encrypted keys. Free and open source (MIT). Works with Claude Code, Codex, Cursor, Cline and Copilot.",
     "language": "TypeScript",
     "topics": [
       "a2a",
@@ -59,49 +118,48 @@
       "claude",
       "claude-code"
     ],
-    "stars": 92621,
+    "stars": 92850,
     "url": "https://github.com/cheaper-inference/OmniRoute",
-    "stale_zh": "免費開源（MIT）AI 閘道，單一 OpenAI 相容端點串 375 家供應商、1,400+ 模型，含路由與備援"
+    "stale_zh": "免費開源（MIT）AI 閘道，單一 OpenAI 相容端點串 412 家供應商，含路由與備援"
   },
   {
-    "full_name": "openqodex/openqodex",
-    "desc": "Open source AI code review. A separate reviewer checks your change before you push, in Claude Code, Codex, Cursor, Cline and Goose. Reviews pull requests in your own CI with the GitHub Action. Self-hostable, no server of its own. Apache 2.0.",
+    "full_name": "ZWD11/house-plan-designer",
+    "desc": "一张户型图，一句话，Agent 就把它还原成可 2D/3D 直接设计的装修设计器网页（单文件 HTML，离线可用）。适用于任何支持 Skill 的 Agent｜注：要想达到满血效果不推荐使用诸如豆包等大模型",
+    "language": "HTML",
+    "topics": [],
+    "stars": 1080,
+    "url": "https://github.com/ZWD11/house-plan-designer",
+    "stale_zh": null
+  },
+  {
+    "full_name": "0xfe-project/eta",
+    "desc": "Eta is a self-contained 0-vendor multi-agent all-in-one endomorphic agent loop/runtime/harness/app.",
     "language": "TypeScript",
     "topics": [
-      "agent-skills",
-      "ai-code-review",
+      "agent",
       "claude-code",
-      "claude-code-plugin",
-      "cline",
-      "code-graph"
+      "grok-bot",
+      "harness",
+      "muse"
     ],
-    "stars": 1570,
-    "url": "https://github.com/openqodex/openqodex",
+    "stars": 460,
+    "url": "https://github.com/0xfe-project/eta",
     "stale_zh": null
   },
   {
-    "full_name": "ldjx7/multi-agent-account-manager",
-    "desc": "",
-    "language": "Rust",
-    "topics": [],
-    "stars": 661,
-    "url": "https://github.com/ldjx7/multi-agent-account-manager",
-    "stale_zh": null
-  },
-  {
-    "full_name": "ShinMegamiBoson/lookatmyquant",
-    "desc": "Quantization compiler and Apple Silicon (MLX/Swift) + NVIDIA CUDA runtimes for trellis-quantized LLMs, flash-split mobile models, Turbo4 speculative decoding, and local Sentinel monitors",
-    "language": "Python",
+    "full_name": "0sec-labs/0security",
+    "desc": "Open-source AI security agents that find and fix vulnerabilities in your code, agents and dependencies. CLI, web console and CI integrations.",
+    "language": "TypeScript",
     "topics": [
-      "ai-safety",
-      "apple-silicon",
-      "cuda",
-      "inference",
-      "inkling",
-      "ios"
+      "llm-agents",
+      "security-research",
+      "security-tools",
+      "application-security",
+      "binary-analysis",
+      "cybersecurity"
     ],
-    "stars": 803,
-    "url": "https://github.com/ShinMegamiBoson/lookatmyquant",
-    "stale_zh": null
+    "stars": 1786,
+    "url": "https://github.com/0sec-labs/0security",
+    "stale_zh": "開源資安框架，部署常駐的 AI 資安 agent，持續找出、驗證並修補風險"
   }
 ]

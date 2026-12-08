@@ -16,7 +16,7 @@ license_note: "abstract + link"
 endpoint: "https://www.microsoft.com/en-us/research/feed/"
 robots_checked_day: "2026-12-05"
 first_fetch_at: "2026-07-23"
-last_observed_day: "2026-12-06"
+last_observed_day: "2026-12-08"
 items_observed: 38
 events_bound: 3
 events_published: 3

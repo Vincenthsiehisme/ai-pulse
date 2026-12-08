@@ -16,7 +16,7 @@ license_note: "titles + links only"
 endpoint: "https://openai.com/news/rss.xml"
 robots_checked_day: "2026-12-05"
 first_fetch_at: "2026-07-25"
-last_observed_day: "2026-12-06"
+last_observed_day: "2026-12-08"
 items_observed: 372
 events_bound: 302
 events_published: 287

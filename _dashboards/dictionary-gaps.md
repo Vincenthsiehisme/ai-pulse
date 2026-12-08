@@ -1,11 +1,11 @@
 ---
-generated_day: '2026-12-06'
+generated_day: '2026-12-08'
 generator: scripts/pulse-dictionary-gaps.py
 ---
 
 # 字典補漏候選（跨天累積）
 
-語料範圍：**129 天**（2026-07-24 … 2026-12-06），去重後 **8575** 列。
+語料範圍：**130 天**（2026-07-24 … 2026-12-08），去重後 **8637** 列。
 晉升門檻：跨 ≥2 來源、≥3 次（`gate.yaml` 的 `clustering.unknown_entity`，與 `_probe/<日>/report.md`
 的當班區塊讀同一份）。
 
@@ -17,51 +17,51 @@ generator: scripts/pulse-dictionary-gaps.py
 
 | 候選 | 次數 | 來源數 |
 |---|---|---|
-| Show HN | 269 | 2 |
+| Show HN | 272 | 2 |
 | Apple | 184 | 6 |
-| Amazon | 146 | 7 |
+| Amazon | 148 | 7 |
 | Jensen Huang | 91 | 7 |
-| Here | 85 | 9 |
+| Here | 86 | 9 |
 | LLMs | 78 | 14 |
 | There | 78 | 10 |
 | CEO | 77 | 7 |
-| LLM | 73 | 13 |
+| LLM | 75 | 13 |
+| They | 72 | 9 |
 | September | 71 | 8 |
-| They | 70 | 9 |
 | U.S | 70 | 8 |
 | Trump | 65 | 5 |
 | After | 64 | 6 |
 | China | 63 | 9 |
 | November | 62 | 8 |
 | Muse | 62 | 6 |
-| One | 60 | 10 |
+| One | 61 | 10 |
 | October | 58 | 8 |
 | Huang | 57 | 6 |
 | Python | 54 | 5 |
 | Pro | 53 | 8 |
+| Linux | 52 | 6 |
+| With | 51 | 10 |
 | When | 50 | 13 |
-| With | 50 | 10 |
-| Chinese | 49 | 8 |
-| Linux | 49 | 6 |
+| Chinese | 50 | 8 |
 | San Francisco | 48 | 9 |
 | Rust | 47 | 3 |
 | AI-powered | 46 | 10 |
+| AI-generated | 44 | 9 |
 | Android | 44 | 4 |
 | July | 43 | 9 |
-| AI-generated | 43 | 9 |
-| Windows | 42 | 6 |
+| Windows | 43 | 6 |
 | IPO | 42 | 9 |
+| Last | 41 | 7 |
 | Astra | 41 | 7 |
 | These | 40 | 8 |
-| Last | 40 | 7 |
+| SpaceX | 39 | 9 |
+| August | 38 | 8 |
 | Wednesday | 37 | 5 |
-| SpaceX | 37 | 9 |
-| August | 37 | 8 |
-| Tuesday | 36 | 6 |
+| Tuesday | 37 | 7 |
+| Building | 36 | 14 |
+| Best Buy | 36 | 2 |
 | June | 35 | 7 |
-| Building | 35 | 14 |
 | API | 35 | 6 |
-| Best Buy | 35 | 2 |
 | Monday | 34 | 7 |
 | Learn | 34 | 6 |
 | Friday | 34 | 4 |
@@ -69,14 +69,14 @@ generator: scripts/pulse-dictionary-gaps.py
 | Elon Musk | 33 | 5 |
 | YouTube | 33 | 7 |
 | Some | 32 | 8 |
+| While | 32 | 4 |
 | Samsung | 32 | 5 |
 | Europe | 31 | 8 |
 | Thursday | 31 | 6 |
-| While | 31 | 4 |
+| Mac | 30 | 4 |
 | Over | 30 | 7 |
-| Mac | 29 | 4 |
+| Xbox | 30 | 2 |
 | Fable | 29 | 8 |
-| Xbox | 29 | 2 |
 
 ## 單來源高頻（觀察用，不列入晉升）
 
@@ -87,20 +87,20 @@ generator: scripts/pulse-dictionary-gaps.py
 
 | 候選 | 次數 | 唯一來源 |
 |---|---|---|
-| The Download | 98 | src-media-mit-techreview |
+| The Download | 99 | src-media-mit-techreview |
 | TechCrunch Disrupt | 77 | src-media-techcrunch |
 | Tags | 44 | src-kol-simonwillison |
 | A Blog | 40 | src-hf-blog |
 | Hi HN | 37 | src-hn-frontpage |
-| Datasette | 35 | src-kol-simonwillison |
+| Datasette | 37 | src-kol-simonwillison |
 | Register | 32 | src-media-techcrunch |
 | Launch HN | 31 | src-hn-frontpage |
+| The Verge | 30 | src-media-theverge |
 | Opt | 28 | src-media-theverge |
-| The Verge | 28 | src-media-theverge |
 | MIT Technology Review | 28 | src-media-mit-techreview |
+| Ask HN | 23 | src-hn-frontpage |
 | Import AI | 23 | src-kol-importai |
 | Highlights | 21 | src-gh-vllm-releases |
-| Ask HN | 21 | src-hn-frontpage |
 | Is Hiring | 21 | src-hn-frontpage |
 | Hey HN | 20 | src-hn-frontpage |
 | GeForce NOW | 19 | src-nvidia-blog |
@@ -108,7 +108,7 @@ generator: scripts/pulse-dictionary-gaps.py
 | Installer No | 16 | src-media-theverge |
 | Verge-iest | 16 | src-media-theverge |
 | Installer | 16 | src-media-theverge |
-| The Algorithm | 14 | src-media-mit-techreview |
+| The Algorithm | 15 | src-media-mit-techreview |
 | Roundtables | 14 | src-media-mit-techreview |
 | Verge | 13 | src-media-theverge |
 | FCC | 12 | src-media-theverge |
@@ -117,10 +117,10 @@ generator: scripts/pulse-dictionary-gaps.py
 | VCs | 12 | src-media-techcrunch |
 | TechCrunch Founder Summit | 12 | src-media-techcrunch |
 | YC S26 | 11 | src-hn-frontpage |
+| Series A | 11 | src-media-techcrunch |
 | Victoria Song | 11 | src-media-theverge |
 | Apple TV | 10 | src-media-theverge |
 | Datasette Agent | 10 | src-kol-simonwillison |
-| Series A | 10 | src-media-techcrunch |
 | Optimizer | 10 | src-media-theverge |
 | Startup Battlefield | 10 | src-media-techcrunch |
 | Moscone West | 10 | src-media-techcrunch |
@@ -134,6 +134,8 @@ generator: scripts/pulse-dictionary-gaps.py
 | At TechCrunch Disrupt | 8 | src-media-techcrunch |
 | Decoder | 8 | src-media-theverge |
 | Bose | 8 | src-media-theverge |
+| YC S23 | 8 | src-hn-frontpage |
+| RCE | 8 | src-hn-frontpage |
 | Thankfully | 8 | src-media-theverge |
 | Nintendo Switch | 8 | src-media-theverge |
 | Related | 7 | src-hn-frontpage |
@@ -142,9 +144,7 @@ generator: scripts/pulse-dictionary-gaps.py
 | Spider-Man | 7 | src-media-theverge |
 | Innovators Under | 7 | src-media-mit-techreview |
 | IBM Granite | 7 | src-hf-blog |
-| YC S23 | 7 | src-hn-frontpage |
 | Zelda | 7 | src-media-theverge |
-| RCE | 7 | src-hn-frontpage |
 | YC W24 | 7 | src-hn-frontpage |
 | On Equity | 7 | src-media-techcrunch |
 

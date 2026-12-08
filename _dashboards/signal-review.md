@@ -1,5 +1,5 @@
 ---
-generated_day: "2026-12-06"
+generated_day: "2026-12-08"
 ---
 
 # 待回答：我上次說要看什麼，結果呢
@@ -9,7 +9,7 @@ generated_day: "2026-12-06"
 
 **這一頁不判定任何事。** 它只是把該問的問題整理出來讓人回答。為什麼不自動判定，見 `docs/design/2026-08-11-theme-tracking-revisited.md`。
 
-待回答 **738** 則／已裁決 **26** 則。
+待回答 **739** 則／已裁決 **26** 則。
 
 回答方式：
 
@@ -33,8 +33,8 @@ python scripts/pulse-signal-review.py --answer <sid> \
 - **`product-market#2e313483`** — product-market
   > 看加州方案有多少機關實際簽約、半價折扣的適用期限；看 dots 在 Plus 之外的開放範圍與定價；看 Salesforce 整合何時開放、哪些流程先上線；看 NVIDIA 新機器人模型與晶片的型號與供貨時間；Claude Design 的功能與定價請看原文。
 
-- **`capital-evolution#bad44f63`** — capital-evolution
-  > 看 AWS 與 OpenAI 公布的具體產品、區域與計價；看 NVIDIA 是否給出廠址、產能與投資金額；〈People must remain in control of the future〉請看原文，另看 Anthropic IPO 定價與發行規模的原文及掛牌後表現。
+- **`capital-evolution#c2b2d327`** — capital-evolution
+  > 〈Ipo Close〉請看原文，確認它講的是什麼、數字是多少；再對照 11 月 18 日的 IPO 定價公告，看發行規模與掛牌後表現。另看 AWS 與 OpenAI 公布的具體產品、區域與計價，以及 NVIDIA 是否給出廠址、產能與投資金額。
 
 - **`agent-refactor#2e48b549`** — agent-refactor
   > 看 Sierra 那則「三個月變兩天」有沒有說明比較基準與品質檢查；看 NightFalcon 與 Daybreak 有沒有公布調查準確度、誤報率或人工複核比例；看 Momentic 的自適應測試在產品大改版時是否仍穩定；看資安這條 agent 用法是否出現 Intuit、GoDaddy 以外的採用方。Finance Agents 的功能範圍請看原文。
@@ -42,7 +42,7 @@ python scripts/pulse-signal-review.py --answer <sid> \
 - **`global-map#f9cdfa66`** — global-map
   > 看 Genesis Mission 是否公布專案清單、經費與已產出的成果；看智利合作是否公布預算、參與的政府部門與首批新創名單；看北約合作是否公布參與機構與第一批可驗證的漏洞發現與修補成果；看 King's Trust 課程是否開跑、首批受訓人數；看 Anthropic 加拿大那篇原文是投資、合作還是據點；看韓國業者後續是否公布與 NVIDIA 的機器人或實體 AI 專案。
 
-## 事件層（732）
+## 事件層（733）
 
 - **`evt-2026-07-07-81e525#9653fa46`** — evt-2026-07-07-81e525
   > 獨立的 agent 工作負載 benchmark、Vera 的實際規格與供貨時間。
@@ -2239,3 +2239,6 @@ python scripts/pulse-signal-review.py --answer <sid> \
 
 - **`evt-2026-12-05-23fbaa#8ad44f23`** — evt-2026-12-05-23fbaa
   > 兩家或第三方是否公布受影響的演算法與技術細節；相關廠商或標準組織是否發出修補、棄用公告；NIST 後量子標準的採用時程是否因此調整。
+
+- **`evt-2026-12-06-011b2a#1e39108a`** — evt-2026-12-06-011b2a
+  > 出現第二個獨立來源（媒體報導或監管文件）交叉說明這則的內容；或授權註記放寬、能取用內文後回頭補寫。
