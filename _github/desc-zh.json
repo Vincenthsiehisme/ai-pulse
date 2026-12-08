@@ -5,9 +5,9 @@
     "zh": "開源 AI 資安工具組，含程式碼分析、滲透測試、弱點研究、逆向與修補的網頁介面，另有 CLI 與 MCP"
   },
   "0sec-labs/0security": {
-    "at": "2026-11-28T22:20:25+00:00",
-    "src_hash": "91214448df83",
-    "zh": "開源資安框架，部署常駐的 AI 資安 agent，持續找出、驗證並修補風險"
+    "at": "2026-12-08T04:47:07+00:00",
+    "src_hash": "93ded7fe6916",
+    "zh": "開源 AI 資安 agent，找出並修補程式碼、agent 與相依套件的漏洞"
   },
   "0x4m4/hexstrike-ai": {
     "at": "2026-08-16T19:07:53+00:00",
@@ -39,10 +39,15 @@
     "src_hash": "ce0a0f0009d1",
     "zh": "mihomo（Clash Meta）跨平台原生用戶端，不用 Electron，內建 MCP server"
   },
+  "Aaryan1524/Visualize": {
+    "at": "2026-12-08T04:47:07+00:00",
+    "src_hash": "11592e4f7ba8",
+    "zh": "Agent Skill：一句話需求變成可逐步操作的視覺解說，含經執行模型驗證的圖、語音講解，讀者先預測再練習"
+  },
   "Aenvo/MuseLink": {
-    "at": "2026-12-04T22:56:45+00:00",
-    "src_hash": "755f4a72acba",
-    "zh": "經 Tailnet 或加密 HTTPS 讓多個 Muse 連到 Windows、Linux、macOS，含 PIN 核准"
+    "at": "2026-12-08T04:47:07+00:00",
+    "src_hash": "741664226963",
+    "zh": "讓 Muse 連到 Windows、Linux、macOS，受控存取本機檔案並在沙箱執行指令，含 PIN 遠端核准"
   },
   "Agent-Field/CodeAF": {
     "at": "2026-10-08T20:58:31+00:00",
@@ -954,6 +959,11 @@
     "src_hash": "e168a11c732a",
     "zh": "本機優先的 AI 創作工作站，含對話、漫畫、寫作與知識學習，支援 vLLM、llama.cpp 本地推理"
   },
+  "ZWD11/house-plan-designer": {
+    "at": "2026-12-08T04:47:07+00:00",
+    "src_hash": "66790966deba",
+    "zh": "一張戶型圖加一句話，Agent 還原成可 2D/3D 設計的裝修網頁（單檔 HTML、離線可用）"
+  },
   "Zackriya-Solutions/meetily": {
     "at": "2026-11-19T22:52:21+00:00",
     "src_hash": "f1f08de32043",
@@ -1065,9 +1075,9 @@
     "zh": "單機個人雲端 OS，給開發者與 AI agent，瀏覽器桌面、944 個自架應用"
   },
   "agentvivekkumar/dontbemichael": {
-    "at": "2026-10-13T20:55:59+00:00",
-    "src_hash": "97e5a60aa72e",
-    "zh": "本機多 agent 工具，搭配現有 Claude Code、Codex 訂閱，跑一整間 agent 辦公室"
+    "at": "2026-12-08T04:47:07+00:00",
+    "src_hash": "d010e04ccd25",
+    "zh": "本機多 agent 工具，搭配現有 Claude Code 訂閱，可跑一整間 agent 辦公室"
   },
   "akitaonrails/ai-memory": {
     "at": "2026-10-18T18:23:02+00:00",
@@ -1350,9 +1360,9 @@
     "zh": "一份可透過 API 取用的免費 LLM 推論資源清單"
   },
   "cheaper-inference/OmniRoute": {
-    "at": "2026-12-06T22:35:47+00:00",
-    "src_hash": "8f95bc479746",
-    "zh": "免費開源（MIT）AI 閘道，單一 OpenAI 相容端點串 412 家供應商，含路由與備援"
+    "at": "2026-12-08T04:47:07+00:00",
+    "src_hash": "43795b9166ce",
+    "zh": "每月約 11.8B 免費 token；423 家供應商、284 個免費模型，單一 OpenAI 相容端點"
   },
   "chengyi-ai/native-subtitle-quote-image": {
     "at": "2026-10-06T20:41:13+00:00",
@@ -1864,6 +1874,11 @@
     "src_hash": "10bde132d493",
     "zh": "SEO skill，70 多個稽核工具走本機 CLI 與 MCP，用你自己的 GSC 與 GA4 資料"
   },
+  "ibelick/skills": {
+    "at": "2026-12-08T04:47:07+00:00",
+    "src_hash": "824a2e932366",
+    "zh": "用 agent 做東西"
+  },
   "imfeh2/fora": {
     "at": "2026-10-16T19:09:41+00:00",
     "src_hash": "8b7ad2301e26",
@@ -2180,9 +2195,9 @@
     "zh": "AI agent 的記憶層，可直接套用的記憶基礎設施，讓上下文持續保留，為正式環境設計"
   },
   "microsoft/FreeHand": {
-    "at": "2026-12-05T22:36:28+00:00",
-    "src_hash": "91ceae3b9fb8",
-    "zh": "把決定交給模型的 agent harness：約 200 字 prompt、一個 bash 工具、自編 context"
+    "at": "2026-12-08T04:47:07+00:00",
+    "src_hash": "2ce656d7cc24",
+    "zh": "把決定交給模型的 agent harness：一個 bash 工具、約 200 字 prompt、自管 context"
   },
   "microsoft/TokenEconomizer": {
     "at": "2026-10-31T19:40:39+00:00",
@@ -3090,9 +3105,9 @@
     "zh": "ARIS：純 Markdown 的自主 ML 研究技能，含跨模型審查、發想與實驗自動化，免框架、免綁定"
   },
   "weavon/weavon": {
-    "at": "2026-12-06T22:35:47+00:00",
-    "src_hash": "4ff3a2c451dd",
-    "zh": "用 safe Rust 寫的 Pandoc 3.13 替代品，支援 129 種格式、Lua 5.4"
+    "at": "2026-12-08T04:47:07+00:00",
+    "src_hash": "464e0c0ae398",
+    "zh": "用 safe Rust 寫的 Pandoc 3.14 替代品，支援 56 種輸入、83 種輸出格式"
   },
   "wenxuanzhang1209-cyber/meetdo": {
     "at": "2026-11-01T19:59:42+00:00",

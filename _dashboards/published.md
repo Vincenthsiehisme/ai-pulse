@@ -1,6 +1,12 @@
-# 已發布事件（753）
+# 已發布事件（755）
 
 > 由 pulse-dashboard.py 自動產生，只列 status: published。
+
+## 2026-12-07
+- **[[Events/evt-2026-12-07-114a05|NVIDIA Open Models Invite Researchers to Break Ground Across Fields]]** — NVIDIA · model-capability · conf 73 · heat 未量測
+  NVIDIA 在 NeurIPS 期間釋出開放模型，主打研究者可自行擁有並調整。
+- **[[Events/evt-2026-12-07-30ac83|American Manufacturing Needs You, NVIDIA’s Suppliers Say]]** — NVIDIA · infra · conf 73 · heat 未量測
+  NVIDIA 的供應商喊話：美國製造業需要更多人投入。
 
 ## 2026-12-06
 - **[[Events/evt-2026-12-06-011b2a|Ipo Close]]** — Anthropic · capital · conf 73 · heat 未量測
