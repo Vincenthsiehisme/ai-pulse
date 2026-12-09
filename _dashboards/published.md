@@ -1,6 +1,22 @@
-# 已發布事件（755）
+# 已發布事件（762）
 
 > 由 pulse-dashboard.py 自動產生，只列 status: published。
+
+## 2026-12-08
+- **[[Events/evt-2026-12-08-4a0670|Perplexity builds and secures AI search with Codex and Daybreak]]** — Perplexity · product · conf 73 · heat 未量測
+  OpenAI 發布 Perplexity 客戶案例：用戶用 GPT-6 Astra 與 GPT-6 Sol 處理複雜任務，工程師用 Codex 與 Daybreak 寫軟體。
+- **[[Events/evt-2026-12-08-5d8a5d|Post-quantum SSH on the Hub]]** — Hugging Face · infra · conf 73 · heat 未量測
+  Hugging Face 發文談 Hub 上的後量子 SSH。
+- **[[Events/evt-2026-12-08-713c96|Nano Banana 3 brings precise creative control to your images]]** — Google DeepMind · product · conf 73 · heat 未量測
+  Google DeepMind 發表 Nano Banana 3，主打對圖像的精細創作控制；我們不轉述內文，請看原文。
+- **[[Events/evt-2026-12-08-ca822b|SPECTER3: Embeddings for scientific search and patent retrieval]]** — Ai2 · research · conf 73 · heat 未量測
+  Ai2 在 Hugging Face 發表 SPECTER3，標題指向科學文獻搜尋與專利檢索的嵌入模型。
+- **[[Events/evt-2026-12-08-d936f7|Millennium expands access to OpenAI models and expertise]]** — OpenAI · product · conf 73 · heat 未量測
+  Millennium 與 OpenAI 簽多年協議，擴大使用 ChatGPT 與 Codex，OpenAI 工程師持續與其團隊合作。
+- **[[Events/evt-2026-12-08-e026c0|Scaling a coordinated response to critical vulnerabilities]]** — OpenAI · product · conf 73 · heat 未量測
+  OpenAI 說明如何用 Codex 協調重大漏洞的應變，並在修補檔出來前先測試防禦。
+- **[[Events/evt-2026-12-08-f3e1b3|Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA]]** — Perplexity · infra · conf 73 · heat 未量測
+  Perplexity Computer 跑在 NVIDIA 加速運算與 Nemotron 開放模型上，把代理從雲端延伸到使用者本機。
 
 ## 2026-12-07
 - **[[Events/evt-2026-12-07-114a05|NVIDIA Open Models Invite Researchers to Break Ground Across Fields]]** — NVIDIA · model-capability · conf 73 · heat 未量測

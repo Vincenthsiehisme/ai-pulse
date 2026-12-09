@@ -19,6 +19,11 @@
     "src_hash": "0b71e86cfa66",
     "zh": "結合多 LLM 會商與確定性 Python 風控的自主加密貨幣交易系統，可在 OKX 下單"
   },
+  "0xfe-project/eta": {
+    "at": "2026-12-09T01:36:16+00:00",
+    "src_hash": "caec5f9c25da",
+    "zh": "Eta：零廠商依賴的多 agent 迴圈、runtime、harness 與應用"
+  },
   "1llu50ry/mcp-reverse": {
     "at": "2026-10-30T20:18:02+00:00",
     "src_hash": "de9459bc8928",
@@ -204,6 +209,11 @@
     "src_hash": "e1d01c5f7e3c",
     "zh": "給 Codex、Claude Code 的家譜研究 skill，查前蘇聯地區教會、民事、軍事等檔案"
   },
+  "Derrors/iphone-control": {
+    "at": "2026-12-09T01:36:16+00:00",
+    "src_hash": "216a13430ba0",
+    "zh": "讓 AI agent 經 USB 或 Wi-Fi 操控真實 iPhone 與 iPad，含 MCP server"
+  },
   "DeusData/codebase-memory-mcp": {
     "at": "2026-07-27T19:23:58+00:00",
     "src_hash": "e804f93bd902",
@@ -340,8 +350,8 @@
     "zh": "開源 AI 短劇與漫劇創作平台，含劇本、分鏡、素材管理、圖像與影片生成，可本地部署"
   },
   "HKUDS/DeepTutor": {
-    "at": "2026-07-27T19:23:58+00:00",
-    "src_hash": "7bf25fcf4ee9",
+    "at": "2026-12-09T01:36:16+00:00",
+    "src_hash": "43ec83d2e34a",
     "zh": "DeepTutor：終身個人化的家教"
   },
   "HKUDS/LightRAG": {
@@ -1144,6 +1154,11 @@
     "src_hash": "42ea425d9348",
     "zh": "LLM 推論工程的逐步教學，從 KV cache、PagedAttention 到 vLLM、SGLang"
   },
+  "andrew-babo/muse4ai": {
+    "at": "2026-12-09T01:36:16+00:00",
+    "src_hash": "08664e6bb37c",
+    "zh": "開源桌面應用，替 Muse 帳號配長期 AI 員工，agent 經 MCP、REST、CLI 下指令"
+  },
   "andyhuo520/digital-human-koubo": {
     "at": "2026-10-29T20:47:36+00:00",
     "src_hash": "89c51d32dac8",
@@ -1383,6 +1398,11 @@
     "at": "2026-10-03T18:55:46+00:00",
     "src_hash": "d394cc6d149b",
     "zh": "TypeScript 框架，圍繞不可變事件日誌建構模組化 agent"
+  },
+  "clipy-recorder/clipy": {
+    "at": "2026-12-09T01:36:16+00:00",
+    "src_hash": "e6f1b6f6368f",
+    "zh": "開源、AI 原生的螢幕錄影工具。邊錄邊講，Claude Code、Codex 等 agent 拿到逐字稿與截圖"
   },
   "cloudflare/security-audit-skill": {
     "at": "2026-10-04T18:54:49+00:00",
@@ -2099,6 +2119,11 @@
     "src_hash": "21ec7295630d",
     "zh": "把各國法律放進 git：可查任何國家、任何日期的條文，以及每個字是哪條法律寫入的"
   },
+  "liebridunin1973/meshmuse": {
+    "at": "2026-12-09T01:36:16+00:00",
+    "src_hash": "5a2d83210202",
+    "zh": "Blender 的 AI 助理與 MCP 橋接：用模型在場景裡建物件、材質與燈光，外部 AI 用戶端也能連"
+  },
   "lightonai/next-plaid": {
     "at": "2026-08-14T19:13:10+00:00",
     "src_hash": "064db50fe87f",
@@ -2293,6 +2318,11 @@
     "at": "2026-11-20T22:29:21+00:00",
     "src_hash": "206ec6621087",
     "zh": "開源白板 AI 家教，有動畫課程與互動回放，並比較 Claude、Gemini、DeepSeek 的生成結果"
+  },
+  "morajabi/poo": {
+    "at": "2026-12-09T01:36:16+00:00",
+    "src_hash": "50604ca4ece9",
+    "zh": "安全釋放開發工作吃掉的硬碟空間：build、快取、模擬器、agent worktree"
   },
   "morganlinton/BeautifulRust": {
     "at": "2026-10-27T20:22:03+00:00",
@@ -2949,6 +2979,11 @@
     "src_hash": "9159f3a50003",
     "zh": "ChatGPT Intelligent UI 的開源版，回答以地圖、圖表等互動介面串流呈現"
   },
+  "thetahealth/ironm": {
+    "at": "2026-12-09T01:36:16+00:00",
+    "src_hash": "929769d1ea57",
+    "zh": "看得到訓練、飲食、睡眠全部資料的 AI 健身教練，含鏡頭動作檢查與訓練計畫，改動前先問你。開源"
+  },
   "thomasunise/casecite": {
     "at": "2026-11-22T21:25:06+00:00",
     "src_hash": "1ea2b8e05c81",
@@ -3035,9 +3070,9 @@
     "zh": "開源的 Devin 替代品，在可自架的隔離雲端工作區跑 Claude Code、Codex 或 OpenCode"
   },
   "usemoss/moss": {
-    "at": "2026-08-19T19:13:25+00:00",
-    "src_hash": "2a393b6e36ab",
-    "zh": "給正式環境的 AI 系統用的檢索層，不靠向量資料庫也能做到 10 毫秒內搜尋，瀏覽器、邊緣、裝置端到雲端都能跑"
+    "at": "2026-12-09T01:36:16+00:00",
+    "src_hash": "58ad1ea6a67b",
+    "zh": "內建檢索的低延遲 LLM 推論，給語音、網頁與長時間運行的 agent 用，相容 OpenAI API"
   },
   "vectorize-io/hindsight": {
     "at": "2026-10-02T20:16:53+00:00",
@@ -3090,9 +3125,9 @@
     "zh": "給 AI agent 的自我演化情境資料庫，整合 agent 記憶、RAG 知識與技能"
   },
   "w01fb0ss/PiBot": {
-    "at": "2026-11-24T02:42:56+00:00",
-    "src_hash": "31dbf6efaf8e",
-    "zh": "開源、本機優先的桌面 AI agent 團隊，含群聊、computer use、MCP 與核准"
+    "at": "2026-12-09T01:36:16+00:00",
+    "src_hash": "8446a142ea3a",
+    "zh": "本機優先的 AI agent 團隊，有風險的操作先問你，手機也能核准。開源"
   },
   "wangmiaozero/pi-harness": {
     "at": "2026-10-15T19:35:35+00:00",
@@ -3149,6 +3184,11 @@
     "src_hash": "babd5c60a91d",
     "zh": "純 Rust 重寫的無頭 Blender，給 AI agent 用，含 3D B-rep 引擎、CLI、MCP"
   },
+  "wrong-nebula/sculta": {
+    "at": "2026-12-09T01:36:16+00:00",
+    "src_hash": "4adad22dc152",
+    "zh": "給 AI agent 用的純 Rust 3D 建模引擎，headless Blender 的替代品"
+  },
   "xberg-io/xberg": {
     "at": "2026-10-31T19:40:39+00:00",
     "src_hash": "48de74b20940",
@@ -3173,6 +3213,11 @@
     "at": "2026-11-28T22:20:25+00:00",
     "src_hash": "0acdc65b1563",
     "zh": "Agent skill，用手工立體紙雕風格製作遊戲、互動場景、網頁與動畫"
+  },
+  "xikhar/pixelcore": {
+    "at": "2026-12-09T01:36:16+00:00",
+    "src_hash": "dda4fe1371a6",
+    "zh": "用來製作像素風遊戲與動畫的 Agent Skill"
   },
   "xzf-thu/VoiceMem": {
     "at": "2026-10-02T20:16:53+00:00",
