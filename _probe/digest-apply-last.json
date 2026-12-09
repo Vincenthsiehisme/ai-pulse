@@ -1,9 +1,14 @@
 {
- "at": "2026-12-09 01:34Z",
+ "at": "2026-12-09 22:36Z",
  "date": "2026-12-09",
- "outcome": "written",
+ "outcome": "refused",
  "material": 7,
  "mode": "normal",
- "problems": [],
- "sections": 5
+ "problems": [
+  {
+   "rule": "already_exists",
+   "where": "2026-12-09.md",
+   "why": "2026-12-09.md 已經存在。digest 生成一次就定稿，隔天的班蓋掉一份審過的稿，沒有人會發現"
+  }
+ ]
 }
