@@ -3,17 +3,18 @@ id: actor-huggingface
 kind: company
 in_dictionary: true
 aliases: ["HuggingFace", "抱抱臉", "HF"]
-generated_day: '2026-12-08'
+generated_day: '2026-12-09'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---
 
 # Hugging Face
 
-事件 **44** 則：`published` 32、`review` 12
+事件 **45** 則：`published` 32、`review` 13
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
+| 2026-12-08 | [[Events/evt-2026-12-08-ca822b\|SPECTER3: Embeddings for scientific search and patent retrieval]] | review |
 | 2026-12-02 | [[Events/evt-2026-12-02-af52a1\|Voice Code Bench joins the Open ASR Leaderboard]] | review |
 | 2026-11-30 | [[Events/evt-2026-11-30-0cf9ea\|State of Open Source on Hugging Face: Fall 2026]] | review |
 | 2026-11-28 | [[Events/evt-2026-11-28-9aa426\|Evaluating agents entirely on the Hub]] | review |

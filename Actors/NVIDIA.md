@@ -3,19 +3,19 @@ id: actor-nvidia
 kind: company
 in_dictionary: true
 aliases: ["輝達", "英偉達"]
-generated_day: '2026-12-08'
+generated_day: '2026-12-09'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---
 
 # NVIDIA
 
-事件 **174** 則：`dropped` 1、`published` 160、`review` 13
+事件 **174** 則：`dropped` 1、`published` 162、`review` 11
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
-| 2026-12-07 | [[Events/evt-2026-12-07-30ac83\|American Manufacturing Needs You, NVIDIA’s Suppliers Say]] | review |
-| 2026-12-07 | [[Events/evt-2026-12-07-114a05\|NVIDIA Open Models Invite Researchers to Break Ground Across Fields]] | review |
+| 2026-12-07 | [[Events/evt-2026-12-07-30ac83\|American Manufacturing Needs You, NVIDIA’s Suppliers Say]] | published |
+| 2026-12-07 | [[Events/evt-2026-12-07-114a05\|NVIDIA Open Models Invite Researchers to Break Ground Across Fields]] | published |
 | 2026-12-03 | [[Events/evt-2026-12-03-dcee14\|NVIDIA’s Rory Kelleher: In Healthcare, AI Agents Head to the Bedside and the Bench]] | published |
 | 2026-12-03 | [[Events/evt-2026-12-03-b3df8b\|Light Switch to Dimmer: NVIDIA’s Vladimir Troy and Warren Barkley on Data Centers That Work With the Grid]] | published |
 | 2026-12-03 | [[Events/evt-2026-12-03-875dbc\|NVIDIA’s Gilad Shainer: The Network Connects Racks of Servers Into ‘One Computer’]] | published |

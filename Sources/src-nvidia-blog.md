@@ -16,10 +16,10 @@ license_note: "titles + links only"
 endpoint: "https://blogs.nvidia.com/feed/"
 robots_checked_day: "2026-12-05"
 first_fetch_at: "2026-07-23"
-last_observed_day: "2026-12-08"
-items_observed: 174
-events_bound: 168
-events_published: 159
+last_observed_day: "2026-12-09"
+items_observed: 175
+events_bound: 169
+events_published: 161
 health_score: 100
 consecutive_failures: 0
 last_status: 200
@@ -34,9 +34,9 @@ last_status: 200
 | 層 | 數字 | 這一格是 0 代表什麼 |
 |---|---|---|
 | 收錄 | `probing` | 會被抓 |
-| 已觀測 | 174 筆 | 抓到了，但站方那陣子沒發東西 |
-| 有效產出 | 168 則事件 | 抓到了但聚類沒把它綁成證據 |
-| 已發布 | 159 則 | 綁上了但門禁擋著——那是設計，不是故障 |
+| 已觀測 | 175 筆 | 抓到了，但站方那陣子沒發東西 |
+| 有效產出 | 169 則事件 | 抓到了但聚類沒把它綁成證據 |
+| 已發布 | 161 則 | 綁上了但門禁擋著——那是設計，不是故障 |
 
 > 媒體集團：**NVIDIA**。獨立性是按 source + author + media group 判的，所以同一個 media_group 的兩條來源**加起來只算一個獨立聲音**。
 

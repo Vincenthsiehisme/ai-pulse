@@ -1,61 +1,66 @@
 [
   {
-    "full_name": "microsoft/FreeHand",
-    "desc": "An agent harness that leaves the decisions to the model: one bash tool, a ~200-word prompt, a context the model manages itself, and a meter for context, cost and time. Preset workflows help weaker models but hold frontier ones back; with frontier models, Freehand is better, cheaper and faster than mainstream harnesses.",
+    "full_name": "usemoss/moss",
+    "desc": "Low-latency LLM inference with built-in retrieval for voice, web, and long-running agents. Python, TypeScript, and an OpenAI-compatible API.",
     "language": "Python",
     "topics": [
-      "agent-harness",
-      "agentopt",
       "ai-agents",
-      "cli",
-      "coding-agent",
-      "llm-agents"
+      "ai-infra",
+      "real-time",
+      "voice-ai",
+      "inference",
+      "llm"
     ],
-    "stars": 6250,
-    "url": "https://github.com/microsoft/FreeHand",
-    "stale_zh": "把決定交給模型的 agent harness：約 200 字 prompt、一個 bash 工具、自編 context"
+    "stars": 2392,
+    "url": "https://github.com/usemoss/moss",
+    "stale_zh": "給正式環境的 AI 系統用的檢索層，不靠向量資料庫也能做到 10 毫秒內搜尋，瀏覽器、邊緣、裝置端到雲端都能跑"
   },
   {
-    "full_name": "Aenvo/MuseLink",
-    "desc": "MuseLink connects Muse to your Windows, Linux, and macOS computers for controlled local file access and sandboxed command execution — per-Muse folder-tree tokens, native sandboxes (Windows / bwrap+Landlock / Seatbelt), out-of-band remote approval with PIN, and Tailnet-only Serve or encrypted HTTPS tunnels.",
-    "language": "Rust",
+    "full_name": "andrew-babo/muse4ai",
+    "desc": "Muse4AI — open-source desktop app that gives your Muse accounts lasting AI employees (identity, memory, skills) and lets Claude, ChatGPT, Cursor and other agents brief them over MCP, REST or CLI. Local-first. Windows + experimental Linux. Not affiliated with Meta.",
+    "language": "TypeScript",
     "topics": [
-      "access-control",
-      "cloudflare-tunnel",
-      "command-execution",
-      "desktop-app",
-      "file-access",
-      "file-search"
+      "agent-skills",
+      "ai-agents",
+      "ai-employees",
+      "ai-workforce",
+      "automation",
+      "cli"
     ],
-    "stars": 559,
-    "url": "https://github.com/Aenvo/MuseLink",
-    "stale_zh": "經 Tailnet 或加密 HTTPS 讓多個 Muse 連到 Windows、Linux、macOS，含 PIN 核准"
+    "stars": 1935,
+    "url": "https://github.com/andrew-babo/muse4ai",
+    "stale_zh": null
   },
   {
-    "full_name": "weavon/weavon",
-    "desc": "Drop-in Pandoc 3.14 replacement in safe Rust. 56 input and 83 output formats, Lua 5.4, citeproc, built-in PDF engine, RAG chunker, diff, lint, and WebAssembly.",
-    "language": "Rust",
+    "full_name": "HKUDS/DeepTutor",
+    "desc": "DeepTutor: Lifelong Personalized Tutoring. Open-Source Docs: https://deeptutor.info; Product for everyone: https://deeptutor.studio/.",
+    "language": "Python",
     "topics": [
-      "better-pandoc",
-      "citeproc",
-      "document-converter",
-      "docx",
-      "drop-in-replacement",
-      "epub"
+      "ai-agents",
+      "ai-tutor",
+      "clawbot",
+      "cli-tool",
+      "deepresearch",
+      "interactive-learning"
     ],
-    "stars": 895,
-    "url": "https://github.com/weavon/weavon",
-    "stale_zh": "用 safe Rust 寫的 Pandoc 3.13 替代品，支援 129 種格式、Lua 5.4"
+    "stars": 66461,
+    "url": "https://github.com/HKUDS/DeepTutor",
+    "stale_zh": "DeepTutor：終身個人化的家教"
   },
   {
-    "full_name": "ibelick/skills",
-    "desc": "Making things with agents.",
-    "language": "Markdown",
+    "full_name": "liebridunin1973/meshmuse",
+    "desc": "AI assistant and MCP bridge for Blender: chat with a local or cloud model that builds objects, materials and lights in your scene, and let external AI clients connect.",
+    "language": "",
     "topics": [
-      "skills"
+      "3d-modeling",
+      "ai-3d",
+      "ai-assistant",
+      "automation",
+      "blender",
+      "blender-addon"
     ],
-    "stars": 2564,
-    "url": "https://github.com/ibelick/skills",
+    "stars": 790,
+    "url": "https://github.com/liebridunin1973/meshmuse",
     "stale_zh": null
   },
   {
@@ -70,66 +75,66 @@
       "codex",
       "computer-use"
     ],
-    "stars": 491,
+    "stars": 535,
     "url": "https://github.com/Derrors/iphone-control",
     "stale_zh": null
   },
   {
-    "full_name": "agentvivekkumar/dontbemichael",
-    "desc": "A local multi-agent harness that works with your existing Claude Code subscription, allows you to run an office of agents",
-    "language": "TypeScript",
-    "topics": [
-      "agentic",
-      "agentic-ai",
-      "ai",
-      "ai-agents",
-      "ai-assistant",
-      "anthropic"
-    ],
-    "stars": 818,
-    "url": "https://github.com/agentvivekkumar/dontbemichael",
-    "stale_zh": "本機多 agent 工具，搭配現有 Claude Code、Codex 訂閱，跑一整間 agent 辦公室"
-  },
-  {
-    "full_name": "Aaryan1524/Visualize",
-    "desc": "An Agent Skill that turns a one-line request into a step-through visual explanation: a figure checked against a running model, a voice that explains it, and a reader who predicts and practises.",
-    "language": "HTML",
+    "full_name": "wrong-nebula/sculta",
+    "desc": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
+    "language": "Rust",
     "topics": [
       "3d",
-      "agent-skill",
-      "agent-skills",
-      "algorithms",
-      "animation",
-      "claude-code"
+      "3mf",
+      "ai-agents",
+      "cad",
+      "gltf",
+      "mcp"
     ],
-    "stars": 1335,
-    "url": "https://github.com/Aaryan1524/Visualize",
+    "stars": 14013,
+    "url": "https://github.com/wrong-nebula/sculta",
     "stale_zh": null
   },
   {
-    "full_name": "cheaper-inference/OmniRoute",
-    "desc": "~11.8B free tokens a month. 423 providers, 66 with free access. 284 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware fallback, caching, token compression, encrypted keys. Free and open source (MIT). Works with Claude Code, Codex, Cursor, Cline and Copilot.",
+    "full_name": "thetahealth/ironm",
+    "desc": "The AI fitness coach that sees all your data: training, food and sleep. Camera form check, workout plans built for you, and every change asks you first. Open source, powered by Mirobody. 看得到你全部数据的 AI 健身教练：练、吃、睡一起看，一起安排。",
+    "language": "Python",
+    "topics": [
+      "ai-agent",
+      "ai-coach",
+      "calorie-counter",
+      "deepseek",
+      "diet",
+      "fastapi"
+    ],
+    "stars": 348,
+    "url": "https://github.com/thetahealth/ironm",
+    "stale_zh": null
+  },
+  {
+    "full_name": "xikhar/pixelcore",
+    "desc": "An Agent Skill for making pixel art games and animations",
+    "language": "JavaScript",
+    "topics": [],
+    "stars": 1962,
+    "url": "https://github.com/xikhar/pixelcore",
+    "stale_zh": null
+  },
+  {
+    "full_name": "w01fb0ss/PiBot",
+    "desc": "Tell Pi what you need: a local-first AI agent team works on your own computer (macOS, Windows, Linux) and asks before anything risky, even from your phone. Group chats, Claude Code & Codex as Bots, computer use, browser, MCP. Open source, no telemetry.",
     "language": "TypeScript",
     "topics": [
-      "a2a",
-      "ai-agents",
-      "ai-gateway",
-      "anthropic",
-      "claude",
-      "claude-code"
+      "acp",
+      "agent-client-protocol",
+      "ai-agent",
+      "ai-team",
+      "antigravity",
+      "browser-automation"
     ],
-    "stars": 92850,
-    "url": "https://github.com/cheaper-inference/OmniRoute",
-    "stale_zh": "免費開源（MIT）AI 閘道，單一 OpenAI 相容端點串 412 家供應商，含路由與備援"
-  },
-  {
-    "full_name": "ZWD11/house-plan-designer",
-    "desc": "一张户型图，一句话，Agent 就把它还原成可 2D/3D 直接设计的装修设计器网页（单文件 HTML，离线可用）。适用于任何支持 Skill 的 Agent｜注：要想达到满血效果不推荐使用诸如豆包等大模型",
-    "language": "HTML",
-    "topics": [],
-    "stars": 1080,
-    "url": "https://github.com/ZWD11/house-plan-designer",
-    "stale_zh": null
+    "stars": 903,
+    "url": "https://github.com/w01fb0ss/PiBot",
+    "stale_zh": "開源、本機優先的桌面 AI agent 團隊，含群聊、computer use、MCP 與核准"
   },
   {
     "full_name": "0xfe-project/eta",
@@ -142,24 +147,38 @@
       "harness",
       "muse"
     ],
-    "stars": 460,
+    "stars": 483,
     "url": "https://github.com/0xfe-project/eta",
     "stale_zh": null
   },
   {
-    "full_name": "0sec-labs/0security",
-    "desc": "Open-source AI security agents that find and fix vulnerabilities in your code, agents and dependencies. CLI, web console and CI integrations.",
-    "language": "TypeScript",
+    "full_name": "clipy-recorder/clipy",
+    "desc": "Open-source, AI-native screen recorder. Record your screen and talk; AI agents like Claude Code, Codex and Cursor get the transcript, key moments and screenshots.",
+    "language": "Rust",
     "topics": [
-      "llm-agents",
-      "security-research",
-      "security-tools",
-      "application-security",
-      "binary-analysis",
-      "cybersecurity"
+      "agent-readable",
+      "ai-agents",
+      "ai-screen-recorder",
+      "arec",
+      "claude-code",
+      "claude-code-plugin"
     ],
-    "stars": 1786,
-    "url": "https://github.com/0sec-labs/0security",
-    "stale_zh": "開源資安框架，部署常駐的 AI 資安 agent，持續找出、驗證並修補風險"
+    "stars": 2216,
+    "url": "https://github.com/clipy-recorder/clipy",
+    "stale_zh": null
+  },
+  {
+    "full_name": "morajabi/poo",
+    "desc": "💩 Find and safely free the disk space your dev work eats: builds, caches, simulators and agent worktrees. macOS menu bar app, CLI and MCP server.",
+    "language": "Rust",
+    "topics": [
+      "cleanup",
+      "disk-cleanup",
+      "disk-space",
+      "menu-bar-app"
+    ],
+    "stars": 537,
+    "url": "https://github.com/morajabi/poo",
+    "stale_zh": null
   }
 ]
