@@ -1,174 +1,163 @@
 {
-  "date": "2026-12-09",
-  "started_at": "2026-12-09 22:35Z",
-  "finished": true,
+  "date": "2026-12-10",
+  "started_at": "2026-12-10 06:03Z",
+  "finished": false,
   "cost_prev": {
-    "date": "2026-12-08",
-    "rows": 0,
-    "usd_equiv": null,
+    "date": "2026-12-09",
+    "rows": 6,
+    "usd_equiv": 0.734051,
     "note": null,
-    "latest": "2026-12-02"
+    "latest": "2026-12-09"
   },
   "stages": [
     {
       "id": "align-main",
-      "status": "noted",
-      "note": "從 `claude/sleepy-albattani-j0bwba` 切回 `main` 並 ff 到 origin/main",
-      "at": "2026-12-09 22:36Z",
-      "full_output": "From https://github.com/Vincenthsiehisme/ai-pulse\n * branch            main       -> FETCH_HEAD\n   22c9555..cd1fa84  main       -> origin/main\nYour branch is behind 'origin/main' by 37 commits, and can be fast-forwarded.\n  (use \"git pull\" to update your local branch)\nSwitched to branch 'main'\nUpdating 22c9555..cd1fa84\nFast-forward\n .github/workflows/data-refresh.yml                 |  290 +-\n AGENTS.md                                          |    5 +-\n Actors/AMD.md                                      |    2 +-\n Actors/AWS.md                                      |    2 +-\n Actors/Ai2.md                                      |    5 +-\n Actors/Alibaba.md                                  |    8 +-\n Actors/Allen Institute for AI.md                   |    2 +-\n Actors/AllenAI.md                                  |    2 +-\n Actors/Amazon.md                                   |    2 +-\n Actors/Anthropic.md                                |    6 +-\n Actors/Anysphere.md                                |    2 +-\n Actors/Arm.md                                      |    2 +-\n Actors/Baidu.md                                    |    2 +-\n Actors/Broadcom.md                                 |    2 +-\n Actors/ByteDance.md                                |    2 +-\n Actors/Cerebras.md                                 |    2 +-\n Actors/Cognition.md                                |    2 +-\n Actors/Cohere.md                                   |    2 +-\n Actors/CoreWeave.md                                |    2 +-\n Actors/DeepSeek.md                                 |    2 +-\n Actors/Dharma-AI.md                                |    2 +-\n Actors/Firebird.md                                 |    2 +-\n Actors/Fyxer.md                                    |    2 +-\n Actors/Gilbert + Tobin.md                          |    2 +-\n Actors/Google DeepMind.md                          |    2 +-\n Actors/Google.md                                   |    2 +-\n Actors/Groq.md                                     |    2 +-\n Actors/H company.md                                |    2 +-\n Actors/Hugging Face.md                             |    8 +-\n Actors/IBM Research.md                             |    2 +-\n Actors/IBM.md                                      |    2 +-\n \"Actors/Ita\\303\\272.md\"                            |    2 +-\n Actors/JioStar.md                                  |    2 +-\n Actors/Liquid AI.md                                |    2 +-\n Actors/LiquidAI.md                                 |    2 +-\n Actors/Meta.md                                     |    2 +-\n Actors/Microsoft.md                                |    2 +-\n Actors/MiniMax.md                                  |    2 +-\n Actors/Mistral AI.md                               |    2 +-\n Actors/Moonshot AI.md                              |    2 +-\n Actors/Multiverse Computing.md                     |    5 +-\n Actors/NTT DATA.md                                 |    2 +-\n Actors/NVIDIA.md                                   |   13 +-\n ...DIA\\343\\200\\201Google\\343\\200\\201Emerald AI.md\" |    2 +-\n Actors/Open Secure AI Alliance.md                  |    2 +-\n Actors/OpenAI.md                                   |   21 +-\n \"Actors/OpenAI\\343\\200\\201Anthropic.md\"            |   19 +\n Actors/Perplexity.md                               |    6 +-\n Actors/QVAC.md                                     |    5 +-\n Actors/RadixArk.md                                 |    2 +-\n Actors/Reflection AI.md                            |    2 +-\n Actors/Safe Superintelligence.md                   |    2 +-\n Actors/Scale AI.md                                 |    2 +-\n Actors/ServiceNow-AI.md                            |   19 +\n Actors/ServiceNow.md                               |    2 +-\n Actors/Swiss AI Initiative.md                      |    2 +-\n Actors/TSMC.md                                     |    2 +-\n Actors/Technology Innovation Institute.md          |    2 +-\n Actors/Tencent.md                                  |    2 +-\n Actors/Thinking Machines Lab.md                    |    2 +-\n Actors/Virgin Atlantic.md                          |    2 +-\n Actors/Z.ai.md                                     |    2 +-\n Actors/Zapier.md                                   |    2 +-\n Actors/ggml-org.md                                 |    2 +-\n Actors/vLLM.md                                     |    2 +-\n Actors/xAI.md                                      |    2 +-\n BACKLOG.md                                         |   17 +\n Digests/2026-12-04.md                              |   66 +\n Digests/2026-12-05.md                              |   39 +\n Digests/2026-12-06.md                              |   34 +\n Digests/2026-12-08.md                              |   43 +\n Digests/2026-12-09.md                              |   52 +\n Events/evt-2026-10-29-985dc6.md                    |    4 +-\n Events/evt-2026-11-28-9aa426.md                    |   36 +-\n Events/evt-2026-12-01-9dd75e.md                    |    4 +-\n Events/evt-2026-12-02-1a4603.md                    |    4 +-\n Events/evt-2026-12-02-3bd323.md                    |   43 +-\n Events/evt-2026-12-02-505c5c.md                    |   36 +-\n Events/evt-2026-12-02-563a0b.md                    |   32 +-\n Events/evt-2026-12-02-6c59a0.md                    |   42 +-\n Events/evt-2026-12-02-af52a1.md                    |   39 +-\n Events/evt-2026-12-02-b49991.md                    |   42 +-\n Events/evt-2026-12-02-b960cc.md                    |   44 +-\n Events/evt-2026-12-02-da52d9.md                    |   55 +-\n Events/evt-2026-12-02-e5543e.md                    |   44 +-\n Events/evt-2026-12-02-e67bac.md                    |    4 +-\n Events/evt-2026-12-02-fdde0d.md                    |   39 +-\n Events/evt-2026-12-03-13466a.md                    |   78 +\n Events/evt-2026-12-03-59c7d9.md                    |   45 +-\n Events/evt-2026-12-03-5f0ccd.md                    |   46 +-\n Events/evt-2026-12-03-71c737.md                    |   81 +\n Events/evt-2026-12-03-875dbc.md                    |   80 +\n Events/evt-2026-12-03-8fa8bf.md                    |   78 +\n Events/evt-2026-12-03-b3df8b.md                    |   81 +\n Events/evt-2026-12-03-dcee14.md                    |   44 +-\n Events/evt-2026-12-03-f5050d.md                    |   43 +-\n Events/evt-2026-12-04-0f1bb4.md                    |   78 +\n Events/evt-2026-12-04-6a71bc.md                    |   78 +\n Events/evt-2026-12-04-932c4a.md                    |   79 +\n Events/evt-2026-12-04-dd3eba.md                    |   79 +\n Events/evt-2026-12-05-23fbaa.md                    |   86 +\n Events/evt-2026-12-06-011b2a.md                    |   78 +\n Events/evt-2026-12-07-114a05.md                    |   78 +\n Events/evt-2026-12-07-30ac83.md                    |   79 +\n Events/evt-2026-12-07-a0e1b5.md                    |   77 +\n Events/evt-2026-12-08-4a0670.md                    |   81 +\n Events/evt-2026-12-08-5d8a5d.md                    |   79 +\n Events/evt-2026-12-08-713c96.md                    |   78 +\n Events/evt-2026-12-08-ca822b.md                    |   79 +\n Events/evt-2026-12-08-d936f7.md                    |   79 +\n Events/evt-2026-12-08-e026c0.md                    |   79 +\n Events/evt-2026-12-08-f3e1b3.md                    |   81 +\n Sources/src-anthropic-news.md                      |   16 +-\n Sources/src-deepmind-blog.md                       |   12 +-\n Sources/src-ep-itre.md                             |    2 +-\n Sources/src-gh-openai-codex.md                     |    4 +-\n Sources/src-gh-vllm-releases.md                    |    4 +-\n Sources/src-hf-blog.md                             |   16 +-\n Sources/src-hn-frontpage.md                        |    8 +-\n Sources/src-kol-importai.md                        |   12 +-\n Sources/src-kol-interconnects.md                   |    8 +-\n Sources/src-kol-karpathy.md                        |    4 +-\n Sources/src-kol-lilianweng.md                      |    6 +-\n Sources/src-kol-oneusefulthing.md                  |    4 +-\n Sources/src-kol-raschka.md                         |    4 +-\n Sources/src-kol-simonwillison.md                   |   16 +-\n Sources/src-kol-thezvi.md                          |   12 +-\n Sources/src-media-arstechnica.md                   |    8 +-\n Sources/src-media-ieee-spectrum.md                 |    8 +-\n Sources/src-media-mit-techreview.md                |    8 +-\n Sources/src-media-techcrunch.md                    |    8 +-\n Sources/src-media-theregister.md                   |    2 +-\n Sources/src-media-theverge.md                      |    8 +-\n Sources/src-media-venturebeat.md                   |    2 +-\n Sources/src-meta-research.md                       |    4 +-\n Sources/src-mistral-news.md                        |    2 +-\n Sources/src-msr-blog.md                            |    4 +-\n Sources/src-nvidia-blog.md                         |   16 +-\n Sources/src-openai-blog.md                         |   16 +-\n Sources/src-qwen-blog.md                           |    2 +-\n Sources/src-xai-news.md                            |    4 +-\n ...273\\237\\351\\253\\224\\351\\207\\215\\346\\247\\213.md\" |   10 +-\n \"Tracks/_\\346\\234\\252\\346\\255\\270\\351\\241\\236.md\"  |   35 +-\n ...211\\265\\346\\226\\260\\347\\211\\210\\345\\234\\226.md\" |    5 +-\n ...226\\275\\350\\210\\207\\346\\210\\220\\346\\234\\254.md\" |    9 +-\n ...212\\233\\350\\210\\207\\347\\240\\224\\347\\251\\266.md\" |   13 +-\n ...225\\206\\346\\245\\255\\351\\251\\227\\350\\255\\211.md\" |   11 +-\n ...205\\254\\345\\217\\270\\346\\274\\224\\345\\214\\226.md\" |    5 +-\n _config/narratives.yaml                            |   26 +-\n _config/sources.yaml                               |   54 +-\n _corpus/2026-12-04/src-anthropic-news.jsonl        |   40 +\n _corpus/2026-12-04/src-deepmind-blog.jsonl         |   30 +\n _corpus/2026-12-04/src-gh-vllm-releases.jsonl      |   20 +\n _corpus/2026-12-04/src-hf-blog.jsonl               |   20 +\n _corpus/2026-12-04/src-hn-frontpage.jsonl          |   30 +\n _corpus/2026-12-04/src-kol-interconnects.jsonl     |   20 +\n _corpus/2026-12-04/src-kol-karpathy.jsonl          |   10 +\n _corpus/2026-12-04/src-kol-lilianweng.jsonl        |   20 +\n _corpus/2026-12-04/src-kol-oneusefulthing.jsonl    |   20 +\n _corpus/2026-12-04/src-kol-raschka.jsonl           |   20 +\n _corpus/2026-12-04/src-kol-simonwillison.jsonl     |   20 +\n _corpus/2026-12-04/src-media-arstechnica.jsonl     |   20 +\n _corpus/2026-12-04/src-media-ieee-spectrum.jsonl   |   20 +\n _corpus/2026-12-04/src-media-mit-techreview.jsonl  |   10 +\n _corpus/2026-12-04/src-media-techcrunch.jsonl      |   20 +\n _corpus/2026-12-04/src-media-theverge.jsonl        |   10 +\n _corpus/2026-12-04/src-meta-research.jsonl         |   10 +\n _corpus/2026-12-04/src-msr-blog.jsonl              |   10 +\n _corpus/2026-12-04/src-nvidia-blog.jsonl           |   18 +\n _corpus/2026-12-04/src-openai-blog.jsonl           |   50 +\n _corpus/2026-12-04/src-xai-news.jsonl              |   37 +\n _corpus/2026-12-05/src-anthropic-news.jsonl        |   40 +\n _corpus/2026-12-05/src-deepmind-blog.jsonl         |   30 +\n _corpus/2026-12-05/src-gh-vllm-releases.jsonl      |   20 +\n _corpus/2026-12-05/src-hn-frontpage.jsonl          |   30 +\n _corpus/2026-12-05/src-kol-interconnects.jsonl     |   20 +\n _corpus/2026-12-05/src-kol-karpathy.jsonl          |   10 +\n _corpus/2026-12-05/src-kol-oneusefulthing.jsonl    |   20 +\n _corpus/2026-12-05/src-kol-raschka.jsonl           |   20 +\n _corpus/2026-12-05/src-kol-simonwillison.jsonl     |   20 +\n _corpus/2026-12-05/src-media-arstechnica.jsonl     |   20 +\n _corpus/2026-12-05/src-media-ieee-spectrum.jsonl   |   20 +\n _corpus/2026-12-05/src-media-mit-techreview.jsonl  |   10 +\n _corpus/2026-12-05/src-media-techcrunch.jsonl      |   20 +\n _corpus/2026-12-05/src-media-theverge.jsonl        |   10 +\n _corpus/2026-12-05/src-meta-research.jsonl         |   10 +\n _corpus/2026-12-05/src-msr-blog.jsonl              |   10 +\n _corpus/2026-12-05/src-nvidia-blog.jsonl           |   18 +\n _corpus/2026-12-05/src-openai-blog.jsonl           |   50 +\n _corpus/2026-12-05/src-xai-news.jsonl              |   37 +\n _corpus/2026-12-06/src-anthropic-news.jsonl        |   40 +\n _corpus/2026-12-06/src-deepmind-blog.jsonl         |   30 +\n _corpus/2026-12-06/src-gh-vllm-releases.jsonl      |   20 +\n _corpus/2026-12-06/src-hn-frontpage.jsonl          |   30 +\n _corpus/2026-12-06/src-kol-interconnects.jsonl     |   20 +\n _corpus/2026-12-06/src-kol-karpathy.jsonl          |   10 +\n _corpus/2026-12-06/src-kol-oneusefulthing.jsonl    |   20 +\n _corpus/2026-12-06/src-kol-raschka.jsonl           |   20 +\n _corpus/2026-12-06/src-kol-simonwillison.jsonl     |   20 +\n _corpus/2026-12-06/src-media-arstechnica.jsonl     |   20 +\n _corpus/2026-12-06/src-media-ieee-spectrum.jsonl   |   20 +\n _corpus/2026-12-06/src-media-mit-techreview.jsonl  |   10 +\n _corpus/2026-12-06/src-media-techcrunch.jsonl      |   20 +\n _corpus/2026-12-06/src-media-theverge.jsonl        |   10 +\n _corpus/2026-12-06/src-meta-research.jsonl         |   10 +\n _corpus/2026-12-06/src-msr-blog.jsonl              |   10 +\n _corpus/2026-12-06/src-nvidia-blog.jsonl           |   18 +\n _corpus/2026-12-06/src-openai-blog.jsonl           |   50 +\n _corpus/2026-12-06/src-xai-news.jsonl              |   37 +\n _corpus/2026-12-08/src-anthropic-news.jsonl        |   40 +\n _corpus/2026-12-08/src-deepmind-blog.jsonl         |   30 +\n _corpus/2026-12-08/src-gh-vllm-releases.jsonl      |   20 +\n _corpus/2026-12-08/src-hf-blog.jsonl               |   20 +\n _corpus/2026-12-08/src-hn-frontpage.jsonl          |   30 +\n _corpus/2026-12-08/src-kol-interconnects.jsonl     |   20 +\n _corpus/2026-12-08/src-kol-karpathy.jsonl          |   10 +\n _corpus/2026-12-08/src-kol-oneusefulthing.jsonl    |   20 +\n _corpus/2026-12-08/src-kol-raschka.jsonl           |   20 +\n _corpus/2026-12-08/src-kol-simonwillison.jsonl     |   20 +\n _corpus/2026-12-08/src-media-arstechnica.jsonl     |   20 +\n _corpus/2026-12-08/src-media-ieee-spectrum.jsonl   |   20 +\n _corpus/2026-12-08/src-media-mit-techreview.jsonl  |   10 +\n _corpus/2026-12-08/src-media-techcrunch.jsonl      |   20 +\n _corpus/2026-12-08/src-media-theverge.jsonl        |   10 +\n _corpus/2026-12-08/src-meta-research.jsonl         |   10 +\n _corpus/2026-12-08/src-msr-blog.jsonl              |   10 +\n _corpus/2026-12-08/src-nvidia-blog.jsonl           |   18 +\n _corpus/2026-12-08/src-openai-blog.jsonl           |   50 +\n _corpus/2026-12-08/src-xai-news.jsonl              |   37 +\n _corpus/2026-12-09/src-anthropic-news.jsonl        |   40 +\n _corpus/2026-12-09/src-deepmind-blog.jsonl         |   30 +\n _corpus/2026-12-09/src-hf-blog.jsonl               |   20 +\n _corpus/2026-12-09/src-hn-frontpage.jsonl          |   30 +\n _corpus/2026-12-09/src-kol-importai.jsonl          |   20 +\n _corpus/2026-12-09/src-kol-interconnects.jsonl     |   20 +\n _corpus/2026-12-09/src-kol-karpathy.jsonl          |   10 +\n _corpus/2026-12-09/src-kol-oneusefulthing.jsonl    |   20 +\n _corpus/2026-12-09/src-kol-raschka.jsonl           |   20 +\n _corpus/2026-12-09/src-kol-simonwillison.jsonl     |   20 +\n _corpus/2026-12-09/src-kol-thezvi.jsonl            |   20 +\n _corpus/2026-12-09/src-media-arstechnica.jsonl     |   20 +\n _corpus/2026-12-09/src-media-ieee-spectrum.jsonl   |   20 +\n _corpus/2026-12-09/src-media-mit-techreview.jsonl  |   10 +\n _corpus/2026-12-09/src-media-techcrunch.jsonl      |   20 +\n _corpus/2026-12-09/src-media-theverge.jsonl        |   10 +\n _corpus/2026-12-09/src-meta-research.jsonl         |   10 +\n _corpus/2026-12-09/src-msr-blog.jsonl              |   10 +\n _corpus/2026-12-09/src-nvidia-blog.jsonl           |   18 +\n _corpus/2026-12-09/src-openai-blog.jsonl           |   50 +\n _corpus/2026-12-09/src-xai-news.jsonl              |   37 +\n _dashboards/backlog-status.md                      |   16 +-\n _dashboards/blocked.md                             |   24 +-\n _dashboards/coverage-gap.md                        |    2 +-\n _dashboards/dictionary-gaps.md                     |  142 +-\n _dashboards/digests.md                             |   24 +-\n _dashboards/health.md                              |  108 +-\n _dashboards/published.md                           |   72 +-\n _dashboards/signal-review.md                       |   96 +-\n _github/board.json                                 | 5388 ++++++++++----------\n _github/desc-coverage.json                         |    8 +-\n _github/desc-zh.json                               |  268 +-\n _github/state.json                                 | 3954 +++++++-------\n _probe/2026-12-04/report.md                        |  195 +\n _probe/2026-12-04/signals-scored.jsonl             |  342 ++\n _probe/2026-12-05/report.md                        |  192 +\n _probe/2026-12-05/signals-scored.jsonl             |  320 ++\n _probe/2026-12-06/report.md                        |  188 +\n _probe/2026-12-06/signals-scored.jsonl             |  318 ++\n _probe/2026-12-08/report.md                        |  189 +\n _probe/2026-12-08/signals-scored.jsonl             |  340 ++\n _probe/2026-12-09/report.md                        |  189 +\n _probe/2026-12-09/signals-scored.jsonl             |  351 ++\n _probe/coverage-gap.json                           |    2 +-\n _probe/digest-apply-last.json                      |    8 +-\n _probe/digest-worklist.json                        | 3724 +++++---------\n _probe/enrich-worklist.json                        |  548 +-\n _probe/github-desc-worklist.json                   |  296 +-\n _probe/narrative-history.jsonl                     |   28 +\n _probe/narrative-signatures.json                   |   12 +-\n _probe/narrative-state.json                        |   12 +-\n _probe/narrative-worklist.json                     |  864 +---\n _probe/nightly-cost.jsonl                          |   31 +\n _probe/nightly-run.json                            |  128 +-\n _probe/seen.json                                   |  309 +-\n _probe/source-health.json                          |  270 +-\n _probe/source-runs.jsonl                           |    5 +\n _probe/state.json                                  |   74 +-\n _probe/title-zh-worklist.json                      |  132 +-\n references/mutation-inventory.md                   |   25 +\n references/nightly-driver.md                       |  142 +-\n references/nightly-guard.md                        |    4 +\n references/timezones.md                            |    6 +-\n scripts/enrich-runbook.md                          |   16 +-\n scripts/lib/nightcost.py                           |   37 +\n scripts/mutations.yaml                             |  248 +-\n scripts/nightly-cost.py                            |   81 +\n scripts/nightly-shell.sh                           |   48 +-\n scripts/nightly-writer-check.py                    |  162 +\n scripts/pulse-nightly.py                           |    6 +\n scripts/selftest.py                                |  602 ++-\n 300 files changed, 16365 insertions(+), 9823 deletions(-)\n create mode 100644 \"Actors/OpenAI\\343\\200\\201Anthropic.md\"\n create mode 100644 Actors/ServiceNow-AI.md\n create mode 100644 Digests/2026-12-04.md\n create mode 100644 Digests/2026-12-05.md\n create mode 100644 Digests/2026-12-06.md\n create mode 100644 Digests/2026-12-08.md\n create mode 100644 Digests/2026-12-09.md\n create mode 100644 Events/evt-2026-12-03-13466a.md\n create mode 100644 Events/evt-2026-12-03-71c737.md\n create mode 100644 Events/evt-2026-12-03-875dbc.md\n create mode 100644 Events/evt-2026-12-03-8fa8bf.md\n create mode 100644 Events/evt-2026-12-03-b3df8b.md\n create mode 100644 Events/evt-2026-12-04-0f1bb4.md\n create mode 100644 Events/evt-2026-12-04-6a71bc.md\n create mode 100644 Events/evt-2026-12-04-932c4a.md\n create mode 100644 Events/evt-2026-12-04-dd3eba.md\n create mode 100644 Events/evt-2026-12-05-23fbaa.md\n create mode 100644 Events/evt-2026-12-06-011b2a.md\n create mode 100644 Events/evt-2026-12-07-114a05.md\n create mode 100644 Events/evt-2026-12-07-30ac83.md\n create mode 100644 Events/evt-2026-12-07-a0e1b5.md\n create mode 100644 Events/evt-2026-12-08-4a0670.md\n create mode 100644 Events/evt-2026-12-08-5d8a5d.md\n create mode 100644 Events/evt-2026-12-08-713c96.md\n create mode 100644 Events/evt-2026-12-08-ca822b.md\n create mode 100644 Events/evt-2026-12-08-d936f7.md\n create mode 100644 Events/evt-2026-12-08-e026c0.md\n create mode 100644 Events/evt-2026-12-08-f3e1b3.md\n create mode 100644 _corpus/2026-12-04/src-anthropic-news.jsonl\n create mode 100644 _corpus/2026-12-04/src-deepmind-blog.jsonl\n create mode 100644 _corpus/2026-12-04/src-gh-vllm-releases.jsonl\n create mode 100644 _corpus/2026-12-04/src-hf-blog.jsonl\n create mode 100644 _corpus/2026-12-04/src-hn-frontpage.jsonl\n create mode 100644 _corpus/2026-12-04/src-kol-interconnects.jsonl\n create mode 100644 _corpus/2026-12-04/src-kol-karpathy.jsonl\n create mode 100644 _corpus/2026-12-04/src-kol-lilianweng.jsonl\n create mode 100644 _corpus/2026-12-04/src-kol-oneusefulthing.jsonl\n create mode 100644 _corpus/2026-12-04/src-kol-raschka.jsonl\n create mode 100644 _corpus/2026-12-04/src-kol-simonwillison.jsonl\n create mode 100644 _corpus/2026-12-04/src-media-arstechnica.jsonl\n create mode 100644 _corpus/2026-12-04/src-media-ieee-spectrum.jsonl\n create mode 100644 _corpus/2026-12-04/src-media-mit-techreview.jsonl\n create mode 100644 _corpus/2026-12-04/src-media-techcrunch.jsonl\n create mode 100644 _corpus/2026-12-04/src-media-theverge.jsonl\n create mode 100644 _corpus/2026-12-04/src-meta-research.jsonl\n create mode 100644 _corpus/2026-12-04/src-msr-blog.jsonl\n create mode 100644 _corpus/2026-12-04/src-nvidia-blog.jsonl\n create mode 100644 _corpus/2026-12-04/src-openai-blog.jsonl\n create mode 100644 _corpus/2026-12-04/src-xai-news.jsonl\n create mode 100644 _corpus/2026-12-05/src-anthropic-news.jsonl\n create mode 100644 _corpus/2026-12-05/src-deepmind-blog.jsonl\n create mode 100644 _corpus/2026-12-05/src-gh-vllm-releases.jsonl\n create mode 100644 _corpus/2026-12-05/src-hn-frontpage.jsonl\n create mode 100644 _corpus/2026-12-05/src-kol-interconnects.jsonl\n create mode 100644 _corpus/2026-12-05/src-kol-karpathy.jsonl\n create mode 100644 _corpus/2026-12-05/src-kol-oneusefulthing.jsonl\n create mode 100644 _corpus/2026-12-05/src-kol-raschka.jsonl\n create mode 100644 _corpus/2026-12-05/src-kol-simonwillison.jsonl\n create mode 100644 _corpus/2026-12-05/src-media-arstechnica.jsonl\n create mode 100644 _corpus/2026-12-05/src-media-ieee-spectrum.jsonl\n create mode 100644 _corpus/2026-12-05/src-media-mit-techreview.jsonl\n create mode 100644 _corpus/2026-12-05/src-media-techcrunch.jsonl\n create mode 100644 _corpus/2026-12-05/src-media-theverge.jsonl\n create mode 100644 _corpus/2026-12-05/src-meta-research.jsonl\n create mode 100644 _corpus/2026-12-05/src-msr-blog.jsonl\n create mode 100644 _corpus/2026-12-05/src-nvidia-blog.jsonl\n create mode 100644 _corpus/2026-12-05/src-openai-blog.jsonl\n create mode 100644 _corpus/2026-12-05/src-xai-news.jsonl\n create mode 100644 _corpus/2026-12-06/src-anthropic-news.jsonl\n create mode 100644 _corpus/2026-12-06/src-deepmind-blog.jsonl\n create mode 100644 _corpus/2026-12-06/src-gh-vllm-releases.jsonl\n create mode 100644 _corpus/2026-12-06/src-hn-frontpage.jsonl\n create mode 100644 _corpus/2026-12-06/src-kol-interconnects.jsonl\n create mode 100644 _corpus/2026-12-06/src-kol-karpathy.jsonl\n create mode 100644 _corpus/2026-12-06/src-kol-oneusefulthing.jsonl\n create mode 100644 _corpus/2026-12-06/src-kol-raschka.jsonl\n create mode 100644 _corpus/2026-12-06/src-kol-simonwillison.jsonl\n create mode 100644 _corpus/2026-12-06/src-media-arstechnica.jsonl\n create mode 100644 _corpus/2026-12-06/src-media-ieee-spectrum.jsonl\n create mode 100644 _corpus/2026-12-06/src-media-mit-techreview.jsonl\n create mode 100644 _corpus/2026-12-06/src-media-techcrunch.jsonl\n create mode 100644 _corpus/2026-12-06/src-media-theverge.jsonl\n create mode 100644 _corpus/2026-12-06/src-meta-research.jsonl\n create mode 100644 _corpus/2026-12-06/src-msr-blog.jsonl\n create mode 100644 _corpus/2026-12-06/src-nvidia-blog.jsonl\n create mode 100644 _corpus/2026-12-06/src-openai-blog.jsonl\n create mode 100644 _corpus/2026-12-06/src-xai-news.jsonl\n create mode 100644 _corpus/2026-12-08/src-anthropic-news.jsonl\n create mode 100644 _corpus/2026-12-08/src-deepmind-blog.jsonl\n create mode 100644 _corpus/2026-12-08/src-gh-vllm-releases.jsonl\n create mode 100644 _corpus/2026-12-08/src-hf-blog.jsonl\n create mode 100644 _corpus/2026-12-08/src-hn-frontpage.jsonl\n create mode 100644 _corpus/2026-12-08/src-kol-interconnects.jsonl\n create mode 100644 _corpus/2026-12-08/src-kol-karpathy.jsonl\n create mode 100644 _corpus/2026-12-08/src-kol-oneusefulthing.jsonl\n create mode 100644 _corpus/2026-12-08/src-kol-raschka.jsonl\n create mode 100644 _corpus/2026-12-08/src-kol-simonwillison.jsonl\n create mode 100644 _corpus/2026-12-08/src-media-arstechnica.jsonl\n create mode 100644 _corpus/2026-12-08/src-media-ieee-spectrum.jsonl\n create mode 100644 _corpus/2026-12-08/src-media-mit-techreview.jsonl\n create mode 100644 _corpus/2026-12-08/src-media-techcrunch.jsonl\n create mode 100644 _corpus/2026-12-08/src-media-theverge.jsonl\n create mode 100644 _corpus/2026-12-08/src-meta-research.jsonl\n create mode 100644 _corpus/2026-12-08/src-msr-blog.jsonl\n create mode 100644 _corpus/2026-12-08/src-nvidia-blog.jsonl\n create mode 100644 _corpus/2026-12-08/src-openai-blog.jsonl\n create mode 100644 _corpus/2026-12-08/src-xai-news.jsonl\n create mode 100644 _corpus/2026-12-09/src-anthropic-news.jsonl\n create mode 100644 _corpus/2026-12-09/src-deepmind-blog.jsonl\n create mode 100644 _corpus/2026-12-09/src-hf-blog.jsonl\n create mode 100644 _corpus/2026-12-09/src-hn-frontpage.jsonl\n create mode 100644 _corpus/2026-12-09/src-kol-importai.jsonl\n create mode 100644 _corpus/2026-12-09/src-kol-interconnects.jsonl\n create mode 100644 _corpus/2026-12-09/src-kol-karpathy.jsonl\n create mode 100644 _corpus/2026-12-09/src-kol-oneusefulthing.jsonl\n create mode 100644 _corpus/2026-12-09/src-kol-raschka.jsonl\n create mode 100644 _corpus/2026-12-09/src-kol-simonwillison.jsonl\n create mode 100644 _corpus/2026-12-09/src-kol-thezvi.jsonl\n create mode 100644 _corpus/2026-12-09/src-media-arstechnica.jsonl\n create mode 100644 _corpus/2026-12-09/src-media-ieee-spectrum.jsonl\n create mode 100644 _corpus/2026-12-09/src-media-mit-techreview.jsonl\n create mode 100644 _corpus/2026-12-09/src-media-techcrunch.jsonl\n create mode 100644 _corpus/2026-12-09/src-media-theverge.jsonl\n create mode 100644 _corpus/2026-12-09/src-meta-research.jsonl\n create mode 100644 _corpus/2026-12-09/src-msr-blog.jsonl\n create mode 100644 _corpus/2026-12-09/src-nvidia-blog.jsonl\n create mode 100644 _corpus/2026-12-09/src-openai-blog.jsonl\n create mode 100644 _corpus/2026-12-09/src-xai-news.jsonl\n create mode 100644 _probe/2026-12-04/report.md\n create mode 100644 _probe/2026-12-04/signals-scored.jsonl\n create mode 100644 _probe/2026-12-05/report.md\n create mode 100644 _probe/2026-12-05/signals-scored.jsonl\n create mode 100644 _probe/2026-12-06/report.md\n create mode 100644 _probe/2026-12-06/signals-scored.jsonl\n create mode 100644 _probe/2026-12-08/report.md\n create mode 100644 _probe/2026-12-08/signals-scored.jsonl\n create mode 100644 _probe/2026-12-09/report.md\n create mode 100644 _probe/2026-12-09/signals-scored.jsonl\n create mode 100644 scripts/nightly-writer-check.py\n"
+      "status": "ok",
+      "note": "已在 `main`，根目錄沒有殘留的敘述產物",
+      "at": "2026-12-10 06:03Z"
     },
     {
       "id": "precheck",
       "status": "ok",
-      "note": "今日 probe 已就緒（_probe/2026-12-09/report.md）",
-      "at": "2026-12-09 22:36Z"
+      "note": "今日 probe 已就緒（_probe/2026-12-10/report.md）",
+      "at": "2026-12-10 06:03Z"
     },
     {
       "id": "enrich-prep",
       "status": "ok",
-      "note": "pulse-enrich-prep  待 enrich=0  已 enrich 跳過=98",
-      "at": "2026-12-09 22:36Z"
+      "note": "pulse-enrich-prep  待 enrich=7  已 enrich 跳過=98",
+      "at": "2026-12-10 06:04Z"
     },
     {
       "id": "enrich-write",
-      "status": "skipped",
-      "note": "清單是空的（今晚沒有東西要做）",
-      "at": "2026-12-09 22:36Z",
+      "status": "ok",
+      "note": "收到 enrich-result.json（7 筆，清單 7 筆）",
+      "at": "2026-12-10 06:04Z",
       "worklist": {
         "path": "_probe/enrich-worklist.json",
-        "count": 0,
-        "mtime": 1796855763
-      }
+        "count": 7,
+        "mtime": 1796882641
+      },
+      "cost_usd": 0.124184
     },
     {
       "id": "enrich-apply",
-      "status": "skipped",
-      "note": "前置 enrich-write 沒有產出（skipped）",
-      "at": "2026-12-09 22:36Z"
+      "status": "ok",
+      "note": "rc=0",
+      "at": "2026-12-10 06:04Z"
     },
     {
       "id": "gate",
       "status": "ok",
       "note": "rc=0",
-      "at": "2026-12-09 22:36Z"
+      "at": "2026-12-10 06:04Z"
     },
     {
       "id": "dashboard",
       "status": "ok",
       "note": "rc=0",
-      "at": "2026-12-09 22:36Z"
+      "at": "2026-12-10 06:04Z"
     },
     {
       "id": "digest-prep",
       "status": "ok",
-      "note": "pulse-digest-prep  2026-12-09  mode=normal  素材=7 則  配對=21 組",
-      "at": "2026-12-09 22:36Z"
+      "note": "pulse-digest-prep  2026-12-10  mode=normal  素材=6 則  配對=15 組",
+      "at": "2026-12-10 06:04Z"
     },
     {
       "id": "digest-write",
       "status": "ok",
-      "note": "收到 digest.json（素材 7 則）",
-      "at": "2026-12-09 22:36Z",
+      "note": "收到 digest.json（素材 6 則）",
+      "at": "2026-12-10 06:05Z",
       "worklist": {
         "path": "_probe/digest-worklist.json",
-        "count": 7,
-        "mtime": 1796855773
-      }
+        "count": 6,
+        "mtime": 1796882698
+      },
+      "cost_usd": 0.167528
     },
     {
       "id": "digest-apply",
-      "status": "noted",
-      "note": "rc=1",
-      "at": "2026-12-09 22:36Z",
-      "full_output": "pulse-digest-apply  [拒寫] 2026-12-09.md 已經存在。digest 生成一次就定稿，隔天的班蓋掉一份審過的稿，沒有人會發現\n"
+      "status": "ok",
+      "note": "rc=0",
+      "at": "2026-12-10 06:05Z"
     },
     {
       "id": "digest-gate",
       "status": "ok",
-      "note": "pulse-digest-gate  draft=104  reviewed=0  rejected=0  共 104 份  → _dashboards/digests.md",
-      "at": "2026-12-09 22:36Z"
+      "note": "pulse-digest-gate  draft=105  reviewed=0  rejected=0  共 105 份  → _dashboards/digests.md",
+      "at": "2026-12-10 06:05Z"
     },
     {
       "id": "narrative-prep",
       "status": "ok",
-      "note": "pulse-narrative-prep  有事件主線=6  待重寫(dirty)=0",
-      "at": "2026-12-09 22:36Z"
+      "note": "pulse-narrative-prep  有事件主線=6  待重寫(dirty)=3",
+      "at": "2026-12-10 06:05Z"
     },
     {
       "id": "narrative-write",
-      "status": "skipped",
-      "note": "清單是空的（今晚沒有東西要做）",
-      "at": "2026-12-09 22:36Z",
+      "status": "ok",
+      "note": "收到 narrative-result.json（3 筆，清單 3 筆）",
+      "at": "2026-12-10 06:06Z",
       "worklist": {
         "path": "_probe/narrative-worklist.json",
-        "count": 0,
-        "mtime": 1796855804
-      }
+        "count": 3,
+        "mtime": 1796882733
+      },
+      "cost_usd": 0.211224
     },
     {
       "id": "narrative-apply",
-      "status": "skipped",
-      "note": "前置 narrative-write 沒有產出（skipped）",
-      "at": "2026-12-09 22:36Z"
+      "status": "ok",
+      "note": "rc=0",
+      "at": "2026-12-10 06:06Z"
     },
     {
       "id": "github-desc-write",
       "status": "ok",
-      "note": "收到 github-desc-result.json（12 筆，清單 12 筆）｜dry-run 退件（rc=1）後退回重寫過 1 次",
-      "at": "2026-12-09 22:37Z",
+      "note": "收到 github-desc-result.json（10 筆，清單 10 筆）｜dry-run 退件（rc=1）後退回重寫過 1 次",
+      "at": "2026-12-10 06:06Z",
       "worklist": {
         "path": "_probe/github-desc-worklist.json",
-        "count": 12,
-        "mtime": 1796855760
+        "count": 10,
+        "mtime": 1796882626
       },
+      "cost_usd": 0.138907,
       "bounces": 1,
       "bounce_rc": 1
     },
     {
       "id": "github-desc-apply",
       "status": "ok",
-      "note": "過關 12／退件 0；榜讀不到，這一班算不出覆蓋率（下一班 Actions 會算）",
-      "at": "2026-12-09 22:37Z"
+      "note": "過關 10／退件 0；榜讀不到，這一班算不出覆蓋率（下一班 Actions 會算）",
+      "at": "2026-12-10 06:06Z"
     },
     {
       "id": "title-write",
       "status": "ok",
       "note": "收到 title-zh-result.json（7 筆，清單 7 筆）｜dry-run 退件（rc=1）後退回重寫過 1 次",
-      "at": "2026-12-09 22:37Z",
+      "at": "2026-12-10 06:07Z",
       "worklist": {
         "path": "_probe/title-zh-worklist.json",
         "count": 7,
-        "mtime": 1796855760
+        "mtime": 1796882626
       },
+      "cost_usd": 0.09729,
       "bounces": 1,
       "bounce_rc": 1
     },
     {
       "id": "title-apply",
-      "status": "noted",
-      "note": "寫入 0 則，退件 7 則",
-      "at": "2026-12-09 22:37Z",
-      "full_output": "pulse-title-apply  收到 7 條譯文\n\n  [拒寫] evt-2026-12-08-4a0670\n         已經有效的譯文「Perplexity 以 Codex、Daybreak 建置並保護 AI 搜尋」，跟目前原文的雜湊對得上。收到這一則代表清單是舊的——多半是 Actions 那班比這一班晚，讀到了昨天的清單；先重跑一次 pulse-title-prep.py 再翻。確定要覆寫再加 --force。\n  [拒寫] evt-2026-12-08-5d8a5d\n         已經有效的譯文「Hub 上的後量子 SSH」，跟目前原文的雜湊對得上。收到這一則代表清單是舊的——多半是 Actions 那班比這一班晚，讀到了昨天的清單；先重跑一次 pulse-title-prep.py 再翻。確定要覆寫再加 --force。\n  [拒寫] evt-2026-12-08-713c96\n         已經有效的譯文「Nano Banana 3 讓圖片編修有更精準的控制」，跟目前原文的雜湊對得上。收到這一則代表清單是舊的——多半是 Actions 那班比這一班晚，讀到了昨天的清單；先重跑一次 pulse-title-prep.py 再翻。確定要覆寫再加 --force。\n  [拒寫] evt-2026-12-08-ca822b\n         已經有效的譯文「SPECTER3：科學搜尋與專利檢索用的嵌入模型」，跟目前原文的雜湊對得上。收到這一則代表清單是舊的——多半是 Actions 那班比這一班晚，讀到了昨天的清單；先重跑一次 pulse-title-prep.py 再翻。確定要覆寫再加 --force。\n  [拒寫] evt-2026-12-08-d936f7\n         已經有效的譯文「Millennium 擴大取用 OpenAI 模型與專業支援」，跟目前原文的雜湊對得上。收到這一則代表清單是舊的——多半是 Actions 那班比這一班晚，讀到了昨天的清單；先重跑一次 pulse-title-prep.py 再翻。確定要覆寫再加 --force。\n  [拒寫] evt-2026-12-08-e026c0\n         已經有效的譯文「擴大協調回應重大漏洞」，跟目前原文的雜湊對得上。收到這一則代表清單是舊的——多半是 Actions 那班比這一班晚，讀到了昨天的清單；先重跑一次 pulse-title-prep.py 再翻。確定要覆寫再加 --force。\n  [拒寫] evt-2026-12-08-f3e1b3\n         已經有效的譯文「Perplexity Computer 用 NVIDIA 加速運算，提升內部效率」，跟目前原文的雜湊對得上。收到這一則代表清單是舊的——多半是 Actions 那班比這一班晚，讀到了昨天的清單；先重跑一次 pulse-title-prep.py 再翻。確定要覆寫再加 --force。\n\n  寫入 0 則，退件 7 則\n"
+      "status": "ok",
+      "note": "寫入 7 則，退件 0 則（原樣保留 1 則）",
+      "at": "2026-12-10 06:07Z"
     },
     {
       "id": "render",
       "status": "ok",
       "note": "rc=0",
-      "at": "2026-12-09 22:37Z"
-    },
-    {
-      "id": "commit",
-      "status": "ok",
-      "note": "commit 677de20 已推上 origin",
-      "at": "2026-12-09 22:37Z"
-    },
-    {
-      "id": "monitor",
-      "status": "ok",
-      "note": "rc=0",
-      "at": "2026-12-09 22:37Z",
-      "full_output": "pulse-monitor  2026-12-09\n  最後一次 probe: 2026-12-09（0 天前）\n  已上線=762  review=98（待處理=83／設計上擋著=15）  未 enrich=0  待處理最久=132 天（進庫天數）\n  人工判定不追=2（理由見 _dashboards/dropped.md）\n  沒收的修碼分支：0 支\n  每日精選：最後一篇 2026-12-09（0 天前）\n  潤稿鏈缺日：**量不到**——這是淺 checkout（`fetch-depth: 1`），看不到 commit 歷史。`data-refresh.yml` 要設 `fetch-depth: 0`\n  每日精選缺日：窗內 1 天沒有缺口\n  夜班成本（API 等價，帳本從 2026-10-01 起）\n    近 7 天 USD 3.7995｜有金額 5 天、量不到 0 天（null 0 行）、沒有帳本行 2 天\n    近 30 天 USD 18.8589｜有金額 25 天、量不到 0 天（null 0 行）、沒有帳本行 5 天\n  ── blocker 分佈 ──\n     72  thin_research_analysis\n     13  generic_entity\n     11  stale_backfill\n      4  thin_by_policy\n      1  thin_fact\n  ── 待處理卡最久的 5 則 ──\n    [132d/已enrich] Gemini Robotics 2 brings whole body intelligence to robots\n           thin_research_analysis\n    [132d/已enrich] GPU Management: Why Idle GPUs Are the New Grounded Aircraft\n           generic_entity\n    [131d/已enrich] Investigating Incidents Cybersecurity Evals\n           thin_research_analysis\n    [130d/已enrich] Ten advances in mathematics and theoretical computer science\n           thin_fact,thin_research_analysis\n    [120d/已enrich] Thinking of ACE? We Can Do It with Fewer Tokens\n           thin_research_analysis\n  ── 覆蓋範圍（近 30 天，實有語料 31 天）──\n     必盯實體                 來源   看見   事件   上線  最後看見\n     OpenAI                2  906   75   69  0d 前\n     Anthropic             1  362   20   18  0d 前\n     Google DeepMind       1   97    7    6  0d 前\n     Google                1  317   10    8  0d 前\n     Meta                  1  266    0    0  0d 前\n     Microsoft             1  222    1    1  0d 前\n     NVIDIA                1  757   49   45  0d 前\n     Hugging Face          1  114   14    8  0d 前\n     xAI                   1    8    1    1  0d 前\n     Mistral AI            1    3    0    0  4d 前\n     Alibaba               1    4    1    1  17d 前\n     DeepSeek              0  249    0    0  0d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Safe Superintelligence    0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Thinking Machines Lab    0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Cohere                0    5    0    0  0d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Perplexity            0   23    2    2  0d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Anysphere (Cursor)    0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Cognition             0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Scale AI              0  145    0    0  0d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Z.ai                  0   13    0    0  0d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Moonshot AI           0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     MiniMax               0   65    0    0  1d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     ByteDance             0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Baidu                 0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Tencent               0    1    0    0  22d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     AMD                   1   34    0    0  0d 前\n     TSMC                  0   17    0    0  1d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Broadcom              0    1    0    0  4d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Groq                  0    5    0    0  3d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Cerebras              0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     CoreWeave             0    1    0    0  28d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     AWS                   0   84    1    1  0d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     可跑來源 29 條，其中 6 條本窗口零產出：src-amd-ir, src-gh-openai-codex, src-media-theregister, src-media-venturebeat, src-mistral-news, src-qwen-blog\n     ⚠ 來源已死但每班照樣有貨 4 條：src-gh-vllm-releases（最新 2026-11-16，落後 23 天，門檻 14）、src-kol-lilianweng（最新 2026-07-04，落後 158 天，門檻 120）、src-meta-research（最新 2023-05-17，落後 1302 天，門檻 30）、src-xai-news（最新 2026-11-16，落後 23 天，門檻 14）\n     最新一筆 published 量不到：無\n"
+      "at": "2026-12-10 06:07Z"
     }
   ],
-  "updated_at": "2026-12-09 22:37Z"
+  "updated_at": "2026-12-10 06:07Z"
 }

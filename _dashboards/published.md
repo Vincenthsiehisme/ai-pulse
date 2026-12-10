@@ -1,6 +1,18 @@
-# 已發布事件（762）
+# 已發布事件（768）
 
 > 由 pulse-dashboard.py 自動產生，只列 status: published。
+
+## 2026-12-09
+- **[[Events/evt-2026-12-09-02147a|How much water and electricity does AI use?]]** — OpenAI · policy · conf 73 · heat 未量測
+  OpenAI 發表研究，估算回答 ChatGPT 與 Codex 查詢所耗的電、水與排放。
+- **[[Events/evt-2026-12-09-2bbb8e|Agents That Wake Up: How CUGA Listens, Acts and Reports Back]]** — IBM · product · conf 73 · heat 未量測
+  IBM Research 在 Hugging Face 發文，介紹 CUGA 如何讓 agent 被事件喚醒、執行並回報。
+- **[[Events/evt-2026-12-09-8bed20|What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)]]** — Dharma-AI · infra · conf 73 · heat 未量測
+  Dharma-AI 記錄在 Lenovo ThinkStation PGX（NVIDIA GB10）上用小型語言模型做 24 小時黑客松。
+- **[[Events/evt-2026-12-09-a62820|OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm]]** — OpenAI · policy · conf 73 · heat 未量測
+  OpenAI 與 Moonshot 合作，在 ChatGPT 加入對暴力傾向的對話內警告與帳號暫停。
+- **[[Events/evt-2026-12-09-b01468|How Mazda and OpenAI are rethinking automotive design with Astra]]** — OpenAI · product · conf 73 · heat 未量測
+  Mazda 與 OpenAI 試用 AI agent 做汽車設計，用模擬測試碰撞部件與空氣動力。
 
 ## 2026-12-08
 - **[[Events/evt-2026-12-08-4a0670|Perplexity builds and secures AI search with Codex and Daybreak]]** — Perplexity · product · conf 73 · heat 未量測
@@ -9,6 +21,8 @@
   Hugging Face 發文談 Hub 上的後量子 SSH。
 - **[[Events/evt-2026-12-08-713c96|Nano Banana 3 brings precise creative control to your images]]** — Google DeepMind · product · conf 73 · heat 未量測
   Google DeepMind 發表 Nano Banana 3，主打對圖像的精細創作控制；我們不轉述內文，請看原文。
+- **[[Events/evt-2026-12-08-a3f663|v0.35.0]]** — vLLM · infra · conf 73 · heat 未量測
+  vLLM 釋出 v0.35.0，收 1709 個 commit，主打 Kimi K3.1 Pro 在 Blackwell 與 MI355X 上可服務。
 - **[[Events/evt-2026-12-08-ca822b|SPECTER3: Embeddings for scientific search and patent retrieval]]** — Ai2 · research · conf 73 · heat 未量測
   Ai2 在 Hugging Face 發表 SPECTER3，標題指向科學文獻搜尋與專利檢索的嵌入模型。
 - **[[Events/evt-2026-12-08-d936f7|Millennium expands access to OpenAI models and expertise]]** — OpenAI · product · conf 73 · heat 未量測

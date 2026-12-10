@@ -44,6 +44,11 @@
     "src_hash": "ce0a0f0009d1",
     "zh": "mihomo（Clash Meta）跨平台原生用戶端，不用 Electron，內建 MCP server"
   },
+  "3dneweraai/3d-new-era-ai": {
+    "at": "2026-12-10T06:06:51+00:00",
+    "src_hash": "930b0cfbe68b",
+    "zh": "Rust 寫的開源居家設計與平面圖編輯器（Sweet Home 3D 替代品），內建 MCP server"
+  },
   "Aaryan1524/Visualize": {
     "at": "2026-12-08T04:47:07+00:00",
     "src_hash": "11592e4f7ba8",
@@ -769,6 +774,11 @@
     "src_hash": "753d3be5716a",
     "zh": "住在終端機裡的開源 AI coding agent"
   },
+  "QwinkleTee/fastsh": {
+    "at": "2026-12-10T06:06:51+00:00",
+    "src_hash": "7ea152057f9a",
+    "zh": "Windows 10/11 原生的快速指令執行器，兼具網頁精簡功能與 MCP server，單一 Rust .exe"
+  },
   "RUC-NLPIR/FlashRSI": {
     "at": "2026-11-05T21:42:35+00:00",
     "src_hash": "c96115a1a7ac",
@@ -885,9 +895,9 @@
     "zh": "Claude Code、Codex 的本機 gateway，免改客戶端即可切換上游，並追蹤每個請求"
   },
   "ThreatDefence/agentic-attack-detections": {
-    "at": "2026-11-24T02:42:56+00:00",
-    "src_hash": "e0a992efce1c",
-    "zh": "AI agent 攻擊框架的偵測規則與 IOC，含 Sigma、YARA、Splunk 等格式"
+    "at": "2026-12-10T06:06:51+00:00",
+    "src_hash": "fb8d080c501d",
+    "zh": "AI agent 攻擊框架的偵測規則、IOC 與雲端誘餌，含 KQL、Sigma、YARA、Splunk 等格式"
   },
   "Tracer-Cloud/opensre": {
     "at": "2026-11-19T22:52:21+00:00",
@@ -948,6 +958,11 @@
     "at": "2026-10-18T18:23:02+00:00",
     "src_hash": "912806067f80",
     "zh": "把 ChatGPT 變成本機 agent 執行環境，透過單一 MCP 連線操作電腦、使用本機工具"
+  },
+  "XiaoyeCodes/code-animation-prompts": {
+    "at": "2026-12-10T06:06:51+00:00",
+    "src_hash": "b8252caa57a5",
+    "zh": "341 種程式碼動畫風格提示詞與 196 張參考靜幀，包成 Claude Code / Codex Skill"
   },
   "XinaTian/MROffice": {
     "at": "2026-11-25T00:15:41+00:00",
@@ -1295,9 +1310,9 @@
     "zh": "會自己整理的 Obsidian vault，讓 AI coding agent 有持久記憶"
   },
   "browser-use/browser-use": {
-    "at": "2026-11-29T22:22:02+00:00",
-    "src_hash": "3c7d42e97bc8",
-    "zh": "開源的瀏覽器 agent 基礎設施"
+    "at": "2026-12-10T06:06:51+00:00",
+    "src_hash": "fe3f1bf1ea32",
+    "zh": "給 AI agent 用的隱匿瀏覽器基礎設施，在 Stealth Bench V2 通過率 90.5%，7 家中第 1"
   },
   "bytechefhq/bytechef": {
     "at": "2026-10-20T19:46:47+00:00",
@@ -1635,9 +1650,9 @@
     "zh": "開源具身代理框架：執行、回饋與持續改進"
   },
   "everyinfra/everyinfra-agent-plugins": {
-    "at": "2026-12-01T06:18:11+00:00",
-    "src_hash": "563d0799b62b",
-    "zh": "EveryInfra 的 MCP server 與 agent 外掛，110 個平台 750 支資料 API"
+    "at": "2026-12-10T06:06:51+00:00",
+    "src_hash": "bcd42eedc134",
+    "zh": "EveryInfra 的 MCP server 與 agent 外掛，114 個平台 816 支資料 API"
   },
   "everyinfra/seo-skills": {
     "at": "2026-12-04T22:56:45+00:00",
@@ -1934,6 +1949,11 @@
     "src_hash": "0dfa0700d744",
     "zh": "整合 Google Ads、Meta Ads、GA4 的託管遠端 MCP，OAuth 登入，寫入需核准"
   },
+  "jackwener/OpenCLI": {
+    "at": "2026-12-10T06:06:51+00:00",
+    "src_hash": "5f8d95b810dc",
+    "zh": "把任何網站變成 CLI，並讓 AI agent 操作已登入的 Chrome，內建 170 多個網站 adapter"
+  },
   "jaikydota/BullFlow": {
     "at": "2026-11-04T21:40:11+00:00",
     "src_hash": "bc8d891caa9d",
@@ -2053,6 +2073,11 @@
     "at": "2026-11-13T21:46:45+00:00",
     "src_hash": "cbe9ecf25244",
     "zh": "從選題到剪映草稿的 AI 短影片內容創作 Agent Skill"
+  },
+  "kortix-ai/CompanyOS": {
+    "at": "2026-12-10T06:06:51+00:00",
+    "src_hash": "66200fb78755",
+    "zh": "開源的 AI 原生公司作業系統：串接資料來源、調度 agent，模型不限"
   },
   "kris-hansen/comanda": {
     "at": "2026-10-27T20:22:03+00:00",
@@ -2220,9 +2245,9 @@
     "zh": "AI agent 的記憶層，可直接套用的記憶基礎設施，讓上下文持續保留，為正式環境設計"
   },
   "microsoft/FreeHand": {
-    "at": "2026-12-08T04:47:07+00:00",
-    "src_hash": "2ce656d7cc24",
-    "zh": "把決定交給模型的 agent harness：一個 bash 工具、約 200 字 prompt、自管 context"
+    "at": "2026-12-10T06:06:51+00:00",
+    "src_hash": "b0c402c04ff4",
+    "zh": "把決定交給模型的 agent harness：單一 bash 工具、約 200 字 prompt、自管 context"
   },
   "microsoft/TokenEconomizer": {
     "at": "2026-10-31T19:40:39+00:00",
@@ -2270,9 +2295,9 @@
     "zh": "給 AI coding agent 的規則集，用來濾掉千篇一律的 AI 介面設計、文字與程式碼"
   },
   "mksglu/context-mode": {
-    "at": "2026-10-10T19:38:45+00:00",
-    "src_hash": "80f8ee4ff268",
-    "zh": "AI 程式 agent 的 context 最佳化：工具輸出沙箱化、保存 session 記憶"
+    "at": "2026-12-10T06:06:51+00:00",
+    "src_hash": "26c295f4d5ce",
+    "zh": "免費本地外掛，讓工具輸出不進 coding agent 的 context，context 位元組減 99%"
   },
   "mlc-ai/web-llm": {
     "at": "2026-09-02T19:14:09+00:00",
