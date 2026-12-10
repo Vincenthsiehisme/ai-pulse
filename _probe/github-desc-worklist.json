@@ -1,184 +1,155 @@
 [
   {
-    "full_name": "usemoss/moss",
-    "desc": "Low-latency LLM inference with built-in retrieval for voice, web, and long-running agents. Python, TypeScript, and an OpenAI-compatible API.",
-    "language": "Python",
-    "topics": [
-      "ai-agents",
-      "ai-infra",
-      "real-time",
-      "voice-ai",
-      "inference",
-      "llm"
-    ],
-    "stars": 2392,
-    "url": "https://github.com/usemoss/moss",
-    "stale_zh": "給正式環境的 AI 系統用的檢索層，不靠向量資料庫也能做到 10 毫秒內搜尋，瀏覽器、邊緣、裝置端到雲端都能跑"
-  },
-  {
-    "full_name": "andrew-babo/muse4ai",
-    "desc": "Muse4AI — open-source desktop app that gives your Muse accounts lasting AI employees (identity, memory, skills) and lets Claude, ChatGPT, Cursor and other agents brief them over MCP, REST or CLI. Local-first. Windows + experimental Linux. Not affiliated with Meta.",
-    "language": "TypeScript",
-    "topics": [
-      "agent-skills",
-      "ai-agents",
-      "ai-employees",
-      "ai-workforce",
-      "automation",
-      "cli"
-    ],
-    "stars": 1935,
-    "url": "https://github.com/andrew-babo/muse4ai",
-    "stale_zh": null
-  },
-  {
-    "full_name": "HKUDS/DeepTutor",
-    "desc": "DeepTutor: Lifelong Personalized Tutoring. Open-Source Docs: https://deeptutor.info; Product for everyone: https://deeptutor.studio/.",
-    "language": "Python",
-    "topics": [
-      "ai-agents",
-      "ai-tutor",
-      "clawbot",
-      "cli-tool",
-      "deepresearch",
-      "interactive-learning"
-    ],
-    "stars": 66461,
-    "url": "https://github.com/HKUDS/DeepTutor",
-    "stale_zh": "DeepTutor：終身個人化的家教"
-  },
-  {
-    "full_name": "liebridunin1973/meshmuse",
-    "desc": "AI assistant and MCP bridge for Blender: chat with a local or cloud model that builds objects, materials and lights in your scene, and let external AI clients connect.",
-    "language": "",
-    "topics": [
-      "3d-modeling",
-      "ai-3d",
-      "ai-assistant",
-      "automation",
-      "blender",
-      "blender-addon"
-    ],
-    "stars": 790,
-    "url": "https://github.com/liebridunin1973/meshmuse",
-    "stale_zh": null
-  },
-  {
-    "full_name": "Derrors/iphone-control",
-    "desc": "Let AI agents control real iPhones & iPads over USB or Wi-Fi (macOS & Linux). Single Rust binary, MCP server + live viewer — no Xcode, no jailbreak, no Apple ID on iOS 27+.",
+    "full_name": "QwinkleTee/fastsh",
+    "desc": "Fast native Windows 10/11 command runner, smart web distiller, and MCP server in a standalone Rust .exe",
     "language": "Rust",
-    "topics": [
-      "ai-agent",
-      "automation",
-      "claude",
-      "claude-code",
-      "codex",
-      "computer-use"
-    ],
-    "stars": 535,
-    "url": "https://github.com/Derrors/iphone-control",
+    "topics": [],
+    "stars": 1712,
+    "url": "https://github.com/QwinkleTee/fastsh",
     "stale_zh": null
   },
   {
-    "full_name": "wrong-nebula/sculta",
-    "desc": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
+    "full_name": "microsoft/FreeHand",
+    "desc": "The bitter lesson, applied to agent harnesses: preset workflows help weaker models but hold frontier ones back. Freehand keeps only one bash tool, a ~200-word prompt, a context the model manages itself, and a meter for context, cost and time, and leaves the rest to the model.",
+    "language": "Python",
+    "topics": [
+      "agent-harness",
+      "agentopt",
+      "ai-agents",
+      "cli",
+      "coding-agent",
+      "llm-agents"
+    ],
+    "stars": 9410,
+    "url": "https://github.com/microsoft/FreeHand",
+    "stale_zh": "把決定交給模型的 agent harness：一個 bash 工具、約 200 字 prompt、自管 context"
+  },
+  {
+    "full_name": "3dneweraai/3d-new-era-ai",
+    "desc": "Open-source home design and floor plan editor in Rust (a Sweet Home 3D alternative) with a built-in MCP server: your AI agent draws walls, furnishes rooms, checks lighting and ergonomics, and renders photos — live, on your own machine.",
     "language": "Rust",
     "topics": [
       "3d",
-      "3mf",
+      "3d-modeling",
+      "ai",
       "ai-agents",
-      "cad",
-      "gltf",
-      "mcp"
+      "architecture",
+      "cad"
     ],
-    "stars": 14013,
-    "url": "https://github.com/wrong-nebula/sculta",
+    "stars": 359,
+    "url": "https://github.com/3dneweraai/3d-new-era-ai",
     "stale_zh": null
   },
   {
-    "full_name": "thetahealth/ironm",
-    "desc": "The AI fitness coach that sees all your data: training, food and sleep. Camera form check, workout plans built for you, and every change asks you first. Open source, powered by Mirobody. 看得到你全部数据的 AI 健身教练：练、吃、睡一起看，一起安排。",
-    "language": "Python",
+    "full_name": "XiaoyeCodes/code-animation-prompts",
+    "desc": "341 种代码动画风格提示词、196 张参考静帧与离线挑选器，封装为 Claude Code / Codex Skill，支持一键导入与 HTML 视频渲染。",
+    "language": "HTML",
     "topics": [
-      "ai-agent",
-      "ai-coach",
-      "calorie-counter",
-      "deepseek",
-      "diet",
-      "fastapi"
+      "agent-skills",
+      "animation",
+      "claude-code",
+      "codex",
+      "creative-coding",
+      "prompts"
     ],
-    "stars": 348,
-    "url": "https://github.com/thetahealth/ironm",
+    "stars": 1981,
+    "url": "https://github.com/XiaoyeCodes/code-animation-prompts",
     "stale_zh": null
   },
   {
-    "full_name": "xikhar/pixelcore",
-    "desc": "An Agent Skill for making pixel art games and animations",
+    "full_name": "jackwener/OpenCLI",
+    "desc": "Make Any Website your CLI & automate your logged-in Chrome for AI agents (Claude Code, Cursor, MCP). 170+ built-in site adapters + general browser primitives.",
     "language": "JavaScript",
-    "topics": [],
-    "stars": 1962,
-    "url": "https://github.com/xikhar/pixelcore",
-    "stale_zh": null
-  },
-  {
-    "full_name": "w01fb0ss/PiBot",
-    "desc": "Tell Pi what you need: a local-first AI agent team works on your own computer (macOS, Windows, Linux) and asks before anything risky, even from your phone. Group chats, Claude Code & Codex as Bots, computer use, browser, MCP. Open source, no telemetry.",
-    "language": "TypeScript",
     "topics": [
-      "acp",
-      "agent-client-protocol",
+      "agent-browser",
       "ai-agent",
-      "ai-team",
-      "antigravity",
+      "ai-agents",
+      "ai-tools",
+      "automation",
       "browser-automation"
     ],
-    "stars": 903,
-    "url": "https://github.com/w01fb0ss/PiBot",
-    "stale_zh": "開源、本機優先的桌面 AI agent 團隊，含群聊、computer use、MCP 與核准"
+    "stars": 33052,
+    "url": "https://github.com/jackwener/OpenCLI",
+    "stale_zh": null
   },
   {
-    "full_name": "0xfe-project/eta",
-    "desc": "Eta is a self-contained 0-vendor multi-agent all-in-one endomorphic agent loop/runtime/harness/app.",
+    "full_name": "everyinfra/everyinfra-agent-plugins",
+    "desc": "EveryInfra MCP server & agent plugin: scraper API for TikTok, Instagram, Amazon, YouTube, Xiaohongshu & Douyin. 816 data APIs across 114 platforms, from $0.56/1K calls. For Claude Code, Cursor, Codex.",
+    "language": "Python",
+    "topics": [
+      "ai-agents",
+      "claude-code",
+      "cursor",
+      "mcp",
+      "everyinfra",
+      "amazon-scraper"
+    ],
+    "stars": 1511,
+    "url": "https://github.com/everyinfra/everyinfra-agent-plugins",
+    "stale_zh": "EveryInfra 的 MCP server 與 agent 外掛，110 個平台 750 支資料 API"
+  },
+  {
+    "full_name": "kortix-ai/CompanyOS",
+    "desc": "Kortix CompanyOS – the open-source operating system for the AI-native company. Connect every data source, orchestrate agents, and keep their skills, memory and connectors in one git repo you own. Any model, in our cloud or yours.",
     "language": "TypeScript",
     "topics": [
-      "agent",
-      "claude-code",
-      "grok-bot",
-      "harness",
-      "muse"
-    ],
-    "stars": 483,
-    "url": "https://github.com/0xfe-project/eta",
-    "stale_zh": null
-  },
-  {
-    "full_name": "clipy-recorder/clipy",
-    "desc": "Open-source, AI-native screen recorder. Record your screen and talk; AI agents like Claude Code, Codex and Cursor get the transcript, key moments and screenshots.",
-    "language": "Rust",
-    "topics": [
-      "agent-readable",
+      "agent-orchestration",
+      "agent-platform",
+      "agentic-ai",
+      "ai",
       "ai-agents",
-      "ai-screen-recorder",
-      "arec",
-      "claude-code",
-      "claude-code-plugin"
+      "ai-assistant"
     ],
-    "stars": 2216,
-    "url": "https://github.com/clipy-recorder/clipy",
+    "stars": 20884,
+    "url": "https://github.com/kortix-ai/CompanyOS",
     "stale_zh": null
   },
   {
-    "full_name": "morajabi/poo",
-    "desc": "💩 Find and safely free the disk space your dev work eats: builds, caches, simulators and agent worktrees. macOS menu bar app, CLI and MCP server.",
-    "language": "Rust",
+    "full_name": "browser-use/browser-use",
+    "desc": "Stealth browser infrastructure for AI agents. 90.5% through bot walls on Stealth Bench V2, #1 of 7.",
+    "language": "Python",
     "topics": [
-      "cleanup",
-      "disk-cleanup",
-      "disk-space",
-      "menu-bar-app"
+      "llm",
+      "ai-agents",
+      "ai-tools",
+      "browser-automation",
+      "python",
+      "browser-use"
     ],
-    "stars": 537,
-    "url": "https://github.com/morajabi/poo",
-    "stale_zh": null
+    "stars": 123153,
+    "url": "https://github.com/browser-use/browser-use",
+    "stale_zh": "開源的瀏覽器 agent 基礎設施"
+  },
+  {
+    "full_name": "ThreatDefence/agentic-attack-detections",
+    "desc": "Detection rules, IOCs and randomized cloud decoys for AI agent attack frameworks: ARTEX, Cairn, PentAGI, HexStrike, CyberStrikeAI, Strix, Hermes Agent, Agent Zero, RedAmon, Xalgorix, Pentest Swarm AI. KQL for Sentinel and Defender XDR, Sigma, Suricata, Zeek, YARA, Splunk, Elastic, STIX 2.1. Decoys span Entra ID, M365, Azure and AWS.",
+    "language": "Python",
+    "topics": [
+      "agentic-ai",
+      "ai-security",
+      "blue-team",
+      "deception",
+      "defender-xdr",
+      "detection-engineering"
+    ],
+    "stars": 1809,
+    "url": "https://github.com/ThreatDefence/agentic-attack-detections",
+    "stale_zh": "AI agent 攻擊框架的偵測規則與 IOC，含 Sigma、YARA、Splunk 等格式"
+  },
+  {
+    "full_name": "mksglu/context-mode",
+    "desc": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+    "language": "JavaScript",
+    "topics": [
+      "antigravity",
+      "claude",
+      "claude-code",
+      "claude-code-hooks",
+      "claude-code-plugins",
+      "claude-code-skill"
+    ],
+    "stars": 35507,
+    "url": "https://github.com/mksglu/context-mode",
+    "stale_zh": "AI 程式 agent 的 context 最佳化：工具輸出沙箱化、保存 session 記憶"
   }
 ]

@@ -18,7 +18,7 @@ can_satisfy_primary: false
 endpoint: "https://www.interconnects.ai/feed"
 robots_checked_day: "2026-12-05"
 first_fetch_at: "2026-07-25"
-last_observed_day: "2026-12-09"
+last_observed_day: "2026-12-10"
 items_observed: 46
 events_bound: 0
 events_published: 0

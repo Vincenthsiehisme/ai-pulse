@@ -1,7 +1,13 @@
-# 被門禁擋下（98）
+# 被門禁擋下（105）
 
 > status: review，未通過 readiness gate。多為行銷 PR 或非 AI 政策噪音。
 
+- **[[Events/evt-2026-12-09-02147a|How much water and electricity does AI use?]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-09-2bbb8e|Agents That Wake Up: How CUGA Listens, Acts and Reports Back]]** — Hugging Face — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-09-8bed20|What You Can Build in 24 Hours with Small Language Models on a Lenovo ]]** — Hugging Face — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-09-a62820|OpenAI and Moonshot partner to introduce earlier interventions to help]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-09-b01468|How Mazda and OpenAI are rethinking automotive design with Astra]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-08-a3f663|v0.35.0]]** — NVIDIA — blockers: placeholder_content, thin_fact, missing_category, missing_track
 - **[[Events/evt-2026-12-03-13466a|How we measure alignment]]** — OpenAI — blockers: thin_research_analysis
 - **[[Events/evt-2026-12-02-563a0b|The demand for frontier intelligence]]** — OpenAI — blockers: thin_research_analysis
 - **[[Events/evt-2026-12-02-af52a1|Voice Code Bench joins the Open ASR Leaderboard]]** — Hugging Face — blockers: thin_research_analysis
@@ -87,6 +93,7 @@
 - **[[Events/evt-2026-05-21-814d64|We’re launching the Google DeepMind Accelerator program in Asia Pacifi]]** — Google DeepMind — blockers: stale_backfill
 - **[[Events/evt-2026-05-17-c9a5ce|Introducing Google Antigravity 2.0]]** — Google — blockers: stale_backfill
 - **[[Events/evt-2026-05-17-feeb57|Introducing Gemini Omni]]** — Google — blockers: stale_backfill
+- **[[Events/evt-2026-12-09-265348|Can Your Agent's Memory Find the Answer? Introducing recall-eval]]** — industry — blockers: placeholder_content, thin_fact, generic_entity, missing_category, missing_track
 - **[[Events/evt-2026-12-07-a0e1b5|Harness Adapters for All, Now!]]** — industry — blockers: generic_entity
 - **[[Events/evt-2026-12-02-da52d9|Joint statement on transition to post-quantum cryptography]]** — industry — blockers: generic_entity
 - **[[Events/evt-2026-11-20-e737a1|Welcome Inkling 2 Mini, Cutting-edge Performance for your Local Setup]]** — industry — blockers: generic_entity
