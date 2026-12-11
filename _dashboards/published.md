@@ -1,6 +1,24 @@
-# 已發布事件（768）
+# 已發布事件（776）
 
 > 由 pulse-dashboard.py 自動產生，只列 status: published。
+
+## 2026-12-10
+- **[[Events/evt-2026-12-10-0396f5|Honoring human rights defenders]]** — OpenAI · policy · conf 73 · heat 未量測
+  OpenAI 在人權日發布給人權工作者的 AI 使用資源，涵蓋帳號安全、資料管理與通報管道。
+- **[[Events/evt-2026-12-10-0d384a|Reconstructing molecular structures with AI]]** — OpenAI · research · conf 73 · heat 未量測
+  OpenAI 與 Ligo Biosciences 推出 CryoAnalysisBench，GPT-6.2 Astra 在部分較簡單的分子結構上追平專家結果。
+- **[[Events/evt-2026-12-10-0f0bb6|QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU]]** — QVAC · model-capability · conf 73 · heat 未量測
+  QVAC 在 Hugging Face 發表 TranscribePsy2，標題主打多語言語音辨識，涵蓋手機到 GPU。
+- **[[Events/evt-2026-12-10-10a11b|Investing in San Francisco]]** — OpenAI · capital · conf 73 · heat 未量測
+  OpenAI 承諾最高 1 億美元貸款給 Housing Accelerator Fund，協助舊金山停擺的住宅專案動工。
+- **[[Events/evt-2026-12-10-113be2|Accurate, robust transcription for real-world audio]]** — Google DeepMind · model-capability · conf 73 · heat 未量測
+  Google DeepMind 發表一篇談真實環境音訊轉錄的文章，我們依授權限制只收標題與連結。
+- **[[Events/evt-2026-12-10-53f4ad|Additional privacy information for Australian users]]** — OpenAI · policy · conf 73 · heat 未量測
+  OpenAI 發布給澳洲用戶的補充隱私說明，交代帳號管理與個人化服務會用到哪些個資。
+- **[[Events/evt-2026-12-10-872b98|Training the next Olmo with Google Cloud TPUs]]** — Ai2 · infra · conf 73 · heat 未量測
+  Ai2 在 Hugging Face 發文，標題說明下一代 Olmo 將用 Google Cloud TPU 訓練。
+- **[[Events/evt-2026-12-10-8e40e8|Accelerating Color’s beta development with open models]]** — Color · product · conf 73 · heat 未量測
+  Color 在 Hugging Face 發文，標題說明他們用開放模型加快 beta 版開發。
 
 ## 2026-12-09
 - **[[Events/evt-2026-12-09-02147a|How much water and electricity does AI use?]]** — OpenAI · policy · conf 73 · heat 未量測

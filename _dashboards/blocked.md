@@ -1,14 +1,9 @@
-# 被門禁擋下（111）
+# 被門禁擋下（103）
 
 > status: review，未通過 readiness gate。多為行銷 PR 或非 AI 政策噪音。
 
-- **[[Events/evt-2026-12-10-0396f5|Honoring human rights defenders]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-10-0d384a|Reconstructing molecular structures with AI]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-10-0f0bb6|QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, fr]]** — Hugging Face — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-10-10a11b|Investing in San Francisco]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-10-53f4ad|Additional privacy information for Australian users]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-10-57d9b0|The Open Data Behind Nemotron Models]]** — Hugging Face — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-10-872b98|Training the next Olmo with Google Cloud TPUs]]** — Hugging Face — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-10-57d9b0|The Open Data Behind Nemotron Models]]** — NVIDIA — blockers: thin_research_analysis
+- **[[Events/evt-2026-12-10-5a16c9|AlphaFold Kinome: Mapping the internal wiring of the cell]]** — Google DeepMind — blockers: thin_research_analysis
 - **[[Events/evt-2026-12-09-265348|Can Your Agent's Memory Find the Answer? Introducing recall-eval]]** — Hugging Face — blockers: thin_research_analysis
 - **[[Events/evt-2026-12-03-13466a|How we measure alignment]]** — OpenAI — blockers: thin_research_analysis
 - **[[Events/evt-2026-12-02-563a0b|The demand for frontier intelligence]]** — OpenAI — blockers: thin_research_analysis
@@ -95,11 +90,8 @@
 - **[[Events/evt-2026-05-21-814d64|We’re launching the Google DeepMind Accelerator program in Asia Pacifi]]** — Google DeepMind — blockers: stale_backfill
 - **[[Events/evt-2026-05-17-c9a5ce|Introducing Google Antigravity 2.0]]** — Google — blockers: stale_backfill
 - **[[Events/evt-2026-05-17-feeb57|Introducing Gemini Omni]]** — Google — blockers: stale_backfill
-- **[[Events/evt-2026-12-10-113be2|Accurate, robust transcription for real-world audio]]** — industry — blockers: placeholder_content, thin_by_policy, generic_entity, missing_category, missing_track
-- **[[Events/evt-2026-12-10-5a16c9|AlphaFold Kinome: Mapping the internal wiring of the cell]]** — industry — blockers: placeholder_content, thin_fact, generic_entity, missing_category, missing_track
-- **[[Events/evt-2026-12-10-8e40e8|Accelerating Color’s beta development with open models]]** — industry — blockers: placeholder_content, thin_fact, generic_entity, missing_category, missing_track
-- **[[Events/evt-2026-12-10-98b5c8|Open, Standardized Reporting for the EU AI Office’s Harmful Manipulati]]** — industry — blockers: placeholder_content, thin_fact, generic_entity, missing_category, missing_track
-- **[[Events/evt-2026-12-10-c1be82|Phonon TTS now speaks 15 languages]]** — industry — blockers: placeholder_content, thin_fact, generic_entity, missing_category, missing_track
+- **[[Events/evt-2026-12-10-98b5c8|Open, Standardized Reporting for the EU AI Office’s Harmful Manipulati]]** — industry — blockers: generic_entity
+- **[[Events/evt-2026-12-10-c1be82|Phonon TTS now speaks 15 languages]]** — industry — blockers: generic_entity
 - **[[Events/evt-2026-12-07-a0e1b5|Harness Adapters for All, Now!]]** — industry — blockers: generic_entity
 - **[[Events/evt-2026-12-02-da52d9|Joint statement on transition to post-quantum cryptography]]** — industry — blockers: generic_entity
 - **[[Events/evt-2026-11-20-e737a1|Welcome Inkling 2 Mini, Cutting-edge Performance for your Local Setup]]** — industry — blockers: generic_entity

@@ -1,6 +1,6 @@
 ---
 kind: dashboard
-generated: 2026-12-10 06:05Z
+generated: 2026-12-11 07:55Z
 ---
 
 # 每日精選
@@ -9,7 +9,7 @@ generated: 2026-12-10 06:05Z
 > 要審就直接開那一份 digest，把 frontmatter 的三格填了。
 > 判準與怎麼填見 `references/digest-review.md`。
 
-## 等你審（105）
+## 等你審（106）
 
 - **[[Digests/2026-08-14|GPT-5.6 教學、Gemini Flash 疊代、Amazon 機器人整合：今天拼的不是模型分數]]** — 2026-08-14 · 6 段
   - `review_question`：要填 ok 或 no，現在是 None
@@ -428,6 +428,10 @@ generated: 2026-12-10 06:05Z
   - `review_background`：還沒填（這篇有 0 個 B 級段落）
   - `review_counter`：還沒填（這篇有 1 個 C 級段落）
 - **[[Digests/2026-12-10|六則消息裡，只有一則帶著能數的東西]]** — 2026-12-10 · 7 段
+  - `review_question`：要填 ok 或 no，現在是 None
+  - `review_background`：還沒填（這篇有 1 個 B 級段落）
+  - `review_counter`：還沒填（這篇有 1 個 C 級段落）
+- **[[Digests/2026-12-11|八則公告，哪幾則留了可以驗證的東西]]** — 2026-12-11 · 7 段
   - `review_question`：要填 ok 或 no，現在是 None
   - `review_background`：還沒填（這篇有 1 個 B 級段落）
   - `review_counter`：還沒填（這篇有 1 個 C 級段落）

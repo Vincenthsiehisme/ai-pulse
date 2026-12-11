@@ -55,9 +55,9 @@
     "zh": "Agent Skill：一句話需求變成可逐步操作的視覺解說，含經執行模型驗證的圖、語音講解，讀者先預測再練習"
   },
   "Aenvo/MuseLink": {
-    "at": "2026-12-08T04:47:07+00:00",
-    "src_hash": "741664226963",
-    "zh": "讓 Muse 連到 Windows、Linux、macOS，受控存取本機檔案並在沙箱執行指令，含 PIN 遠端核准"
+    "at": "2026-12-11T07:57:25+00:00",
+    "src_hash": "ab5b92508ffd",
+    "zh": "經 Muse 官方連接器連 Windows、Linux、macOS，不需帳號憑證，限定資料夾、沙箱指令、遠端核准"
   },
   "Agent-Field/CodeAF": {
     "at": "2026-10-08T20:58:31+00:00",
@@ -273,6 +273,11 @@
     "at": "2026-12-05T22:36:28+00:00",
     "src_hash": "934b8091ba70",
     "zh": "自架的抖音、TikTok 資料擷取與無浮水印下載 API，含 MCP server、離線語音轉文字"
+  },
+  "Fangx-AI/geo-doctor": {
+    "at": "2026-12-11T07:57:25+00:00",
+    "src_hash": "1c693ee1c08a",
+    "zh": "檢查 ChatGPT、Perplexity、DeepSeek、Doubao 能否讀到你的網站，含 GEO 稽核"
   },
   "FareedKhan-dev/kimi-k3-in-c": {
     "at": "2026-08-10T19:09:33+00:00",
@@ -898,6 +903,11 @@
     "at": "2026-12-10T06:06:51+00:00",
     "src_hash": "fb8d080c501d",
     "zh": "AI agent 攻擊框架的偵測規則、IOC 與雲端誘餌，含 KQL、Sigma、YARA、Splunk 等格式"
+  },
+  "TobyWang1996/animon": {
+    "at": "2026-12-11T07:57:25+00:00",
+    "src_hash": "47d5c7d11223",
+    "zh": "角色型 AI 陪伴原型，有本機記憶，可選語音互動"
   },
   "Tracer-Cloud/opensre": {
     "at": "2026-11-19T22:52:21+00:00",
@@ -1735,9 +1745,9 @@
     "zh": "開源的 macOS 文字動作彈窗，對選取的文字執行自訂腳本、AI 動作與擴充流程"
   },
   "garrytan/gstack": {
-    "at": "2026-10-05T22:18:12+00:00",
-    "src_hash": "f3707131a421",
-    "zh": "Garry Tan 的 Claude Code 設定：23 個工具，分別扮演 CEO 到 QA 等角色"
+    "at": "2026-12-11T07:57:25+00:00",
+    "src_hash": "cc6bc274f670",
+    "zh": "交付可信任的 agent 程式碼：review、QA、破壞性指令防護、PR 附佐證，適用 Claude Code 等"
   },
   "genkit-ai/genkit": {
     "at": "2026-10-06T20:41:13+00:00",
@@ -2639,6 +2649,11 @@
     "src_hash": "c9b0f5a771e0",
     "zh": "可嵌入的 Go 向量資料庫，介面近似 Chroma，無第三方相依，記憶體內運行並可選擇持久化"
   },
+  "phuryn/product-engineering": {
+    "at": "2026-12-11T07:57:25+00:00",
+    "src_hash": "8d21b0b46612",
+    "zh": "38 個 agent skills：決定做什麼、用 Claude Code 或 Codex 做、第二個模型審查、發布"
+  },
   "pierridotite/mobile-agent-testers": {
     "at": "2026-11-25T00:15:41+00:00",
     "src_hash": "11f92fa8d9fd",
@@ -2755,9 +2770,9 @@
     "zh": "讓 Claude 改造任何你擁有的 PC 遊戲：含技能、工具與 fal MCP，涵蓋逆向工程、素材生成與遊戲內測試"
   },
   "relatedb/relate": {
-    "at": "2026-11-18T22:48:54+00:00",
-    "src_hash": "d940b0c4348b",
-    "zh": "用 Rust 寫的嵌入式本機圖形資料庫，支援 Cypher 25，可存記憶體或交易式檔案系統，為 agent 設計"
+    "at": "2026-12-11T07:57:25+00:00",
+    "src_hash": "debf2934d4b0",
+    "zh": "Rust 寫的嵌入式本機圖形資料庫，為 agent 設計，支援 Cypher 25，Neo4j 出品"
   },
   "respanai/respan-gateway": {
     "at": "2026-11-01T19:59:42+00:00",
@@ -2814,6 +2829,11 @@
     "src_hash": "d78e6ed9e4a4",
     "zh": "以 SearXNG 為基礎、用 Rust 寫的可自架 metasearch 引擎，專供 AI agent 檢索"
   },
+  "sailry/sailry-harness": {
+    "at": "2026-12-11T07:57:25+00:00",
+    "src_hash": "1398b2815718",
+    "zh": "純 Go 的 AI agent runtime、多 Bot 引擎與原生 GPU app SDK，無 Electron"
+  },
   "sandbaseai/sandbase-harness": {
     "at": "2026-10-05T22:18:12+00:00",
     "src_hash": "59f52070d5a6",
@@ -2864,6 +2884,11 @@
     "src_hash": "0d9ca097fc4c",
     "zh": "本機偵測 AI 寫作痕跡的工具，替 agent 存的文字檔評分，只用 Python 標準庫"
   },
+  "sfumato-ai/seppia": {
+    "at": "2026-12-11T07:57:25+00:00",
+    "src_hash": "c95347e08986",
+    "zh": "C++20/CUDA LLM 推論，單張 24 GiB GPU 跑 Qwen4-35B-A3B 達 718 tok/s"
+  },
   "sgaofen/humanizer-local-model": {
     "at": "2026-10-17T18:04:23+00:00",
     "src_hash": "06c1e3b82b5c",
@@ -2888,6 +2913,11 @@
     "at": "2026-10-29T20:47:36+00:00",
     "src_hash": "1f9b335d1bfd",
     "zh": "用 coding agent 與本機編輯器，把一張插畫變成可動的 2D 網格虛擬形象"
+  },
+  "shogo-labs/shogo-ai": {
+    "at": "2026-12-11T07:57:25+00:00",
+    "src_hash": "74018dd8366b",
+    "zh": "建置與執行 AI agent 的開源平台，SDK 為 MIT、伺服器端為 AGPL-3.0"
   },
   "simbasjungles/free-my-tv": {
     "at": "2026-10-23T19:40:32+00:00",
