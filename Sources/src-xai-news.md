@@ -16,7 +16,7 @@ license_note: "titles + links only；站方另掛 Content-Signal: ai-train=no, s
 endpoint: "https://x.ai/sitemap.xml"
 robots_checked_day: "2026-12-05"
 first_fetch_at: "2026-07-25"
-last_observed_day: "2026-12-10"
+last_observed_day: "2026-12-11"
 items_observed: 108
 events_bound: 20
 events_published: 19

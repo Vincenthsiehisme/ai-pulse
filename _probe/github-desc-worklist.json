@@ -1,155 +1,146 @@
 [
   {
-    "full_name": "QwinkleTee/fastsh",
-    "desc": "Fast native Windows 10/11 command runner, smart web distiller, and MCP server in a standalone Rust .exe",
-    "language": "Rust",
+    "full_name": "sfumato-ai/seppia",
+    "desc": "Bare-metal C++20/CUDA LLM inference for Qwen4-35B-A3B & Inkling-2-Mini — 718 tok/s live chat (906 tok/s code DFlash2, 787 tok/s Native MTP), 1M context + Vision on one 24 GiB GPU, zero Python",
+    "language": "C++",
     "topics": [],
-    "stars": 1712,
-    "url": "https://github.com/QwinkleTee/fastsh",
+    "stars": 419,
+    "url": "https://github.com/sfumato-ai/seppia",
     "stale_zh": null
   },
   {
-    "full_name": "microsoft/FreeHand",
-    "desc": "The bitter lesson, applied to agent harnesses: preset workflows help weaker models but hold frontier ones back. Freehand keeps only one bash tool, a ~200-word prompt, a context the model manages itself, and a meter for context, cost and time, and leaves the rest to the model.",
-    "language": "Python",
-    "topics": [
-      "agent-harness",
-      "agentopt",
-      "ai-agents",
-      "cli",
-      "coding-agent",
-      "llm-agents"
-    ],
-    "stars": 9410,
-    "url": "https://github.com/microsoft/FreeHand",
-    "stale_zh": "把決定交給模型的 agent harness：一個 bash 工具、約 200 字 prompt、自管 context"
-  },
-  {
-    "full_name": "3dneweraai/3d-new-era-ai",
-    "desc": "Open-source home design and floor plan editor in Rust (a Sweet Home 3D alternative) with a built-in MCP server: your AI agent draws walls, furnishes rooms, checks lighting and ergonomics, and renders photos — live, on your own machine.",
-    "language": "Rust",
-    "topics": [
-      "3d",
-      "3d-modeling",
-      "ai",
-      "ai-agents",
-      "architecture",
-      "cad"
-    ],
-    "stars": 359,
-    "url": "https://github.com/3dneweraai/3d-new-era-ai",
-    "stale_zh": null
-  },
-  {
-    "full_name": "XiaoyeCodes/code-animation-prompts",
-    "desc": "341 种代码动画风格提示词、196 张参考静帧与离线挑选器，封装为 Claude Code / Codex Skill，支持一键导入与 HTML 视频渲染。",
-    "language": "HTML",
-    "topics": [
-      "agent-skills",
-      "animation",
-      "claude-code",
-      "codex",
-      "creative-coding",
-      "prompts"
-    ],
-    "stars": 1981,
-    "url": "https://github.com/XiaoyeCodes/code-animation-prompts",
-    "stale_zh": null
-  },
-  {
-    "full_name": "jackwener/OpenCLI",
-    "desc": "Make Any Website your CLI & automate your logged-in Chrome for AI agents (Claude Code, Cursor, MCP). 170+ built-in site adapters + general browser primitives.",
-    "language": "JavaScript",
-    "topics": [
-      "agent-browser",
-      "ai-agent",
-      "ai-agents",
-      "ai-tools",
-      "automation",
-      "browser-automation"
-    ],
-    "stars": 33052,
-    "url": "https://github.com/jackwener/OpenCLI",
-    "stale_zh": null
-  },
-  {
-    "full_name": "everyinfra/everyinfra-agent-plugins",
-    "desc": "EveryInfra MCP server & agent plugin: scraper API for TikTok, Instagram, Amazon, YouTube, Xiaohongshu & Douyin. 816 data APIs across 114 platforms, from $0.56/1K calls. For Claude Code, Cursor, Codex.",
-    "language": "Python",
-    "topics": [
-      "ai-agents",
-      "claude-code",
-      "cursor",
-      "mcp",
-      "everyinfra",
-      "amazon-scraper"
-    ],
-    "stars": 1511,
-    "url": "https://github.com/everyinfra/everyinfra-agent-plugins",
-    "stale_zh": "EveryInfra 的 MCP server 與 agent 外掛，110 個平台 750 支資料 API"
-  },
-  {
-    "full_name": "kortix-ai/CompanyOS",
-    "desc": "Kortix CompanyOS – the open-source operating system for the AI-native company. Connect every data source, orchestrate agents, and keep their skills, memory and connectors in one git repo you own. Any model, in our cloud or yours.",
+    "full_name": "shogo-labs/shogo-ai",
+    "desc": "Open-source platform for building and running AI agents. TypeScript monorepo. SDK and client libraries MIT-licensed; server components AGPL-3.0.",
     "language": "TypeScript",
     "topics": [
-      "agent-orchestration",
-      "agent-platform",
+      "agent-runtime",
       "agentic-ai",
-      "ai",
+      "ai-agent-framework",
       "ai-agents",
-      "ai-assistant"
+      "expo",
+      "hono"
     ],
-    "stars": 20884,
-    "url": "https://github.com/kortix-ai/CompanyOS",
+    "stars": 407,
+    "url": "https://github.com/shogo-labs/shogo-ai",
     "stale_zh": null
   },
   {
-    "full_name": "browser-use/browser-use",
-    "desc": "Stealth browser infrastructure for AI agents. 90.5% through bot walls on Stealth Bench V2, #1 of 7.",
-    "language": "Python",
+    "full_name": "Aenvo/MuseLink",
+    "desc": "MuseLink securely connects Muse to Windows, Linux & macOS via Muse's official custom connector — no Muse account credentials. Per-Muse tokens, folder-scoped access, sandboxed commands, remote approval. UI & docs in 简体中文 · English · 日本語 · 한국어.",
+    "language": "Rust",
     "topics": [
-      "llm",
-      "ai-agents",
-      "ai-tools",
-      "browser-automation",
-      "python",
-      "browser-use"
+      "access-control",
+      "cloudflare-tunnel",
+      "command-execution",
+      "desktop-app",
+      "file-access",
+      "file-search"
     ],
-    "stars": 123153,
-    "url": "https://github.com/browser-use/browser-use",
-    "stale_zh": "開源的瀏覽器 agent 基礎設施"
+    "stars": 636,
+    "url": "https://github.com/Aenvo/MuseLink",
+    "stale_zh": "讓 Muse 連到 Windows、Linux、macOS，受控存取本機檔案並在沙箱執行指令，含 PIN 遠端核准"
   },
   {
-    "full_name": "ThreatDefence/agentic-attack-detections",
-    "desc": "Detection rules, IOCs and randomized cloud decoys for AI agent attack frameworks: ARTEX, Cairn, PentAGI, HexStrike, CyberStrikeAI, Strix, Hermes Agent, Agent Zero, RedAmon, Xalgorix, Pentest Swarm AI. KQL for Sentinel and Defender XDR, Sigma, Suricata, Zeek, YARA, Splunk, Elastic, STIX 2.1. Decoys span Entra ID, M365, Azure and AWS.",
-    "language": "Python",
-    "topics": [
-      "agentic-ai",
-      "ai-security",
-      "blue-team",
-      "deception",
-      "defender-xdr",
-      "detection-engineering"
-    ],
-    "stars": 1809,
-    "url": "https://github.com/ThreatDefence/agentic-attack-detections",
-    "stale_zh": "AI agent 攻擊框架的偵測規則與 IOC，含 Sigma、YARA、Splunk 等格式"
-  },
-  {
-    "full_name": "mksglu/context-mode",
-    "desc": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+    "full_name": "Fangx-AI/geo-doctor",
+    "desc": "See if ChatGPT, Perplexity, DeepSeek & Doubao can actually read your website. Zero-dep GEO audit, 5-bot WAF check, RAG blind-QA & shareable HTML report.",
     "language": "JavaScript",
     "topics": [
-      "antigravity",
-      "claude",
-      "claude-code",
-      "claude-code-hooks",
-      "claude-code-plugins",
-      "claude-code-skill"
+      "agent-skills",
+      "ai-search",
+      "chinese",
+      "generative-engine-optimization",
+      "geo",
+      "geo-doctor"
     ],
-    "stars": 35507,
-    "url": "https://github.com/mksglu/context-mode",
-    "stale_zh": "AI 程式 agent 的 context 最佳化：工具輸出沙箱化、保存 session 記憶"
+    "stars": 555,
+    "url": "https://github.com/Fangx-AI/geo-doctor",
+    "stale_zh": null
+  },
+  {
+    "full_name": "phuryn/product-engineering",
+    "desc": "38 agent skills from shipping four live products: decide what to build, build it with Claude Code or Codex, have a second model review it, release it.",
+    "language": "Python",
+    "topics": [
+      "agent-skills",
+      "ai-agents",
+      "claude-code",
+      "claude-code-marketplace",
+      "claude-code-plugins",
+      "claude-skills"
+    ],
+    "stars": 1114,
+    "url": "https://github.com/phuryn/product-engineering",
+    "stale_zh": null
+  },
+  {
+    "full_name": "relatedb/relate",
+    "desc": "An embedded local, agent-native graph database supporting Cypher 25 written in Rust. Memory or transactional filesystem. By Neo4j.",
+    "language": "Rust",
+    "topics": [
+      "agent-memory",
+      "agent-sandbox-tools",
+      "agentic-ai",
+      "cypher",
+      "emedded-database",
+      "graph-database"
+    ],
+    "stars": 796,
+    "url": "https://github.com/relatedb/relate",
+    "stale_zh": "用 Rust 寫的嵌入式本機圖形資料庫，支援 Cypher 25，可存記憶體或交易式檔案系統，為 agent 設計"
+  },
+  {
+    "full_name": "TobyWang1996/animon",
+    "desc": "A character-based AI companion prototype with local memory and optional voice interaction.",
+    "language": "Python",
+    "topics": [
+      "agent",
+      "ai-companion",
+      "llm",
+      "memory",
+      "python"
+    ],
+    "stars": 317,
+    "url": "https://github.com/TobyWang1996/animon",
+    "stale_zh": null
+  },
+  {
+    "full_name": "sailry/sailry-harness",
+    "desc": "Pure-Go AI agent runtime, multi-Bot engine, and native GPU app SDK (zero Electron, libp2p P2P, Flutter & QuickJS plugins)",
+    "language": "Go",
+    "topics": [
+      "agent-framework",
+      "ai-agent",
+      "flutter",
+      "go",
+      "golang",
+      "libp2p"
+    ],
+    "stars": 576,
+    "url": "https://github.com/sailry/sailry-harness",
+    "stale_zh": null
+  },
+  {
+    "full_name": "ldjx7/multi-agent-account-manager",
+    "desc": "",
+    "language": "Rust",
+    "topics": [],
+    "stars": 773,
+    "url": "https://github.com/ldjx7/multi-agent-account-manager",
+    "stale_zh": null
+  },
+  {
+    "full_name": "garrytan/gstack",
+    "desc": "Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding agents.",
+    "language": "TypeScript",
+    "topics": [
+      "agent-skills",
+      "ai-agents",
+      "claude-code",
+      "code-review",
+      "codex"
+    ],
+    "stars": 143473,
+    "url": "https://github.com/garrytan/gstack",
+    "stale_zh": "Garry Tan 的 Claude Code 設定：23 個工具，分別扮演 CEO 到 QA 等角色"
   }
 ]

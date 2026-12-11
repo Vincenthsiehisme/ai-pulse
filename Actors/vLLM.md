@@ -3,7 +3,7 @@ id: actor-vllm
 kind: company
 in_dictionary: false
 aliases: []
-generated_day: '2026-12-10'
+generated_day: '2026-12-11'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---
@@ -12,10 +12,11 @@ tags: [actor, company]
 
 > ⚠ **字典裡沒有這家公司。** 它是從 Event 的 `company` 欄位冒出來的，代表 `_config/entities.yaml` 少收了一條——或者 `infer_company()` 推錯了。兩種都要人看一眼。
 
-事件 **9** 則：`published` 9
+事件 **10** 則：`published` 10
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
+| 2026-12-08 | [[Events/evt-2026-12-08-a3f663\|v0.35.0]] | published |
 | 2026-11-16 | [[Events/evt-2026-11-16-0b7d25\|v0.34.0]] | published |
 | 2026-11-02 | [[Events/evt-2026-11-02-caa65d\|v0.33.0]] | published |
 | 2026-10-18 | [[Events/evt-2026-10-18-fc5edf\|v0.32.0]] | published |

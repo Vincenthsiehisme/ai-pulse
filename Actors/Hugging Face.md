@@ -3,19 +3,21 @@ id: actor-huggingface
 kind: company
 in_dictionary: true
 aliases: ["HuggingFace", "抱抱臉", "HF"]
-generated_day: '2026-12-10'
+generated_day: '2026-12-11'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---
 
 # Hugging Face
 
-事件 **47** 則：`published` 33、`review` 14
+事件 **49** 則：`published` 33、`review` 16
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
-| 2026-12-09 | [[Events/evt-2026-12-09-8bed20\|What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)]] | review |
-| 2026-12-09 | [[Events/evt-2026-12-09-2bbb8e\|Agents That Wake Up: How CUGA Listens, Acts and Reports Back]] | review |
+| 2026-12-10 | [[Events/evt-2026-12-10-872b98\|Training the next Olmo with Google Cloud TPUs]] | review |
+| 2026-12-10 | [[Events/evt-2026-12-10-57d9b0\|The Open Data Behind Nemotron Models]] | review |
+| 2026-12-10 | [[Events/evt-2026-12-10-0f0bb6\|QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU]] | review |
+| 2026-12-09 | [[Events/evt-2026-12-09-265348\|Can Your Agent's Memory Find the Answer? Introducing recall-eval]] | review |
 | 2026-12-08 | [[Events/evt-2026-12-08-5d8a5d\|Post-quantum SSH on the Hub]] | published |
 | 2026-12-02 | [[Events/evt-2026-12-02-af52a1\|Voice Code Bench joins the Open ASR Leaderboard]] | review |
 | 2026-11-30 | [[Events/evt-2026-11-30-0cf9ea\|State of Open Source on Hugging Face: Fall 2026]] | review |

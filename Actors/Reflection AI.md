@@ -3,7 +3,7 @@ id: actor-reflection-ai
 kind: company
 in_dictionary: false
 aliases: []
-generated_day: '2026-12-10'
+generated_day: '2026-12-11'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---

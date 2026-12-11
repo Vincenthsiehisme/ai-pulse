@@ -1,56 +1,96 @@
 [
   {
-    "id": "evt-2026-12-08-a3f663",
-    "title": "v0.35.0",
-    "company": "NVIDIA",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-09-02147a",
-    "title": "How much water and electricity does AI use?",
+    "id": "evt-2026-12-10-0396f5",
+    "title": "Honoring human rights defenders",
     "company": "OpenAI",
     "track": null,
     "summary": "",
     "stale_zh": null
   },
   {
-    "id": "evt-2026-12-09-265348",
-    "title": "Can Your Agent's Memory Find the Answer? Introducing recall-eval",
+    "id": "evt-2026-12-10-0d384a",
+    "title": "Reconstructing molecular structures with AI",
+    "company": "OpenAI",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-10-0f0bb6",
+    "title": "QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU",
+    "company": "Hugging Face",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-10-10a11b",
+    "title": "Investing in San Francisco",
+    "company": "OpenAI",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-10-113be2",
+    "title": "Accurate, robust transcription for real-world audio",
     "company": "industry",
     "track": null,
     "summary": "",
     "stale_zh": null
   },
   {
-    "id": "evt-2026-12-09-2bbb8e",
-    "title": "Agents That Wake Up: How CUGA Listens, Acts and Reports Back",
-    "company": "Hugging Face",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-09-8bed20",
-    "title": "What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)",
-    "company": "Hugging Face",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-09-a62820",
-    "title": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm",
+    "id": "evt-2026-12-10-53f4ad",
+    "title": "Additional privacy information for Australian users",
     "company": "OpenAI",
     "track": null,
     "summary": "",
     "stale_zh": null
   },
   {
-    "id": "evt-2026-12-09-b01468",
-    "title": "How Mazda and OpenAI are rethinking automotive design with Astra",
-    "company": "OpenAI",
+    "id": "evt-2026-12-10-57d9b0",
+    "title": "The Open Data Behind Nemotron Models",
+    "company": "Hugging Face",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-10-5a16c9",
+    "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
+    "company": "industry",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-10-872b98",
+    "title": "Training the next Olmo with Google Cloud TPUs",
+    "company": "Hugging Face",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-10-8e40e8",
+    "title": "Accelerating Color’s beta development with open models",
+    "company": "industry",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-10-98b5c8",
+    "title": "Open, Standardized Reporting for the EU AI Office’s Harmful Manipulation Evaluations",
+    "company": "industry",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-10-c1be82",
+    "title": "Phonon TTS now speaks 15 languages",
+    "company": "industry",
     "track": null,
     "summary": "",
     "stale_zh": null

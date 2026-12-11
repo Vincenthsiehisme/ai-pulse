@@ -3,7 +3,7 @@ id: track-agent-refactor
 kind: track
 slug: agent-refactor
 color: '#4ee4ba'
-generated_day: '2026-12-10'
+generated_day: '2026-12-11'
 generator: scripts/pulse-entity-notes.py
 tags: [track]
 ---
@@ -14,10 +14,12 @@ tags: [track]
 
 上面這句是 `_config/narratives.yaml` 的編輯層 `thesis`。每夜重寫的 `now` / `next` **刻意不抄過來**——抄過來會出現兩份可能不一致的同一段話，要讀就去看那個檔。
 
-事件 **99** 則：`published` 82、`review` 17
+事件 **101** 則：`published` 84、`review` 17
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
+| 2026-12-09 | [[Events/evt-2026-12-09-b01468\|How Mazda and OpenAI are rethinking automotive design with Astra]] | published |
+| 2026-12-09 | [[Events/evt-2026-12-09-2bbb8e\|Agents That Wake Up: How CUGA Listens, Acts and Reports Back]] | published |
 | 2026-12-08 | [[Events/evt-2026-12-08-e026c0\|Scaling a coordinated response to critical vulnerabilities]] | published |
 | 2026-12-07 | [[Events/evt-2026-12-07-a0e1b5\|Harness Adapters for All, Now!]] | review |
 | 2026-12-04 | [[Events/evt-2026-12-04-932c4a\|Sierra completes 3 months of work in 2 days with Codex]] | published |
