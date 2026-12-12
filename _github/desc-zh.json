@@ -5,9 +5,9 @@
     "zh": "開源 AI 資安工具組，含程式碼分析、滲透測試、弱點研究、逆向與修補的網頁介面，另有 CLI 與 MCP"
   },
   "0sec-labs/0security": {
-    "at": "2026-12-08T04:47:07+00:00",
-    "src_hash": "93ded7fe6916",
-    "zh": "開源 AI 資安 agent，找出並修補程式碼、agent 與相依套件的漏洞"
+    "at": "2026-12-12T08:00:11+00:00",
+    "src_hash": "a9447a9ebf21",
+    "zh": "開源 AI 資安工具，檢查程式碼、LLM 與相依套件，附 CLI、網頁主控台與 CI 整合"
   },
   "0x4m4/hexstrike-ai": {
     "at": "2026-08-16T19:07:53+00:00",
@@ -199,6 +199,11 @@
     "src_hash": "127d447aa475",
     "zh": "Computer Use 代理，跨 macOS、Windows、Linux、瀏覽器與手機，看螢幕、點擊、打字、寫程式"
   },
+  "Covex-Code/covex-neuron": {
+    "at": "2026-12-12T08:00:11+00:00",
+    "src_hash": "583594d17021",
+    "zh": "建在 vLLM 上、針對效能調校的 LLM 推論引擎，附 AWS Trainium 用的 NKI kernel 套件"
+  },
   "CursorTouch/Windows-MCP": {
     "at": "2026-08-07T01:27:45+00:00",
     "src_hash": "6e2520fd125c",
@@ -215,9 +220,9 @@
     "zh": "給 Codex、Claude Code 的家譜研究 skill，查前蘇聯地區教會、民事、軍事等檔案"
   },
   "Derrors/iphone-control": {
-    "at": "2026-12-09T22:37:06+00:00",
-    "src_hash": "216a13430ba0",
-    "zh": "讓 AI agent 經 USB 或 Wi-Fi 操控真實 iPhone 與 iPad，單一 Rust 執行檔"
+    "at": "2026-12-12T08:00:11+00:00",
+    "src_hash": "0e07cd4547f5",
+    "zh": "單一 Rust 執行檔，USB 或 Wi-Fi 控制 iPhone／iPad，免 Xcode、付費開發者帳號、越獄"
   },
   "DeusData/codebase-memory-mcp": {
     "at": "2026-07-27T19:23:58+00:00",
@@ -613,6 +618,11 @@
     "at": "2026-10-06T20:41:13+00:00",
     "src_hash": "99deb4ae38eb",
     "zh": "AnythingLLM：以本機優先為主的完整 agent 體驗，把 AI 握在自己手上"
+  },
+  "Misakago/langcore-live2d-studio": {
+    "at": "2026-12-12T08:00:11+00:00",
+    "src_hash": "a89b5f429aac",
+    "zh": "LangCore 的免 SDK WebGL2 Live2D 工作室，本機 ARKit 52 臉部追蹤"
   },
   "Moh4696/cinematic-skill": {
     "at": "2026-11-27T00:12:11+00:00",
@@ -1288,6 +1298,11 @@
     "at": "2026-09-24T19:28:45+00:00",
     "src_hash": "2d8e471f104f",
     "zh": "去除文字裡 AI 生成痕跡的 agent skill"
+  },
+  "bohr109/cs329z-learning-notes": {
+    "at": "2026-12-12T08:00:11+00:00",
+    "src_hash": "6bb875c0bd7f",
+    "zh": "史丹佛 CS 329Z 的非官方社群學習 wiki：講義導讀、筆記與學習路徑，主題是建構、測試、除錯 AI agent"
   },
   "bojieli/ai-agent-book": {
     "at": "2026-07-29T19:13:52+00:00",

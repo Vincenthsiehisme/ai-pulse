@@ -1,9 +1,8 @@
-# 被門禁擋下（107）
+# 被門禁擋下（104）
 
 > status: review，未通過 readiness gate。多為行銷 PR 或非 AI 政策噪音。
 
-- **[[Events/evt-2026-12-11-12039c|Introducing GPT‑6.3 Astra]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-11-741303|Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets]]** — Hugging Face — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-11-018de8|Swarms, Solos, Messageboards, and Artifactory: When does it help to le]]** — Hugging Face — blockers: thin_research_analysis
 - **[[Events/evt-2026-12-10-57d9b0|The Open Data Behind Nemotron Models]]** — NVIDIA — blockers: thin_research_analysis
 - **[[Events/evt-2026-12-10-5a16c9|AlphaFold Kinome: Mapping the internal wiring of the cell]]** — Google DeepMind — blockers: thin_research_analysis
 - **[[Events/evt-2026-12-09-265348|Can Your Agent's Memory Find the Answer? Introducing recall-eval]]** — Hugging Face — blockers: thin_research_analysis
@@ -92,8 +91,6 @@
 - **[[Events/evt-2026-05-21-814d64|We’re launching the Google DeepMind Accelerator program in Asia Pacifi]]** — Google DeepMind — blockers: stale_backfill
 - **[[Events/evt-2026-05-17-c9a5ce|Introducing Google Antigravity 2.0]]** — Google — blockers: stale_backfill
 - **[[Events/evt-2026-05-17-feeb57|Introducing Gemini Omni]]** — Google — blockers: stale_backfill
-- **[[Events/evt-2026-12-11-018de8|Swarms, Solos, Messageboards, and Artifactory: When does it help to le]]** — industry — blockers: placeholder_content, thin_fact, generic_entity, missing_category, missing_track
-- **[[Events/evt-2026-12-11-82d97b|Easing power grid congestion]]** — industry — blockers: placeholder_content, thin_fact, generic_entity, missing_category, missing_track
 - **[[Events/evt-2026-12-10-98b5c8|Open, Standardized Reporting for the EU AI Office’s Harmful Manipulati]]** — industry — blockers: generic_entity
 - **[[Events/evt-2026-12-10-c1be82|Phonon TTS now speaks 15 languages]]** — industry — blockers: generic_entity
 - **[[Events/evt-2026-12-07-a0e1b5|Harness Adapters for All, Now!]]** — industry — blockers: generic_entity

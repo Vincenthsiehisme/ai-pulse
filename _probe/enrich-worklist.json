@@ -1,128 +1,8 @@
 [
   {
-    "id": "evt-2026-12-10-0396f5",
-    "path": "evt-2026-12-10-0396f5.md",
-    "title": "Honoring human rights defenders",
-    "fingerprint": null,
-    "facet": "update",
-    "company_guess": "OpenAI",
-    "independent_sources": 1,
-    "tier_evidence": 1,
-    "evidence": [
-      {
-        "source_id": "src-openai-blog",
-        "url": "https://openai.com/index/honoring-human-rights-defenders",
-        "title": "Honoring human rights defenders",
-        "summary": "On Human Rights Day, OpenAI shares resources for human rights defenders who use AI. Learn how to secure your account, manage data, and report concerns.",
-        "availability": "has_text",
-        "availability_reason": "",
-        "writing_hint": "內容在手上，照證據寫。"
-      }
-    ],
-    "availability": {
-      "counts": {
-        "has_text": 1,
-        "unfetched": 0,
-        "withheld": 0
-      },
-      "needs_source_link": false,
-      "reasons": []
-    }
-  },
-  {
-    "id": "evt-2026-12-10-0d384a",
-    "path": "evt-2026-12-10-0d384a.md",
-    "title": "Reconstructing molecular structures with AI",
-    "fingerprint": null,
-    "facet": "update",
-    "company_guess": "OpenAI",
-    "independent_sources": 1,
-    "tier_evidence": 1,
-    "evidence": [
-      {
-        "source_id": "src-openai-blog",
-        "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
-        "title": "Reconstructing molecular structures with AI",
-        "summary": "OpenAI and Ligo Biosciences built CryoAnalysisBench to test AI on 100 cryo-EM tasks. GPT-6.2 Astra matched expert results on some simpler molecular structures.",
-        "availability": "has_text",
-        "availability_reason": "",
-        "writing_hint": "內容在手上，照證據寫。"
-      }
-    ],
-    "availability": {
-      "counts": {
-        "has_text": 1,
-        "unfetched": 0,
-        "withheld": 0
-      },
-      "needs_source_link": false,
-      "reasons": []
-    }
-  },
-  {
-    "id": "evt-2026-12-10-0f0bb6",
-    "path": "evt-2026-12-10-0f0bb6.md",
-    "title": "QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU",
-    "fingerprint": null,
-    "facet": "update",
-    "company_guess": "Hugging Face",
-    "independent_sources": 1,
-    "tier_evidence": 1,
-    "evidence": [
-      {
-        "source_id": "src-hf-blog",
-        "url": "https://huggingface.co/blog/qvac/transcribepsy2",
-        "title": "QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU",
-        "summary": "A Blog post by QVAC on Hugging Face",
-        "availability": "has_text",
-        "availability_reason": "",
-        "writing_hint": "內容在手上，照證據寫。"
-      }
-    ],
-    "availability": {
-      "counts": {
-        "has_text": 1,
-        "unfetched": 0,
-        "withheld": 0
-      },
-      "needs_source_link": false,
-      "reasons": []
-    }
-  },
-  {
-    "id": "evt-2026-12-10-10a11b",
-    "path": "evt-2026-12-10-10a11b.md",
-    "title": "Investing in San Francisco",
-    "fingerprint": null,
-    "facet": "update",
-    "company_guess": "OpenAI",
-    "independent_sources": 1,
-    "tier_evidence": 1,
-    "evidence": [
-      {
-        "source_id": "src-openai-blog",
-        "url": "https://openai.com/index/investing-in-san-francisco-housing",
-        "title": "Investing in San Francisco",
-        "summary": "OpenAI is committing up to $100 million in loans to the Housing Accelerator Fund. The goal is to help stalled housing projects in San Francisco break ground.",
-        "availability": "has_text",
-        "availability_reason": "",
-        "writing_hint": "內容在手上，照證據寫。"
-      }
-    ],
-    "availability": {
-      "counts": {
-        "has_text": 1,
-        "unfetched": 0,
-        "withheld": 0
-      },
-      "needs_source_link": false,
-      "reasons": []
-    }
-  },
-  {
-    "id": "evt-2026-12-10-113be2",
-    "path": "evt-2026-12-10-113be2.md",
-    "title": "Accurate, robust transcription for real-world audio",
+    "id": "evt-2026-12-11-018de8",
+    "path": "evt-2026-12-11-018de8.md",
+    "title": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?",
     "fingerprint": null,
     "facet": "update",
     "company_guess": "industry",
@@ -130,132 +10,77 @@
     "tier_evidence": 1,
     "evidence": [
       {
-        "source_id": "src-deepmind-blog",
-        "url": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/",
-        "title": "Accurate, robust transcription for real-world audio",
-        "summary": "",
-        "availability": "withheld",
-        "availability_reason": "license_note 限「標題＋連結」，這是我們自己的保守約束",
-        "writing_hint": "寫出來並且給連結：說明為什麼我們不轉述、原文在哪裡。不要寫成「證據不足」——那會告訴讀者沒有更多可知道的，而那是假的。"
+        "source_id": "src-hf-blog",
+        "url": "https://huggingface.co/blog/training-swarms-part-2",
+        "title": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?",
+        "summary": "We’re on a journey to advance and democratize artificial intelligence through open source and open science.",
+        "availability": "has_text",
+        "availability_reason": "",
+        "writing_hint": "內容在手上，照證據寫。"
       }
     ],
     "availability": {
       "counts": {
-        "has_text": 0,
+        "has_text": 1,
         "unfetched": 0,
-        "withheld": 1
+        "withheld": 0
       },
-      "needs_source_link": true,
-      "reasons": [
-        "license_note 限「標題＋連結」，這是我們自己的保守約束"
-      ]
+      "needs_source_link": false,
+      "reasons": []
     }
   },
   {
-    "id": "evt-2026-12-10-53f4ad",
-    "path": "evt-2026-12-10-53f4ad.md",
-    "title": "Additional privacy information for Australian users",
+    "id": "evt-2026-12-11-12039c",
+    "path": "evt-2026-12-11-12039c.md",
+    "title": "Introducing GPT‑6.3 Astra",
     "fingerprint": null,
-    "facet": "update",
+    "facet": "release",
     "company_guess": "OpenAI",
-    "independent_sources": 1,
+    "independent_sources": 2,
     "tier_evidence": 1,
     "evidence": [
       {
         "source_id": "src-openai-blog",
-        "url": "https://openai.com/policies/au-privacy-information",
-        "title": "Additional privacy information for Australian users",
-        "summary": "Learn what personal information OpenAI’s computer programs may use to manage accounts and personalise services for Australian users.",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+        "title": "Introducing GPT‑6.3 Astra",
+        "summary": "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.",
         "availability": "has_text",
         "availability_reason": "",
         "writing_hint": "內容在手上，照證據寫。"
-      }
-    ],
-    "availability": {
-      "counts": {
-        "has_text": 1,
-        "unfetched": 0,
-        "withheld": 0
       },
-      "needs_source_link": false,
-      "reasons": []
-    }
-  },
-  {
-    "id": "evt-2026-12-10-57d9b0",
-    "path": "evt-2026-12-10-57d9b0.md",
-    "title": "The Open Data Behind Nemotron Models",
-    "fingerprint": null,
-    "facet": "update",
-    "company_guess": "Hugging Face",
-    "independent_sources": 1,
-    "tier_evidence": 1,
-    "evidence": [
       {
-        "source_id": "src-hf-blog",
-        "url": "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models",
-        "title": "The Open Data Behind Nemotron Models",
-        "summary": "A Blog post by NVIDIA on Hugging Face",
+        "source_id": "src-kol-simonwillison",
+        "url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
+        "title": "GPT-6.3 Astra",
+        "summary": "   GPT-6.3 Astra   \nPresumably OpenAI's last flagship model of 2026? It looks like it's a really good one. \n OpenAI's self-reported benchmarks are strong: \n \n On Terminal-Bench 4.1, GPT‑6.3 Astra scores higher than both Gemini 4 Neon and Claude Fable 5.2, at one-tenth of Fable’s cost per task. \n \n A",
         "availability": "has_text",
         "availability_reason": "",
         "writing_hint": "內容在手上，照證據寫。"
-      }
-    ],
-    "availability": {
-      "counts": {
-        "has_text": 1,
-        "unfetched": 0,
-        "withheld": 0
-      },
-      "needs_source_link": false,
-      "reasons": []
-    }
-  },
-  {
-    "id": "evt-2026-12-10-5a16c9",
-    "path": "evt-2026-12-10-5a16c9.md",
-    "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
-    "fingerprint": null,
-    "facet": "update",
-    "company_guess": "industry",
-    "independent_sources": 1,
-    "tier_evidence": 1,
-    "evidence": [
-      {
-        "source_id": "src-deepmind-blog",
-        "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
-        "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
-        "summary": "",
-        "availability": "withheld",
-        "availability_reason": "license_note 限「標題＋連結」，這是我們自己的保守約束",
-        "writing_hint": "寫出來並且給連結：說明為什麼我們不轉述、原文在哪裡。不要寫成「證據不足」——那會告訴讀者沒有更多可知道的，而那是假的。"
       },
       {
         "source_id": "src-hn-frontpage",
-        "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
-        "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
-        "summary": "",
-        "availability": "withheld",
-        "availability_reason": "license_note 限「標題＋連結」，這是我們自己的保守約束",
-        "writing_hint": "寫出來並且給連結：說明為什麼我們不轉述、原文在哪裡。不要寫成「證據不足」——那會告訴讀者沒有更多可知道的，而那是假的。"
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+        "title": "GPT-6.3 Astra",
+        "summary": " https:&#x2F;&#x2F;x.com&#x2F;ArtificialAnlys&#x2F;status&#x2F;2131467792155312418 ",
+        "availability": "has_text",
+        "availability_reason": "",
+        "writing_hint": "內容在手上，照證據寫。"
       }
     ],
     "availability": {
       "counts": {
-        "has_text": 0,
+        "has_text": 3,
         "unfetched": 0,
-        "withheld": 2
+        "withheld": 0
       },
-      "needs_source_link": true,
-      "reasons": [
-        "license_note 限「標題＋連結」，這是我們自己的保守約束"
-      ]
+      "needs_source_link": false,
+      "reasons": []
     }
   },
   {
-    "id": "evt-2026-12-10-872b98",
-    "path": "evt-2026-12-10-872b98.md",
-    "title": "Training the next Olmo with Google Cloud TPUs",
+    "id": "evt-2026-12-11-741303",
+    "path": "evt-2026-12-11-741303.md",
+    "title": "Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets",
     "fingerprint": null,
     "facet": "update",
     "company_guess": "Hugging Face",
@@ -264,9 +89,9 @@
     "evidence": [
       {
         "source_id": "src-hf-blog",
-        "url": "https://huggingface.co/blog/allenai/google-cloud-neurips",
-        "title": "Training the next Olmo with Google Cloud TPUs",
-        "summary": "A Blog post by Ai2 on Hugging Face",
+        "url": "https://huggingface.co/blog/hf-s3ream",
+        "title": "Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets",
+        "summary": "We’re on a journey to advance and democratize artificial intelligence through open source and open science.",
         "availability": "has_text",
         "availability_reason": "",
         "writing_hint": "內容在手上，照證據寫。"
@@ -283,9 +108,9 @@
     }
   },
   {
-    "id": "evt-2026-12-10-8e40e8",
-    "path": "evt-2026-12-10-8e40e8.md",
-    "title": "Accelerating Color’s beta development with open models",
+    "id": "evt-2026-12-11-82d97b",
+    "path": "evt-2026-12-11-82d97b.md",
+    "title": "Easing power grid congestion",
     "fingerprint": null,
     "facet": "update",
     "company_guess": "industry",
@@ -293,70 +118,10 @@
     "tier_evidence": 1,
     "evidence": [
       {
-        "source_id": "src-hf-blog",
-        "url": "https://huggingface.co/blog/color-speech",
-        "title": "Accelerating Color’s beta development with open models",
-        "summary": "We’re on a journey to advance and democratize artificial intelligence through open source and open science.",
-        "availability": "has_text",
-        "availability_reason": "",
-        "writing_hint": "內容在手上，照證據寫。"
-      }
-    ],
-    "availability": {
-      "counts": {
-        "has_text": 1,
-        "unfetched": 0,
-        "withheld": 0
-      },
-      "needs_source_link": false,
-      "reasons": []
-    }
-  },
-  {
-    "id": "evt-2026-12-10-98b5c8",
-    "path": "evt-2026-12-10-98b5c8.md",
-    "title": "Open, Standardized Reporting for the EU AI Office’s Harmful Manipulation Evaluations",
-    "fingerprint": null,
-    "facet": "benchmark",
-    "company_guess": "industry",
-    "independent_sources": 1,
-    "tier_evidence": 1,
-    "evidence": [
-      {
-        "source_id": "src-hf-blog",
-        "url": "https://huggingface.co/blog/evaleval-eu-ai-office",
-        "title": "Open, Standardized Reporting for the EU AI Office’s Harmful Manipulation Evaluations",
-        "summary": "We’re on a journey to advance and democratize artificial intelligence through open source and open science.",
-        "availability": "has_text",
-        "availability_reason": "",
-        "writing_hint": "內容在手上，照證據寫。"
-      }
-    ],
-    "availability": {
-      "counts": {
-        "has_text": 1,
-        "unfetched": 0,
-        "withheld": 0
-      },
-      "needs_source_link": false,
-      "reasons": []
-    }
-  },
-  {
-    "id": "evt-2026-12-10-c1be82",
-    "path": "evt-2026-12-10-c1be82.md",
-    "title": "Phonon TTS now speaks 15 languages",
-    "fingerprint": null,
-    "facet": "update",
-    "company_guess": "industry",
-    "independent_sources": 1,
-    "tier_evidence": 1,
-    "evidence": [
-      {
-        "source_id": "src-hf-blog",
-        "url": "https://huggingface.co/blog/phonon-15-languages",
-        "title": "Phonon TTS now speaks 15 languages",
-        "summary": "We’re on a journey to advance and democratize artificial intelligence through open source and open science.",
+        "source_id": "src-deepmind-blog",
+        "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+        "title": "Easing power grid congestion",
+        "summary": "CANOS-PST and CANOS-Switch help grid operators relieve power grid congestion in milliseconds.",
         "availability": "has_text",
         "availability_reason": "",
         "writing_hint": "內容在手上，照證據寫。"

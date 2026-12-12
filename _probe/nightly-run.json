@@ -1,174 +1,161 @@
 {
-  "date": "2026-12-11",
-  "started_at": "2026-12-11 07:53Z",
-  "finished": true,
+  "date": "2026-12-12",
+  "started_at": "2026-12-12 07:58Z",
+  "finished": false,
   "cost_prev": {
-    "date": "2026-12-10",
-    "rows": 7,
-    "usd_equiv": 0.739133,
+    "date": "2026-12-11",
+    "rows": 6,
+    "usd_equiv": 0.81295,
     "note": null,
-    "latest": "2026-12-10"
+    "latest": "2026-12-11"
   },
   "stages": [
     {
       "id": "align-main",
       "status": "ok",
       "note": "已在 `main`，根目錄沒有殘留的敘述產物",
-      "at": "2026-12-11 07:53Z"
+      "at": "2026-12-12 07:58Z"
     },
     {
       "id": "precheck",
       "status": "ok",
-      "note": "今日 probe 已就緒（_probe/2026-12-11/report.md）",
-      "at": "2026-12-11 07:53Z"
+      "note": "今日 probe 已就緒（_probe/2026-12-12/report.md）",
+      "at": "2026-12-12 07:58Z"
     },
     {
       "id": "enrich-prep",
       "status": "ok",
-      "note": "pulse-enrich-prep  待 enrich=12  已 enrich 跳過=99",
-      "at": "2026-12-11 07:53Z"
+      "note": "pulse-enrich-prep  待 enrich=4  已 enrich 跳過=103",
+      "at": "2026-12-12 07:58Z"
     },
     {
       "id": "enrich-write",
       "status": "ok",
-      "note": "收到 enrich-result.json（12 筆，清單 12 筆）",
-      "at": "2026-12-11 07:54Z",
+      "note": "收到 enrich-result.json（4 筆，清單 4 筆）",
+      "at": "2026-12-12 07:58Z",
       "worklist": {
         "path": "_probe/enrich-worklist.json",
-        "count": 12,
-        "mtime": 1796975633
+        "count": 4,
+        "mtime": 1797062285
       },
-      "cost_usd": 0.158402
+      "cost_usd": 0.1063
     },
     {
       "id": "enrich-apply",
       "status": "ok",
       "note": "rc=0",
-      "at": "2026-12-11 07:54Z"
+      "at": "2026-12-12 07:58Z"
     },
     {
       "id": "gate",
       "status": "ok",
       "note": "rc=0",
-      "at": "2026-12-11 07:54Z"
+      "at": "2026-12-12 07:58Z"
     },
     {
       "id": "dashboard",
       "status": "ok",
       "note": "rc=0",
-      "at": "2026-12-11 07:54Z"
+      "at": "2026-12-12 07:58Z"
     },
     {
       "id": "digest-prep",
       "status": "ok",
-      "note": "pulse-digest-prep  2026-12-11  mode=normal  素材=8 則  配對=28 組",
-      "at": "2026-12-11 07:54Z"
+      "note": "pulse-digest-prep  2026-12-12  mode=normal  素材=3 則  配對=3 組",
+      "at": "2026-12-12 07:58Z"
     },
     {
       "id": "digest-write",
       "status": "ok",
-      "note": "收到 digest.json（素材 8 則）",
-      "at": "2026-12-11 07:55Z",
+      "note": "收到 digest.json（素材 3 則）",
+      "at": "2026-12-12 07:59Z",
       "worklist": {
         "path": "_probe/digest-worklist.json",
-        "count": 8,
-        "mtime": 1796975698
+        "count": 3,
+        "mtime": 1797062328
       },
-      "cost_usd": 0.168055
+      "cost_usd": 0.150054
     },
     {
       "id": "digest-apply",
       "status": "ok",
       "note": "rc=0",
-      "at": "2026-12-11 07:55Z"
+      "at": "2026-12-12 07:59Z"
     },
     {
       "id": "digest-gate",
       "status": "ok",
-      "note": "pulse-digest-gate  draft=106  reviewed=0  rejected=0  共 106 份  → _dashboards/digests.md",
-      "at": "2026-12-11 07:55Z"
+      "note": "pulse-digest-gate  draft=107  reviewed=0  rejected=0  共 107 份  → _dashboards/digests.md",
+      "at": "2026-12-12 07:59Z"
     },
     {
       "id": "narrative-prep",
       "status": "ok",
-      "note": "pulse-narrative-prep  有事件主線=6  待重寫(dirty)=4",
-      "at": "2026-12-11 07:55Z"
+      "note": "pulse-narrative-prep  有事件主線=6  待重寫(dirty)=3",
+      "at": "2026-12-12 07:59Z"
     },
     {
       "id": "narrative-write",
       "status": "ok",
-      "note": "收到 narrative-result.json（4 筆，清單 4 筆）",
-      "at": "2026-12-11 07:56Z",
+      "note": "收到 narrative-result.json（3 筆，清單 3 筆）",
+      "at": "2026-12-12 07:59Z",
       "worklist": {
         "path": "_probe/narrative-worklist.json",
-        "count": 4,
-        "mtime": 1796975735
+        "count": 3,
+        "mtime": 1797062353
       },
-      "cost_usd": 0.228911
+      "cost_usd": 0.195272
     },
     {
       "id": "narrative-apply",
       "status": "ok",
       "note": "rc=0",
-      "at": "2026-12-11 07:56Z"
+      "at": "2026-12-12 07:59Z"
     },
     {
       "id": "github-desc-write",
       "status": "ok",
-      "note": "收到 github-desc-result.json（9 筆，清單 10 筆）｜dry-run 退件（rc=1）後退回重寫過 1 次",
-      "at": "2026-12-11 07:57Z",
+      "note": "收到 github-desc-result.json（5 筆，清單 6 筆）",
+      "at": "2026-12-12 08:00Z",
       "worklist": {
         "path": "_probe/github-desc-worklist.json",
-        "count": 10,
-        "mtime": 1796975617
+        "count": 6,
+        "mtime": 1797062274
       },
-      "cost_usd": 0.207448,
-      "bounces": 1,
-      "bounce_rc": 1
+      "cost_usd": 0.067078
     },
     {
       "id": "github-desc-apply",
       "status": "ok",
-      "note": "過關 9／退件 0；榜讀不到，這一班算不出覆蓋率（下一班 Actions 會算）",
-      "at": "2026-12-11 07:57Z"
+      "note": "過關 5／退件 0；榜讀不到，這一班算不出覆蓋率（下一班 Actions 會算）",
+      "at": "2026-12-12 08:00Z"
     },
     {
       "id": "title-write",
       "status": "ok",
-      "note": "收到 title-zh-result.json（12 筆，清單 12 筆）",
-      "at": "2026-12-11 07:57Z",
+      "note": "收到 title-zh-result.json（4 筆，清單 4 筆）｜dry-run 退件（rc=1）後退回重寫過 1 次",
+      "at": "2026-12-12 08:01Z",
       "worklist": {
         "path": "_probe/title-zh-worklist.json",
-        "count": 12,
-        "mtime": 1796975617
+        "count": 4,
+        "mtime": 1797062274
       },
-      "cost_usd": 0.050134
+      "cost_usd": 0.147233,
+      "bounces": 1,
+      "bounce_rc": 1
     },
     {
       "id": "title-apply",
       "status": "ok",
-      "note": "寫入 12 則，退件 0 則",
-      "at": "2026-12-11 07:57Z"
+      "note": "寫入 4 則，退件 0 則",
+      "at": "2026-12-12 08:01Z"
     },
     {
       "id": "render",
       "status": "ok",
       "note": "rc=0",
-      "at": "2026-12-11 07:57Z"
-    },
-    {
-      "id": "commit",
-      "status": "ok",
-      "note": "commit ce8d7cb9 已推上 origin",
-      "at": "2026-12-11 07:57Z"
-    },
-    {
-      "id": "monitor",
-      "status": "ok",
-      "note": "rc=0",
-      "at": "2026-12-11 07:57Z",
-      "full_output": "pulse-monitor  2026-12-11\n  最後一次 probe: 2026-12-11（0 天前）\n  已上線=776  review=103（待處理=88／設計上擋著=15）  未 enrich=0  待處理最久=134 天（進庫天數）\n  人工判定不追=2（理由見 _dashboards/dropped.md）\n  沒收的修碼分支：0 支\n  每日精選：最後一篇 2026-12-11（0 天前）\n  潤稿鏈缺日：窗內 1 天沒有缺口\n  每日精選缺日：窗內 1 天沒有缺口\n  夜班成本（API 等價，帳本從 2026-10-01 起）\n    近 7 天 USD 4.2212｜有金額 6 天、量不到 0 天（null 0 行）、沒有帳本行 1 天\n    近 30 天 USD 19.4060｜有金額 26 天、量不到 0 天（null 0 行）、沒有帳本行 4 天\n  ── blocker 分佈 ──\n     75  thin_research_analysis\n     15  generic_entity\n     11  stale_backfill\n      4  thin_by_policy\n      1  thin_fact\n  ── 待處理卡最久的 5 則 ──\n    [134d/已enrich] Gemini Robotics 2 brings whole body intelligence to robots\n           thin_research_analysis\n    [134d/已enrich] GPU Management: Why Idle GPUs Are the New Grounded Aircraft\n           generic_entity\n    [133d/已enrich] Investigating Incidents Cybersecurity Evals\n           thin_research_analysis\n    [132d/已enrich] Ten advances in mathematics and theoretical computer science\n           thin_fact,thin_research_analysis\n    [122d/已enrich] Thinking of ACE? We Can Do It with Fewer Tokens\n           thin_research_analysis\n  ── 覆蓋範圍（近 30 天，實有語料 31 天）──\n     必盯實體                 來源   看見   事件   上線  最後看見\n     OpenAI                2  895   72   66  0d 前\n     Anthropic             1  376   19   17  0d 前\n     Google DeepMind       1   94    7    5  0d 前\n     Google                1  323   10    7  0d 前\n     Meta                  1  268    0    0  0d 前\n     Microsoft             1  236    1    1  0d 前\n     NVIDIA                1  769   43   39  0d 前\n     Hugging Face          1  116   13    6  0d 前\n     xAI                   1   10    1    1  0d 前\n     Mistral AI            1    3    0    0  6d 前\n     Alibaba               1    4    1    1  19d 前\n     DeepSeek              0  247    0    0  0d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Safe Superintelligence    0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Thinking Machines Lab    0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Cohere                0    9    0    0  0d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Perplexity            0   31    2    2  0d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Anysphere (Cursor)    0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Cognition             0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Scale AI              0  145    0    0  0d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Z.ai                  0   14    0    0  0d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Moonshot AI           0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     MiniMax               0   67    0    0  0d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     ByteDance             0    1    0    0  0d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Baidu                 0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Tencent               0    1    0    0  24d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     AMD                   1   36    0    0  0d 前\n     TSMC                  0   17    0    0  3d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Broadcom              0    1    0    0  6d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Groq                  0    5    0    0  5d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Cerebras              0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     CoreWeave             0    1    0    0  30d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     AWS                   0   84    1    1  0d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     可跑來源 29 條，其中 6 條本窗口零產出：src-amd-ir, src-gh-openai-codex, src-media-theregister, src-media-venturebeat, src-mistral-news, src-qwen-blog\n     ⚠ 來源已死但每班照樣有貨 3 條：src-kol-lilianweng（最新 2026-07-04，落後 160 天，門檻 120）、src-meta-research（最新 2023-05-17，落後 1304 天，門檻 30）、src-xai-news（最新 2026-11-16，落後 25 天，門檻 14）\n     最新一筆 published 量不到：無\n"
+      "at": "2026-12-12 08:01Z"
     }
   ],
-  "updated_at": "2026-12-11 07:57Z"
+  "updated_at": "2026-12-12 08:01Z"
 }

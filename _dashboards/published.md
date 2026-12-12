@@ -1,6 +1,14 @@
-# 已發布事件（776）
+# 已發布事件（779）
 
 > 由 pulse-dashboard.py 自動產生，只列 status: published。
+
+## 2026-12-11
+- **[[Events/evt-2026-12-11-12039c|Introducing GPT‑6.3 Astra]]** — OpenAI · model-capability · conf 80 · heat 未量測
+  OpenAI 發表旗艦模型 GPT‑6.3 Astra，自稱在 Terminal-Bench 4.1 勝過 Gemini 4 Neon 與 Claude Fable 5.2。
+- **[[Events/evt-2026-12-11-741303|Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets]]** — Hugging Face · infra · conf 73 · heat 未量測
+  Hugging Face 發表從 Amazon S3 串流複製到 Hugging Face Buckets 的 PB 級做法。
+- **[[Events/evt-2026-12-11-82d97b|Easing power grid congestion]]** — Google DeepMind · research · conf 73 · heat 未量測
+  DeepMind 推出 CANOS-PST 與 CANOS-Switch，稱可在毫秒內協助電網業者緩解壅塞。
 
 ## 2026-12-10
 - **[[Events/evt-2026-12-10-0396f5|Honoring human rights defenders]]** — OpenAI · policy · conf 73 · heat 未量測
