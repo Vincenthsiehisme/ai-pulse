@@ -3,17 +3,18 @@ id: actor-nvidia
 kind: company
 in_dictionary: true
 aliases: ["輝達", "英偉達"]
-generated_day: '2026-12-11'
+generated_day: '2026-12-12'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---
 
 # NVIDIA
 
-事件 **174** 則：`dropped` 1、`published` 162、`review` 11
+事件 **175** 則：`dropped` 1、`published` 162、`review` 12
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
+| 2026-12-10 | [[Events/evt-2026-12-10-57d9b0\|The Open Data Behind Nemotron Models]] | review |
 | 2026-12-07 | [[Events/evt-2026-12-07-30ac83\|American Manufacturing Needs You, NVIDIA’s Suppliers Say]] | published |
 | 2026-12-07 | [[Events/evt-2026-12-07-114a05\|NVIDIA Open Models Invite Researchers to Break Ground Across Fields]] | published |
 | 2026-12-03 | [[Events/evt-2026-12-03-dcee14\|NVIDIA’s Rory Kelleher: In Healthcare, AI Agents Head to the Bedside and the Bench]] | published |

@@ -1,11 +1,11 @@
 ---
-generated_day: '2026-12-11'
+generated_day: '2026-12-12'
 generator: scripts/pulse-dictionary-gaps.py
 ---
 
 # 字典補漏候選（跨天累積）
 
-語料範圍：**133 天**（2026-07-24 … 2026-12-11），去重後 **8872** 列。
+語料範圍：**134 天**（2026-07-24 … 2026-12-12），去重後 **8931** 列。
 晉升門檻：跨 ≥2 來源、≥3 次（`gate.yaml` 的 `clustering.unknown_entity`，與 `_probe/<日>/report.md`
 的當班區塊讀同一份）。
 
@@ -17,15 +17,15 @@ generator: scripts/pulse-dictionary-gaps.py
 
 | 候選 | 次數 | 來源數 |
 |---|---|---|
-| Show HN | 278 | 2 |
+| Show HN | 281 | 2 |
 | Apple | 186 | 6 |
-| Amazon | 156 | 7 |
-| Jensen Huang | 96 | 7 |
+| Amazon | 158 | 7 |
+| Jensen Huang | 97 | 7 |
 | Here | 91 | 9 |
+| LLMs | 80 | 14 |
 | There | 80 | 10 |
 | CEO | 80 | 7 |
-| LLMs | 79 | 14 |
-| LLM | 77 | 13 |
+| LLM | 78 | 13 |
 | They | 73 | 9 |
 | September | 71 | 8 |
 | U.S | 70 | 8 |
@@ -35,32 +35,32 @@ generator: scripts/pulse-dictionary-gaps.py
 | Muse | 65 | 6 |
 | November | 63 | 8 |
 | One | 61 | 10 |
+| October | 61 | 8 |
 | Huang | 60 | 6 |
-| October | 59 | 8 |
+| Python | 55 | 5 |
 | Pro | 55 | 9 |
-| Python | 54 | 5 |
+| When | 54 | 13 |
 | With | 54 | 10 |
 | Linux | 54 | 6 |
-| When | 53 | 13 |
 | Chinese | 51 | 8 |
 | San Francisco | 50 | 10 |
 | Rust | 48 | 3 |
+| AI-generated | 47 | 9 |
 | AI-powered | 46 | 10 |
 | July | 46 | 10 |
-| AI-generated | 46 | 9 |
+| Windows | 45 | 6 |
 | Android | 45 | 4 |
-| Windows | 43 | 6 |
-| Last | 42 | 7 |
+| Last | 43 | 7 |
+| Astra | 43 | 7 |
 | IPO | 42 | 9 |
-| Astra | 41 | 7 |
+| SpaceX | 41 | 9 |
 | Tuesday | 40 | 7 |
 | These | 40 | 8 |
-| SpaceX | 40 | 9 |
 | Wednesday | 39 | 5 |
 | Learn | 38 | 6 |
 | August | 38 | 8 |
+| Best Buy | 38 | 2 |
 | API | 37 | 6 |
-| Best Buy | 37 | 2 |
 | Building | 36 | 14 |
 | YouTube | 36 | 7 |
 | June | 35 | 7 |
@@ -68,15 +68,15 @@ generator: scripts/pulse-dictionary-gaps.py
 | Monday | 34 | 7 |
 | Elon Musk | 34 | 5 |
 | Friday | 34 | 4 |
+| While | 33 | 4 |
 | Samsung | 33 | 5 |
 | Xbox | 33 | 2 |
 | Europe | 32 | 8 |
 | Some | 32 | 8 |
 | Mac | 32 | 4 |
-| While | 32 | 4 |
 | Thursday | 31 | 6 |
-| Over | 30 | 7 |
-| Sony | 30 | 3 |
+| Over | 31 | 7 |
+| Fable | 30 | 8 |
 
 ## 單來源高頻（觀察用，不列入晉升）
 
@@ -87,18 +87,18 @@ generator: scripts/pulse-dictionary-gaps.py
 
 | 候選 | 次數 | 唯一來源 |
 |---|---|---|
-| The Download | 102 | src-media-mit-techreview |
+| The Download | 103 | src-media-mit-techreview |
 | TechCrunch Disrupt | 77 | src-media-techcrunch |
 | Tags | 46 | src-kol-simonwillison |
 | A Blog | 44 | src-hf-blog |
-| Datasette | 42 | src-kol-simonwillison |
+| Datasette | 43 | src-kol-simonwillison |
 | Hi HN | 37 | src-hn-frontpage |
 | Register | 32 | src-media-techcrunch |
 | Launch HN | 31 | src-hn-frontpage |
 | The Verge | 31 | src-media-theverge |
 | Opt | 28 | src-media-theverge |
 | MIT Technology Review | 28 | src-media-mit-techreview |
-| Ask HN | 25 | src-hn-frontpage |
+| Ask HN | 26 | src-hn-frontpage |
 | Import AI | 24 | src-kol-importai |
 | Highlights | 22 | src-gh-vllm-releases |
 | Is Hiring | 21 | src-hn-frontpage |
@@ -109,11 +109,11 @@ generator: scripts/pulse-dictionary-gaps.py
 | Verge-iest | 16 | src-media-theverge |
 | Installer | 16 | src-media-theverge |
 | The Algorithm | 15 | src-media-mit-techreview |
+| PlayStation | 15 | src-media-theverge |
 | Roundtables | 15 | src-media-mit-techreview |
-| PlayStation | 14 | src-media-theverge |
+| Datasette Agent | 14 | src-kol-simonwillison |
 | FCC | 13 | src-media-theverge |
 | Verge | 13 | src-media-theverge |
-| Datasette Agent | 12 | src-kol-simonwillison |
 | Disrupt | 12 | src-media-techcrunch |
 | VCs | 12 | src-media-techcrunch |
 | TechCrunch Founder Summit | 12 | src-media-techcrunch |
@@ -124,6 +124,7 @@ generator: scripts/pulse-dictionary-gaps.py
 | Apple TV | 10 | src-media-theverge |
 | Optimizer | 10 | src-media-theverge |
 | Startup Battlefield | 10 | src-media-techcrunch |
+| Nintendo Switch | 10 | src-media-theverge |
 | Moscone West | 10 | src-media-techcrunch |
 | October Prime Day | 10 | src-media-theverge |
 | AMENDMENTS | 9 | src-ep-itre |
@@ -137,7 +138,6 @@ generator: scripts/pulse-dictionary-gaps.py
 | Bose | 8 | src-media-theverge |
 | YC S23 | 8 | src-hn-frontpage |
 | Thankfully | 8 | src-media-theverge |
-| Nintendo Switch | 8 | src-media-theverge |
 | Datasette Advent Day | 8 | src-kol-simonwillison |
 | Related | 7 | src-hn-frontpage |
 | RAMageddon | 7 | src-media-theverge |

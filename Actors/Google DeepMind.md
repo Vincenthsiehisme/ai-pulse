@@ -3,17 +3,19 @@ id: actor-google-deepmind
 kind: company
 in_dictionary: true
 aliases: ["DeepMind", "GDM", "Google Brain"]
-generated_day: '2026-12-11'
+generated_day: '2026-12-12'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---
 
 # Google DeepMind
 
-事件 **38** 則：`published` 31、`review` 7
+事件 **40** 則：`published` 32、`review` 8
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
+| 2026-12-10 | [[Events/evt-2026-12-10-5a16c9\|AlphaFold Kinome: Mapping the internal wiring of the cell]] | review |
+| 2026-12-10 | [[Events/evt-2026-12-10-113be2\|Accurate, robust transcription for real-world audio]] | published |
 | 2026-12-08 | [[Events/evt-2026-12-08-713c96\|Nano Banana 3 brings precise creative control to your images]] | published |
 | 2026-11-23 | [[Events/evt-2026-11-23-8f8cc9\|Finding faster quantum algorithms with agents and formal verification]] | review |
 | 2026-11-18 | [[Events/evt-2026-11-18-c87bb7\|Genie 4 is now available]] | published |

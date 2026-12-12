@@ -3,7 +3,7 @@ id: actor-ai2
 kind: company
 in_dictionary: false
 aliases: []
-generated_day: '2026-12-11'
+generated_day: '2026-12-12'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---
@@ -12,10 +12,11 @@ tags: [actor, company]
 
 > ⚠ **字典裡沒有這家公司。** 它是從 Event 的 `company` 欄位冒出來的，代表 `_config/entities.yaml` 少收了一條——或者 `infer_company()` 推錯了。兩種都要人看一眼。
 
-事件 **17** 則：`published` 10、`review` 7
+事件 **18** 則：`published` 11、`review` 7
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
+| 2026-12-10 | [[Events/evt-2026-12-10-872b98\|Training the next Olmo with Google Cloud TPUs]] | published |
 | 2026-12-08 | [[Events/evt-2026-12-08-ca822b\|SPECTER3: Embeddings for scientific search and patent retrieval]] | published |
 | 2026-12-03 | [[Events/evt-2026-12-03-5f0ccd\|Molmo 3: Bringing 3D understanding and grounding to an open vision-language model]] | published |
 | 2026-12-01 | [[Events/evt-2026-12-01-3a3a10\|Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments]] | published |

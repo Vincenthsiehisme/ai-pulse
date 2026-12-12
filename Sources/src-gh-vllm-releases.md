@@ -16,7 +16,7 @@ license_note: "release notes + link"
 endpoint: "vllm-project/vllm"
 robots_checked_day:
 first_fetch_at: "2026-07-23"
-last_observed_day: "2026-12-11"
+last_observed_day: "2026-12-12"
 items_observed: 31
 events_bound: 10
 events_published: 10

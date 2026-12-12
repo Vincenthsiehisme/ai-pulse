@@ -1,95 +1,31 @@
 [
   {
-    "id": "evt-2026-12-10-0396f5",
-    "title": "Honoring human rights defenders",
+    "id": "evt-2026-12-11-018de8",
+    "title": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?",
+    "company": "industry",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-11-12039c",
+    "title": "Introducing GPT‑6.3 Astra",
     "company": "OpenAI",
     "track": null,
     "summary": "",
     "stale_zh": null
   },
   {
-    "id": "evt-2026-12-10-0d384a",
-    "title": "Reconstructing molecular structures with AI",
-    "company": "OpenAI",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-10-0f0bb6",
-    "title": "QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU",
+    "id": "evt-2026-12-11-741303",
+    "title": "Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets",
     "company": "Hugging Face",
     "track": null,
     "summary": "",
     "stale_zh": null
   },
   {
-    "id": "evt-2026-12-10-10a11b",
-    "title": "Investing in San Francisco",
-    "company": "OpenAI",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-10-113be2",
-    "title": "Accurate, robust transcription for real-world audio",
-    "company": "industry",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-10-53f4ad",
-    "title": "Additional privacy information for Australian users",
-    "company": "OpenAI",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-10-57d9b0",
-    "title": "The Open Data Behind Nemotron Models",
-    "company": "Hugging Face",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-10-5a16c9",
-    "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
-    "company": "industry",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-10-872b98",
-    "title": "Training the next Olmo with Google Cloud TPUs",
-    "company": "Hugging Face",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-10-8e40e8",
-    "title": "Accelerating Color’s beta development with open models",
-    "company": "industry",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-10-98b5c8",
-    "title": "Open, Standardized Reporting for the EU AI Office’s Harmful Manipulation Evaluations",
-    "company": "industry",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-10-c1be82",
-    "title": "Phonon TTS now speaks 15 languages",
+    "id": "evt-2026-12-11-82d97b",
+    "title": "Easing power grid congestion",
     "company": "industry",
     "track": null,
     "summary": "",

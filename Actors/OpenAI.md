@@ -3,21 +3,22 @@ id: actor-openai
 kind: company
 in_dictionary: true
 aliases: ["Open AI", "OpenAI Inc"]
-generated_day: '2026-12-11'
+generated_day: '2026-12-12'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---
 
 # OpenAI
 
-事件 **299** 則：`published` 282、`review` 17
+事件 **300** 則：`published` 286、`review` 14
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
-| 2026-12-10 | [[Events/evt-2026-12-10-53f4ad\|Additional privacy information for Australian users]] | review |
-| 2026-12-10 | [[Events/evt-2026-12-10-10a11b\|Investing in San Francisco]] | review |
-| 2026-12-10 | [[Events/evt-2026-12-10-0d384a\|Reconstructing molecular structures with AI]] | review |
-| 2026-12-10 | [[Events/evt-2026-12-10-0396f5\|Honoring human rights defenders]] | review |
+| 2026-12-11 | [[Events/evt-2026-12-11-12039c\|Introducing GPT‑6.3 Astra]] | review |
+| 2026-12-10 | [[Events/evt-2026-12-10-53f4ad\|Additional privacy information for Australian users]] | published |
+| 2026-12-10 | [[Events/evt-2026-12-10-10a11b\|Investing in San Francisco]] | published |
+| 2026-12-10 | [[Events/evt-2026-12-10-0d384a\|Reconstructing molecular structures with AI]] | published |
+| 2026-12-10 | [[Events/evt-2026-12-10-0396f5\|Honoring human rights defenders]] | published |
 | 2026-12-09 | [[Events/evt-2026-12-09-b01468\|How Mazda and OpenAI are rethinking automotive design with Astra]] | published |
 | 2026-12-09 | [[Events/evt-2026-12-09-a62820\|OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm]] | published |
 | 2026-12-09 | [[Events/evt-2026-12-09-02147a\|How much water and electricity does AI use?]] | published |

@@ -201,7 +201,7 @@
   OpenAI 官網 11 月 22 日出現一篇標題為〈Perplexity and Intelligence〉的文章，內文我們沒有取用。
 
 ## 2026-11-20
-- **[[Events/evt-2026-11-20-065414|Hebbia sees improvements in financial research with GPT-6 Astra]]** — OpenAI · model-capability · conf 73 · heat 未量測
+- **[[Events/evt-2026-11-20-065414|Hebbia sees improvements in financial research with GPT-6 Astra]]** — OpenAI · model-capability · conf 83 · heat 未量測
   Hebbia 在預發布評測中，GPT-6 Astra 於金融研究的來源涵蓋、引用相關性與呈現品質都有進步。
 - **[[Events/evt-2026-11-20-52a5df|Can AI help scientists identify promising drug candidates?]]** — OpenAI · research · conf 73 · heat 未量測
   OpenAI 推出 MedChemBench，用來評估 AI 在早期藥物探索的判斷能力。

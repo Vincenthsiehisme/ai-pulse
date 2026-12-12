@@ -1,146 +1,91 @@
 [
   {
-    "full_name": "sfumato-ai/seppia",
-    "desc": "Bare-metal C++20/CUDA LLM inference for Qwen4-35B-A3B & Inkling-2-Mini — 718 tok/s live chat (906 tok/s code DFlash2, 787 tok/s Native MTP), 1M context + Vision on one 24 GiB GPU, zero Python",
-    "language": "C++",
-    "topics": [],
-    "stars": 419,
-    "url": "https://github.com/sfumato-ai/seppia",
-    "stale_zh": null
-  },
-  {
-    "full_name": "shogo-labs/shogo-ai",
-    "desc": "Open-source platform for building and running AI agents. TypeScript monorepo. SDK and client libraries MIT-licensed; server components AGPL-3.0.",
+    "full_name": "Misakago/langcore-live2d-studio",
+    "desc": "Zero-SDK WebGL2 Live2D Studio for LangCore (47-part Nano Banana 3 rig, Physics3, local ARKit 52 privacy face tracking, 5-language desktop & mobile UI + Agent Skill)",
     "language": "TypeScript",
     "topics": [
-      "agent-runtime",
-      "agentic-ai",
-      "ai-agent-framework",
-      "ai-agents",
-      "expo",
-      "hono"
+      "2d-animation",
+      "agent-skills",
+      "ai-agent",
+      "anime",
+      "arkit",
+      "avatar"
     ],
-    "stars": 407,
-    "url": "https://github.com/shogo-labs/shogo-ai",
+    "stars": 2736,
+    "url": "https://github.com/Misakago/langcore-live2d-studio",
     "stale_zh": null
   },
   {
-    "full_name": "Aenvo/MuseLink",
-    "desc": "MuseLink securely connects Muse to Windows, Linux & macOS via Muse's official custom connector — no Muse account credentials. Per-Muse tokens, folder-scoped access, sandboxed commands, remote approval. UI & docs in 简体中文 · English · 日本語 · 한국어.",
-    "language": "Rust",
+    "full_name": "Covex-Code/covex-neuron",
+    "desc": "Performance-engineered production LLM inference engine and NKI kernel stack for AWS Trainium, built on vLLM.",
+    "language": "Python",
     "topics": [
-      "access-control",
-      "cloudflare-tunnel",
-      "command-execution",
-      "desktop-app",
-      "file-access",
-      "file-search"
+      "aws-trainium",
+      "llm-inference",
+      "mixture-of-experts",
+      "neuron-sdk",
+      "nki",
+      "pytorch"
     ],
-    "stars": 636,
-    "url": "https://github.com/Aenvo/MuseLink",
-    "stale_zh": "讓 Muse 連到 Windows、Linux、macOS，受控存取本機檔案並在沙箱執行指令，含 PIN 遠端核准"
+    "stars": 3452,
+    "url": "https://github.com/Covex-Code/covex-neuron",
+    "stale_zh": null
   },
   {
-    "full_name": "Fangx-AI/geo-doctor",
-    "desc": "See if ChatGPT, Perplexity, DeepSeek & Doubao can actually read your website. Zero-dep GEO audit, 5-bot WAF check, RAG blind-QA & shareable HTML report.",
+    "full_name": "Derrors/iphone-control",
+    "desc": "One Rust binary for Linux and macOS. Controls iPhones and iPads over USB or Wi-Fi. No Xcode, no paid developer account, no jailbreak. From iOS 27 on, no Apple ID either.",
+    "language": "Rust",
+    "topics": [
+      "ai-agent",
+      "automation",
+      "claude",
+      "claude-code",
+      "ios",
+      "iphone"
+    ],
+    "stars": 575,
+    "url": "https://github.com/Derrors/iphone-control",
+    "stale_zh": "讓 AI agent 經 USB 或 Wi-Fi 操控真實 iPhone 與 iPad，單一 Rust 執行檔"
+  },
+  {
+    "full_name": "bohr109/cs329z-learning-notes",
+    "desc": "Unofficial community study wiki for Stanford's CS 329Z: lecture guides, field notes, and study paths for building, testing, and debugging AI agents.",
     "language": "JavaScript",
     "topics": [
-      "agent-skills",
-      "ai-search",
-      "chinese",
-      "generative-engine-optimization",
-      "geo",
-      "geo-doctor"
-    ],
-    "stars": 555,
-    "url": "https://github.com/Fangx-AI/geo-doctor",
-    "stale_zh": null
-  },
-  {
-    "full_name": "phuryn/product-engineering",
-    "desc": "38 agent skills from shipping four live products: decide what to build, build it with Claude Code or Codex, have a second model review it, release it.",
-    "language": "Python",
-    "topics": [
-      "agent-skills",
-      "ai-agents",
-      "claude-code",
-      "claude-code-marketplace",
-      "claude-code-plugins",
-      "claude-skills"
-    ],
-    "stars": 1114,
-    "url": "https://github.com/phuryn/product-engineering",
-    "stale_zh": null
-  },
-  {
-    "full_name": "relatedb/relate",
-    "desc": "An embedded local, agent-native graph database supporting Cypher 25 written in Rust. Memory or transactional filesystem. By Neo4j.",
-    "language": "Rust",
-    "topics": [
       "agent-memory",
-      "agent-sandbox-tools",
       "agentic-ai",
-      "cypher",
-      "emedded-database",
-      "graph-database"
+      "ai-agents",
+      "ai-safety",
+      "course-notes",
+      "cs329z"
     ],
-    "stars": 796,
-    "url": "https://github.com/relatedb/relate",
-    "stale_zh": "用 Rust 寫的嵌入式本機圖形資料庫，支援 Cypher 25，可存記憶體或交易式檔案系統，為 agent 設計"
-  },
-  {
-    "full_name": "TobyWang1996/animon",
-    "desc": "A character-based AI companion prototype with local memory and optional voice interaction.",
-    "language": "Python",
-    "topics": [
-      "agent",
-      "ai-companion",
-      "llm",
-      "memory",
-      "python"
-    ],
-    "stars": 317,
-    "url": "https://github.com/TobyWang1996/animon",
+    "stars": 568,
+    "url": "https://github.com/bohr109/cs329z-learning-notes",
     "stale_zh": null
   },
   {
-    "full_name": "sailry/sailry-harness",
-    "desc": "Pure-Go AI agent runtime, multi-Bot engine, and native GPU app SDK (zero Electron, libp2p P2P, Flutter & QuickJS plugins)",
-    "language": "Go",
+    "full_name": "0sec-labs/0security",
+    "desc": "Open-source AI security for code, LLMs and dependencies. CLI, web console and CI integrations.",
+    "language": "TypeScript",
     "topics": [
-      "agent-framework",
-      "ai-agent",
-      "flutter",
-      "go",
-      "golang",
-      "libp2p"
+      "llm-agents",
+      "security-research",
+      "security-tools",
+      "application-security",
+      "binary-analysis",
+      "cybersecurity"
     ],
-    "stars": 576,
-    "url": "https://github.com/sailry/sailry-harness",
-    "stale_zh": null
+    "stars": 1894,
+    "url": "https://github.com/0sec-labs/0security",
+    "stale_zh": "開源 AI 資安 agent，找出並修補程式碼、agent 與相依套件的漏洞"
   },
   {
     "full_name": "ldjx7/multi-agent-account-manager",
     "desc": "",
     "language": "Rust",
     "topics": [],
-    "stars": 773,
+    "stars": 801,
     "url": "https://github.com/ldjx7/multi-agent-account-manager",
     "stale_zh": null
-  },
-  {
-    "full_name": "garrytan/gstack",
-    "desc": "Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding agents.",
-    "language": "TypeScript",
-    "topics": [
-      "agent-skills",
-      "ai-agents",
-      "claude-code",
-      "code-review",
-      "codex"
-    ],
-    "stars": 143473,
-    "url": "https://github.com/garrytan/gstack",
-    "stale_zh": "Garry Tan 的 Claude Code 設定：23 個工具，分別扮演 CEO 到 QA 等角色"
   }
 ]
