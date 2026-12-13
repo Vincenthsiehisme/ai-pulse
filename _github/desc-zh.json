@@ -195,9 +195,9 @@
     "zh": "給 coding agent 用的 Chrome DevTools"
   },
   "ComputerUseAgent/AutoCua": {
-    "at": "2026-11-14T20:16:18+00:00",
-    "src_hash": "127d447aa475",
-    "zh": "Computer Use 代理，跨 macOS、Windows、Linux、瀏覽器與手機，看螢幕、點擊、打字、寫程式"
+    "at": "2026-12-13T06:11:38+00:00",
+    "src_hash": "a0996c3ea8ec",
+    "zh": "適用各作業系統的 computer-use 生態：能操控手機、瀏覽器、程式碼與電腦的 agent"
   },
   "Covex-Code/covex-neuron": {
     "at": "2026-12-12T08:00:11+00:00",
@@ -365,9 +365,9 @@
     "zh": "開源 AI 短劇與漫劇創作平台，含劇本、分鏡、素材管理、圖像與影片生成，可本地部署"
   },
   "HKUDS/DeepTutor": {
-    "at": "2026-12-09T22:37:06+00:00",
-    "src_hash": "43ec83d2e34a",
-    "zh": "DeepTutor：終身個人化家教"
+    "at": "2026-12-13T06:11:38+00:00",
+    "src_hash": "828dff8b4346",
+    "zh": "DeepTutor：終身個人化家教，開源，文件在 https://deeptutor.info"
   },
   "HKUDS/LightRAG": {
     "at": "2026-10-13T20:55:59+00:00",
