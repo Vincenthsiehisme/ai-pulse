@@ -14,9 +14,9 @@ lifecycle: "probing"
 robots_ok: true
 license_note: "titles + links only"
 endpoint: "https://www.anthropic.com/sitemap.xml"
-robots_checked_day: "2026-12-05"
+robots_checked_day: "2026-12-13"
 first_fetch_at: "2026-07-25"
-last_observed_day: "2026-12-12"
+last_observed_day: "2026-12-13"
 items_observed: 199
 events_bound: 158
 events_published: 148

@@ -1,90 +1,42 @@
 [
   {
-    "full_name": "Misakago/langcore-live2d-studio",
-    "desc": "Zero-SDK WebGL2 Live2D Studio for LangCore (47-part Nano Banana 3 rig, Physics3, local ARKit 52 privacy face tracking, 5-language desktop & mobile UI + Agent Skill)",
-    "language": "TypeScript",
-    "topics": [
-      "2d-animation",
-      "agent-skills",
-      "ai-agent",
-      "anime",
-      "arkit",
-      "avatar"
-    ],
-    "stars": 2736,
-    "url": "https://github.com/Misakago/langcore-live2d-studio",
-    "stale_zh": null
-  },
-  {
-    "full_name": "Covex-Code/covex-neuron",
-    "desc": "Performance-engineered production LLM inference engine and NKI kernel stack for AWS Trainium, built on vLLM.",
+    "full_name": "HKUDS/DeepTutor",
+    "desc": "DeepTutor: Lifelong Personalized Tutoring. Open-Source Docs: https://deeptutor.info",
     "language": "Python",
     "topics": [
-      "aws-trainium",
-      "llm-inference",
-      "mixture-of-experts",
-      "neuron-sdk",
-      "nki",
-      "pytorch"
+      "ai-agents",
+      "ai-tutor",
+      "clawbot",
+      "cli-tool",
+      "deepresearch",
+      "interactive-learning"
     ],
-    "stars": 3452,
-    "url": "https://github.com/Covex-Code/covex-neuron",
-    "stale_zh": null
+    "stars": 67103,
+    "url": "https://github.com/HKUDS/DeepTutor",
+    "stale_zh": "DeepTutor：終身個人化家教"
   },
   {
-    "full_name": "Derrors/iphone-control",
-    "desc": "One Rust binary for Linux and macOS. Controls iPhones and iPads over USB or Wi-Fi. No Xcode, no paid developer account, no jailbreak. From iOS 27 on, no Apple ID either.",
+    "full_name": "ComputerUseAgent/AutoCua",
+    "desc": "Computer-use ecosystem for every OS: agent to control your phone, browser, code, and PC",
     "language": "Rust",
     "topics": [
-      "ai-agent",
-      "automation",
-      "claude",
-      "claude-code",
-      "ios",
-      "iphone"
+      "browser-use",
+      "browser-use-agent",
+      "codex",
+      "computer-agent",
+      "computer-use",
+      "computer-use-agent"
     ],
-    "stars": 575,
-    "url": "https://github.com/Derrors/iphone-control",
-    "stale_zh": "讓 AI agent 經 USB 或 Wi-Fi 操控真實 iPhone 與 iPad，單一 Rust 執行檔"
-  },
-  {
-    "full_name": "bohr109/cs329z-learning-notes",
-    "desc": "Unofficial community study wiki for Stanford's CS 329Z: lecture guides, field notes, and study paths for building, testing, and debugging AI agents.",
-    "language": "JavaScript",
-    "topics": [
-      "agent-memory",
-      "agentic-ai",
-      "ai-agents",
-      "ai-safety",
-      "course-notes",
-      "cs329z"
-    ],
-    "stars": 568,
-    "url": "https://github.com/bohr109/cs329z-learning-notes",
-    "stale_zh": null
-  },
-  {
-    "full_name": "0sec-labs/0security",
-    "desc": "Open-source AI security for code, LLMs and dependencies. CLI, web console and CI integrations.",
-    "language": "TypeScript",
-    "topics": [
-      "llm-agents",
-      "security-research",
-      "security-tools",
-      "application-security",
-      "binary-analysis",
-      "cybersecurity"
-    ],
-    "stars": 1894,
-    "url": "https://github.com/0sec-labs/0security",
-    "stale_zh": "開源 AI 資安 agent，找出並修補程式碼、agent 與相依套件的漏洞"
+    "stars": 1674,
+    "url": "https://github.com/ComputerUseAgent/AutoCua",
+    "stale_zh": "Computer Use 代理，跨 macOS、Windows、Linux、瀏覽器與手機，看螢幕、點擊、打字、寫程式"
   },
   {
     "full_name": "ldjx7/multi-agent-account-manager",
     "desc": "",
     "language": "Rust",
     "topics": [],
-    "stars": 801,
+    "stars": 820,
     "url": "https://github.com/ldjx7/multi-agent-account-manager",
     "stale_zh": null
   }

@@ -3,18 +3,19 @@ id: actor-huggingface
 kind: company
 in_dictionary: true
 aliases: ["HuggingFace", "抱抱臉", "HF"]
-generated_day: '2026-12-12'
+generated_day: '2026-12-13'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---
 
 # Hugging Face
 
-事件 **47** 則：`published` 33、`review` 14
+事件 **48** 則：`published` 34、`review` 14
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
-| 2026-12-11 | [[Events/evt-2026-12-11-741303\|Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets]] | review |
+| 2026-12-11 | [[Events/evt-2026-12-11-741303\|Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets]] | published |
+| 2026-12-11 | [[Events/evt-2026-12-11-018de8\|Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?]] | review |
 | 2026-12-09 | [[Events/evt-2026-12-09-265348\|Can Your Agent's Memory Find the Answer? Introducing recall-eval]] | review |
 | 2026-12-08 | [[Events/evt-2026-12-08-5d8a5d\|Post-quantum SSH on the Hub]] | published |
 | 2026-12-02 | [[Events/evt-2026-12-02-af52a1\|Voice Code Bench joins the Open ASR Leaderboard]] | review |

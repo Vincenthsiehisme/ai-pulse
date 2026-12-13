@@ -3,18 +3,18 @@ id: actor-openai
 kind: company
 in_dictionary: true
 aliases: ["Open AI", "OpenAI Inc"]
-generated_day: '2026-12-12'
+generated_day: '2026-12-13'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---
 
 # OpenAI
 
-事件 **300** 則：`published` 286、`review` 14
+事件 **300** 則：`published` 287、`review` 13
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
-| 2026-12-11 | [[Events/evt-2026-12-11-12039c\|Introducing GPT‑6.3 Astra]] | review |
+| 2026-12-11 | [[Events/evt-2026-12-11-12039c\|Introducing GPT‑6.3 Astra]] | published |
 | 2026-12-10 | [[Events/evt-2026-12-10-53f4ad\|Additional privacy information for Australian users]] | published |
 | 2026-12-10 | [[Events/evt-2026-12-10-10a11b\|Investing in San Francisco]] | published |
 | 2026-12-10 | [[Events/evt-2026-12-10-0d384a\|Reconstructing molecular structures with AI]] | published |

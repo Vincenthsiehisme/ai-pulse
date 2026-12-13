@@ -15,9 +15,9 @@ robots_ok: true
 license_note: "titles + excerpt + link"
 can_satisfy_primary: false
 endpoint: "https://arstechnica.com/ai/feed/"
-robots_checked_day: "2026-12-05"
+robots_checked_day: "2026-12-13"
 first_fetch_at: "2026-07-26"
-last_observed_day: "2026-12-12"
+last_observed_day: "2026-12-13"
 items_observed: 323
 events_bound: 10
 events_published: 10

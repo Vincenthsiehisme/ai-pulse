@@ -1,11 +1,11 @@
 ---
-generated_day: '2026-12-12'
+generated_day: '2026-12-13'
 generator: scripts/pulse-dictionary-gaps.py
 ---
 
 # 字典補漏候選（跨天累積）
 
-語料範圍：**134 天**（2026-07-24 … 2026-12-12），去重後 **8931** 列。
+語料範圍：**135 天**（2026-07-24 … 2026-12-13），去重後 **8976** 列。
 晉升門檻：跨 ≥2 來源、≥3 次（`gate.yaml` 的 `clustering.unknown_entity`，與 `_probe/<日>/report.md`
 的當班區塊讀同一份）。
 
@@ -26,19 +26,19 @@ generator: scripts/pulse-dictionary-gaps.py
 | There | 80 | 10 |
 | CEO | 80 | 7 |
 | LLM | 78 | 13 |
-| They | 73 | 9 |
+| They | 74 | 9 |
 | September | 71 | 8 |
-| U.S | 70 | 8 |
+| U.S | 71 | 8 |
+| China | 67 | 9 |
 | After | 67 | 6 |
 | Trump | 66 | 5 |
-| China | 65 | 9 |
+| November | 65 | 8 |
 | Muse | 65 | 6 |
-| November | 63 | 8 |
 | One | 61 | 10 |
 | October | 61 | 8 |
 | Huang | 60 | 6 |
+| Pro | 56 | 9 |
 | Python | 55 | 5 |
-| Pro | 55 | 9 |
 | When | 54 | 13 |
 | With | 54 | 10 |
 | Linux | 54 | 6 |
@@ -52,21 +52,21 @@ generator: scripts/pulse-dictionary-gaps.py
 | Android | 45 | 4 |
 | Last | 43 | 7 |
 | Astra | 43 | 7 |
+| SpaceX | 42 | 9 |
 | IPO | 42 | 9 |
-| SpaceX | 41 | 9 |
 | Tuesday | 40 | 7 |
 | These | 40 | 8 |
 | Wednesday | 39 | 5 |
 | Learn | 38 | 6 |
 | August | 38 | 8 |
 | Best Buy | 38 | 2 |
+| Building | 37 | 14 |
 | API | 37 | 6 |
-| Building | 36 | 14 |
 | YouTube | 36 | 7 |
 | June | 35 | 7 |
+| Elon Musk | 35 | 5 |
 | Research | 34 | 7 |
 | Monday | 34 | 7 |
-| Elon Musk | 34 | 5 |
 | Friday | 34 | 4 |
 | While | 33 | 4 |
 | Samsung | 33 | 5 |
@@ -90,41 +90,41 @@ generator: scripts/pulse-dictionary-gaps.py
 | The Download | 103 | src-media-mit-techreview |
 | TechCrunch Disrupt | 77 | src-media-techcrunch |
 | Tags | 46 | src-kol-simonwillison |
+| Datasette | 45 | src-kol-simonwillison |
 | A Blog | 44 | src-hf-blog |
-| Datasette | 43 | src-kol-simonwillison |
 | Hi HN | 37 | src-hn-frontpage |
 | Register | 32 | src-media-techcrunch |
 | Launch HN | 31 | src-hn-frontpage |
 | The Verge | 31 | src-media-theverge |
 | Opt | 28 | src-media-theverge |
 | MIT Technology Review | 28 | src-media-mit-techreview |
-| Ask HN | 26 | src-hn-frontpage |
+| Ask HN | 27 | src-hn-frontpage |
 | Import AI | 24 | src-kol-importai |
 | Highlights | 22 | src-gh-vllm-releases |
 | Is Hiring | 21 | src-hn-frontpage |
 | Hey HN | 20 | src-hn-frontpage |
 | GeForce NOW | 19 | src-nvidia-blog |
 | The Stepback | 18 | src-media-theverge |
-| Installer No | 16 | src-media-theverge |
-| Verge-iest | 16 | src-media-theverge |
-| Installer | 16 | src-media-theverge |
+| Installer No | 17 | src-media-theverge |
+| Verge-iest | 17 | src-media-theverge |
+| Installer | 17 | src-media-theverge |
 | The Algorithm | 15 | src-media-mit-techreview |
 | PlayStation | 15 | src-media-theverge |
 | Roundtables | 15 | src-media-mit-techreview |
 | Datasette Agent | 14 | src-kol-simonwillison |
+| Verge | 14 | src-media-theverge |
 | FCC | 13 | src-media-theverge |
-| Verge | 13 | src-media-theverge |
 | Disrupt | 12 | src-media-techcrunch |
 | VCs | 12 | src-media-techcrunch |
 | TechCrunch Founder Summit | 12 | src-media-techcrunch |
 | YC S26 | 11 | src-hn-frontpage |
 | Series A | 11 | src-media-techcrunch |
 | Victoria Song | 11 | src-media-theverge |
+| Nintendo Switch | 11 | src-media-theverge |
 | Code | 10 | src-hn-frontpage |
 | Apple TV | 10 | src-media-theverge |
 | Optimizer | 10 | src-media-theverge |
 | Startup Battlefield | 10 | src-media-techcrunch |
-| Nintendo Switch | 10 | src-media-theverge |
 | Moscone West | 10 | src-media-techcrunch |
 | October Prime Day | 10 | src-media-theverge |
 | AMENDMENTS | 9 | src-ep-itre |
