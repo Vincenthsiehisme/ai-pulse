@@ -229,6 +229,11 @@
     "src_hash": "e804f93bd902",
     "zh": "高效能程式碼情報 MCP server：把程式庫索引成持久知識圖，支援 158 種語言、毫秒級查詢"
   },
+  "DicSeek/gemlatch": {
+    "at": "2026-12-14T06:02:29+00:00",
+    "src_hash": "5d67a25d6b01",
+    "zh": "把 Gemini 網頁端變成本地 Coding Agent 或省額子代理，走官方 MCP，Rust 單一執行檔"
+  },
   "DietrichGebert/ponytail": {
     "at": "2026-07-27T19:23:58+00:00",
     "src_hash": "0a977cb7f34a",
@@ -583,6 +588,11 @@
     "at": "2026-10-20T19:46:47+00:00",
     "src_hash": "12304ba34572",
     "zh": "統管多台機器與 AI agent 的 app，附 MCP server"
+  },
+  "Luofeng-Cloud/WeChat-AI-AutoReply": {
+    "at": "2026-12-14T06:02:29+00:00",
+    "src_hash": "c546b5353361",
+    "zh": "以視覺感知與 Win32 掛載的 PC 微信 AI 自動回覆，滑鼠零移動、離屏運作、毫秒級回應，附白名單防護"
   },
   "MODSetter/SurfSense": {
     "at": "2026-10-11T19:50:00+00:00",
@@ -1260,9 +1270,9 @@
     "zh": "WorkBuddy 多帳號反向代理閘道，支援 Codex、Claude Code 與 OpenAI 用戶端"
   },
   "artemnovitckii/claude-animation-skills": {
-    "at": "2026-11-28T22:20:25+00:00",
-    "src_hash": "5f68e4cff1e9",
-    "zh": "11 個 Claude Code skills，不用素材就能做短影音動畫，含低多邊形、體素、火柴人、線稿等風格"
+    "at": "2026-12-14T06:02:29+00:00",
+    "src_hash": "e787d28fd49a",
+    "zh": "16 個 Claude Code skills，不用素材就能做短影音動畫，風格含 PS2、Sims、Roblox 等"
   },
   "arwidcool/BetterSPICE": {
     "at": "2026-12-06T22:35:47+00:00",
@@ -1415,9 +1425,9 @@
     "zh": "一份可透過 API 取用的免費 LLM 推論資源清單"
   },
   "cheaper-inference/OmniRoute": {
-    "at": "2026-12-08T04:47:07+00:00",
-    "src_hash": "43795b9166ce",
-    "zh": "每月約 11.8B 免費 token；423 家供應商、284 個免費模型，單一 OpenAI 相容端點"
+    "at": "2026-12-14T06:02:29+00:00",
+    "src_hash": "f65c646f61a3",
+    "zh": "每月約 11.8B 免費 token；505 家供應商、297 個免費模型，單一 OpenAI 相容端點"
   },
   "chengyi-ai/native-subtitle-quote-image": {
     "at": "2026-10-06T20:41:13+00:00",
@@ -1649,6 +1659,11 @@
     "src_hash": "155a964dab9b",
     "zh": "逆向 USB 裝置：擷取廠商 app 流量、推斷協定，產生 Python/libusb 驅動"
   },
+  "enwove/flyx": {
+    "at": "2026-12-14T06:02:29+00:00",
+    "src_hash": "84ac457a82fa",
+    "zh": "零依賴的本地 LLM 推論引擎，單一 binary，內建 speculative decoding 與網頁儀表板"
+  },
   "epsilla-cloud/vectordb": {
     "at": "2026-10-20T19:46:47+00:00",
     "src_hash": "1adeafc2aa29",
@@ -1793,6 +1808,11 @@
     "at": "2026-11-12T22:01:23+00:00",
     "src_hash": "cdb94b26566c",
     "zh": "NVIDIA Auto Ontology 語意層加個人知識庫，做成 MCP server，免 LLM API key"
+  },
+  "gogoymh/ontology-anything": {
+    "at": "2026-12-14T06:02:29+00:00",
+    "src_hash": "0adce24bd09e",
+    "zh": "把文字、PDF、Office、圖片、音訊、影片轉成可驗證、有出處的 ontology，無狀態 Rust CLI"
   },
   "google-gemini/gemini-cli": {
     "at": "2026-10-01T20:41:09+00:00",
@@ -2924,6 +2944,11 @@
     "src_hash": "d59687dabe4c",
     "zh": "一次性 Windows 測試環境：自動化 Windows Sandbox 的 MCP server 與 CLI"
   },
+  "sherwinvishesh/Intelligent-Model-Router": {
+    "at": "2026-12-14T06:02:29+00:00",
+    "src_hash": "ee9d2b942b88",
+    "zh": "別讓簡單的 prompt 花頂級模型的價錢。本機路由器替 prompt 打分，送給夠用的最便宜模型，最多省 76%"
+  },
   "shinshin86/mesh-avatar-studio": {
     "at": "2026-10-29T20:47:36+00:00",
     "src_hash": "1f9b335d1bfd",
@@ -3135,9 +3160,9 @@
     "zh": "開源的向量與任意物件搜尋、分群引擎，支援 C++、Python、Rust、JavaScript 等多種語言"
   },
   "useagenthq/useagent": {
-    "at": "2026-10-16T19:09:41+00:00",
-    "src_hash": "be4edc241a05",
-    "zh": "開源的 Devin 替代品，在可自架的隔離雲端工作區跑 Claude Code、Codex 或 OpenCode"
+    "at": "2026-12-14T06:02:29+00:00",
+    "src_hash": "920e5a5a16cb",
+    "zh": "開源 Devin 替代品；AI 同事在雲端跑 Claude Code、Codex 或 OpenCode，PR 前先問"
   },
   "usemoss/moss": {
     "at": "2026-12-09T22:37:06+00:00",
@@ -3208,6 +3233,11 @@
     "at": "2026-08-11T19:12:15+00:00",
     "src_hash": "965322c3682f",
     "zh": "ARIS：純 Markdown 的自主 ML 研究技能，含跨模型審查、發想與實驗自動化，免框架、免綁定"
+  },
+  "weaviate/weaviate-examples": {
+    "at": "2026-12-14T06:02:29+00:00",
+    "src_hash": "48db9123ab4e",
+    "zh": "Weaviate 向量資料庫的範例"
   },
   "weavon/weavon": {
     "at": "2026-12-08T04:47:07+00:00",
