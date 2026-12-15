@@ -3,17 +3,23 @@ id: actor-openai
 kind: company
 in_dictionary: true
 aliases: ["Open AI", "OpenAI Inc"]
-generated_day: '2026-12-14'
+generated_day: '2026-12-15'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---
 
 # OpenAI
 
-事件 **300** 則：`published` 287、`review` 13
+事件 **306** 則：`published` 287、`review` 19
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
+| 2026-12-14 | [[Events/evt-2026-12-14-fe03a8\|How teams across MIXI build software with Codex]] | review |
+| 2026-12-14 | [[Events/evt-2026-12-14-8957a7\|Ollive AI keeps agents in check with the Decisions API and Codex]] | review |
+| 2026-12-14 | [[Events/evt-2026-12-14-6c72c8\|OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”]] | review |
+| 2026-12-14 | [[Events/evt-2026-12-14-426d45\|Meet Skydive]] | review |
+| 2026-12-14 | [[Events/evt-2026-12-14-3dde37\|Preserving human understanding in the age of superintelligence]] | review |
+| 2026-12-14 | [[Events/evt-2026-12-14-15db0e\|At CodeRabbit, a designer turns ideas into software with Codex]] | review |
 | 2026-12-11 | [[Events/evt-2026-12-11-12039c\|Introducing GPT‑6.3 Astra]] | published |
 | 2026-12-10 | [[Events/evt-2026-12-10-53f4ad\|Additional privacy information for Australian users]] | published |
 | 2026-12-10 | [[Events/evt-2026-12-10-10a11b\|Investing in San Francisco]] | published |

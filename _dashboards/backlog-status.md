@@ -1,5 +1,5 @@
 ---
-generated_day: '2026-12-14'
+generated_day: '2026-12-15'
 generator: scripts/pulse-backlog-status.py
 ---
 
@@ -16,9 +16,9 @@ generator: scripts/pulse-backlog-status.py
 
 | 量到什麼 | 值 |
 |---|---|
-| 總數 | 885 |
+| 總數 | 894 |
 | `published` | 779 |
-| `review` | 104 |
+| `review` | 113 |
 | `dropped` | 2 |
 | 帶 `stale_backfill` | 12 |
 | 同一顆 URL 落在 ≥2 則 Event 的顆數 | 10 |
@@ -34,8 +34,8 @@ generator: scripts/pulse-backlog-status.py
 
 | 量到什麼 | 值 |
 |---|---|
-| `_corpus/` 天數 | 136 |
-| 起訖 | 2026-07-24 … 2026-12-14 |
+| `_corpus/` 天數 | 137 |
+| 起訖 | 2026-07-24 … 2026-12-15 |
 
 ## 來源
 
@@ -61,9 +61,9 @@ generator: scripts/pulse-backlog-status.py
 
 | 量到什麼 | 值 |
 |---|---|
-| 時間 | 2026-12-14T05:57:27+00:00 |
-| 條目 / 來源 | 455 items / 33 sources |
-| status 分佈 | 200 22、304 3、429 1、error 1、robots_disallow 1、robots_unknown 1、skipped_lifecycle 4 |
+| 時間 | 2026-12-15T12:17:56+00:00 |
+| 條目 / 來源 | 435 items / 33 sources |
+| status 分佈 | 200 21、304 2、429 1、error 1、robots_disallow 1、robots_unknown 3、skipped_lifecycle 4 |
 | 零產出（200 但 0 筆） | src-mistral-news |
 
 零產出那一格屬於哪一種 0，看那一天的 `_probe/<日>/report.md`

@@ -3,7 +3,7 @@ id: actor-amd
 kind: company
 in_dictionary: true
 aliases: ["超微"]
-generated_day: '2026-12-14'
+generated_day: '2026-12-15'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---

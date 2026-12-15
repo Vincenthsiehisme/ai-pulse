@@ -3,7 +3,7 @@ id: actor-meta
 kind: company
 in_dictionary: true
 aliases: ["Meta AI", "FAIR", "Facebook"]
-generated_day: '2026-12-14'
+generated_day: '2026-12-15'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---

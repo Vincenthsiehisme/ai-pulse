@@ -3,7 +3,7 @@ id: track-agent-refactor
 kind: track
 slug: agent-refactor
 color: '#4ee4ba'
-generated_day: '2026-12-14'
+generated_day: '2026-12-15'
 generator: scripts/pulse-entity-notes.py
 tags: [track]
 ---

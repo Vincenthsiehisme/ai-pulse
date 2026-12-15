@@ -1,39 +1,39 @@
 [
   {
-    "full_name": "gogoymh/ontology-anything",
-    "desc": "Turn any data (text, PDF, Office, HWP, images, audio, video) into a verified, schema-grounded ontology with provenance — stateless Rust CLI, HTTP & gRPC engine.",
+    "full_name": "ComputerUseAgent/AutoCua",
+    "desc": "CUA built for humans: a computer-use ecosystem for every OS to control your computer, phone, browser, write/debug code.",
     "language": "Rust",
     "topics": [
-      "ai-agents",
-      "entity-extraction",
-      "grpc",
-      "information-extraction",
-      "json-ld",
-      "knowledge-graph"
+      "browser-use",
+      "browser-use-agent",
+      "computer-agent",
+      "computer-use",
+      "ios-automation",
+      "linux-ai"
     ],
-    "stars": 562,
-    "url": "https://github.com/gogoymh/ontology-anything",
-    "stale_zh": null
+    "stars": 2156,
+    "url": "https://github.com/ComputerUseAgent/AutoCua",
+    "stale_zh": "適用各作業系統的 computer-use 生態：能操控手機、瀏覽器、程式碼與電腦的 agent"
   },
   {
-    "full_name": "sherwinvishesh/Intelligent-Model-Router",
-    "desc": "Stop paying top-model prices for easy prompts. A free, open-source router scores every prompt on your machine and sends it to the cheapest model that can do it. Up to 76% less.",
+    "full_name": "Exploit-Garbage/Plumb",
+    "desc": "Autonomous multi-agent 0-day vulnerability research system for closed-source, self-hosted software — real deployment, live RCE verification, and full reasoning traces.",
     "language": "Python",
     "topics": [
-      "ai",
-      "ai-agents",
-      "anthropic",
-      "claude",
-      "claude-code",
-      "cost-optimization"
+      "0day",
+      "ai-security",
+      "appsec",
+      "autonomous-agents",
+      "codex",
+      "cybersecurity"
     ],
-    "stars": 690,
-    "url": "https://github.com/sherwinvishesh/Intelligent-Model-Router",
+    "stars": 641,
+    "url": "https://github.com/Exploit-Garbage/Plumb",
     "stale_zh": null
   },
   {
     "full_name": "cheaper-inference/OmniRoute",
-    "desc": "~11.8B free tokens a month. 505 providers, 76 with free access. 297 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware fallback, caching, token compression, encrypted keys. Free and open source (MIT). Works with Claude Code, Codex, Cursor, Cline and Copilot.",
+    "desc": "~11.8B free tokens a month. 516 providers, 78 with free access. 304 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware fallback, caching, token compression, encrypted keys. Free and open source (MIT). Works with Claude Code, Codex, Cursor, Cline and Copilot.",
     "language": "TypeScript",
     "topics": [
       "a2a",
@@ -43,113 +43,104 @@
       "claude",
       "claude-code"
     ],
-    "stars": 93952,
+    "stars": 94187,
     "url": "https://github.com/cheaper-inference/OmniRoute",
-    "stale_zh": "每月約 11.8B 免費 token；423 家供應商、284 個免費模型，單一 OpenAI 相容端點"
+    "stale_zh": "每月約 11.8B 免費 token；505 家供應商、297 個免費模型，單一 OpenAI 相容端點"
   },
   {
-    "full_name": "DicSeek/gemlatch",
-    "desc": "Turn Gemini Web into a local Coding Agent or a 0-token-wait subagent for Claude Code, Cursor & Antigravity — Zero plugins, 100% official MCP, single Rust binary, any language, sandboxed patch & rollback | 把 Gemini 网页端变成你的本地 Coding Agent 与省额子代理",
+    "full_name": "unslothai/unsloth",
+    "desc": "Local UI to run and train LLMs and diffusion models fast. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",
+    "language": "Python",
+    "topics": [
+      "agent",
+      "ai",
+      "chatgpt",
+      "deepseek",
+      "fine-tuning",
+      "gemma"
+    ],
+    "stars": 84120,
+    "url": "https://github.com/unslothai/unsloth",
+    "stale_zh": "本地 UI，可執行與訓練 LLM 與 diffusion 模型，支援 GGUF、MLX、Gemma 4、FLUX 等"
+  },
+  {
+    "full_name": "yungSNAT/reformed-agent",
+    "desc": "The best Rust port of Hermes Agent that runs without Python or Node.js",
     "language": "Rust",
     "topics": [
-      "ai",
-      "ai-coding",
-      "antigravity",
-      "claude-code",
-      "cloudflare-tunnel",
-      "coding-agent"
-    ],
-    "stars": 374,
-    "url": "https://github.com/DicSeek/gemlatch",
-    "stale_zh": null
-  },
-  {
-    "full_name": "enwove/flyx",
-    "desc": "FLYX is a Zero-dependency local LLM inference engine in a ~50 MB binary — native long context, tuned per GPU, built-in speculative decoding and web dashboard.",
-    "language": "C++",
-    "topics": [
-      "anthropic-api",
-      "cpp",
-      "cuda",
-      "gguf",
-      "inference",
+      "ai-agent",
+      "cli",
+      "mcp",
+      "rust",
+      "tui",
       "llm"
     ],
-    "stars": 321,
-    "url": "https://github.com/enwove/flyx",
+    "stars": 573,
+    "url": "https://github.com/yungSNAT/reformed-agent",
     "stale_zh": null
   },
   {
-    "full_name": "useagenthq/useagent",
-    "desc": "Open-source AI coworkers and the open-source Devin alternative. Each one runs Claude Code, Codex or OpenCode in its own cloud computer, takes work from Slack, the web or a schedule, and asks before it opens a PR or changes your apps. Self-hostable.",
-    "language": "TypeScript",
+    "full_name": "MervinPraison/PraisonAI",
+    "desc": "Open-source Python framework for AI agent teams. Run them in Telegram, Discord, Slack or WhatsApp, on a schedule with spend caps, or fully offline on your own computer.",
+    "language": "Python",
     "topics": [
       "agents",
       "ai",
+      "ai-agent-framework",
+      "ai-agent-sdk",
       "ai-agents",
-      "automation",
-      "claude",
-      "codex"
+      "ai-agents-sdk"
     ],
-    "stars": 512,
-    "url": "https://github.com/useagenthq/useagent",
-    "stale_zh": "開源的 Devin 替代品，在可自架的隔離雲端工作區跑 Claude Code、Codex 或 OpenCode"
+    "stars": 10487,
+    "url": "https://github.com/MervinPraison/PraisonAI",
+    "stale_zh": "給受管制團隊和想在本機跑 AI 的人，開源 Python agent 框架，可完全離線"
   },
   {
-    "full_name": "ldjx7/multi-agent-account-manager",
-    "desc": "",
-    "language": "Rust",
-    "topics": [],
-    "stars": 894,
-    "url": "https://github.com/ldjx7/multi-agent-account-manager",
-    "stale_zh": null
-  },
-  {
-    "full_name": "Luofeng-Cloud/WeChat-AI-AutoReply",
-    "desc": "基于视觉感知与 Win32 无痕挂载的 PC 微信 AI 自动回复 —— 100% 鼠标 0 移动、虚拟离屏隐形、毫秒级响应与白名单硬核防火墙 (Zero-Mouse, Virtual Off-Screen AI Auto-Reply Assistant for WeChat PC)",
+    "full_name": "OpenMontageInc/OpenMontage",
+    "desc": "Create and edit videos with AI agents. OpenMontage is an open-source video production system that turns plain-language prompts into complete videos, from scripting and animation to voiceovers, editing and final rendering.",
     "language": "Python",
     "topics": [
-      "ai-assistant",
+      "agent",
+      "agentic-ai",
+      "ai",
+      "claude",
+      "copilot",
+      "cursor"
+    ],
+    "stars": 88288,
+    "url": "https://github.com/OpenMontageInc/OpenMontage",
+    "stale_zh": "開源的代理式影片製作系統：12 條製作流程、100 多個工具、700 多份技能與知識檔，把 AI 寫碼助手變成影片工作室"
+  },
+  {
+    "full_name": "Misakago/langcore-live2d-studio",
+    "desc": "LangCore Live2D Studio · 语核酱公益站 · 开源 WebGL2 动画与本地面捕工作台",
+    "language": "TypeScript",
+    "topics": [
+      "2d-animation",
+      "agent-skills",
+      "ai-agent",
+      "anime",
+      "arkit",
+      "avatar"
+    ],
+    "stars": 3393,
+    "url": "https://github.com/Misakago/langcore-live2d-studio",
+    "stale_zh": "LangCore 的免 SDK WebGL2 Live2D 工作室，本機 ARKit 52 臉部追蹤"
+  },
+  {
+    "full_name": "niki914/zafiro",
+    "desc": "BYOK AI Agent on Android - Phone/Browser-Use · JIT Xposed Patching · Shell · SSH · Python · Web Search. Supports Skills & MCP, built with M3E, runs via Shizuku.",
+    "language": "Kotlin",
+    "topics": [
+      "accessibility",
+      "agent",
+      "ai",
+      "android",
       "automation",
-      "multimodal",
-      "ocr",
-      "pyside6",
-      "python"
+      "kotlin"
     ],
-    "stars": 314,
-    "url": "https://github.com/Luofeng-Cloud/WeChat-AI-AutoReply",
-    "stale_zh": null
-  },
-  {
-    "full_name": "artemnovitckii/claude-animation-skills",
-    "desc": "Sixteen Claude Code skills that make animations for reels, no footage needed: PS2, Sims, Roblox, Anthropic, Vox, low-poly, Minecraft, Kurzgesagt and more. Type a skill name and your idea.",
-    "language": "HTML",
-    "topics": [
-      "animation",
-      "claude-code",
-      "claude-skills",
-      "hyperframes",
-      "low-poly",
-      "motion-graphics"
-    ],
-    "stars": 2666,
-    "url": "https://github.com/artemnovitckii/claude-animation-skills",
-    "stale_zh": "11 個 Claude Code skills，不用素材就能做短影音動畫，含低多邊形、體素、火柴人、線稿等風格"
-  },
-  {
-    "full_name": "weaviate/weaviate-examples",
-    "desc": "Weaviate vector database – examples",
-    "language": "HTML",
-    "topics": [
-      "deep-learning",
-      "examples",
-      "vector-database",
-      "vector-search",
-      "vector-search-engine",
-      "weaviate"
-    ],
-    "stars": 331,
-    "url": "https://github.com/weaviate/weaviate-examples",
+    "stars": 428,
+    "url": "https://github.com/niki914/zafiro",
     "stale_zh": null
   }
 ]

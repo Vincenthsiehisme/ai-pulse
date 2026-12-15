@@ -1,7 +1,15 @@
-# 被門禁擋下（104）
+# 被門禁擋下（113）
 
 > status: review，未通過 readiness gate。多為行銷 PR 或非 AI 政策噪音。
 
+- **[[Events/evt-2026-12-14-15db0e|At CodeRabbit, a designer turns ideas into software with Codex]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-14-3dde37|Preserving human understanding in the age of superintelligence]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-14-426d45|Meet Skydive]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-14-6c72c8|OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-14-8957a7|Ollive AI keeps agents in check with the Decisions API and Codex]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-14-ac90cf|What Should Companies Invest in When AI Models Keep Getting Better?]]** — NVIDIA — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-14-ed8118|Programmatic Inference: Compiling Requests into Self-Verifying Program]]** — Hugging Face — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-14-fe03a8|How teams across MIXI build software with Codex]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
 - **[[Events/evt-2026-12-11-018de8|Swarms, Solos, Messageboards, and Artifactory: When does it help to le]]** — Hugging Face — blockers: thin_research_analysis
 - **[[Events/evt-2026-12-10-57d9b0|The Open Data Behind Nemotron Models]]** — NVIDIA — blockers: thin_research_analysis
 - **[[Events/evt-2026-12-10-5a16c9|AlphaFold Kinome: Mapping the internal wiring of the cell]]** — Google DeepMind — blockers: thin_research_analysis
@@ -91,6 +99,7 @@
 - **[[Events/evt-2026-05-21-814d64|We’re launching the Google DeepMind Accelerator program in Asia Pacifi]]** — Google DeepMind — blockers: stale_backfill
 - **[[Events/evt-2026-05-17-c9a5ce|Introducing Google Antigravity 2.0]]** — Google — blockers: stale_backfill
 - **[[Events/evt-2026-05-17-feeb57|Introducing Gemini Omni]]** — Google — blockers: stale_backfill
+- **[[Events/evt-2026-12-14-eb5f54|Is insurance the answer?]]** — industry — blockers: placeholder_content, thin_fact, generic_entity, missing_category, missing_track
 - **[[Events/evt-2026-12-10-98b5c8|Open, Standardized Reporting for the EU AI Office’s Harmful Manipulati]]** — industry — blockers: generic_entity
 - **[[Events/evt-2026-12-10-c1be82|Phonon TTS now speaks 15 languages]]** — industry — blockers: generic_entity
 - **[[Events/evt-2026-12-07-a0e1b5|Harness Adapters for All, Now!]]** — industry — blockers: generic_entity

@@ -1,11 +1,11 @@
 ---
-generated_day: '2026-12-14'
+generated_day: '2026-12-15'
 generator: scripts/pulse-dictionary-gaps.py
 ---
 
 # 字典補漏候選（跨天累積）
 
-語料範圍：**136 天**（2026-07-24 … 2026-12-14），去重後 **9022** 列。
+語料範圍：**137 天**（2026-07-24 … 2026-12-15），去重後 **9092** 列。
 晉升門檻：跨 ≥2 來源、≥3 次（`gate.yaml` 的 `clustering.unknown_entity`，與 `_probe/<日>/report.md`
 的當班區塊讀同一份）。
 
@@ -17,27 +17,27 @@ generator: scripts/pulse-dictionary-gaps.py
 
 | 候選 | 次數 | 來源數 |
 |---|---|---|
-| Show HN | 282 | 2 |
-| Apple | 187 | 6 |
-| Amazon | 158 | 7 |
+| Show HN | 283 | 2 |
+| Apple | 191 | 6 |
+| Amazon | 159 | 7 |
 | Jensen Huang | 97 | 7 |
 | Here | 91 | 9 |
-| There | 81 | 10 |
+| There | 83 | 10 |
+| CEO | 81 | 7 |
 | LLMs | 80 | 14 |
-| CEO | 80 | 7 |
 | LLM | 78 | 13 |
 | They | 74 | 9 |
-| September | 71 | 8 |
-| U.S | 71 | 8 |
+| September | 72 | 8 |
+| U.S | 72 | 8 |
 | China | 67 | 9 |
 | After | 67 | 6 |
 | Trump | 66 | 5 |
-| November | 65 | 8 |
-| Muse | 65 | 6 |
-| One | 61 | 10 |
-| October | 61 | 8 |
+| November | 66 | 8 |
+| Muse | 66 | 6 |
+| One | 63 | 11 |
+| October | 62 | 8 |
 | Huang | 60 | 6 |
-| Pro | 57 | 9 |
+| Pro | 58 | 9 |
 | Python | 55 | 5 |
 | Linux | 55 | 6 |
 | When | 54 | 13 |
@@ -45,35 +45,35 @@ generator: scripts/pulse-dictionary-gaps.py
 | Chinese | 51 | 8 |
 | San Francisco | 50 | 10 |
 | Rust | 49 | 3 |
+| Android | 48 | 4 |
 | AI-powered | 47 | 10 |
 | AI-generated | 47 | 9 |
-| Android | 47 | 4 |
 | July | 46 | 10 |
-| Windows | 45 | 6 |
+| Windows | 46 | 6 |
 | Last | 44 | 7 |
+| These | 43 | 8 |
 | Astra | 43 | 7 |
 | SpaceX | 42 | 9 |
 | IPO | 42 | 9 |
-| These | 41 | 8 |
 | Tuesday | 40 | 7 |
 | Wednesday | 39 | 5 |
+| Best Buy | 39 | 2 |
 | Learn | 38 | 6 |
 | August | 38 | 8 |
-| Best Buy | 38 | 2 |
 | Building | 37 | 14 |
 | API | 37 | 6 |
+| Monday | 36 | 7 |
 | YouTube | 36 | 7 |
 | June | 35 | 7 |
 | Elon Musk | 35 | 5 |
 | Research | 34 | 7 |
-| Monday | 34 | 7 |
 | Friday | 34 | 4 |
+| Mac | 33 | 5 |
 | While | 33 | 4 |
 | Samsung | 33 | 5 |
 | Xbox | 33 | 2 |
 | Europe | 32 | 8 |
 | Some | 32 | 8 |
-| Mac | 32 | 4 |
 | Thursday | 31 | 6 |
 | Over | 31 | 7 |
 | Fable | 30 | 8 |
@@ -87,10 +87,10 @@ generator: scripts/pulse-dictionary-gaps.py
 
 | 候選 | 次數 | 唯一來源 |
 |---|---|---|
-| The Download | 103 | src-media-mit-techreview |
+| The Download | 104 | src-media-mit-techreview |
 | TechCrunch Disrupt | 77 | src-media-techcrunch |
 | Tags | 46 | src-kol-simonwillison |
-| Datasette | 45 | src-kol-simonwillison |
+| Datasette | 46 | src-kol-simonwillison |
 | A Blog | 44 | src-hf-blog |
 | Hi HN | 37 | src-hn-frontpage |
 | Register | 32 | src-media-techcrunch |
@@ -108,32 +108,32 @@ generator: scripts/pulse-dictionary-gaps.py
 | Installer No | 17 | src-media-theverge |
 | Verge-iest | 17 | src-media-theverge |
 | Installer | 17 | src-media-theverge |
-| The Algorithm | 15 | src-media-mit-techreview |
+| The Algorithm | 16 | src-media-mit-techreview |
 | PlayStation | 15 | src-media-theverge |
 | Roundtables | 15 | src-media-mit-techreview |
+| FCC | 14 | src-media-theverge |
 | Datasette Agent | 14 | src-kol-simonwillison |
 | Verge | 14 | src-media-theverge |
-| FCC | 13 | src-media-theverge |
 | Disrupt | 12 | src-media-techcrunch |
 | VCs | 12 | src-media-techcrunch |
 | Nintendo Switch | 12 | src-media-theverge |
 | TechCrunch Founder Summit | 12 | src-media-techcrunch |
 | YC S26 | 11 | src-hn-frontpage |
+| Apple TV | 11 | src-media-theverge |
 | Series A | 11 | src-media-techcrunch |
 | Victoria Song | 11 | src-media-theverge |
 | Code | 10 | src-hn-frontpage |
-| Apple TV | 10 | src-media-theverge |
 | Optimizer | 10 | src-media-theverge |
 | Startup Battlefield | 10 | src-media-techcrunch |
 | Moscone West | 10 | src-media-techcrunch |
 | October Prime Day | 10 | src-media-theverge |
+| Datasette Advent Day | 10 | src-kol-simonwillison |
 | AMENDMENTS | 9 | src-ep-itre |
 | Establishing | 9 | src-ep-itre |
 | Regulations | 9 | src-ep-itre |
 | European Biotech Act | 9 | src-ep-itre |
 | Open-source | 9 | src-hn-frontpage |
 | RCE | 9 | src-hn-frontpage |
-| Datasette Advent Day | 9 | src-kol-simonwillison |
 | At TechCrunch Disrupt | 8 | src-media-techcrunch |
 | Decoder | 8 | src-media-theverge |
 | Bose | 8 | src-media-theverge |
