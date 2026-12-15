@@ -195,9 +195,9 @@
     "zh": "給 coding agent 用的 Chrome DevTools"
   },
   "ComputerUseAgent/AutoCua": {
-    "at": "2026-12-13T06:11:38+00:00",
-    "src_hash": "a0996c3ea8ec",
-    "zh": "適用各作業系統的 computer-use 生態：能操控手機、瀏覽器、程式碼與電腦的 agent"
+    "at": "2026-12-15T12:24:54+00:00",
+    "src_hash": "68df6ed6b1d3",
+    "zh": "為人設計的 CUA：各作業系統通用的 computer-use 生態，可操控電腦、手機、瀏覽器，也能寫程式除錯"
   },
   "Covex-Code/covex-neuron": {
     "at": "2026-12-12T08:00:11+00:00",
@@ -283,6 +283,11 @@
     "at": "2026-12-05T22:36:28+00:00",
     "src_hash": "934b8091ba70",
     "zh": "自架的抖音、TikTok 資料擷取與無浮水印下載 API，含 MCP server、離線語音轉文字"
+  },
+  "Exploit-Garbage/Plumb": {
+    "at": "2026-12-15T12:24:54+00:00",
+    "src_hash": "174b9aa54a4e",
+    "zh": "針對閉源自架軟體的自主多 agent 0-day 漏洞研究系統，含真實部署、RCE 驗證與完整推理紀錄"
   },
   "Fangx-AI/geo-doctor": {
     "at": "2026-12-11T07:57:25+00:00",
@@ -615,9 +620,9 @@
     "zh": "自稱 benchmark 成績最好的開源 AI 記憶系統，而且免費"
   },
   "MervinPraison/PraisonAI": {
-    "at": "2026-11-05T21:42:35+00:00",
-    "src_hash": "98b589441862",
-    "zh": "給受管制團隊和想在本機跑 AI 的人，開源 Python agent 框架，可完全離線"
+    "at": "2026-12-15T12:24:54+00:00",
+    "src_hash": "4a1c5884cc67",
+    "zh": "開源 Python AI agent 團隊框架，可跑在 Telegram、Discord 等，可排程、設花費上限或離線用"
   },
   "MiniMax-AI/OpenAgentCore": {
     "at": "2026-11-20T22:29:21+00:00",
@@ -630,9 +635,9 @@
     "zh": "AnythingLLM：以本機優先為主的完整 agent 體驗，把 AI 握在自己手上"
   },
   "Misakago/langcore-live2d-studio": {
-    "at": "2026-12-12T08:00:11+00:00",
-    "src_hash": "a89b5f429aac",
-    "zh": "LangCore 的免 SDK WebGL2 Live2D 工作室，本機 ARKit 52 臉部追蹤"
+    "at": "2026-12-15T12:24:54+00:00",
+    "src_hash": "0332f13715ab",
+    "zh": "LangCore Live2D Studio（語核醬公益站）：開源的 WebGL2 動畫與本機臉部捕捉工作台"
   },
   "Moh4696/cinematic-skill": {
     "at": "2026-11-27T00:12:11+00:00",
@@ -715,9 +720,9 @@
     "zh": "開源、重隱私、不用 cookie 的網站分析，含營收歸因與 MCP server"
   },
   "OpenMontageInc/OpenMontage": {
-    "at": "2026-11-09T23:57:52+00:00",
-    "src_hash": "e86b438611c0",
-    "zh": "開源的代理式影片製作系統：12 條製作流程、100 多個工具、700 多份技能與知識檔，把 AI 寫碼助手變成影片工作室"
+    "at": "2026-12-15T12:24:54+00:00",
+    "src_hash": "7af268bb6d19",
+    "zh": "用 AI agent 製作與剪輯影片的開源系統，把白話提示變成完整影片，含腳本、動畫、配音、剪輯與算圖"
   },
   "OpenSenseNova/SenseNova-RoboRSI": {
     "at": "2026-11-25T00:15:41+00:00",
@@ -1425,9 +1430,9 @@
     "zh": "一份可透過 API 取用的免費 LLM 推論資源清單"
   },
   "cheaper-inference/OmniRoute": {
-    "at": "2026-12-14T06:02:29+00:00",
-    "src_hash": "f65c646f61a3",
-    "zh": "每月約 11.8B 免費 token；505 家供應商、297 個免費模型，單一 OpenAI 相容端點"
+    "at": "2026-12-15T12:24:54+00:00",
+    "src_hash": "5b0878ffb71b",
+    "zh": "單一 OpenAI 相容端點，516 家供應商、304 個免費模型，每月約 11.8B 免費 token"
   },
   "chengyi-ai/native-subtitle-quote-image": {
     "at": "2026-10-06T20:41:13+00:00",
@@ -3150,9 +3155,9 @@
     "zh": "會自己整理的 AI 第二大腦：Claude Code 與 Obsidian 的指南、vault 與腳本"
   },
   "unslothai/unsloth": {
-    "at": "2026-12-04T22:56:45+00:00",
-    "src_hash": "f401bd5672a2",
-    "zh": "本地 UI，可執行與訓練 LLM 與 diffusion 模型，支援 GGUF、MLX、Gemma 4、FLUX 等"
+    "at": "2026-12-15T12:24:54+00:00",
+    "src_hash": "f65e1bfc36f5",
+    "zh": "本地 UI，可快速執行與訓練 LLM 和 diffusion 模型，支援 GGUF、MLX 等格式"
   },
   "unum-cloud/USearch": {
     "at": "2026-10-24T18:28:06+00:00",
@@ -3348,6 +3353,11 @@
     "at": "2026-11-18T22:48:54+00:00",
     "src_hash": "509c6f2b22f3",
     "zh": "透過 MCP 讓網頁版 AI 助理連到本機檔案、終端機、Git 與桌面工具，權限由使用者控制"
+  },
+  "yungSNAT/reformed-agent": {
+    "at": "2026-12-15T12:24:54+00:00",
+    "src_hash": "ca4c6bc3407c",
+    "zh": "Hermes Agent 的 Rust 移植版，不需要 Python 或 Node.js 就能執行"
   },
   "zaxiu88888/issue-rag": {
     "at": "2026-11-13T21:46:45+00:00",

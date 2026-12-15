@@ -1,6 +1,22 @@
-# 已發布事件（779）
+# 已發布事件（786）
 
 > 由 pulse-dashboard.py 自動產生，只列 status: published。
+
+## 2026-12-14
+- **[[Events/evt-2026-12-14-15db0e|At CodeRabbit, a designer turns ideas into software with Codex]]** — OpenAI · product · conf 73 · heat 未量測
+  OpenAI 客戶案例：CodeRabbit 的設計師用 Codex 把設計一路做到上線。
+- **[[Events/evt-2026-12-14-3dde37|Preserving human understanding in the age of superintelligence]]** — OpenAI · policy · conf 73 · heat 未量測
+  OpenAI 說明如何讓 AI 研究維持在人類指揮下，並表明不追求完全遞迴自我改進。
+- **[[Events/evt-2026-12-14-426d45|Meet Skydive]]** — OpenAI · product · conf 80 · heat 未量測
+  OpenAI 發佈名為 Skydive 的內容，我們依授權限制只留標題與連結，不轉述內文。
+- **[[Events/evt-2026-12-14-6c72c8|OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”]]** — OpenAI · product · conf 73 · heat 未量測
+  OpenAI 與 NORAD 在「NORAD Tracks Santa」推出三項節慶互動。
+- **[[Events/evt-2026-12-14-8957a7|Ollive AI keeps agents in check with the Decisions API and Codex]]** — OpenAI · product · conf 73 · heat 未量測
+  Ollive AI 用 Decisions API 標出潛在違規、用 Codex 測試修正，做 AI 責任險的底層。
+- **[[Events/evt-2026-12-14-ac90cf|What Should Companies Invest in When AI Models Keep Getting Better?]]** — NVIDIA · infra · conf 73 · heat 未量測
+  NVIDIA 的 Nemotron Labs 系列文章討論模型持續變強時，企業該投資什麼。
+- **[[Events/evt-2026-12-14-fe03a8|How teams across MIXI build software with Codex]]** — OpenAI · product · conf 73 · heat 未量測
+  MIXI 多個團隊用 Codex 測試手機遊戲與開發工具，一名沒寫過程式的員工約一週把機器人接上感測器。
 
 ## 2026-12-11
 - **[[Events/evt-2026-12-11-12039c|Introducing GPT‑6.3 Astra]]** — OpenAI · model-capability · conf 80 · heat 未量測
