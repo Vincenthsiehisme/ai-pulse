@@ -6,10 +6,10 @@ M1 產出。來源數與條目數不是驗收標準，下面兩個比率才是�
 
 | track | 條目 | 5a author 有值 | 5b 可解析自然人 | 實體命中率 |
 |---|---|---|---|---|
-| aggregator | 30 | 30/30 = 100% | 0/30 = 0% | 4/30 = 13% |
-| kol | 90 | 60/90 = 67% | 60/90 = 67% | 30/90 = 33% |
-| media | 80 | 80/80 = 100% | 79/80 = 99% | 32/80 = 40% |
-| official | 235 | 48/235 = 20% | 22/235 = 9% | 164/235 = 70% |
+| aggregator | 30 | 30/30 = 100% | 0/30 = 0% | 6/30 = 20% |
+| kol | 90 | 60/90 = 67% | 60/90 = 67% | 29/90 = 32% |
+| media | 80 | 80/80 = 100% | 78/80 = 98% | 31/80 = 39% |
+| official | 235 | 48/235 = 20% | 22/235 = 9% | 160/235 = 68% |
 
 - **5a（author 有值）只用來偵測 adapter 解析失敗**，不作任何人物層判斷。M1 實測 120/120 有值卻幾乎不可用，這個數字單獨看會騙人。
 - **5b（可解析自然人）才決定人物層與獨立性升級有沒有用。**官方線若過低，people.yaml 只在 KOL 線生效。
@@ -20,9 +20,9 @@ M1 產出。來源數與條目數不是驗收標準，下面兩個比率才是�
 | kind | 筆數 | 計入 5b |
 |---|---|---|
 | none | 217 |  |
-| person | 154 | ✓ |
+| person | 153 | ✓ |
 | handle | 50 |  |
-| org | 7 |  |
+| org | 8 |  |
 | multi_person | 7 | ✓ |
 
 分類全為字面規則，無推論。判不出來一律 unknown 且不計入 5b（保守預設）。
@@ -39,26 +39,27 @@ M1 產出。來源數與條目數不是驗收標準，下面兩個比率才是�
 | Mark Russinovich | person | src-msr-blog |
 | Microsoft Research Team | org | src-msr-blog |
 | Ayush Gupta, Hima Varshini Surisetty, Sreevidya Bollineni, V | multi_person | src-msr-blog |
-| Ivan Mehta | person | src-media-techcrunch |
-| Astin Wu | person | src-media-ieee-spectrum |
+| Lucas Ropek | person | src-media-techcrunch |
+| Rina Diane Caballar | person | src-media-ieee-spectrum |
 | TARSBOT | org | src-media-ieee-spectrum |
 | Thomas Macaulay | person | src-media-mit-techreview |
 | Jeremy Hsu | person | src-media-arstechnica |
 | Recce Rogers, wired.com | multi_person | src-media-arstechnica |
-| John Higgins | person | src-media-theverge |
+| Sheena Vasani | person | src-media-theverge |
+| Verge Staff | org | src-media-theverge |
 | Nathan Lambert | person | src-kol-interconnects |
 | Ethan Mollick | person | src-kol-oneusefulthing |
 | Sebastian Raschka, PhD | person | src-kol-raschka |
-| edent | handle | src-hn-frontpage |
+| jarboot | handle | src-hn-frontpage |
 
 ## 命中的實體型別分佈
 
-- company: 129
-- product_line: 95
-- product: 19
-- technology: 16
-- framework: 16
-- infrastructure: 11
+- company: 125
+- product_line: 90
+- product: 21
+- framework: 17
+- technology: 14
+- infrastructure: 9
 
 ## 字典補漏候選（未命中且跨來源出現）
 
@@ -69,29 +70,30 @@ M1 產出。來源數與條目數不是驗收標準，下面兩個比率才是�
 | 候選 | 次數 | 來源數 |
 |---|---|---|
 | Learn | 7 | 3 |
-| Amazon | 7 | 4 |
+| Amazon | 6 | 4 |
+| Fast | 6 | 3 |
 | LLMs | 6 | 4 |
-| U.S | 5 | 4 |
-| Fast | 5 | 2 |
-| Tuesday | 5 | 3 |
-| Apple | 4 | 3 |
-| Pro | 4 | 3 |
-| When | 4 | 2 |
+| One | 5 | 4 |
+| From | 5 | 5 |
+| FTC | 5 | 4 |
+| Some | 4 | 3 |
+| See | 4 | 2 |
+| Astra | 4 | 2 |
+| U.S | 4 | 4 |
+| Tuesday | 4 | 2 |
 | Muse | 4 | 3 |
-| October | 4 | 2 |
-| Some | 3 | 2 |
-| One | 3 | 3 |
-| Astra | 3 | 2 |
+| Apple | 3 | 3 |
+| Russia | 3 | 3 |
+| Pro | 3 | 2 |
 | Python | 3 | 3 |
 | Building | 3 | 3 |
-| Lyria | 3 | 3 |
-| From | 3 | 3 |
 | Earth | 3 | 2 |
+| When | 3 | 2 |
+| AI-generated | 3 | 2 |
+| Many | 3 | 2 |
 | Last | 3 | 2 |
-| Bluesky | 3 | 2 |
-| July | 3 | 3 |
+| January | 3 | 3 |
 | LLM | 3 | 2 |
-| Sprites | 3 | 2 |
 
 ### 單來源高頻（觀察用，不列入晉升）
 
@@ -104,12 +106,12 @@ M1 產出。來源數與條目數不是驗收標準，下面兩個比率才是�
 | D.C | 6 | src-nvidia-blog |
 | Release Notes | 5 | src-gh-vllm-releases |
 | Datasette | 5 | src-kol-simonwillison |
-| The Download | 4 | src-media-mit-techreview |
 | Datasette Agent | 4 | src-kol-simonwillison |
 | Advent Day | 4 | src-kol-simonwillison |
 | GTC Washington | 3 | src-nvidia-blog |
-| CLI | 3 | src-kol-simonwillison |
-| Show HN | 3 | src-hn-frontpage |
+| October | 3 | src-media-ieee-spectrum |
+| The Download | 3 | src-media-mit-techreview |
+| Tags | 3 | src-kol-simonwillison |
 
 ## 來源狀態
 
@@ -119,12 +121,12 @@ M1 產出。來源數與條目數不是驗收標準，下面兩個比率才是�
 | src-ec-digital-strategy | official | skipped_lifecycle | 0 | 0 |  | None | dormant |
 | src-consilium-press | official | skipped_lifecycle | 0 | 0 |  | None | dormant |
 | src-ep-itre | official | skipped_lifecycle | 0 | 0 |  | None | dormant |
-| src-openai-blog | official | 200 | 50 | 4 |  | True |  |
-| src-anthropic-news | official | 200 | 40 | 2 |  | True |  |
+| src-openai-blog | official | 200 | 50 | 2 |  | True |  |
+| src-anthropic-news | official | 200 | 40 | 1 |  | True |  |
 | src-gh-vllm-releases | official | 200 | 20 | 0 |  | None |  |
 | src-gh-openai-codex | official | error | 0 | 0 |  | None | ValueError: upstream: body too large |
-| src-deepmind-blog | official | 200 | 30 | 3 |  | True |  |
-| src-hf-blog | official | 200 | 20 | 5 |  | True |  |
+| src-deepmind-blog | official | 200 | 30 | 2 |  | True |  |
+| src-hf-blog | official | 200 | 20 | 2 |  | True |  |
 | src-nvidia-blog | official | 200 | 18 | 0 |  | True |  |
 | src-msr-blog | official | 200 | 10 | 0 |  | True |  |
 | src-meta-research | official | 200 | 10 | 0 |  | True |  |
@@ -133,14 +135,14 @@ M1 產出。來源數與條目數不是驗收標準，下面兩個比率才是�
 | src-qwen-blog | official | 304 | 0 | 0 |  | True |  |
 | src-amd-ir | official | robots_unknown | 0 | 0 |  | None | robots.txt 取不到，保守跳過 |
 | src-media-venturebeat | media | 429 | 0 | 0 |  | True |  |
-| src-media-techcrunch | media | 200 | 20 | 12 |  | True |  |
+| src-media-techcrunch | media | 200 | 20 | 10 |  | True |  |
 | src-media-ieee-spectrum | media | 200 | 20 | 1 |  | True |  |
-| src-media-mit-techreview | media | 200 | 10 | 1 |  | True |  |
+| src-media-mit-techreview | media | 200 | 10 | 5 |  | True |  |
 | src-media-theregister | media | robots_disallow | 0 | 0 |  | False |  |
-| src-media-arstechnica | media | 200 | 20 | 2 |  | True |  |
+| src-media-arstechnica | media | 200 | 20 | 3 |  | True |  |
 | src-media-theverge | media | 200 | 10 | 10 |  | True |  |
 | src-kol-karpathy | kol | 200 | 10 | 0 |  | True |  |
-| src-kol-simonwillison | kol | 200 | 20 | 6 |  | True |  |
+| src-kol-simonwillison | kol | 200 | 20 | 2 |  | True |  |
 | src-kol-interconnects | kol | 200 | 20 | 0 |  | True |  |
 | src-kol-thezvi | kol | robots_unknown | 0 | 0 |  | False | robots.txt 回 401/403，取不到內容，保守跳過（非站方拒絕） |
 | src-kol-oneusefulthing | kol | 200 | 20 | 0 |  | True |  |
