@@ -1,8 +1,8 @@
 [
   {
-    "id": "evt-2026-12-14-15db0e",
-    "path": "evt-2026-12-14-15db0e.md",
-    "title": "At CodeRabbit, a designer turns ideas into software with Codex",
+    "id": "evt-2026-12-15-0593f5",
+    "path": "evt-2026-12-15-0593f5.md",
+    "title": "How Meesho lets AI clear low-risk pull requests",
     "fingerprint": null,
     "facet": "update",
     "company_guess": "OpenAI",
@@ -11,9 +11,9 @@
     "evidence": [
       {
         "source_id": "src-openai-blog",
-        "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
-        "title": "At CodeRabbit, a designer turns ideas into software with Codex",
-        "summary": "From her first pull request to an animation that customers love, Isabella Wang uses Codex to take her designs all the way to production.",
+        "url": "https://openai.com/business/customer-stories/meesho-code-review-codex",
+        "title": "How Meesho lets AI clear low-risk pull requests",
+        "summary": "Built with GPT‑6.1 Sol and the Codex SDK, Meesho’s code review system checks for proven bugs and flags higher-risk changes for human review.",
         "availability": "has_text",
         "availability_reason": "",
         "writing_hint": "內容在手上，照證據寫。"
@@ -30,49 +30,19 @@
     }
   },
   {
-    "id": "evt-2026-12-14-3dde37",
-    "path": "evt-2026-12-14-3dde37.md",
-    "title": "Preserving human understanding in the age of superintelligence",
+    "id": "evt-2026-12-15-0f3c1c",
+    "path": "evt-2026-12-15-0f3c1c.md",
+    "title": "Gemini Decision 2: A frontier decision model",
     "fingerprint": null,
     "facet": "update",
-    "company_guess": "OpenAI",
-    "independent_sources": 1,
-    "tier_evidence": 1,
-    "evidence": [
-      {
-        "source_id": "src-openai-blog",
-        "url": "https://openai.com/index/preserving-human-understanding",
-        "title": "Preserving human understanding in the age of superintelligence",
-        "summary": "OpenAI outlines how it plans to keep AI research under human direction and why it will not pursue full recursive self-improvement.",
-        "availability": "has_text",
-        "availability_reason": "",
-        "writing_hint": "內容在手上，照證據寫。"
-      }
-    ],
-    "availability": {
-      "counts": {
-        "has_text": 1,
-        "unfetched": 0,
-        "withheld": 0
-      },
-      "needs_source_link": false,
-      "reasons": []
-    }
-  },
-  {
-    "id": "evt-2026-12-14-426d45",
-    "path": "evt-2026-12-14-426d45.md",
-    "title": "Meet Skydive",
-    "fingerprint": null,
-    "facet": "update",
-    "company_guess": "OpenAI",
+    "company_guess": "Google DeepMind",
     "independent_sources": 2,
     "tier_evidence": 1,
     "evidence": [
       {
-        "source_id": "src-openai-blog",
-        "url": "https://openai.com/index/meet-skydive",
-        "title": "Skydive",
+        "source_id": "src-deepmind-blog",
+        "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+        "title": "Gemini Decision 2: A frontier decision model",
         "summary": "",
         "availability": "withheld",
         "availability_reason": "license_note 限「標題＋連結」，這是我們自己的保守約束",
@@ -80,8 +50,111 @@
       },
       {
         "source_id": "src-hn-frontpage",
-        "url": "https://openai.com/index/meet-skydive/",
-        "title": "Skydive",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+        "title": "Gemini Decision 2",
+        "summary": " https:&#x2F;&#x2F;artificialanalysis.ai&#x2F;evaluations&#x2F;artificial-analysi... ",
+        "availability": "has_text",
+        "availability_reason": "",
+        "writing_hint": "內容在手上，照證據寫。"
+      }
+    ],
+    "availability": {
+      "counts": {
+        "has_text": 1,
+        "unfetched": 0,
+        "withheld": 1
+      },
+      "needs_source_link": true,
+      "reasons": [
+        "license_note 限「標題＋連結」，這是我們自己的保守約束"
+      ]
+    }
+  },
+  {
+    "id": "evt-2026-12-15-116f8c",
+    "path": "evt-2026-12-15-116f8c.md",
+    "title": "Disrupting Deceptive Recruitment Russia",
+    "fingerprint": null,
+    "facet": "update",
+    "company_guess": "industry",
+    "independent_sources": 1,
+    "tier_evidence": 1,
+    "evidence": [
+      {
+        "source_id": "src-anthropic-news",
+        "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+        "title": "Disrupting Deceptive Recruitment Russia",
+        "summary": "",
+        "availability": "withheld",
+        "availability_reason": "license_note 限「標題＋連結」，這是我們自己的保守約束",
+        "writing_hint": "寫出來並且給連結：說明為什麼我們不轉述、原文在哪裡。不要寫成「證據不足」——那會告訴讀者沒有更多可知道的，而那是假的。"
+      }
+    ],
+    "availability": {
+      "counts": {
+        "has_text": 0,
+        "unfetched": 0,
+        "withheld": 1
+      },
+      "needs_source_link": true,
+      "reasons": [
+        "license_note 限「標題＋連結」，這是我們自己的保守約束"
+      ]
+    }
+  },
+  {
+    "id": "evt-2026-12-15-189393",
+    "path": "evt-2026-12-15-189393.md",
+    "title": "Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB",
+    "fingerprint": null,
+    "facet": "update",
+    "company_guess": "industry",
+    "independent_sources": 1,
+    "tier_evidence": 1,
+    "evidence": [
+      {
+        "source_id": "src-hf-blog",
+        "url": "https://huggingface.co/blog/phonon-small",
+        "title": "Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB",
+        "summary": "We’re on a journey to advance and democratize artificial intelligence through open source and open science.",
+        "availability": "has_text",
+        "availability_reason": "",
+        "writing_hint": "內容在手上，照證據寫。"
+      }
+    ],
+    "availability": {
+      "counts": {
+        "has_text": 1,
+        "unfetched": 0,
+        "withheld": 0
+      },
+      "needs_source_link": false,
+      "reasons": []
+    }
+  },
+  {
+    "id": "evt-2026-12-15-4ad2e5",
+    "path": "evt-2026-12-15-4ad2e5.md",
+    "title": "Lyria 4: Evolving music generation into co-production",
+    "fingerprint": null,
+    "facet": "update",
+    "company_guess": "industry",
+    "independent_sources": 1,
+    "tier_evidence": 1,
+    "evidence": [
+      {
+        "source_id": "src-deepmind-blog",
+        "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+        "title": "Lyria 4: Evolving music generation into co-production",
+        "summary": "",
+        "availability": "withheld",
+        "availability_reason": "license_note 限「標題＋連結」，這是我們自己的保守約束",
+        "writing_hint": "寫出來並且給連結：說明為什麼我們不轉述、原文在哪裡。不要寫成「證據不足」——那會告訴讀者沒有更多可知道的，而那是假的。"
+      },
+      {
+        "source_id": "src-hn-frontpage",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+        "title": "Lyria 4: Evolving music generation into co-production",
         "summary": "",
         "availability": "withheld",
         "availability_reason": "license_note 限「標題＋連結」，這是我們自己的保守約束",
@@ -101,20 +174,20 @@
     }
   },
   {
-    "id": "evt-2026-12-14-6c72c8",
-    "path": "evt-2026-12-14-6c72c8.md",
-    "title": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
+    "id": "evt-2026-12-15-663d6b",
+    "path": "evt-2026-12-15-663d6b.md",
+    "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
     "fingerprint": null,
-    "facet": "update",
-    "company_guess": "OpenAI",
+    "facet": "release",
+    "company_guess": "Hugging Face",
     "independent_sources": 1,
     "tier_evidence": 1,
     "evidence": [
       {
-        "source_id": "src-openai-blog",
-        "url": "https://openai.com/index/norad-tracks-santa-2026",
-        "title": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
-        "summary": "Explore three holiday activities from OpenAI and NORAD in the Holiday Workshop. Dress up an elf, design your own toy, or put your own spin on a classic holiday story.",
+        "source_id": "src-hf-blog",
+        "url": "https://huggingface.co/blog/diffusersjs",
+        "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
+        "summary": "We’re on a journey to advance and democratize artificial intelligence through open source and open science.",
         "availability": "has_text",
         "availability_reason": "",
         "writing_hint": "內容在手上，照證據寫。"
@@ -131,69 +204,9 @@
     }
   },
   {
-    "id": "evt-2026-12-14-8957a7",
-    "path": "evt-2026-12-14-8957a7.md",
-    "title": "Ollive AI keeps agents in check with the Decisions API and Codex",
-    "fingerprint": null,
-    "facet": "update",
-    "company_guess": "OpenAI",
-    "independent_sources": 1,
-    "tier_evidence": 1,
-    "evidence": [
-      {
-        "source_id": "src-openai-blog",
-        "url": "https://openai.com/business/customer-stories/ollive-ai-decisions-api",
-        "title": "Ollive AI keeps agents in check with the Decisions API and Codex",
-        "summary": "Ollive AI is building an insurance layer for AI liability using the Decisions API to flag potential violations and Codex to test fixes.",
-        "availability": "has_text",
-        "availability_reason": "",
-        "writing_hint": "內容在手上，照證據寫。"
-      }
-    ],
-    "availability": {
-      "counts": {
-        "has_text": 1,
-        "unfetched": 0,
-        "withheld": 0
-      },
-      "needs_source_link": false,
-      "reasons": []
-    }
-  },
-  {
-    "id": "evt-2026-12-14-ac90cf",
-    "path": "evt-2026-12-14-ac90cf.md",
-    "title": "What Should Companies Invest in When AI Models Keep Getting Better?",
-    "fingerprint": null,
-    "facet": "update",
-    "company_guess": "NVIDIA",
-    "independent_sources": 1,
-    "tier_evidence": 1,
-    "evidence": [
-      {
-        "source_id": "src-nvidia-blog",
-        "url": "https://blogs.nvidia.com/blog/investing-when-models-keep-getting-better/",
-        "title": "What Should Companies Invest in When AI Models Keep Getting Better?",
-        "summary": "Editor’s note: This post is part of the Nemotron Labs blog series, which explores how the latest open models, datasets and training techniques help businesses build specialized AI systems and applications on NVIDIA platforms. Each post highlights practical ways to use an open stack to deliver real v",
-        "availability": "has_text",
-        "availability_reason": "",
-        "writing_hint": "內容在手上，照證據寫。"
-      }
-    ],
-    "availability": {
-      "counts": {
-        "has_text": 1,
-        "unfetched": 0,
-        "withheld": 0
-      },
-      "needs_source_link": false,
-      "reasons": []
-    }
-  },
-  {
-    "id": "evt-2026-12-14-eb5f54",
-    "path": "evt-2026-12-14-eb5f54.md",
-    "title": "Is insurance the answer?",
+    "id": "evt-2026-12-15-6c2560",
+    "path": "evt-2026-12-15-6c2560.md",
+    "title": "AI use is accelerating. So is the gap between companies.",
     "fingerprint": null,
     "facet": "update",
     "company_guess": "industry",
@@ -202,9 +215,9 @@
     "evidence": [
       {
         "source_id": "src-openai-blog",
-        "url": "https://openai.com/index/is-insurance-the-answer",
-        "title": "Is insurance the answer?",
-        "summary": "Dean Ball explores how insurers could use independent assessments to price the risk of losing control of frontier AI agents inside research labs.",
+        "url": "https://openai.com/index/enterprise-ai-in-2027",
+        "title": "AI use is accelerating. So is the gap between companies.",
+        "summary": "Enterprise AI use more than doubled in 2026, and agents spread across industries. See how frontier firms work with AI and how to prepare for agentic enterprises in 2027.",
         "availability": "has_text",
         "availability_reason": "",
         "writing_hint": "內容在手上，照證據寫。"
@@ -221,9 +234,39 @@
     }
   },
   {
-    "id": "evt-2026-12-14-ed8118",
-    "path": "evt-2026-12-14-ed8118.md",
-    "title": "Programmatic Inference: Compiling Requests into Self-Verifying Programs",
+    "id": "evt-2026-12-15-757b1d",
+    "path": "evt-2026-12-15-757b1d.md",
+    "title": "The judgement bubble",
+    "fingerprint": null,
+    "facet": "update",
+    "company_guess": "industry",
+    "independent_sources": 1,
+    "tier_evidence": 1,
+    "evidence": [
+      {
+        "source_id": "src-openai-blog",
+        "url": "https://openai.com/index/the-judgement-bubble",
+        "title": "The judgement bubble",
+        "summary": "Hemanth Asirvatham and Elliott Mokski explore why the cost of taking advice leaves room for human judgement, even with superintelligent AI.",
+        "availability": "has_text",
+        "availability_reason": "",
+        "writing_hint": "內容在手上，照證據寫。"
+      }
+    ],
+    "availability": {
+      "counts": {
+        "has_text": 1,
+        "unfetched": 0,
+        "withheld": 0
+      },
+      "needs_source_link": false,
+      "reasons": []
+    }
+  },
+  {
+    "id": "evt-2026-12-15-9b6e76",
+    "path": "evt-2026-12-15-9b6e76.md",
+    "title": "Building Robust and Domain-Adapted Tabular Foundation Models",
     "fingerprint": null,
     "facet": "update",
     "company_guess": "Hugging Face",
@@ -232,8 +275,8 @@
     "evidence": [
       {
         "source_id": "src-hf-blog",
-        "url": "https://huggingface.co/blog/ibm-research/programmatic-inference",
-        "title": "Programmatic Inference: Compiling Requests into Self-Verifying Programs",
+        "url": "https://huggingface.co/blog/ibm-research/rad-tfm",
+        "title": "Building Robust and Domain-Adapted Tabular Foundation Models",
         "summary": "A Blog post by IBM Research on Hugging Face",
         "availability": "has_text",
         "availability_reason": "",
@@ -251,9 +294,9 @@
     }
   },
   {
-    "id": "evt-2026-12-14-fe03a8",
-    "path": "evt-2026-12-14-fe03a8.md",
-    "title": "How teams across MIXI build software with Codex",
+    "id": "evt-2026-12-15-a544d5",
+    "path": "evt-2026-12-15-a544d5.md",
+    "title": "Dynamic Weird Machine Programming",
     "fingerprint": null,
     "facet": "update",
     "company_guess": "OpenAI",
@@ -262,9 +305,9 @@
     "evidence": [
       {
         "source_id": "src-openai-blog",
-        "url": "https://openai.com/business/customer-stories/mixi-codex",
-        "title": "How teams across MIXI build software with Codex",
-        "summary": "MIXI uses Codex to test mobile games and build tools across teams. One employee who had never coded connected a robot to a sensor for a trial in about a week.",
+        "url": "https://openai.com/index/dynamic-weird-machine-programming",
+        "title": "Dynamic Weird Machine Programming",
+        "summary": "OpenAI used GPT-6 Cyber and dynamic weird machine programming to assess an NGINX HTTP/2 vulnerability. Some flaws may be more reliably exploitable than previously thought.",
         "availability": "has_text",
         "availability_reason": "",
         "writing_hint": "內容在手上，照證據寫。"
@@ -278,6 +321,162 @@
       },
       "needs_source_link": false,
       "reasons": []
+    }
+  },
+  {
+    "id": "evt-2026-12-15-c580ea",
+    "path": "evt-2026-12-15-c580ea.md",
+    "title": "Policy Principles Embedded Evaluators",
+    "fingerprint": null,
+    "facet": "benchmark",
+    "company_guess": "industry",
+    "independent_sources": 1,
+    "tier_evidence": 1,
+    "evidence": [
+      {
+        "source_id": "src-anthropic-news",
+        "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
+        "title": "Policy Principles Embedded Evaluators",
+        "summary": "",
+        "availability": "withheld",
+        "availability_reason": "license_note 限「標題＋連結」，這是我們自己的保守約束",
+        "writing_hint": "寫出來並且給連結：說明為什麼我們不轉述、原文在哪裡。不要寫成「證據不足」——那會告訴讀者沒有更多可知道的，而那是假的。"
+      }
+    ],
+    "availability": {
+      "counts": {
+        "has_text": 0,
+        "unfetched": 0,
+        "withheld": 1
+      },
+      "needs_source_link": true,
+      "reasons": [
+        "license_note 限「標題＋連結」，這是我們自己的保守約束"
+      ]
+    }
+  },
+  {
+    "id": "evt-2026-12-15-cb1683",
+    "path": "evt-2026-12-15-cb1683.md",
+    "title": "Risk Report Updates",
+    "fingerprint": null,
+    "facet": "update",
+    "company_guess": "industry",
+    "independent_sources": 1,
+    "tier_evidence": 1,
+    "evidence": [
+      {
+        "source_id": "src-anthropic-news",
+        "url": "https://www.anthropic.com/news/risk-report-updates",
+        "title": "Risk Report Updates",
+        "summary": "",
+        "availability": "withheld",
+        "availability_reason": "license_note 限「標題＋連結」，這是我們自己的保守約束",
+        "writing_hint": "寫出來並且給連結：說明為什麼我們不轉述、原文在哪裡。不要寫成「證據不足」——那會告訴讀者沒有更多可知道的，而那是假的。"
+      }
+    ],
+    "availability": {
+      "counts": {
+        "has_text": 0,
+        "unfetched": 0,
+        "withheld": 1
+      },
+      "needs_source_link": true,
+      "reasons": [
+        "license_note 限「標題＋連結」，這是我們自己的保守約束"
+      ]
+    }
+  },
+  {
+    "id": "evt-2026-12-15-e842a8",
+    "path": "evt-2026-12-15-e842a8.md",
+    "title": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs",
+    "fingerprint": null,
+    "facet": "update",
+    "company_guess": "Hugging Face",
+    "independent_sources": 1,
+    "tier_evidence": 1,
+    "evidence": [
+      {
+        "source_id": "src-hf-blog",
+        "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
+        "title": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs",
+        "summary": "A Blog post by NVIDIA on Hugging Face",
+        "availability": "has_text",
+        "availability_reason": "",
+        "writing_hint": "內容在手上，照證據寫。"
+      }
+    ],
+    "availability": {
+      "counts": {
+        "has_text": 1,
+        "unfetched": 0,
+        "withheld": 0
+      },
+      "needs_source_link": false,
+      "reasons": []
+    }
+  },
+  {
+    "id": "evt-2026-12-15-e860c8",
+    "path": "evt-2026-12-15-e860c8.md",
+    "title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
+    "fingerprint": null,
+    "facet": "update",
+    "company_guess": "Hugging Face",
+    "independent_sources": 1,
+    "tier_evidence": 1,
+    "evidence": [
+      {
+        "source_id": "src-hf-blog",
+        "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+        "title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
+        "summary": "A Blog post by Multiverse Computing on Hugging Face",
+        "availability": "has_text",
+        "availability_reason": "",
+        "writing_hint": "內容在手上，照證據寫。"
+      }
+    ],
+    "availability": {
+      "counts": {
+        "has_text": 1,
+        "unfetched": 0,
+        "withheld": 0
+      },
+      "needs_source_link": false,
+      "reasons": []
+    }
+  },
+  {
+    "id": "evt-2026-12-15-fa1a68",
+    "path": "evt-2026-12-15-fa1a68.md",
+    "title": "How Gemini 4 is helping scientists accelerate their research",
+    "fingerprint": "google:gemini:4",
+    "facet": "update",
+    "company_guess": "Google DeepMind",
+    "independent_sources": 1,
+    "tier_evidence": 1,
+    "evidence": [
+      {
+        "source_id": "src-deepmind-blog",
+        "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
+        "title": "How Gemini 4 is helping scientists accelerate their research",
+        "summary": "",
+        "availability": "withheld",
+        "availability_reason": "license_note 限「標題＋連結」，這是我們自己的保守約束",
+        "writing_hint": "寫出來並且給連結：說明為什麼我們不轉述、原文在哪裡。不要寫成「證據不足」——那會告訴讀者沒有更多可知道的，而那是假的。"
+      }
+    ],
+    "availability": {
+      "counts": {
+        "has_text": 0,
+        "unfetched": 0,
+        "withheld": 1
+      },
+      "needs_source_link": true,
+      "reasons": [
+        "license_note 限「標題＋連結」，這是我們自己的保守約束"
+      ]
     }
   }
 ]

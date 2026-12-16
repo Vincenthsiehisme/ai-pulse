@@ -1,6 +1,36 @@
-# 已發布事件（786）
+# 已發布事件（800）
 
 > 由 pulse-dashboard.py 自動產生，只列 status: published。
+
+## 2026-12-15
+- **[[Events/evt-2026-12-15-0593f5|How Meesho lets AI clear low-risk pull requests]]** — OpenAI · product · conf 73 · heat 未量測
+  印度電商 Meesho 用 Codex SDK 做程式碼審查，低風險的 PR 由 AI 放行。
+- **[[Events/evt-2026-12-15-0f3c1c|Gemini Decision 2: A frontier decision model]]** — Google DeepMind · model-capability · conf 80 · heat 未量測
+  Google DeepMind 發表 Gemini Decision 2，定位為前沿決策模型。
+- **[[Events/evt-2026-12-15-116f8c|Disrupting Deceptive Recruitment Russia]]** — Anthropic · policy · conf 73 · heat 未量測
+  Anthropic 發布一篇與俄羅斯相關、處理欺騙性招募的文章，內文我們不取。
+- **[[Events/evt-2026-12-15-189393|Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB]]** — Hugging Face · model-capability · conf 73 · heat 未量測
+  Hugging Face 部落格開源三個 Text-to-Speech 模型，大小從 12 MB 到 22 MB。
+- **[[Events/evt-2026-12-15-4ad2e5|Lyria 4: Evolving music generation into co-production]]** — Google DeepMind · product · conf 73 · heat 未量測
+  Google DeepMind 發表 Lyria 4，把音樂生成定位成「共同製作」，內文我們不取。
+- **[[Events/evt-2026-12-15-663d6b|Introducing Diffusers.js: local image, video and music generation in your browser]]** — Hugging Face · infra · conf 73 · heat 未量測
+  Hugging Face 推出 Diffusers.js，讓圖像、影片與音樂生成直接在瀏覽器本機跑。
+- **[[Events/evt-2026-12-15-6c2560|AI use is accelerating. So is the gap between companies.]]** — OpenAI · capital · conf 73 · heat 未量測
+  OpenAI 說 2026 年企業的 AI 使用量成長超過一倍，公司之間的差距也在拉大。
+- **[[Events/evt-2026-12-15-757b1d|The judgement bubble]]** — OpenAI · research · conf 73 · heat 未量測
+  OpenAI 的兩位作者論述：就算有超級智慧，聽取建議仍有成本，人的判斷因此還有空間。
+- **[[Events/evt-2026-12-15-a544d5|Dynamic Weird Machine Programming]]** — OpenAI · research · conf 73 · heat 未量測
+  OpenAI 用 GPT-6 Cyber 搭配動態 weird machine 程式設計，評估一個 NGINX HTTP/2 弱點。
+- **[[Events/evt-2026-12-15-c580ea|Policy Principles Embedded Evaluators]]** — Anthropic · policy · conf 73 · heat 未量測
+  Anthropic 發布〈Policy Principles Embedded Evaluators〉，內文我們不取。
+- **[[Events/evt-2026-12-15-cb1683|Risk Report Updates]]** — Anthropic · policy · conf 73 · heat 未量測
+  Anthropic 發布〈Risk Report Updates〉，內文我們不取。
+- **[[Events/evt-2026-12-15-e842a8|NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs]]** — NVIDIA · model-capability · conf 73 · heat 未量測
+  NVIDIA 在 Hugging Face 發文，介紹 Kumo-Labs 的表格語言預測模型，把表格的 in-context learning 帶進 LLM。
+- **[[Events/evt-2026-12-15-e860c8|Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation]]** — Multiverse Computing · research · conf 73 · heat 未量測
+  Multiverse Computing 發文，說 Ash 能在 8 GB 的 Jetson 上驅動實體機械手臂，技能在模擬中學成。
+- **[[Events/evt-2026-12-15-fa1a68|How Gemini 4 is helping scientists accelerate their research]]** — Google DeepMind · model-capability · conf 73 · heat 未量測
+  Google DeepMind 發文談 Gemini 4 如何協助科學家加速研究，內文我們不取。
 
 ## 2026-12-14
 - **[[Events/evt-2026-12-14-15db0e|At CodeRabbit, a designer turns ideas into software with Codex]]** — OpenAI · product · conf 73 · heat 未量測

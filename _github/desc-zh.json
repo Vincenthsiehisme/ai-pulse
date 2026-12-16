@@ -2504,6 +2504,11 @@
     "src_hash": "4718e55e1706",
     "zh": "檢查渲染後的 UI：文字溢出、對比不足、元素重疊、跑版，為 AI coding agent 設計"
   },
+  "niki914/zafiro": {
+    "at": "2026-12-16T07:37:30+00:00",
+    "src_hash": "3fa6457b8630",
+    "zh": "Android 版 BYOK AI Agent：操作手機與瀏覽器、Shell、SSH，支援 Skills 與 MCP"
+  },
   "nirholas/XActions": {
     "at": "2026-10-05T22:18:12+00:00",
     "src_hash": "89acba19899d",
