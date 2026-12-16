@@ -3,7 +3,7 @@ id: track-agent-refactor
 kind: track
 slug: agent-refactor
 color: '#4ee4ba'
-generated_day: '2026-12-15'
+generated_day: '2026-12-16'
 generator: scripts/pulse-entity-notes.py
 tags: [track]
 ---
@@ -14,10 +14,13 @@ tags: [track]
 
 上面這句是 `_config/narratives.yaml` 的編輯層 `thesis`。每夜重寫的 `now` / `next` **刻意不抄過來**——抄過來會出現兩份可能不一致的同一段話，要讀就去看那個檔。
 
-事件 **101** 則：`published` 84、`review` 17
+事件 **104** 則：`published` 87、`review` 17
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
+| 2026-12-14 | [[Events/evt-2026-12-14-fe03a8\|How teams across MIXI build software with Codex]] | published |
+| 2026-12-14 | [[Events/evt-2026-12-14-8957a7\|Ollive AI keeps agents in check with the Decisions API and Codex]] | published |
+| 2026-12-14 | [[Events/evt-2026-12-14-15db0e\|At CodeRabbit, a designer turns ideas into software with Codex]] | published |
 | 2026-12-09 | [[Events/evt-2026-12-09-b01468\|How Mazda and OpenAI are rethinking automotive design with Astra]] | published |
 | 2026-12-09 | [[Events/evt-2026-12-09-2bbb8e\|Agents That Wake Up: How CUGA Listens, Acts and Reports Back]] | published |
 | 2026-12-08 | [[Events/evt-2026-12-08-e026c0\|Scaling a coordinated response to critical vulnerabilities]] | published |

@@ -1,72 +1,120 @@
 [
   {
-    "id": "evt-2026-12-14-15db0e",
-    "title": "At CodeRabbit, a designer turns ideas into software with Codex",
+    "id": "evt-2026-12-15-0593f5",
+    "title": "How Meesho lets AI clear low-risk pull requests",
     "company": "OpenAI",
     "track": null,
     "summary": "",
     "stale_zh": null
   },
   {
-    "id": "evt-2026-12-14-3dde37",
-    "title": "Preserving human understanding in the age of superintelligence",
-    "company": "OpenAI",
+    "id": "evt-2026-12-15-0f3c1c",
+    "title": "Gemini Decision 2: A frontier decision model",
+    "company": "Google DeepMind",
     "track": null,
     "summary": "",
     "stale_zh": null
   },
   {
-    "id": "evt-2026-12-14-426d45",
-    "title": "Meet Skydive",
-    "company": "OpenAI",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-14-6c72c8",
-    "title": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
-    "company": "OpenAI",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-14-8957a7",
-    "title": "Ollive AI keeps agents in check with the Decisions API and Codex",
-    "company": "OpenAI",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-14-ac90cf",
-    "title": "What Should Companies Invest in When AI Models Keep Getting Better?",
-    "company": "NVIDIA",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-14-eb5f54",
-    "title": "Is insurance the answer?",
+    "id": "evt-2026-12-15-116f8c",
+    "title": "Disrupting Deceptive Recruitment Russia",
     "company": "industry",
     "track": null,
     "summary": "",
     "stale_zh": null
   },
   {
-    "id": "evt-2026-12-14-ed8118",
-    "title": "Programmatic Inference: Compiling Requests into Self-Verifying Programs",
+    "id": "evt-2026-12-15-189393",
+    "title": "Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB",
+    "company": "industry",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-15-4ad2e5",
+    "title": "Lyria 4: Evolving music generation into co-production",
+    "company": "industry",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-15-663d6b",
+    "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
     "company": "Hugging Face",
     "track": null,
     "summary": "",
     "stale_zh": null
   },
   {
-    "id": "evt-2026-12-14-fe03a8",
-    "title": "How teams across MIXI build software with Codex",
+    "id": "evt-2026-12-15-6c2560",
+    "title": "AI use is accelerating. So is the gap between companies.",
+    "company": "industry",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-15-757b1d",
+    "title": "The judgement bubble",
+    "company": "industry",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-15-9b6e76",
+    "title": "Building Robust and Domain-Adapted Tabular Foundation Models",
+    "company": "Hugging Face",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-15-a544d5",
+    "title": "Dynamic Weird Machine Programming",
     "company": "OpenAI",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-15-c580ea",
+    "title": "Policy Principles Embedded Evaluators",
+    "company": "industry",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-15-cb1683",
+    "title": "Risk Report Updates",
+    "company": "industry",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-15-e842a8",
+    "title": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs",
+    "company": "Hugging Face",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-15-e860c8",
+    "title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
+    "company": "Hugging Face",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-15-fa1a68",
+    "title": "How Gemini 4 is helping scientists accelerate their research",
+    "company": "Google DeepMind",
     "track": null,
     "summary": "",
     "stale_zh": null

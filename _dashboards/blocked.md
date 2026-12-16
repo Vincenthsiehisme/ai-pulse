@@ -1,7 +1,15 @@
-# 被門禁擋下（106）
+# 被門禁擋下（121）
 
 > status: review，未通過 readiness gate。多為行銷 PR 或非 AI 政策噪音。
 
+- **[[Events/evt-2026-12-15-0593f5|How Meesho lets AI clear low-risk pull requests]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-15-0f3c1c|Gemini Decision 2: A frontier decision model]]** — Google DeepMind — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-15-663d6b|Introducing Diffusers.js: local image, video and music generation in y]]** — Hugging Face — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-15-9b6e76|Building Robust and Domain-Adapted Tabular Foundation Models]]** — Hugging Face — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-15-a544d5|Dynamic Weird Machine Programming]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-15-e842a8|NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-C]]** — Hugging Face — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-15-e860c8|Ash drives a real robot arm from an 8 GB Jetson, with skills learned i]]** — Hugging Face — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-15-fa1a68|How Gemini 4 is helping scientists accelerate their research]]** — Google DeepMind — blockers: placeholder_content, thin_by_policy, missing_category, missing_track
 - **[[Events/evt-2026-12-14-ed8118|Programmatic Inference: Compiling Requests into Self-Verifying Program]]** — IBM Research — blockers: thin_research_analysis
 - **[[Events/evt-2026-12-11-018de8|Swarms, Solos, Messageboards, and Artifactory: When does it help to le]]** — Hugging Face — blockers: thin_research_analysis
 - **[[Events/evt-2026-12-10-57d9b0|The Open Data Behind Nemotron Models]]** — NVIDIA — blockers: thin_research_analysis
@@ -92,6 +100,13 @@
 - **[[Events/evt-2026-05-21-814d64|We’re launching the Google DeepMind Accelerator program in Asia Pacifi]]** — Google DeepMind — blockers: stale_backfill
 - **[[Events/evt-2026-05-17-c9a5ce|Introducing Google Antigravity 2.0]]** — Google — blockers: stale_backfill
 - **[[Events/evt-2026-05-17-feeb57|Introducing Gemini Omni]]** — Google — blockers: stale_backfill
+- **[[Events/evt-2026-12-15-116f8c|Disrupting Deceptive Recruitment Russia]]** — industry — blockers: placeholder_content, thin_by_policy, generic_entity, missing_category, missing_track
+- **[[Events/evt-2026-12-15-189393|Phonon gets smaller: open-sourcing three Text-to-Speech models from 12]]** — industry — blockers: placeholder_content, thin_fact, generic_entity, missing_category, missing_track
+- **[[Events/evt-2026-12-15-4ad2e5|Lyria 4: Evolving music generation into co-production]]** — industry — blockers: placeholder_content, thin_by_policy, generic_entity, missing_category, missing_track
+- **[[Events/evt-2026-12-15-6c2560|AI use is accelerating. So is the gap between companies.]]** — industry — blockers: placeholder_content, thin_fact, generic_entity, missing_category, missing_track
+- **[[Events/evt-2026-12-15-757b1d|The judgement bubble]]** — industry — blockers: placeholder_content, thin_fact, generic_entity, missing_category, missing_track
+- **[[Events/evt-2026-12-15-c580ea|Policy Principles Embedded Evaluators]]** — industry — blockers: placeholder_content, thin_by_policy, generic_entity, missing_category, missing_track
+- **[[Events/evt-2026-12-15-cb1683|Risk Report Updates]]** — industry — blockers: placeholder_content, thin_by_policy, generic_entity, missing_category, missing_track
 - **[[Events/evt-2026-12-14-eb5f54|Is insurance the answer?]]** — industry — blockers: generic_entity
 - **[[Events/evt-2026-12-10-98b5c8|Open, Standardized Reporting for the EU AI Office’s Harmful Manipulati]]** — industry — blockers: generic_entity
 - **[[Events/evt-2026-12-10-c1be82|Phonon TTS now speaks 15 languages]]** — industry — blockers: generic_entity

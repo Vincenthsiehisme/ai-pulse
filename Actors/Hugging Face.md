@@ -3,18 +3,21 @@ id: actor-huggingface
 kind: company
 in_dictionary: true
 aliases: ["HuggingFace", "抱抱臉", "HF"]
-generated_day: '2026-12-15'
+generated_day: '2026-12-16'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---
 
 # Hugging Face
 
-事件 **49** 則：`published` 34、`review` 15
+事件 **52** 則：`published` 34、`review` 18
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
-| 2026-12-14 | [[Events/evt-2026-12-14-ed8118\|Programmatic Inference: Compiling Requests into Self-Verifying Programs]] | review |
+| 2026-12-15 | [[Events/evt-2026-12-15-e860c8\|Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation]] | review |
+| 2026-12-15 | [[Events/evt-2026-12-15-e842a8\|NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs]] | review |
+| 2026-12-15 | [[Events/evt-2026-12-15-9b6e76\|Building Robust and Domain-Adapted Tabular Foundation Models]] | review |
+| 2026-12-15 | [[Events/evt-2026-12-15-663d6b\|Introducing Diffusers.js: local image, video and music generation in your browser]] | review |
 | 2026-12-11 | [[Events/evt-2026-12-11-741303\|Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets]] | published |
 | 2026-12-11 | [[Events/evt-2026-12-11-018de8\|Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?]] | review |
 | 2026-12-09 | [[Events/evt-2026-12-09-265348\|Can Your Agent's Memory Find the Answer? Introducing recall-eval]] | review |

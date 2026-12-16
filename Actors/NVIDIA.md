@@ -3,18 +3,18 @@ id: actor-nvidia
 kind: company
 in_dictionary: true
 aliases: ["輝達", "英偉達"]
-generated_day: '2026-12-15'
+generated_day: '2026-12-16'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---
 
 # NVIDIA
 
-事件 **176** 則：`dropped` 1、`published` 162、`review` 13
+事件 **176** 則：`dropped` 1、`published` 163、`review` 12
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
-| 2026-12-14 | [[Events/evt-2026-12-14-ac90cf\|What Should Companies Invest in When AI Models Keep Getting Better?]] | review |
+| 2026-12-14 | [[Events/evt-2026-12-14-ac90cf\|What Should Companies Invest in When AI Models Keep Getting Better?]] | published |
 | 2026-12-10 | [[Events/evt-2026-12-10-57d9b0\|The Open Data Behind Nemotron Models]] | review |
 | 2026-12-07 | [[Events/evt-2026-12-07-30ac83\|American Manufacturing Needs You, NVIDIA’s Suppliers Say]] | published |
 | 2026-12-07 | [[Events/evt-2026-12-07-114a05\|NVIDIA Open Models Invite Researchers to Break Ground Across Fields]] | published |
