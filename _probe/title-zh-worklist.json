@@ -1,119 +1,55 @@
 [
   {
-    "id": "evt-2026-12-15-0593f5",
-    "title": "How Meesho lets AI clear low-risk pull requests",
-    "company": "OpenAI",
+    "id": "evt-2026-12-16-0ee644",
+    "title": "How Brex is testing Daybreak to speed up security reviews",
+    "company": "industry",
     "track": null,
     "summary": "",
     "stale_zh": null
   },
   {
-    "id": "evt-2026-12-15-0f3c1c",
-    "title": "Gemini Decision 2: A frontier decision model",
+    "id": "evt-2026-12-16-253015",
+    "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
     "company": "Google DeepMind",
     "track": null,
     "summary": "",
     "stale_zh": null
   },
   {
-    "id": "evt-2026-12-15-116f8c",
-    "title": "Disrupting Deceptive Recruitment Russia",
+    "id": "evt-2026-12-16-6fd15f",
+    "title": "Model Hardware Standard Arm",
     "company": "industry",
     "track": null,
     "summary": "",
     "stale_zh": null
   },
   {
-    "id": "evt-2026-12-15-189393",
-    "title": "Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB",
-    "company": "industry",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-15-4ad2e5",
-    "title": "Lyria 4: Evolving music generation into co-production",
-    "company": "industry",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-15-663d6b",
-    "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
-    "company": "Hugging Face",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-15-6c2560",
-    "title": "AI use is accelerating. So is the gap between companies.",
-    "company": "industry",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-15-757b1d",
-    "title": "The judgement bubble",
-    "company": "industry",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-15-9b6e76",
-    "title": "Building Robust and Domain-Adapted Tabular Foundation Models",
-    "company": "Hugging Face",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-15-a544d5",
-    "title": "Dynamic Weird Machine Programming",
+    "id": "evt-2026-12-16-89f9bf",
+    "title": "How Deutsche Telekom turns conversation into connection",
     "company": "OpenAI",
     "track": null,
     "summary": "",
     "stale_zh": null
   },
   {
-    "id": "evt-2026-12-15-c580ea",
-    "title": "Policy Principles Embedded Evaluators",
-    "company": "industry",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-15-cb1683",
-    "title": "Risk Report Updates",
-    "company": "industry",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-15-e842a8",
-    "title": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs",
+    "id": "evt-2026-12-16-b54518",
+    "title": "Hugging Face Memo Series",
     "company": "Hugging Face",
     "track": null,
     "summary": "",
     "stale_zh": null
   },
   {
-    "id": "evt-2026-12-15-e860c8",
-    "title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
-    "company": "Hugging Face",
+    "id": "evt-2026-12-16-d87b1e",
+    "title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
+    "company": "industry",
     "track": null,
     "summary": "",
     "stale_zh": null
   },
   {
-    "id": "evt-2026-12-15-fa1a68",
-    "title": "How Gemini 4 is helping scientists accelerate their research",
+    "id": "evt-2026-12-16-fafec7",
+    "title": "Advancing frontier cyber defense with Gemini Titanium",
     "company": "Google DeepMind",
     "track": null,
     "summary": "",

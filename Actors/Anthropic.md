@@ -10,10 +10,13 @@ tags: [actor, company]
 
 # Anthropic
 
-事件 **155** 則：`published` 145、`review` 10
+事件 **158** 則：`published` 148、`review` 10
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
+| 2026-12-15 | [[Events/evt-2026-12-15-cb1683\|Risk Report Updates]] | published |
+| 2026-12-15 | [[Events/evt-2026-12-15-c580ea\|Policy Principles Embedded Evaluators]] | published |
+| 2026-12-15 | [[Events/evt-2026-12-15-116f8c\|Disrupting Deceptive Recruitment Russia]] | published |
 | 2026-12-06 | [[Events/evt-2026-12-06-011b2a\|Ipo Close]] | published |
 | 2026-12-02 | [[Events/evt-2026-12-02-1a4603\|Finance Agents]] | published |
 | 2026-12-02 | [[Events/evt-2026-12-02-0a3f24\|Claude Design Anthropic Labs]] | published |

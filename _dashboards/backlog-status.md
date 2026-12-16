@@ -16,9 +16,9 @@ generator: scripts/pulse-backlog-status.py
 
 | 量到什麼 | 值 |
 |---|---|
-| 總數 | 909 |
-| `published` | 786 |
-| `review` | 121 |
+| 總數 | 916 |
+| `published` | 800 |
+| `review` | 114 |
 | `dropped` | 2 |
 | 帶 `stale_backfill` | 12 |
 | 同一顆 URL 落在 ≥2 則 Event 的顆數 | 10 |
@@ -61,7 +61,7 @@ generator: scripts/pulse-backlog-status.py
 
 | 量到什麼 | 值 |
 |---|---|
-| 時間 | 2026-12-16T07:32:22+00:00 |
+| 時間 | 2026-12-16T22:49:14+00:00 |
 | 條目 / 來源 | 435 items / 33 sources |
 | status 分佈 | 200 21、304 2、429 1、error 1、robots_disallow 1、robots_unknown 3、skipped_lifecycle 4 |
 | 零產出（200 但 0 筆） | src-mistral-news |

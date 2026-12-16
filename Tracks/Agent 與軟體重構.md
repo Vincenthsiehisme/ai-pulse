@@ -14,10 +14,11 @@ tags: [track]
 
 上面這句是 `_config/narratives.yaml` 的編輯層 `thesis`。每夜重寫的 `now` / `next` **刻意不抄過來**——抄過來會出現兩份可能不一致的同一段話，要讀就去看那個檔。
 
-事件 **104** 則：`published` 87、`review` 17
+事件 **105** 則：`published` 88、`review` 17
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
+| 2026-12-15 | [[Events/evt-2026-12-15-0593f5\|How Meesho lets AI clear low-risk pull requests]] | published |
 | 2026-12-14 | [[Events/evt-2026-12-14-fe03a8\|How teams across MIXI build software with Codex]] | published |
 | 2026-12-14 | [[Events/evt-2026-12-14-8957a7\|Ollive AI keeps agents in check with the Decisions API and Codex]] | published |
 | 2026-12-14 | [[Events/evt-2026-12-14-15db0e\|At CodeRabbit, a designer turns ideas into software with Codex]] | published |

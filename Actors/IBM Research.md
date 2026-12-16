@@ -12,10 +12,11 @@ tags: [actor, company]
 
 > ⚠ **字典裡沒有這家公司。** 它是從 Event 的 `company` 欄位冒出來的，代表 `_config/entities.yaml` 少收了一條——或者 `infer_company()` 推錯了。兩種都要人看一眼。
 
-事件 **6** 則：`published` 1、`review` 5
+事件 **7** 則：`published` 1、`review` 6
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
+| 2026-12-15 | [[Events/evt-2026-12-15-9b6e76\|Building Robust and Domain-Adapted Tabular Foundation Models]] | review |
 | 2026-12-14 | [[Events/evt-2026-12-14-ed8118\|Programmatic Inference: Compiling Requests into Self-Verifying Programs]] | review |
 | 2026-11-18 | [[Events/evt-2026-11-18-c82890\|Time-Series Models in the Streamhouse: A New Frontier and Use Cases]] | review |
 | 2026-11-03 | [[Events/evt-2026-11-03-f8ea3f\|Palette: teaching a small model to build decks in your design language]] | review |

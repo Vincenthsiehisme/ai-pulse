@@ -1,18 +1,219 @@
 [
   {
-    "full_name": "niki914/zafiro",
-    "desc": "BYOK AI Agent on Android - Phone/Browser-Use · JIT Xposed Patching · Shell · SSH · Python · Web Search. Supports Skills & MCP, built with M3E, runs via Shizuku.",
-    "language": "Kotlin",
+    "full_name": "walidboulanouar/freefall",
+    "desc": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+    "language": "Python",
     "topics": [
-      "accessibility",
-      "agent",
-      "ai",
-      "android",
-      "automation",
-      "kotlin"
+      "ai-agent",
+      "claude",
+      "computer-use",
+      "desktop-agent",
+      "gemini",
+      "linux"
     ],
-    "stars": 428,
-    "url": "https://github.com/niki914/zafiro",
+    "stars": 17934,
+    "url": "https://github.com/walidboulanouar/freefall",
+    "stale_zh": null
+  },
+  {
+    "full_name": "codeWithNitish01/OpenUltron",
+    "desc": "Your own voice AI assistant (\"Ultron\") for your PC, for $0. It knows your voice and answers only you, not the TV or a stranger. Live neural-orb HUD, offline wake word, free NVIDIA Nemotron/OpenRouter brain, local Ollama fallback. Built on Stanford's OpenJarvis.",
+    "language": "Python",
+    "topics": [
+      "ai-assistant",
+      "jarvis",
+      "llm",
+      "local-first",
+      "nemotron",
+      "ollama"
+    ],
+    "stars": 877,
+    "url": "https://github.com/codeWithNitish01/OpenUltron",
+    "stale_zh": null
+  },
+  {
+    "full_name": "ShawTim/gemini-app2api",
+    "desc": "Zero-dependency native Gemini App HTTP/2 gateway, Antigravity plugin, MCP server, CLI & coding-agent extensions (Pi, OpenClaw, OpenCode) — Gemini 4 Neon/Carbon/Hydrogen, native Search, Nano Banana images, Lyria music, Veo video/GIF & multimodal PDF/media.",
+    "language": "JavaScript",
+    "topics": [
+      "antigravity",
+      "claude-code",
+      "codex",
+      "dsh",
+      "gemini",
+      "gemini-carbon"
+    ],
+    "stars": 493,
+    "url": "https://github.com/ShawTim/gemini-app2api",
+    "stale_zh": null
+  },
+  {
+    "full_name": "future-agi/omega",
+    "desc": "Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams (Apache-2.0)",
+    "language": "TypeScript",
+    "topics": [
+      "agent-framework",
+      "ai-agents",
+      "autonomous-agents",
+      "mcp",
+      "multi-agent",
+      "open-source"
+    ],
+    "stars": 1451,
+    "url": "https://github.com/future-agi/omega",
+    "stale_zh": null
+  },
+  {
+    "full_name": "yzsind/wodenbase",
+    "desc": "A high-performance MySQL-compatible database for HTAP and AI agents  Mixed transactional and analytical workloads, with native AI retrieval.",
+    "language": "Rust",
+    "topics": [
+      "agent",
+      "data",
+      "database",
+      "mysql",
+      "postgresql",
+      "rag"
+    ],
+    "stars": 430,
+    "url": "https://github.com/yzsind/wodenbase",
+    "stale_zh": null
+  },
+  {
+    "full_name": "sarvarbekabdupattoyev/dictator-win",
+    "desc": "Open-source Hermes AI agent for Windows. Control apps, files and Chrome, run in isolated Docker, send tasks through Telegram, and explore Deep Memory in an interactive graph.",
+    "language": "Python",
+    "topics": [
+      "agent-memory",
+      "ai-agent",
+      "computer-use",
+      "desktop-automation",
+      "dictation",
+      "docker"
+    ],
+    "stars": 1295,
+    "url": "https://github.com/sarvarbekabdupattoyev/dictator-win",
+    "stale_zh": null
+  },
+  {
+    "full_name": "unslothai/unsloth",
+    "desc": "Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more.",
+    "language": "Python",
+    "topics": [
+      "fine-tuning",
+      "llama",
+      "llms",
+      "gemma",
+      "unsloth",
+      "llm"
+    ],
+    "stars": 84374,
+    "url": "https://github.com/unslothai/unsloth",
+    "stale_zh": "本地 UI，可快速執行與訓練 LLM 和 diffusion 模型，支援 GGUF、MLX 等格式"
+  },
+  {
+    "full_name": "SparkofSpike/Brain4Agent",
+    "desc": "Committed to building the world’s most cutting-edge, CJK-first memory module for all mainstream agents. Any issues and PRs are welcome.",
+    "language": "Python",
+    "topics": [
+      "agent-memory",
+      "agent-skills",
+      "agent-tools",
+      "bm25",
+      "chinese",
+      "cjk"
+    ],
+    "stars": 403,
+    "url": "https://github.com/SparkofSpike/Brain4Agent",
+    "stale_zh": null
+  },
+  {
+    "full_name": "Gradiated/grad",
+    "desc": "Open-source post-training stack for developers. Train, evaluate and ship task-specific models.",
+    "language": "Python",
+    "topics": [
+      "ai",
+      "fine-tuning",
+      "llm",
+      "lora",
+      "machine-learning",
+      "mlops"
+    ],
+    "stars": 1317,
+    "url": "https://github.com/Gradiated/grad",
+    "stale_zh": null
+  },
+  {
+    "full_name": "1Panel-dev/MaxKB",
+    "desc": "🔥 MaxKB is an open-source platform for building enterprise-grade agents.  强大易用的开源企业级智能体平台。",
+    "language": "Python",
+    "topics": [
+      "agent",
+      "agentic-ai",
+      "chatbot",
+      "knowledgebase",
+      "langchain",
+      "llm"
+    ],
+    "stars": 23394,
+    "url": "https://github.com/1Panel-dev/MaxKB",
+    "stale_zh": null
+  },
+  {
+    "full_name": "Veloresearch/kinetic",
+    "desc": "The open engine for running AI on your own computer. Fast, exact, open source.",
+    "language": "Rust",
+    "topics": [
+      "cuda",
+      "gguf",
+      "inference",
+      "llama-cpp",
+      "llm",
+      "local-ai"
+    ],
+    "stars": 319,
+    "url": "https://github.com/Veloresearch/kinetic",
+    "stale_zh": null
+  },
+  {
+    "full_name": "MiniMax-AI/OpenAgentCore",
+    "desc": "An open-source implementation of Managed Agents. Run agents in long sessions that call tools and work in a sandbox of their own, on your machines and with your models.",
+    "language": "Go",
+    "topics": [
+      "agent-runtime",
+      "ai-agents",
+      "golang",
+      "llm",
+      "managed-agents",
+      "mcp"
+    ],
+    "stars": 373,
+    "url": "https://github.com/MiniMax-AI/OpenAgentCore",
+    "stale_zh": "開源、可自架的 OpenAI Agents API，透過官方 SDK 在自己的機器跑 Codex、Claude Code"
+  },
+  {
+    "full_name": "ldjx7/multi-agent-account-manager",
+    "desc": "",
+    "language": "Rust",
+    "topics": [],
+    "stars": 1055,
+    "url": "https://github.com/ldjx7/multi-agent-account-manager",
+    "stale_zh": null
+  },
+  {
+    "full_name": "mikutyan4/P-Accept",
+    "desc": "Calibrated paper acceptance probability & positioning for top AI conferences (ICLR, NeurIPS, ICML) with zero-shot transfer to architecture venues — blind peer-anchored ranking, local Web GUI, and Codex/Claude/Gemini Agent Skill.",
+    "language": "Python",
+    "topics": [
+      "academic-writing",
+      "agent-skill",
+      "calibration",
+      "iclr",
+      "llm-evaluation",
+      "neurips"
+    ],
+    "stars": 1237,
+    "url": "https://github.com/mikutyan4/P-Accept",
     "stale_zh": null
   }
 ]

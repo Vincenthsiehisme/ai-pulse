@@ -10,12 +10,15 @@ tags: [actor, company]
 
 # OpenAI
 
-事件 **308** 則：`published` 293、`review` 15
+事件 **311** 則：`published` 297、`review` 14
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
-| 2026-12-15 | [[Events/evt-2026-12-15-a544d5\|Dynamic Weird Machine Programming]] | review |
-| 2026-12-15 | [[Events/evt-2026-12-15-0593f5\|How Meesho lets AI clear low-risk pull requests]] | review |
+| 2026-12-16 | [[Events/evt-2026-12-16-89f9bf\|How Deutsche Telekom turns conversation into connection]] | review |
+| 2026-12-15 | [[Events/evt-2026-12-15-a544d5\|Dynamic Weird Machine Programming]] | published |
+| 2026-12-15 | [[Events/evt-2026-12-15-757b1d\|The judgement bubble]] | published |
+| 2026-12-15 | [[Events/evt-2026-12-15-6c2560\|AI use is accelerating. So is the gap between companies.]] | published |
+| 2026-12-15 | [[Events/evt-2026-12-15-0593f5\|How Meesho lets AI clear low-risk pull requests]] | published |
 | 2026-12-14 | [[Events/evt-2026-12-14-fe03a8\|How teams across MIXI build software with Codex]] | published |
 | 2026-12-14 | [[Events/evt-2026-12-14-8957a7\|Ollive AI keeps agents in check with the Decisions API and Codex]] | published |
 | 2026-12-14 | [[Events/evt-2026-12-14-6c72c8\|OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”]] | published |
