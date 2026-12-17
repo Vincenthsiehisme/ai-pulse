@@ -55,9 +55,9 @@
     "zh": "Agent Skill：一句話需求變成可逐步操作的視覺解說，含經執行模型驗證的圖、語音講解，讀者先預測再練習"
   },
   "Aenvo/MuseLink": {
-    "at": "2026-12-11T07:57:25+00:00",
-    "src_hash": "ab5b92508ffd",
-    "zh": "經 Muse 官方連接器連 Windows、Linux、macOS，不需帳號憑證，限定資料夾、沙箱指令、遠端核准"
+    "at": "2026-12-17T20:11:47+00:00",
+    "src_hash": "d729315c5601",
+    "zh": "擴充 Muse：派任務給本機 coding agent 並審查 Git 證據，跑沙箱指令、管多裝置"
   },
   "Agent-Field/CodeAF": {
     "at": "2026-10-08T20:58:31+00:00",
@@ -143,6 +143,11 @@
     "at": "2026-10-03T18:55:46+00:00",
     "src_hash": "8eb3a7d4ad9d",
     "zh": "AI Agent 助理與開發框架，整合多個 IM 平台、LLM、外掛與 AI 功能，定位為 openclaw 的替代品"
+  },
+  "AtomicBot-ai/Atomic-Chat": {
+    "at": "2026-12-17T20:11:47+00:00",
+    "src_hash": "b7cb022cfb8f",
+    "zh": "給 agent 用的本機 AI 應用與推論引擎，離線執行開放權重 LLM"
   },
   "AtomicBot-ai/atomic-agent": {
     "at": "2026-10-04T18:54:49+00:00",
@@ -359,6 +364,16 @@
     "src_hash": "361156a8b5a7",
     "zh": "幫 Claude Code 等 agent 配記憶、技能、Organic-Driven Dev，開源不綁工具"
   },
+  "GoogleCloudPlatform/knowledge-compiler": {
+    "at": "2026-12-17T20:11:47+00:00",
+    "src_hash": "214f32d0b813",
+    "zh": "給 AI coding agent 跨 session 的本機記憶，文件編成 OKF v0.3 wiki 與 3D 圖"
+  },
+  "Gradiated/grad": {
+    "at": "2026-12-17T20:11:47+00:00",
+    "src_hash": "b489bdba8641",
+    "zh": "給開發者的開源 post-training 工具組：訓練、評估並交付特定任務模型"
+  },
   "Graphicle-AI/graphicle": {
     "at": "2026-10-28T20:42:53+00:00",
     "src_hash": "b6938989b3b8",
@@ -480,9 +495,9 @@
     "zh": "11 個經營 YouTube 頻道的 Claude skill，含腳本、剪輯清單、留存分析"
   },
   "Javis603/token-monitor": {
-    "at": "2026-10-27T20:22:03+00:00",
-    "src_hash": "b052aea9859d",
-    "zh": "本機優先的桌面小工具，追蹤 47 種以上 AI 程式工具的 token 用量與費用"
+    "at": "2026-12-17T20:11:47+00:00",
+    "src_hash": "9c31c6189b71",
+    "zh": "本機優先桌面 app，多裝置同步，追蹤 56+ 種 AI coding 工具的 token 用量與費用"
   },
   "JiangNanGenius/floe-agent": {
     "at": "2026-11-01T19:59:42+00:00",
@@ -490,9 +505,9 @@
     "zh": "iPad 優先的開源 iOS AI Agent，裝置端跑 Linux、Python、Git，自帶 API key"
   },
   "Johnson-Durui/Companion-Space": {
-    "at": "2026-12-04T22:56:45+00:00",
-    "src_hash": "4755d20aeaf0",
-    "zh": "本地優先的二次元 1 對 1 AI 導師，一組 API key 或本機訂閱即可，16 位導師、Qwen3-TTS"
+    "at": "2026-12-17T20:11:47+00:00",
+    "src_hash": "673d4078db39",
+    "zh": "用自己的教材上 1 對 1 AI 課：19 位導師、5 類互動沙箱、FSRS 複習，可免 Key 試課"
   },
   "JordyZomer/lemmalog": {
     "at": "2026-10-04T18:54:49+00:00",
@@ -769,6 +784,11 @@
     "src_hash": "57256537e19c",
     "zh": "開源桌面 AI agent，以昔漣為基礎開發"
   },
+  "PopostAI/popost": {
+    "at": "2026-12-17T20:11:47+00:00",
+    "src_hash": "241ea682bae4",
+    "zh": "用 AI agent 重製爆紅影片與圖文，10+ 平台連結轉成可編輯專案，可本機免費跑"
+  },
   "PrefectHQ/fastmcp": {
     "at": "2026-11-10T21:34:44+00:00",
     "src_hash": "0a2b2642ca68",
@@ -879,6 +899,16 @@
     "src_hash": "6ba194a37ba9",
     "zh": "開源個人 agent，各有 Docker 內的 Linux 桌面，任何模型皆可，Telegram 控制"
   },
+  "SparkofSpike/Brain4Agent": {
+    "at": "2026-12-17T20:11:47+00:00",
+    "src_hash": "2bd2d73bc61b",
+    "zh": "給主流 agent 的記憶模組，以 CJK 為優先；歡迎 issue 與 PR"
+  },
+  "StanislavV01/pdfctx": {
+    "at": "2026-12-17T20:11:47+00:00",
+    "src_hash": "615ee260a695",
+    "zh": "AI agent 的文件檢索，索引不用 LLM，本機 MCP server，搜尋約 50 ms"
+  },
   "StarTrail-org/PixelRAG": {
     "at": "2026-10-04T18:54:49+00:00",
     "src_hash": "8814dfdd0807",
@@ -938,6 +968,11 @@
     "at": "2026-11-19T22:52:21+00:00",
     "src_hash": "a5746d617060",
     "zh": "開源的 CI/CD 可靠性 agent"
+  },
+  "TubeLabHQ/youtube-research-skills": {
+    "at": "2026-12-17T20:11:47+00:00",
+    "src_hash": "9ddae2a598e5",
+    "zh": "YouTube 研究用 AI agent skills：找爆款影片與利基、競品、留言、標題縮圖、贊助商"
   },
   "Unstructured-IO/unstructured": {
     "at": "2026-10-15T19:35:35+00:00",
@@ -1030,9 +1065,9 @@
     "zh": "隱私優先的 AI 會議筆記工具，本機 Whisper/Parakeet 轉錄與講者辨識，不用會議機器人"
   },
   "Zaneris/passenger": {
-    "at": "2026-11-11T22:25:07+00:00",
-    "src_hash": "107725b42cb8",
-    "zh": "用 Avalonia 做的開源 C#/.NET IDE，含除錯器、效能分析與 MCP server"
+    "at": "2026-12-17T20:11:47+00:00",
+    "src_hash": "97258bc03a03",
+    "zh": "免費開源的 C#/.NET IDE，跨 Windows、macOS、Linux，含倒退除錯與效能分析"
   },
   "Zero-Mem/Zero-mem": {
     "at": "2026-10-29T20:47:36+00:00",
@@ -1193,6 +1228,11 @@
     "at": "2026-10-06T20:41:13+00:00",
     "src_hash": "c3a8335eb3dc",
     "zh": "面向生產環境的 AI 工作流 runtime，可開發、驗證、復原複雜工作流並穩定交付成服務"
+  },
+  "allswebtech/hoprig": {
+    "at": "2026-12-17T20:11:47+00:00",
+    "src_hash": "be8a977c8e69",
+    "zh": "在任何電腦或伺服器上安裝並維護 Claude Code 與 OpenCode，經 GitHub 同步，單一儀表板"
   },
   "amitshekhariitbhu/ai-system-design": {
     "at": "2026-11-19T22:52:21+00:00",
@@ -1469,6 +1509,11 @@
     "src_hash": "af12601042f4",
     "zh": "開源自架的 ADE，像聊天 app 一樣操作，支援 Codex、Claude Code，手機可接手任務"
   },
+  "codeWithNitish01/OpenUltron": {
+    "at": "2026-12-17T20:11:47+00:00",
+    "src_hash": "ee55cfacad6c",
+    "zh": "PC 語音 AI 助理「Ultron」，$0 使用，只認你的聲音，離線喚醒詞"
+  },
   "codedogQBY/ReadAny": {
     "at": "2026-10-07T20:56:20+00:00",
     "src_hash": "04c7417bbd6f",
@@ -1574,10 +1619,20 @@
     "src_hash": "e90cf88e0620",
     "zh": "開源 AI 編排框架，建構 LLM 應用，可明確控制檢索、路由、記憶與生成"
   },
+  "didilili/mianstack": {
+    "at": "2026-12-17T20:11:47+00:00",
+    "src_hash": "6e55373a9ecb",
+    "zh": "程式設計師面試題庫：Java、Python、資料庫、演算法、大模型、AI Agent、RAG，免費開源"
+  },
   "diegosouzapw/OmniRoute": {
     "at": "2026-10-18T18:23:02+00:00",
     "src_hash": "b13c19619844",
     "zh": "免費 MIT 授權的 AI gateway，單一端點串 375 家供應商、1,400 多個模型，額度用完自動切換"
+  },
+  "doorlessai/explainer-video": {
+    "at": "2026-12-17T20:11:47+00:00",
+    "src_hash": "ba7d3873994d",
+    "zh": "用純 Three.js 與 Canvas 重現 100+ 個爆紅 YouTube 動畫頻道風格，AI 影片成本 $0"
   },
   "dragonked2/alphacode": {
     "at": "2026-10-15T19:35:35+00:00",
@@ -1773,6 +1828,11 @@
     "at": "2026-11-08T20:04:50+00:00",
     "src_hash": "17feca8d1c29",
     "zh": "全球破甲記憶 muse 版：免信用卡部署加密節點的方法論（無金鑰）"
+  },
+  "future-agi/omega": {
+    "at": "2026-12-17T20:11:47+00:00",
+    "src_hash": "d2b40e6088a4",
+    "zh": "開源框架，給長時間運作、可自我改進的自主 AI agent 與團隊（Apache-2.0）"
   },
   "ganeshmshetty/openclip": {
     "at": "2026-10-22T19:40:44+00:00",
@@ -2334,6 +2394,11 @@
     "src_hash": "1b1cb01471bc",
     "zh": "Playwright 的 MCP server"
   },
+  "mikutyan4/P-Accept": {
+    "at": "2026-12-17T20:11:47+00:00",
+    "src_hash": "eaf10243a5d5",
+    "zh": "估算論文在 ICLR、NeurIPS、ICML 的錄取機率與定位，含本機 Web GUI 與 Agent Skill"
+  },
   "milvus-io/pymilvus": {
     "at": "2026-10-04T18:54:49+00:00",
     "src_hash": "24b8d0d758e3",
@@ -2343,6 +2408,11 @@
     "at": "2026-10-08T20:58:31+00:00",
     "src_hash": "db1b39b8cafd",
     "zh": "給 AI coding agent 的規則集，用來濾掉千篇一律的 AI 介面設計、文字與程式碼"
+  },
+  "mirabase/mirabase": {
+    "at": "2026-12-17T20:11:47+00:00",
+    "src_hash": "e695b66e0d4d",
+    "zh": "Agentic Dropbox：人與 AI agent 共享檔案、知識與記憶，每個 agent 取得精準上下文"
   },
   "mksglu/context-mode": {
     "at": "2026-12-10T06:06:51+00:00",
@@ -2734,6 +2804,11 @@
     "src_hash": "4b3bf9b56047",
     "zh": "快速產生安全的全端應用與 AI agent"
   },
+  "priyankavergadia/fde-cookbook": {
+    "at": "2026-12-17T20:11:47+00:00",
+    "src_hash": "2efc6c5b0409",
+    "zh": "30 個 AI 系統設計範例與可執行 app，另附程式碼教不了的客戶端技能"
+  },
   "promptfoo/promptfoo": {
     "at": "2026-10-22T19:40:44+00:00",
     "src_hash": "0512ee2c4713",
@@ -3034,6 +3109,11 @@
     "src_hash": "f119f30849a5",
     "zh": "跨平台、高效率的 SQLite 擴充，替嵌入式資料庫加上向量搜尋"
   },
+  "ssesweb/local-mcp": {
+    "at": "2026-12-17T20:11:47+00:00",
+    "src_hash": "c7918ce60c55",
+    "zh": "LocalMCP：免 server 的多 agent 編排，涵蓋 67+ 個 AI 引擎與本機 MCP runtime"
+  },
   "stablyai/orca": {
     "at": "2026-11-20T22:29:21+00:00",
     "src_hash": "705ad490836d",
@@ -3160,9 +3240,9 @@
     "zh": "會自己整理的 AI 第二大腦：Claude Code 與 Obsidian 的指南、vault 與腳本"
   },
   "unslothai/unsloth": {
-    "at": "2026-12-15T12:24:54+00:00",
-    "src_hash": "f65e1bfc36f5",
-    "zh": "本地 UI，可快速執行與訓練 LLM 和 diffusion 模型，支援 GGUF、MLX 等格式"
+    "at": "2026-12-17T20:11:47+00:00",
+    "src_hash": "9ff07f3467fe",
+    "zh": "在本機執行與訓練 LLM 和 diffusion 模型，支援 GGUF、MLX、Gemma 4、FLUX"
   },
   "unum-cloud/USearch": {
     "at": "2026-10-24T18:28:06+00:00",
@@ -3233,6 +3313,11 @@
     "at": "2026-12-09T22:37:06+00:00",
     "src_hash": "8446a142ea3a",
     "zh": "本機優先的 AI agent 團隊，有風險的操作先問你，手機也能用，含群聊與 MCP"
+  },
+  "walidboulanouar/freefall": {
+    "at": "2026-12-17T20:11:47+00:00",
+    "src_hash": "fc5e836677f5",
+    "zh": "號稱開源版 OpenAI Skydive：macOS 語音加螢幕 agent，說話就點擊，可搭任何模型"
   },
   "wangmiaozero/pi-harness": {
     "at": "2026-10-15T19:35:35+00:00",
@@ -3363,6 +3448,11 @@
     "at": "2026-12-15T12:24:54+00:00",
     "src_hash": "ca4c6bc3407c",
     "zh": "Hermes Agent 的 Rust 移植版，不需要 Python 或 Node.js 就能執行"
+  },
+  "yzsind/wodenbase": {
+    "at": "2026-12-17T20:11:47+00:00",
+    "src_hash": "a614c964d6cf",
+    "zh": "相容 MySQL 的高效能資料庫，支援 HTAP 混合負載，內建 AI 檢索"
   },
   "zaxiu88888/issue-rag": {
     "at": "2026-11-13T21:46:45+00:00",

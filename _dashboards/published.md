@@ -1,6 +1,32 @@
-# 已發布事件（800）
+# 已發布事件（811）
 
 > 由 pulse-dashboard.py 自動產生，只列 status: published。
+
+## 2026-12-17
+- **[[Events/evt-2026-12-17-22a5d1|Global post-election report]]** — OpenAI · policy · conf 73 · heat 未量測
+  OpenAI 發布 2026 全球選舉後報告，回顧 ChatGPT 在選舉資訊與防濫用上的作法。
+- **[[Events/evt-2026-12-17-2b0039|PerfectTed is making AI everyone’s advantage]]** — OpenAI · product · conf 80 · heat 未量測
+  抹茶品牌 PerfectTed 用 ChatGPT、Codex 與 OpenAI API 自動化工作流程。
+- **[[Events/evt-2026-12-17-543166|Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch]]** — IBM · model-capability · conf 73 · heat 未量測
+  IBM Granite 發布 Granite Switch 4.1.2，標題說用它來增強前沿模型。
+- **[[Events/evt-2026-12-17-d4c527|Adding segmentation and text-free pointing to vLLM for Molmo 3]]** — Ai2 · infra · conf 73 · heat 未量測
+  Ai2 為 Molmo 3 在 vLLM 加上分割與無文字指點功能。
+
+## 2026-12-16
+- **[[Events/evt-2026-12-16-0ee644|How Brex is testing Daybreak to speed up security reviews]]** — OpenAI · product · conf 73 · heat 未量測
+  Brex 在應用程式資安審查上試用 Daybreak，工程師從早期審查學到怎麼排警報優先序。
+- **[[Events/evt-2026-12-16-253015|Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1]]** — Google DeepMind · model-capability · conf 80 · heat 未量測
+  Google DeepMind 發表 Gemini Live 1 與 Gemini Live Duplex 1，內容我們只給標題與連結。
+- **[[Events/evt-2026-12-16-6fd15f|Model Hardware Standard Arm]]** — Anthropic · infra · conf 73 · heat 未量測
+  Anthropic 發了一篇標題為「Model Hardware Standard Arm」的文章，內文我們只給連結。
+- **[[Events/evt-2026-12-16-89f9bf|How Deutsche Telekom turns conversation into connection]]** — OpenAI · product · conf 73 · heat 未量測
+  Deutsche Telekom 用 OpenAI 模型與 Codex，把即時 AI 翻譯做進電話通話。
+- **[[Events/evt-2026-12-16-b54518|Hugging Face Memo Series]]** — Hugging Face · policy · conf 73 · heat 未量測
+  Hugging Face 的「Memo Series」文章網址帶 security，但來源摘要沒有內容。
+- **[[Events/evt-2026-12-16-d87b1e|tokenizers v1.0.0: Faster. Correct. Everywhere.]]** — Hugging Face · infra · conf 73 · heat 未量測
+  tokenizers 發布 v1.0.0，標題主打更快、更正確、到處能用。
+- **[[Events/evt-2026-12-16-fafec7|Advancing frontier cyber defense with Gemini Titanium]]** — Google DeepMind · model-capability · conf 80 · heat 未量測
+  Google DeepMind 發表 Gemini Titanium 用於前沿網路防禦，內容我們只給標題與連結。
 
 ## 2026-12-15
 - **[[Events/evt-2026-12-15-0593f5|How Meesho lets AI clear low-risk pull requests]]** — OpenAI · product · conf 73 · heat 未量測

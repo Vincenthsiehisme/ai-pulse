@@ -1,15 +1,8 @@
-# 被門禁擋下（120）
+# 被門禁擋下（109）
 
 > status: review，未通過 readiness gate。多為行銷 PR 或非 AI 政策噪音。
 
-- **[[Events/evt-2026-12-17-22a5d1|Global post-election report]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-17-2b0039|PerfectTed is making AI everyone’s advantage]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-17-543166|Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch]]** — Hugging Face — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-17-d4c527|Adding segmentation and text-free pointing to vLLM for Molmo 3]]** — Hugging Face — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-16-253015|Pushing the frontier of natural conversations with Gemini Live 1 and G]]** — Google DeepMind — blockers: placeholder_content, thin_by_policy, missing_category, missing_track
-- **[[Events/evt-2026-12-16-89f9bf|How Deutsche Telekom turns conversation into connection]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-16-b54518|Hugging Face Memo Series]]** — Hugging Face — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-16-fafec7|Advancing frontier cyber defense with Gemini Titanium]]** — Google DeepMind — blockers: placeholder_content, thin_by_policy, missing_category, missing_track
+- **[[Events/evt-2026-12-17-2e33b6|SmolSwarm: learning to collaborate through self-distillation]]** — Hugging Face — blockers: thin_research_analysis
 - **[[Events/evt-2026-12-15-9b6e76|Building Robust and Domain-Adapted Tabular Foundation Models]]** — IBM Research — blockers: thin_research_analysis
 - **[[Events/evt-2026-12-14-ed8118|Programmatic Inference: Compiling Requests into Self-Verifying Program]]** — IBM Research — blockers: thin_research_analysis
 - **[[Events/evt-2026-12-11-018de8|Swarms, Solos, Messageboards, and Artifactory: When does it help to le]]** — Hugging Face — blockers: thin_research_analysis
@@ -101,11 +94,7 @@
 - **[[Events/evt-2026-05-21-814d64|We’re launching the Google DeepMind Accelerator program in Asia Pacifi]]** — Google DeepMind — blockers: stale_backfill
 - **[[Events/evt-2026-05-17-c9a5ce|Introducing Google Antigravity 2.0]]** — Google — blockers: stale_backfill
 - **[[Events/evt-2026-05-17-feeb57|Introducing Gemini Omni]]** — Google — blockers: stale_backfill
-- **[[Events/evt-2026-12-17-2e33b6|SmolSwarm: learning to collaborate through self-distillation]]** — industry — blockers: placeholder_content, thin_fact, generic_entity, missing_category, missing_track
-- **[[Events/evt-2026-12-17-827472|Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness]]** — industry — blockers: placeholder_content, thin_fact, generic_entity, missing_category, missing_track
-- **[[Events/evt-2026-12-16-0ee644|How Brex is testing Daybreak to speed up security reviews]]** — industry — blockers: placeholder_content, thin_fact, generic_entity, missing_category, missing_track
-- **[[Events/evt-2026-12-16-6fd15f|Model Hardware Standard Arm]]** — industry — blockers: placeholder_content, thin_by_policy, generic_entity, missing_category, missing_track
-- **[[Events/evt-2026-12-16-d87b1e|tokenizers v1.0.0: Faster. Correct. Everywhere.]]** — industry — blockers: placeholder_content, thin_fact, generic_entity, missing_category, missing_track
+- **[[Events/evt-2026-12-17-827472|Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness]]** — industry — blockers: thin_research_analysis, generic_entity
 - **[[Events/evt-2026-12-14-eb5f54|Is insurance the answer?]]** — industry — blockers: generic_entity
 - **[[Events/evt-2026-12-10-98b5c8|Open, Standardized Reporting for the EU AI Office’s Harmful Manipulati]]** — industry — blockers: generic_entity
 - **[[Events/evt-2026-12-10-c1be82|Phonon TTS now speaks 15 languages]]** — industry — blockers: generic_entity
