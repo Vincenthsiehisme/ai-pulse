@@ -3,17 +3,19 @@ id: actor-huggingface
 kind: company
 in_dictionary: true
 aliases: ["HuggingFace", "抱抱臉", "HF"]
-generated_day: '2026-12-16'
+generated_day: '2026-12-17'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---
 
 # Hugging Face
 
-事件 **51** 則：`published` 36、`review` 15
+事件 **53** 則：`published` 36、`review` 17
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
+| 2026-12-17 | [[Events/evt-2026-12-17-d4c527\|Adding segmentation and text-free pointing to vLLM for Molmo 3]] | review |
+| 2026-12-17 | [[Events/evt-2026-12-17-543166\|Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch]] | review |
 | 2026-12-16 | [[Events/evt-2026-12-16-b54518\|Hugging Face Memo Series]] | review |
 | 2026-12-15 | [[Events/evt-2026-12-15-663d6b\|Introducing Diffusers.js: local image, video and music generation in your browser]] | published |
 | 2026-12-15 | [[Events/evt-2026-12-15-189393\|Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB]] | published |

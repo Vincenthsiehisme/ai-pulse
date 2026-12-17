@@ -1,11 +1,11 @@
 ---
-generated_day: '2026-12-16'
+generated_day: '2026-12-17'
 generator: scripts/pulse-dictionary-gaps.py
 ---
 
 # 字典補漏候選（跨天累積）
 
-語料範圍：**138 天**（2026-07-24 … 2026-12-16），去重後 **9194** 列。
+語料範圍：**139 天**（2026-07-24 … 2026-12-17），去重後 **9258** 列。
 晉升門檻：跨 ≥2 來源、≥3 次（`gate.yaml` 的 `clustering.unknown_entity`，與 `_probe/<日>/report.md`
 的當班區塊讀同一份）。
 
@@ -18,10 +18,10 @@ generator: scripts/pulse-dictionary-gaps.py
 | 候選 | 次數 | 來源數 |
 |---|---|---|
 | Show HN | 284 | 2 |
-| Apple | 193 | 6 |
-| Amazon | 161 | 7 |
+| Apple | 196 | 7 |
+| Amazon | 162 | 7 |
 | Jensen Huang | 98 | 7 |
-| Here | 92 | 9 |
+| Here | 93 | 9 |
 | There | 84 | 10 |
 | LLMs | 81 | 14 |
 | CEO | 81 | 7 |
@@ -29,54 +29,54 @@ generator: scripts/pulse-dictionary-gaps.py
 | They | 74 | 9 |
 | U.S | 73 | 8 |
 | September | 72 | 8 |
-| Muse | 69 | 6 |
-| China | 68 | 9 |
-| After | 67 | 6 |
-| One | 66 | 11 |
+| China | 72 | 9 |
+| Muse | 71 | 6 |
+| After | 68 | 6 |
+| One | 67 | 11 |
+| November | 67 | 8 |
 | Trump | 66 | 5 |
-| November | 66 | 8 |
 | October | 62 | 8 |
 | Huang | 60 | 6 |
 | Pro | 58 | 9 |
+| Linux | 56 | 6 |
 | Python | 55 | 5 |
-| Linux | 55 | 6 |
 | When | 54 | 13 |
 | With | 54 | 10 |
-| Chinese | 51 | 8 |
+| Chinese | 52 | 8 |
 | San Francisco | 50 | 10 |
 | Rust | 49 | 3 |
+| Android | 49 | 4 |
 | AI-generated | 48 | 9 |
-| Android | 48 | 4 |
 | AI-powered | 47 | 10 |
+| Windows | 47 | 6 |
 | July | 46 | 10 |
-| Windows | 46 | 6 |
+| These | 45 | 8 |
 | Last | 44 | 7 |
-| These | 43 | 8 |
 | Astra | 43 | 7 |
 | SpaceX | 42 | 9 |
 | IPO | 42 | 9 |
 | Tuesday | 40 | 7 |
+| Best Buy | 40 | 2 |
 | Wednesday | 39 | 5 |
-| Best Buy | 39 | 2 |
 | Learn | 38 | 6 |
 | API | 38 | 6 |
 | August | 38 | 8 |
 | Building | 37 | 14 |
+| YouTube | 37 | 7 |
 | Monday | 36 | 7 |
-| YouTube | 36 | 7 |
 | June | 35 | 7 |
 | Elon Musk | 35 | 5 |
 | While | 35 | 4 |
 | Research | 34 | 7 |
 | Some | 34 | 9 |
+| Mac | 34 | 5 |
 | Friday | 34 | 4 |
-| Mac | 33 | 5 |
 | Samsung | 33 | 5 |
 | Xbox | 33 | 2 |
 | Europe | 32 | 8 |
 | Thursday | 31 | 6 |
 | Over | 31 | 7 |
-| Switch | 31 | 2 |
+| Ask HN | 31 | 2 |
 
 ## 單來源高頻（觀察用，不列入晉升）
 
@@ -87,11 +87,11 @@ generator: scripts/pulse-dictionary-gaps.py
 
 | 候選 | 次數 | 唯一來源 |
 |---|---|---|
-| The Download | 106 | src-media-mit-techreview |
+| The Download | 107 | src-media-mit-techreview |
 | TechCrunch Disrupt | 77 | src-media-techcrunch |
 | Tags | 49 | src-kol-simonwillison |
 | Datasette | 47 | src-kol-simonwillison |
-| A Blog | 44 | src-hf-blog |
+| A Blog | 45 | src-hf-blog |
 | Hi HN | 37 | src-hn-frontpage |
 | Register | 32 | src-media-techcrunch |
 | Launch HN | 31 | src-hn-frontpage |
@@ -99,16 +99,16 @@ generator: scripts/pulse-dictionary-gaps.py
 | Opt | 30 | src-media-theverge |
 | MIT Technology Review | 28 | src-media-mit-techreview |
 | Import AI | 24 | src-kol-importai |
+| Is Hiring | 23 | src-hn-frontpage |
 | Highlights | 22 | src-gh-vllm-releases |
-| Is Hiring | 22 | src-hn-frontpage |
 | Hey HN | 20 | src-hn-frontpage |
 | GeForce NOW | 19 | src-nvidia-blog |
 | The Stepback | 19 | src-media-theverge |
+| Datasette Agent | 17 | src-kol-simonwillison |
 | Installer No | 17 | src-media-theverge |
 | Verge-iest | 17 | src-media-theverge |
 | Installer | 17 | src-media-theverge |
 | The Algorithm | 16 | src-media-mit-techreview |
-| Datasette Agent | 16 | src-kol-simonwillison |
 | PlayStation | 15 | src-media-theverge |
 | Roundtables | 15 | src-media-mit-techreview |
 | Verge | 15 | src-media-theverge |
@@ -122,30 +122,30 @@ generator: scripts/pulse-dictionary-gaps.py
 | Apple TV | 11 | src-media-theverge |
 | Series A | 11 | src-media-techcrunch |
 | Optimizer | 11 | src-media-theverge |
+| Datasette Advent Day | 11 | src-kol-simonwillison |
 | Code | 10 | src-hn-frontpage |
 | Open-source | 10 | src-hn-frontpage |
 | Startup Battlefield | 10 | src-media-techcrunch |
 | Moscone West | 10 | src-media-techcrunch |
 | October Prime Day | 10 | src-media-theverge |
-| Datasette Advent Day | 10 | src-kol-simonwillison |
 | AMENDMENTS | 9 | src-ep-itre |
 | Establishing | 9 | src-ep-itre |
 | Regulations | 9 | src-ep-itre |
 | European Biotech Act | 9 | src-ep-itre |
+| Related | 9 | src-hn-frontpage |
 | YC S23 | 9 | src-hn-frontpage |
 | RCE | 9 | src-hn-frontpage |
+| Thankfully | 9 | src-media-theverge |
 | At TechCrunch Disrupt | 8 | src-media-techcrunch |
 | Decoder | 8 | src-media-theverge |
 | Bose | 8 | src-media-theverge |
-| Thankfully | 8 | src-media-theverge |
-| Related | 7 | src-hn-frontpage |
+| IBM Granite | 8 | src-hf-blog |
 | RAMageddon | 7 | src-media-theverge |
 | Woot | 7 | src-media-theverge |
 | Galaxy Z Fold | 7 | src-media-theverge |
 | Spider-Man | 7 | src-media-theverge |
 | Innovators Under | 7 | src-media-mit-techreview |
 | Browser | 7 | src-hn-frontpage |
-| IBM Granite | 7 | src-hf-blog |
 | Zelda | 7 | src-media-theverge |
 
 ## 這一頁不保證什麼

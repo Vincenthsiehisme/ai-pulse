@@ -54,5 +54,53 @@
     "track": null,
     "summary": "",
     "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-17-22a5d1",
+    "title": "Global post-election report",
+    "company": "OpenAI",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-17-2b0039",
+    "title": "PerfectTed is making AI everyone’s advantage",
+    "company": "OpenAI",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-17-2e33b6",
+    "title": "SmolSwarm: learning to collaborate through self-distillation",
+    "company": "industry",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-17-543166",
+    "title": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
+    "company": "Hugging Face",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-17-827472",
+    "title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
+    "company": "industry",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-17-d4c527",
+    "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+    "company": "Hugging Face",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
   }
 ]

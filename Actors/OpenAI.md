@@ -3,17 +3,19 @@ id: actor-openai
 kind: company
 in_dictionary: true
 aliases: ["Open AI", "OpenAI Inc"]
-generated_day: '2026-12-16'
+generated_day: '2026-12-17'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---
 
 # OpenAI
 
-事件 **311** 則：`published` 297、`review` 14
+事件 **313** 則：`published` 297、`review` 16
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
+| 2026-12-17 | [[Events/evt-2026-12-17-2b0039\|PerfectTed is making AI everyone’s advantage]] | review |
+| 2026-12-17 | [[Events/evt-2026-12-17-22a5d1\|Global post-election report]] | review |
 | 2026-12-16 | [[Events/evt-2026-12-16-89f9bf\|How Deutsche Telekom turns conversation into connection]] | review |
 | 2026-12-15 | [[Events/evt-2026-12-15-a544d5\|Dynamic Weird Machine Programming]] | published |
 | 2026-12-15 | [[Events/evt-2026-12-15-757b1d\|The judgement bubble]] | published |

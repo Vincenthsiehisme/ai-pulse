@@ -11,7 +11,7 @@
       "gemini",
       "linux"
     ],
-    "stars": 17934,
+    "stars": 25043,
     "url": "https://github.com/walidboulanouar/freefall",
     "stale_zh": null
   },
@@ -27,24 +27,24 @@
       "nemotron",
       "ollama"
     ],
-    "stars": 877,
+    "stars": 1166,
     "url": "https://github.com/codeWithNitish01/OpenUltron",
     "stale_zh": null
   },
   {
-    "full_name": "ShawTim/gemini-app2api",
-    "desc": "Zero-dependency native Gemini App HTTP/2 gateway, Antigravity plugin, MCP server, CLI & coding-agent extensions (Pi, OpenClaw, OpenCode) — Gemini 4 Neon/Carbon/Hydrogen, native Search, Nano Banana images, Lyria music, Veo video/GIF & multimodal PDF/media.",
-    "language": "JavaScript",
+    "full_name": "PopostAI/popost",
+    "desc": "Remake viral videos and image posts with AI agents. Turn links from 10+ platforms, including TikTok, Instagram, and YouTube, into editable projects. 200+ templates and support for 20+ agents including Codex and Claude Code. Free to run locally.",
+    "language": "HTML",
     "topics": [
-      "antigravity",
+      "agent-skills",
+      "ai-agents",
+      "ai-video",
+      "carousel-generator",
       "claude-code",
-      "codex",
-      "dsh",
-      "gemini",
-      "gemini-carbon"
+      "codex"
     ],
-    "stars": 493,
-    "url": "https://github.com/ShawTim/gemini-app2api",
+    "stars": 3614,
+    "url": "https://github.com/PopostAI/popost",
     "stale_zh": null
   },
   {
@@ -59,9 +59,25 @@
       "multi-agent",
       "open-source"
     ],
-    "stars": 1451,
+    "stars": 1818,
     "url": "https://github.com/future-agi/omega",
     "stale_zh": null
+  },
+  {
+    "full_name": "Zaneris/passenger",
+    "desc": "A free, open-source IDE for C# and .NET on Windows, macOS and Linux: step back debugging, Hot Reload, a CPU and memory profiler, database tools, live XAML previews, Godot games, Aspire and containers, and tools your AI coding agent can use.",
+    "language": "C#",
+    "topics": [
+      "avalonia",
+      "csharp",
+      "debugger",
+      "dotnet",
+      "ide",
+      "mcp"
+    ],
+    "stars": 2128,
+    "url": "https://github.com/Zaneris/passenger",
+    "stale_zh": "用 Avalonia 做的開源 C#/.NET IDE，含除錯器、效能分析與 MCP server"
   },
   {
     "full_name": "yzsind/wodenbase",
@@ -75,24 +91,120 @@
       "postgresql",
       "rag"
     ],
-    "stars": 430,
+    "stars": 461,
     "url": "https://github.com/yzsind/wodenbase",
     "stale_zh": null
   },
   {
-    "full_name": "sarvarbekabdupattoyev/dictator-win",
-    "desc": "Open-source Hermes AI agent for Windows. Control apps, files and Chrome, run in isolated Docker, send tasks through Telegram, and explore Deep Memory in an interactive graph.",
+    "full_name": "AtomicBot-ai/Atomic-Chat",
+    "desc": "Local AI app and inference engine for agents. Run open-weight LLMs locally — private, 100% offline on your computer. Join our Discord: https://discord.com/invite/8wGSsvmg4V",
+    "language": "TypeScript",
+    "topics": [
+      "ai-chat",
+      "ai-tools",
+      "apple-silicon",
+      "chatgpt",
+      "deepseek",
+      "desktop-app"
+    ],
+    "stars": 3696,
+    "url": "https://github.com/AtomicBot-ai/Atomic-Chat",
+    "stale_zh": null
+  },
+  {
+    "full_name": "Aenvo/MuseLink",
+    "desc": "MuseLink extends what Muse can do on your own computers: dispatch tasks to local coding agents with approval and Git-evidence review, run sandboxed commands, and manage multiple devices — through Muse's official connector, without ever touching your account. UI & docs in 简体中文 · English · 日本語 · 한국어.",
+    "language": "Rust",
+    "topics": [
+      "access-control",
+      "agent-orchestration",
+      "cloudflare-tunnel",
+      "command-execution",
+      "desktop-app",
+      "file-access"
+    ],
+    "stars": 796,
+    "url": "https://github.com/Aenvo/MuseLink",
+    "stale_zh": "經 Muse 官方連接器連 Windows、Linux、macOS，不需帳號憑證，限定資料夾、沙箱指令、遠端核准"
+  },
+  {
+    "full_name": "StanislavV01/pdfctx",
+    "desc": "Document retrieval for AI agents (PDF, Word, PowerPoint, HTML). Same FinanceBench accuracy as PageIndex (97%) with no LLM at indexing; local MCP server, ~50 ms search.",
+    "language": "Python",
+    "topics": [
+      "agents",
+      "ai-agents",
+      "claude",
+      "document-retrieval",
+      "fastapi",
+      "financebench"
+    ],
+    "stars": 729,
+    "url": "https://github.com/StanislavV01/pdfctx",
+    "stale_zh": null
+  },
+  {
+    "full_name": "priyankavergadia/fde-cookbook",
+    "desc": "How to become a top 1% Forward Deployed Engineer: 30 AI system design recipes with runnable apps (one a day, 1-30 December), plus the customer skills code won't teach you.",
+    "language": "Python",
+    "topics": [
+      "agents",
+      "ai-agents",
+      "ai-engineer",
+      "ai-engineering",
+      "career",
+      "claude"
+    ],
+    "stars": 331,
+    "url": "https://github.com/priyankavergadia/fde-cookbook",
+    "stale_zh": null
+  },
+  {
+    "full_name": "Johnson-Durui/Companion-Space",
+    "desc": "伴学空间 · 带自己的教材课件上 1v1 AI 课：19 位原创导师、5 类沙箱互动世界与 FSRS 间隔复习。附 86 秒宣传片《光的另一端》与免 Key 在线试课 | Local-first AI tutor for your PDFs & slides with 19 tutors, 5 playable worlds & zero-API-key demo.",
+    "language": "Python",
+    "topics": [
+      "ai-companion",
+      "fastapi",
+      "local-first",
+      "rag",
+      "self-hosted",
+      "voice-ai"
+    ],
+    "stars": 1023,
+    "url": "https://github.com/Johnson-Durui/Companion-Space",
+    "stale_zh": "本地優先的二次元 1 對 1 AI 導師，一組 API key 或本機訂閱即可，16 位導師、Qwen3-TTS"
+  },
+  {
+    "full_name": "mirabase/mirabase",
+    "desc": "Agentic Dropbox. Files in, memory out: people and AI agents share files, knowledge and memory in one place, and each agent gets precise context.",
+    "language": "TypeScript",
+    "topics": [
+      "agent-memory",
+      "agentic-ai",
+      "ai-agents",
+      "ai-memory",
+      "claude-code",
+      "context-engineering"
+    ],
+    "stars": 474,
+    "url": "https://github.com/mirabase/mirabase",
+    "stale_zh": null
+  },
+  {
+    "full_name": "GoogleCloudPlatform/knowledge-compiler",
+    "desc": "Give AI coding agents persistent, local memory across sessions: compile decks, PDFs, docs, and chats into an OKF v0.3 Markdown wiki and 3D WebGL graph.",
     "language": "Python",
     "topics": [
       "agent-memory",
-      "ai-agent",
-      "computer-use",
-      "desktop-automation",
-      "dictation",
-      "docker"
+      "agent-skills",
+      "ai-agents",
+      "antigravity",
+      "gemini-cli",
+      "knowledge-base"
     ],
-    "stars": 1295,
-    "url": "https://github.com/sarvarbekabdupattoyev/dictator-win",
+    "stars": 387,
+    "url": "https://github.com/GoogleCloudPlatform/knowledge-compiler",
     "stale_zh": null
   },
   {
@@ -107,9 +219,82 @@
       "unsloth",
       "llm"
     ],
-    "stars": 84374,
+    "stars": 84473,
     "url": "https://github.com/unslothai/unsloth",
     "stale_zh": "本地 UI，可快速執行與訓練 LLM 和 diffusion 模型，支援 GGUF、MLX 等格式"
+  },
+  {
+    "full_name": "TubeLabHQ/youtube-research-skills",
+    "desc": "AI agent skills for YouTube research. Outlier videos, niche finding & validation, competitor research, comment mining, title formulas, thumbnail concepts, script breakdowns, monetization gaps & sponsor prospecting. Powered by TubeLab. Works with Claude Code, Cursor, Codex, ChatGPT, Grok.",
+    "language": "JavaScript",
+    "topics": [
+      "agent-skills",
+      "ai-agents",
+      "claude-code",
+      "claude-skills",
+      "codex",
+      "codex-skill"
+    ],
+    "stars": 1539,
+    "url": "https://github.com/TubeLabHQ/youtube-research-skills",
+    "stale_zh": null
+  },
+  {
+    "full_name": "allswebtech/hoprig",
+    "desc": "Hoprig sets up and keeps Claude Code and OpenCode on any computer or server, syncs projects through GitHub, and runs it all from one dashboard, also on a phone.",
+    "language": "JavaScript",
+    "topics": [
+      "agent-skills",
+      "ai-coding",
+      "claude",
+      "claude-code",
+      "cli",
+      "coding-agent"
+    ],
+    "stars": 1180,
+    "url": "https://github.com/allswebtech/hoprig",
+    "stale_zh": null
+  },
+  {
+    "full_name": "didilili/mianstack",
+    "desc": "🚀 面栈 MianStack｜程序员面试题库天花板！Java、Python、数据库、算法、大模型、AI Agent、RAG 一栈备齐。真实面经关联高频考点，按公司、岗位定向备考；图文题解、精华专题、项目源码拆解，全系标配。面试官出题，面栈出招！免费开源，持续更新。",
+    "language": "JavaScript",
+    "topics": [
+      "agent",
+      "agentic-ai",
+      "ai-agent",
+      "ai-engineering",
+      "ai-interview",
+      "artificial-intelligence"
+    ],
+    "stars": 311,
+    "url": "https://github.com/didilili/mianstack",
+    "stale_zh": null
+  },
+  {
+    "full_name": "doorlessai/explainer-video",
+    "desc": "Recreate the visual styles of 100+ viral YouTube 3D & animation channels (Vox, Kurzgesagt, Fern, 3Blue1Brown & more) in pure Three.js & Canvas code — $0 AI video cost. Skill for Claude Code, Codex, Antigravity & Cursor.",
+    "language": "HTML",
+    "topics": [
+      "agent-skills",
+      "claude-code",
+      "claude-skills",
+      "code-animation",
+      "codex",
+      "codex-skill"
+    ],
+    "stars": 3134,
+    "url": "https://github.com/doorlessai/explainer-video",
+    "stale_zh": null
+  },
+  {
+    "full_name": "ldjx7/multi-agent-account-manager",
+    "desc": "",
+    "language": "Rust",
+    "topics": [],
+    "stars": 1263,
+    "url": "https://github.com/ldjx7/multi-agent-account-manager",
+    "stale_zh": null
   },
   {
     "full_name": "SparkofSpike/Brain4Agent",
@@ -123,8 +308,33 @@
       "chinese",
       "cjk"
     ],
-    "stars": 403,
+    "stars": 430,
     "url": "https://github.com/SparkofSpike/Brain4Agent",
+    "stale_zh": null
+  },
+  {
+    "full_name": "Javis603/token-monitor",
+    "desc": "Local-first desktop app with multi-device sync. Track token usage, costs, limits, and sessions across 56+ AI coding tools — Claude Code, Codex, Cursor, OpenCode, Antigravity, OpenClaw, and more.",
+    "language": "JavaScript",
+    "topics": [
+      "ai",
+      "ai-tools",
+      "antigravity",
+      "claude-code",
+      "codex",
+      "cursor"
+    ],
+    "stars": 4551,
+    "url": "https://github.com/Javis603/token-monitor",
+    "stale_zh": "本機優先的桌面小工具，追蹤 47 種以上 AI 程式工具的 token 用量與費用"
+  },
+  {
+    "full_name": "ssesweb/local-mcp",
+    "desc": "LocalMCP - Zero-server multi-agent orchestration across 67+ AI engines & local system MCP runtime with smart tunneling",
+    "language": "JavaScript",
+    "topics": [],
+    "stars": 369,
+    "url": "https://github.com/ssesweb/local-mcp",
     "stale_zh": null
   },
   {
@@ -139,65 +349,8 @@
       "machine-learning",
       "mlops"
     ],
-    "stars": 1317,
+    "stars": 1395,
     "url": "https://github.com/Gradiated/grad",
-    "stale_zh": null
-  },
-  {
-    "full_name": "1Panel-dev/MaxKB",
-    "desc": "🔥 MaxKB is an open-source platform for building enterprise-grade agents.  强大易用的开源企业级智能体平台。",
-    "language": "Python",
-    "topics": [
-      "agent",
-      "agentic-ai",
-      "chatbot",
-      "knowledgebase",
-      "langchain",
-      "llm"
-    ],
-    "stars": 23394,
-    "url": "https://github.com/1Panel-dev/MaxKB",
-    "stale_zh": null
-  },
-  {
-    "full_name": "Veloresearch/kinetic",
-    "desc": "The open engine for running AI on your own computer. Fast, exact, open source.",
-    "language": "Rust",
-    "topics": [
-      "cuda",
-      "gguf",
-      "inference",
-      "llama-cpp",
-      "llm",
-      "local-ai"
-    ],
-    "stars": 319,
-    "url": "https://github.com/Veloresearch/kinetic",
-    "stale_zh": null
-  },
-  {
-    "full_name": "MiniMax-AI/OpenAgentCore",
-    "desc": "An open-source implementation of Managed Agents. Run agents in long sessions that call tools and work in a sandbox of their own, on your machines and with your models.",
-    "language": "Go",
-    "topics": [
-      "agent-runtime",
-      "ai-agents",
-      "golang",
-      "llm",
-      "managed-agents",
-      "mcp"
-    ],
-    "stars": 373,
-    "url": "https://github.com/MiniMax-AI/OpenAgentCore",
-    "stale_zh": "開源、可自架的 OpenAI Agents API，透過官方 SDK 在自己的機器跑 Codex、Claude Code"
-  },
-  {
-    "full_name": "ldjx7/multi-agent-account-manager",
-    "desc": "",
-    "language": "Rust",
-    "topics": [],
-    "stars": 1055,
-    "url": "https://github.com/ldjx7/multi-agent-account-manager",
     "stale_zh": null
   },
   {
@@ -212,7 +365,7 @@
       "llm-evaluation",
       "neurips"
     ],
-    "stars": 1237,
+    "stars": 1292,
     "url": "https://github.com/mikutyan4/P-Accept",
     "stale_zh": null
   }
