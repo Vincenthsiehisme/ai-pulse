@@ -3,7 +3,7 @@ id: actor-moonshot
 kind: company
 in_dictionary: true
 aliases: ["月之暗面"]
-generated_day: '2026-12-17'
+generated_day: '2026-12-18'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---

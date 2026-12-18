@@ -55,7 +55,7 @@
   NVIDIA 在 Hugging Face 發文，介紹 Kumo-Labs 的表格語言預測模型，把表格的 in-context learning 帶進 LLM。
 - **[[Events/evt-2026-12-15-e860c8|Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation]]** — Multiverse Computing · research · conf 73 · heat 未量測
   Multiverse Computing 發文，說 Ash 能在 8 GB 的 Jetson 上驅動實體機械手臂，技能在模擬中學成。
-- **[[Events/evt-2026-12-15-fa1a68|How Gemini 4 is helping scientists accelerate their research]]** — Google DeepMind · model-capability · conf 73 · heat 未量測
+- **[[Events/evt-2026-12-15-fa1a68|How Gemini 4 is helping scientists accelerate their research]]** — Google DeepMind · model-capability · conf 80 · heat 未量測
   Google DeepMind 發文談 Gemini 4 如何協助科學家加速研究，內文我們不取。
 
 ## 2026-12-14

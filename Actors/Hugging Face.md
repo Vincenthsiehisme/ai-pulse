@@ -3,20 +3,21 @@ id: actor-huggingface
 kind: company
 in_dictionary: true
 aliases: ["HuggingFace", "抱抱臉", "HF"]
-generated_day: '2026-12-17'
+generated_day: '2026-12-18'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---
 
 # Hugging Face
 
-事件 **53** 則：`published` 36、`review` 17
+事件 **54** 則：`published` 38、`review` 16
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
-| 2026-12-17 | [[Events/evt-2026-12-17-d4c527\|Adding segmentation and text-free pointing to vLLM for Molmo 3]] | review |
-| 2026-12-17 | [[Events/evt-2026-12-17-543166\|Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch]] | review |
-| 2026-12-16 | [[Events/evt-2026-12-16-b54518\|Hugging Face Memo Series]] | review |
+| 2026-12-18 | [[Events/evt-2026-12-18-ebb94a\|Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters]] | review |
+| 2026-12-17 | [[Events/evt-2026-12-17-2e33b6\|SmolSwarm: learning to collaborate through self-distillation]] | review |
+| 2026-12-16 | [[Events/evt-2026-12-16-d87b1e\|tokenizers v1.0.0: Faster. Correct. Everywhere.]] | published |
+| 2026-12-16 | [[Events/evt-2026-12-16-b54518\|Hugging Face Memo Series]] | published |
 | 2026-12-15 | [[Events/evt-2026-12-15-663d6b\|Introducing Diffusers.js: local image, video and music generation in your browser]] | published |
 | 2026-12-15 | [[Events/evt-2026-12-15-189393\|Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB]] | published |
 | 2026-12-11 | [[Events/evt-2026-12-11-741303\|Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets]] | published |

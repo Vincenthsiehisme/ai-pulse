@@ -3,7 +3,7 @@ id: actor-ibm
 kind: company
 in_dictionary: false
 aliases: []
-generated_day: '2026-12-17'
+generated_day: '2026-12-18'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---
@@ -12,10 +12,11 @@ tags: [actor, company]
 
 > ⚠ **字典裡沒有這家公司。** 它是從 Event 的 `company` 欄位冒出來的，代表 `_config/entities.yaml` 少收了一條——或者 `infer_company()` 推錯了。兩種都要人看一眼。
 
-事件 **12** 則：`published` 9、`review` 3
+事件 **13** 則：`published` 10、`review` 3
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
+| 2026-12-17 | [[Events/evt-2026-12-17-543166\|Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch]] | published |
 | 2026-12-09 | [[Events/evt-2026-12-09-2bbb8e\|Agents That Wake Up: How CUGA Listens, Acts and Reports Back]] | published |
 | 2026-12-01 | [[Events/evt-2026-12-01-28014a\|Harness Engineering Through Configuration: What VAKRA Taught CUGA]] | review |
 | 2026-11-30 | [[Events/evt-2026-11-30-22f116\|Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion]] | published |

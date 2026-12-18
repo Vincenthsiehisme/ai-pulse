@@ -3,20 +3,25 @@ id: actor-openai
 kind: company
 in_dictionary: true
 aliases: ["Open AI", "OpenAI Inc"]
-generated_day: '2026-12-17'
+generated_day: '2026-12-18'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---
 
 # OpenAI
 
-事件 **313** 則：`published` 297、`review` 16
+事件 **318** 則：`published` 301、`review` 17
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
-| 2026-12-17 | [[Events/evt-2026-12-17-2b0039\|PerfectTed is making AI everyone’s advantage]] | review |
-| 2026-12-17 | [[Events/evt-2026-12-17-22a5d1\|Global post-election report]] | review |
-| 2026-12-16 | [[Events/evt-2026-12-16-89f9bf\|How Deutsche Telekom turns conversation into connection]] | review |
+| 2026-12-18 | [[Events/evt-2026-12-18-9b2d6e\|Market beyond your means]] | review |
+| 2026-12-18 | [[Events/evt-2026-12-18-900852\|Introducing GPT-Live-1.2 with full-duplex video]] | review |
+| 2026-12-18 | [[Events/evt-2026-12-18-4d539f\|Staying in the loop: Measuring human oversight of agent-mediated AI research]] | review |
+| 2026-12-18 | [[Events/evt-2026-12-18-4c4fb1\|How we built Intelligent UI in ChatGPT]] | review |
+| 2026-12-17 | [[Events/evt-2026-12-17-2b0039\|PerfectTed is making AI everyone’s advantage]] | published |
+| 2026-12-17 | [[Events/evt-2026-12-17-22a5d1\|Global post-election report]] | published |
+| 2026-12-16 | [[Events/evt-2026-12-16-89f9bf\|How Deutsche Telekom turns conversation into connection]] | published |
+| 2026-12-16 | [[Events/evt-2026-12-16-0ee644\|How Brex is testing Daybreak to speed up security reviews]] | published |
 | 2026-12-15 | [[Events/evt-2026-12-15-a544d5\|Dynamic Weird Machine Programming]] | published |
 | 2026-12-15 | [[Events/evt-2026-12-15-757b1d\|The judgement bubble]] | published |
 | 2026-12-15 | [[Events/evt-2026-12-15-6c2560\|AI use is accelerating. So is the gap between companies.]] | published |
