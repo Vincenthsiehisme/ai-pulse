@@ -439,6 +439,11 @@
     "src_hash": "c88311d60fd8",
     "zh": "讓 agent 能持續自我改進的基礎設施"
   },
+  "HyunSeob/droidpod": {
+    "at": "2026-12-18T20:17:51+00:00",
+    "src_hash": "c13e8b78f774",
+    "zh": "給 AI agent 真手機：閒置 Android 變遠端 MCP server，一個 APK，免 PC、免 root"
+  },
   "INSANE0777/Awwwards-mcp": {
     "at": "2026-10-24T18:28:06+00:00",
     "src_hash": "f5cbfed57a2e",
@@ -638,6 +643,11 @@
     "at": "2026-12-15T12:24:54+00:00",
     "src_hash": "4a1c5884cc67",
     "zh": "開源 Python AI agent 團隊框架，可跑在 Telegram、Discord 等，可排程、設花費上限或離線用"
+  },
+  "MiaoWuNYA/rikkahub-sillytavern-android": {
+    "at": "2026-12-18T20:17:51+00:00",
+    "src_hash": "015131a142cd",
+    "zh": "安卓 AI 聊天端：無損匯入酒館卡、RP 模式、RAG 記憶、AI 群聊、插件系統，相容中轉站"
   },
   "MiniMax-AI/OpenAgentCore": {
     "at": "2026-11-20T22:29:21+00:00",
@@ -1498,6 +1508,11 @@
     "at": "2026-12-09T22:37:06+00:00",
     "src_hash": "e6f1b6f6368f",
     "zh": "開源 AI 螢幕錄影：邊錄邊講，Claude Code、Codex 等 agent 取得逐字稿與截圖"
+  },
+  "clipy-recorder/video-to-markdown": {
+    "at": "2026-12-18T20:17:51+00:00",
+    "src_hash": "da7931f61f0d",
+    "zh": "YouTube、Loom、MP4 轉成 AI agent 讀的 Markdown：逐字稿、重點時刻、截圖，開源免帳號"
   },
   "cloudflare/security-audit-skill": {
     "at": "2026-10-04T18:54:49+00:00",
@@ -2410,9 +2425,9 @@
     "zh": "給 AI coding agent 的規則集，用來濾掉千篇一律的 AI 介面設計、文字與程式碼"
   },
   "mirabase/mirabase": {
-    "at": "2026-12-17T20:11:47+00:00",
-    "src_hash": "e695b66e0d4d",
-    "zh": "Agentic Dropbox：人與 AI agent 共享檔案、知識與記憶，每個 agent 取得精準上下文"
+    "at": "2026-12-18T20:17:51+00:00",
+    "src_hash": "561e954b5b0d",
+    "zh": "開源 AI agent 與團隊 context 系統：共享版本化檔案與知識，context 附出處"
   },
   "mksglu/context-mode": {
     "at": "2026-12-10T06:06:51+00:00",
@@ -3148,6 +3163,11 @@
     "at": "2026-12-02T13:24:32+00:00",
     "src_hash": "07d501e84e9c",
     "zh": "輕量跨平台資料庫客戶端，支援 100+ 種資料庫，內建 AI、MCP Server、CLI，有桌面版與 Docker"
+  },
+  "tensorpass/aiconnect": {
+    "at": "2026-12-18T20:17:51+00:00",
+    "src_hash": "11eac83c9e7a",
+    "zh": "開源 SDK：網站 AI 聊天與搜尋改用訪客的 ChatGPT、Claude、Gemini、OpenRouter 帳號"
   },
   "tettethu/VibeGame": {
     "at": "2026-11-02T23:19:22+00:00",

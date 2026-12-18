@@ -1,6 +1,18 @@
-# 已發布事件（811）
+# 已發布事件（816）
 
 > 由 pulse-dashboard.py 自動產生，只列 status: published。
+
+## 2026-12-18
+- **[[Events/evt-2026-12-18-4c4fb1|How we built Intelligent UI in ChatGPT]]** — OpenAI · product · conf 73 · heat 未量測
+  OpenAI 公開 ChatGPT「Intelligent UI」的實作拆解：新回應格式加編譯器、執行環境與原生渲染器。
+- **[[Events/evt-2026-12-18-4d539f|Staying in the loop: Measuring human oversight of agent-mediated AI research]]** — OpenAI · research · conf 73 · heat 未量測
+  OpenAI 量測 Codex 設計實驗時的決定，以及研究者能認出多少。
+- **[[Events/evt-2026-12-18-900852|Introducing GPT-Live-1.2 with full-duplex video]]** — OpenAI · product · conf 80 · heat 未量測
+  OpenAI 發布 GPT-Live-1.2，主打全雙工影片；內文我們不轉述，請看原文。
+- **[[Events/evt-2026-12-18-9b2d6e|Market beyond your means]]** — OpenAI · product · conf 73 · heat 未量測
+  ChatGPT 新增 Marketing 外掛，把客戶研究轉成活動企劃、電子郵件、廣告與影片。
+- **[[Events/evt-2026-12-18-ebb94a|Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters]]** — NVIDIA · research · conf 73 · heat 未量測
+  NVIDIA 在 Hugging Face 發文，談 Nemotron 3.5 Transcribe 做阿拉伯語語音辨識時，提示語言為何重要。
 
 ## 2026-12-17
 - **[[Events/evt-2026-12-17-22a5d1|Global post-election report]]** — OpenAI · policy · conf 73 · heat 未量測
