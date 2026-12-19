@@ -3,7 +3,7 @@ id: actor-zapier
 kind: company
 in_dictionary: false
 aliases: []
-generated_day: '2026-12-18'
+generated_day: '2026-12-19'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---

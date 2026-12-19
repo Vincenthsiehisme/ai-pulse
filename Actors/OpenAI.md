@@ -3,21 +3,24 @@ id: actor-openai
 kind: company
 in_dictionary: true
 aliases: ["Open AI", "OpenAI Inc"]
-generated_day: '2026-12-18'
+generated_day: '2026-12-19'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---
 
 # OpenAI
 
-事件 **318** 則：`published` 301、`review` 17
+事件 **321** 則：`published` 305、`review` 16
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
-| 2026-12-18 | [[Events/evt-2026-12-18-9b2d6e\|Market beyond your means]] | review |
-| 2026-12-18 | [[Events/evt-2026-12-18-900852\|Introducing GPT-Live-1.2 with full-duplex video]] | review |
-| 2026-12-18 | [[Events/evt-2026-12-18-4d539f\|Staying in the loop: Measuring human oversight of agent-mediated AI research]] | review |
-| 2026-12-18 | [[Events/evt-2026-12-18-4c4fb1\|How we built Intelligent UI in ChatGPT]] | review |
+| 2026-12-18 | [[Events/evt-2026-12-18-9b2d6e\|Market beyond your means]] | published |
+| 2026-12-18 | [[Events/evt-2026-12-18-900852\|Introducing GPT-Live-1.2 with full-duplex video]] | published |
+| 2026-12-18 | [[Events/evt-2026-12-18-8ebdbc\|From better models to faster inference with Etched]] | review |
+| 2026-12-18 | [[Events/evt-2026-12-18-830da0\|Qodo reviews code 1.5x as fast with 50% fewer tokens]] | review |
+| 2026-12-18 | [[Events/evt-2026-12-18-5f4976\|How a small wealth firm puts ChatGPT, Codex, and dots to work]] | review |
+| 2026-12-18 | [[Events/evt-2026-12-18-4d539f\|Staying in the loop: Measuring human oversight of agent-mediated AI research]] | published |
+| 2026-12-18 | [[Events/evt-2026-12-18-4c4fb1\|How we built Intelligent UI in ChatGPT]] | published |
 | 2026-12-17 | [[Events/evt-2026-12-17-2b0039\|PerfectTed is making AI everyone’s advantage]] | published |
 | 2026-12-17 | [[Events/evt-2026-12-17-22a5d1\|Global post-election report]] | published |
 | 2026-12-16 | [[Events/evt-2026-12-16-89f9bf\|How Deutsche Telekom turns conversation into connection]] | published |

@@ -3,18 +3,17 @@ id: actor-huggingface
 kind: company
 in_dictionary: true
 aliases: ["HuggingFace", "抱抱臉", "HF"]
-generated_day: '2026-12-18'
+generated_day: '2026-12-19'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---
 
 # Hugging Face
 
-事件 **54** 則：`published` 38、`review` 16
+事件 **53** 則：`published` 38、`review` 15
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
-| 2026-12-18 | [[Events/evt-2026-12-18-ebb94a\|Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters]] | review |
 | 2026-12-17 | [[Events/evt-2026-12-17-2e33b6\|SmolSwarm: learning to collaborate through self-distillation]] | review |
 | 2026-12-16 | [[Events/evt-2026-12-16-d87b1e\|tokenizers v1.0.0: Faster. Correct. Everywhere.]] | published |
 | 2026-12-16 | [[Events/evt-2026-12-16-b54518\|Hugging Face Memo Series]] | published |

@@ -1,56 +1,32 @@
 [
   {
-    "id": "evt-2026-12-16-253015",
-    "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
-    "company": "Google DeepMind",
-    "track": "模型能力與研究",
-    "summary": "Google DeepMind 發表 Gemini Live 1 與 Gemini Live Duplex 1，內容我們只給標題與連結。",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-18-4c4fb1",
-    "title": "How we built Intelligent UI in ChatGPT",
+    "id": "evt-2026-12-18-5f4976",
+    "title": "How a small wealth firm puts ChatGPT, Codex, and dots to work",
     "company": "OpenAI",
     "track": null,
     "summary": "",
     "stale_zh": null
   },
   {
-    "id": "evt-2026-12-18-4d539f",
-    "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+    "id": "evt-2026-12-18-830da0",
+    "title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
     "company": "OpenAI",
     "track": null,
     "summary": "",
     "stale_zh": null
   },
   {
-    "id": "evt-2026-12-18-6da63d",
-    "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+    "id": "evt-2026-12-18-8ebdbc",
+    "title": "From better models to faster inference with Etched",
+    "company": "OpenAI",
+    "track": null,
+    "summary": "",
+    "stale_zh": null
+  },
+  {
+    "id": "evt-2026-12-19-e10093",
+    "title": "Expanding Safeguards Ai Research",
     "company": "industry",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-18-900852",
-    "title": "Introducing GPT-Live-1.2 with full-duplex video",
-    "company": "OpenAI",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-18-9b2d6e",
-    "title": "Market beyond your means",
-    "company": "OpenAI",
-    "track": null,
-    "summary": "",
-    "stale_zh": null
-  },
-  {
-    "id": "evt-2026-12-18-ebb94a",
-    "title": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters",
-    "company": "Hugging Face",
     "track": null,
     "summary": "",
     "stale_zh": null

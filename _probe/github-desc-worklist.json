@@ -1,82 +1,98 @@
 [
   {
-    "full_name": "mirabase/mirabase",
-    "desc": "An open-source context system for AI agents and teams. Agentic Dropbox with memory and more: people and agents share versioned files and knowledge, and each agent gets cited context for its task.",
+    "full_name": "cheaper-inference/OmniRoute",
+    "desc": "~11.8B free tokens a month. 541 providers, 78 with free access. 308 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware fallback, caching, token compression, encrypted keys. Free and open source (MIT). Works with Claude Code, Codex, Cursor, Cline and Copilot.",
     "language": "TypeScript",
     "topics": [
-      "agent-memory",
-      "agentic-ai",
+      "a2a",
       "ai-agents",
-      "ai-memory",
-      "claude-code",
-      "context-engineering"
+      "ai-gateway",
+      "anthropic",
+      "claude",
+      "claude-code"
     ],
-    "stars": 657,
-    "url": "https://github.com/mirabase/mirabase",
-    "stale_zh": "Agentic Dropbox：人與 AI agent 共享檔案、知識與記憶，每個 agent 取得精準上下文"
+    "stars": 95029,
+    "url": "https://github.com/cheaper-inference/OmniRoute",
+    "stale_zh": "單一 OpenAI 相容端點，516 家供應商、304 個免費模型，每月約 11.8B 免費 token"
   },
   {
-    "full_name": "HyunSeob/droidpod",
-    "desc": "Give your AI agent a real phone. Turn a spare Android into a remote MCP server — one APK, no PC, no root.",
+    "full_name": "nexu-io/opentv",
+    "desc": "🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents (Claude Code, Codex, DeepSeek) with $0 local & 1/10-cost models. 🌍 Ship 1M-view & $100K dramas on ReelShort, DramaBox, ShortMax, PineDrama, 红果 & TikTok.",
+    "language": "TypeScript",
+    "topics": [
+      "agent-skills",
+      "ai-agents",
+      "ai-video",
+      "claude-code",
+      "codex",
+      "deepseek"
+    ],
+    "stars": 1605,
+    "url": "https://github.com/nexu-io/opentv",
+    "stale_zh": null
+  },
+  {
+    "full_name": "RustXNG/RustXNG",
+    "desc": "Self-hosted metasearch and grounding engine for AI agents, based on SearXNG. Rust, JSON API, optional page text.",
+    "language": "Rust",
+    "topics": [
+      "agpl",
+      "ai-agents",
+      "grounding",
+      "llm",
+      "mcp",
+      "metasearch"
+    ],
+    "stars": 1139,
+    "url": "https://github.com/RustXNG/RustXNG",
+    "stale_zh": null
+  },
+  {
+    "full_name": "opendataloader-project/opendataloader-pdf",
+    "desc": "PDF Parser for AI-ready data. Open-source.",
     "language": "Java",
     "topics": [
-      "accessibility",
-      "ai-agent",
-      "ai-agents",
-      "android",
-      "android-automation",
-      "mcp"
+      "ai",
+      "bounding-box",
+      "document-parsing",
+      "html",
+      "java",
+      "json"
     ],
-    "stars": 561,
-    "url": "https://github.com/HyunSeob/droidpod",
+    "stars": 30612,
+    "url": "https://github.com/opendataloader-project/opendataloader-pdf",
+    "stale_zh": "開源 PDF 解析器，輸出可供 AI 使用的資料，並處理 PDF 無障礙"
+  },
+  {
+    "full_name": "Generated-Computers/GCPU",
+    "desc": "The operating system for AI agents, running entirely inside the GPU.",
+    "language": "Python",
+    "topics": [
+      "agents",
+      "coding-agents",
+      "inference",
+      "inference-engine",
+      "inference-server",
+      "llm"
+    ],
+    "stars": 344,
+    "url": "https://github.com/Generated-Computers/GCPU",
     "stale_zh": null
   },
   {
-    "full_name": "tensorpass/aiconnect",
-    "desc": "AI Connect, TensorPass's open source SDK, runs a site's AI chat, a search bar that answers or an AI mode on each visitor's own ChatGPT, Claude, Gemini or OpenRouter account. Visitors connect with the AI Wallet extension or the TensorPass app for iOS and Android. It works with React, Web Components, MCP and the OpenAI, Anthropic and Vercel AI SDKs.",
-    "language": "TypeScript",
+    "full_name": "1Panel-dev/MaxKB",
+    "desc": "🔥 MaxKB is an open-source platform for building enterprise-grade agents.  强大易用的开源企业级智能体平台。",
+    "language": "Python",
     "topics": [
-      "ai-chatbot",
-      "ai-sdk",
-      "ai-wallet",
-      "anthropic",
-      "browser-extension",
-      "byok"
+      "agent",
+      "agentic-ai",
+      "chatbot",
+      "knowledgebase",
+      "langchain",
+      "llm"
     ],
-    "stars": 327,
-    "url": "https://github.com/tensorpass/aiconnect",
-    "stale_zh": null
-  },
-  {
-    "full_name": "MiaoWuNYA/rikkahub-sillytavern-android",
-    "desc": "安卓AI聊天端:开箱即聊，无损导入酒馆卡，专属RP模式，高定制主题，创造模式，RAG记忆，缓存强省用量，防空回，主动信息，前端卡支持，QQbot，AI群聊，插件系统，强兼容中转站。手机移动端原生支持，求 Star 收藏⭐Android AI Chatbox: lossless SillyTavern card import, aggressive cache optimization, Jev decisions, multi-dimensional memory, anti-blank-reply, proactive messages, AI group chat, SillyTavern themes, plugin system, Native mobile.RikkaHub",
-    "language": "Kotlin",
-    "topics": [
-      "ai-chat",
-      "ai-client",
-      "android",
-      "character-card",
-      "claude",
-      "gemini"
-    ],
-    "stars": 302,
-    "url": "https://github.com/MiaoWuNYA/rikkahub-sillytavern-android",
-    "stale_zh": null
-  },
-  {
-    "full_name": "clipy-recorder/video-to-markdown",
-    "desc": "Convert any video to Markdown for AI agents: YouTube, Loom or MP4 to a timestamped transcript, key moments and screenshots. Open source, no account. Powered by Clipy.",
-    "language": "Shell",
-    "topics": [
-      "ai-agents",
-      "arec",
-      "claude-code",
-      "cli",
-      "clipy",
-      "codex"
-    ],
-    "stars": 495,
-    "url": "https://github.com/clipy-recorder/video-to-markdown",
+    "stars": 23521,
+    "url": "https://github.com/1Panel-dev/MaxKB",
     "stale_zh": null
   },
   {
@@ -84,8 +100,24 @@
     "desc": "",
     "language": "Rust",
     "topics": [],
-    "stars": 1366,
+    "stars": 1452,
     "url": "https://github.com/ldjx7/multi-agent-account-manager",
+    "stale_zh": null
+  },
+  {
+    "full_name": "cayden970207/nb3-pixel-character-craft",
+    "desc": "Open-source Nano Banana 3 Agent Skill for true-pixel 2D game character sprites: 12 studio Style Starters + 100% CC0 2-Bone IK 8-dir Isometric & 4-dir Top-Down mannequins + lossless grid extractor & auto-mirror sheet assembler.",
+    "language": "Python",
+    "topics": [
+      "agent-skill",
+      "cc0",
+      "gamedev",
+      "godot",
+      "indie-game",
+      "isometric"
+    ],
+    "stars": 1245,
+    "url": "https://github.com/cayden970207/nb3-pixel-character-craft",
     "stale_zh": null
   }
 ]

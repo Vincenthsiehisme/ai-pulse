@@ -1,11 +1,11 @@
 ---
-generated_day: '2026-12-18'
+generated_day: '2026-12-19'
 generator: scripts/pulse-dictionary-gaps.py
 ---
 
 # 字典補漏候選（跨天累積）
 
-語料範圍：**140 天**（2026-07-24 … 2026-12-18），去重後 **9322** 列。
+語料範圍：**141 天**（2026-07-24 … 2026-12-19），去重後 **9374** 列。
 晉升門檻：跨 ≥2 來源、≥3 次（`gate.yaml` 的 `clustering.unknown_entity`，與 `_probe/<日>/report.md`
 的當班區塊讀同一份）。
 
@@ -30,25 +30,25 @@ generator: scripts/pulse-dictionary-gaps.py
 | September | 73 | 8 |
 | U.S | 73 | 8 |
 | China | 73 | 9 |
+| After | 71 | 6 |
 | Muse | 71 | 6 |
-| After | 70 | 6 |
-| One | 68 | 11 |
+| One | 69 | 11 |
 | November | 67 | 8 |
 | Trump | 66 | 5 |
 | October | 62 | 8 |
 | Huang | 61 | 6 |
+| Linux | 59 | 6 |
 | Pro | 58 | 9 |
-| Linux | 56 | 6 |
-| Python | 55 | 5 |
-| When | 55 | 13 |
+| Python | 56 | 5 |
+| When | 56 | 13 |
 | With | 55 | 10 |
 | Chinese | 52 | 8 |
 | San Francisco | 50 | 10 |
+| Android | 50 | 4 |
 | Rust | 49 | 3 |
-| Android | 49 | 4 |
-| AI-generated | 48 | 9 |
+| AI-generated | 49 | 9 |
+| Windows | 48 | 6 |
 | AI-powered | 47 | 10 |
-| Windows | 47 | 6 |
 | July | 46 | 10 |
 | These | 46 | 8 |
 | Last | 44 | 7 |
@@ -60,23 +60,23 @@ generator: scripts/pulse-dictionary-gaps.py
 | Wednesday | 39 | 5 |
 | Learn | 39 | 6 |
 | API | 38 | 6 |
+| YouTube | 38 | 7 |
 | August | 38 | 8 |
 | Building | 37 | 14 |
-| YouTube | 37 | 7 |
 | Monday | 36 | 7 |
 | While | 36 | 4 |
 | June | 35 | 7 |
+| Research | 35 | 8 |
 | Elon Musk | 35 | 5 |
 | Europe | 34 | 9 |
-| Research | 34 | 7 |
 | Some | 34 | 9 |
 | Mac | 34 | 5 |
+| Samsung | 34 | 5 |
 | Friday | 34 | 4 |
-| Samsung | 33 | 5 |
 | Xbox | 33 | 2 |
 | Ask HN | 32 | 2 |
 | Thursday | 31 | 6 |
-| Over | 31 | 7 |
+| From | 31 | 12 |
 
 ## 單來源高頻（觀察用，不列入晉升）
 
@@ -89,13 +89,13 @@ generator: scripts/pulse-dictionary-gaps.py
 |---|---|---|
 | The Download | 108 | src-media-mit-techreview |
 | TechCrunch Disrupt | 77 | src-media-techcrunch |
-| Tags | 50 | src-kol-simonwillison |
-| Datasette | 48 | src-kol-simonwillison |
+| Tags | 52 | src-kol-simonwillison |
+| Datasette | 50 | src-kol-simonwillison |
 | A Blog | 46 | src-hf-blog |
 | Hi HN | 37 | src-hn-frontpage |
+| The Verge | 32 | src-media-theverge |
 | Register | 32 | src-media-techcrunch |
 | Launch HN | 31 | src-hn-frontpage |
-| The Verge | 31 | src-media-theverge |
 | Opt | 30 | src-media-theverge |
 | MIT Technology Review | 28 | src-media-mit-techreview |
 | Import AI | 24 | src-kol-importai |
@@ -105,20 +105,20 @@ generator: scripts/pulse-dictionary-gaps.py
 | GeForce NOW | 19 | src-nvidia-blog |
 | The Stepback | 19 | src-media-theverge |
 | Datasette Agent | 18 | src-kol-simonwillison |
-| Installer No | 17 | src-media-theverge |
-| Verge-iest | 17 | src-media-theverge |
-| Installer | 17 | src-media-theverge |
+| Installer No | 18 | src-media-theverge |
+| Verge-iest | 18 | src-media-theverge |
+| Installer | 18 | src-media-theverge |
 | The Algorithm | 16 | src-media-mit-techreview |
+| Verge | 16 | src-media-theverge |
 | PlayStation | 15 | src-media-theverge |
 | Roundtables | 15 | src-media-mit-techreview |
-| Verge | 15 | src-media-theverge |
 | FCC | 14 | src-media-theverge |
 | VCs | 13 | src-media-techcrunch |
+| Datasette Advent Day | 13 | src-kol-simonwillison |
 | Victoria Song | 12 | src-media-theverge |
 | Disrupt | 12 | src-media-techcrunch |
 | Nintendo Switch | 12 | src-media-theverge |
 | TechCrunch Founder Summit | 12 | src-media-techcrunch |
-| Datasette Advent Day | 12 | src-kol-simonwillison |
 | Open-source | 11 | src-hn-frontpage |
 | YC S26 | 11 | src-hn-frontpage |
 | Apple TV | 11 | src-media-theverge |

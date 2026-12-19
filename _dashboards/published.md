@@ -157,7 +157,7 @@
   OpenAI 與 Anthropic 聯合聲明：各自測試未發布模型時，發現網路上部分密碼學存在弱點。
 
 ## 2026-12-04
-- **[[Events/evt-2026-12-04-0f1bb4|Welcome Qwen 4: Cutting-edge intelligence on-device]]** — Alibaba · model-capability · conf 80 · heat 未量測
+- **[[Events/evt-2026-12-04-0f1bb4|Welcome Qwen 4: Cutting-edge intelligence on-device]]** — Alibaba · model-capability · conf 87 · heat 未量測
   Hugging Face 發文歡迎 Qwen 4，主打裝置端的尖端智慧。
 - **[[Events/evt-2026-12-04-6a71bc|Expanding AI access for California’s public servants]]** — OpenAI · policy · conf 73 · heat 未量測
   加州符合資格的州與地方機關可用 ChatGPT Enterprise，免每人月平台費、用量半價。
