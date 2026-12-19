@@ -24,6 +24,11 @@
     "src_hash": "caec5f9c25da",
     "zh": "Eta：零廠商依賴的多 agent 一體式迴圈、執行環境與應用"
   },
+  "1Panel-dev/MaxKB": {
+    "at": "2026-12-19T19:30:00+00:00",
+    "src_hash": "127a6eba43ba",
+    "zh": "開源的企業級 agent 建構平台"
+  },
   "1llu50ry/mcp-reverse": {
     "at": "2026-10-30T20:18:02+00:00",
     "src_hash": "de9459bc8928",
@@ -353,6 +358,11 @@
     "at": "2026-11-08T20:04:50+00:00",
     "src_hash": "81546ce5418f",
     "zh": "用文字描述修圖，跑在自己的 GPU 上。免費開源，照片不離開電腦，附 MCP server"
+  },
+  "Generated-Computers/GCPU": {
+    "at": "2026-12-19T19:30:00+00:00",
+    "src_hash": "bc98bfeac344",
+    "zh": "給 AI agent 用的作業系統，完全跑在 GPU 內"
   },
   "Gentleman-Programming/engram": {
     "at": "2026-08-19T19:13:25+00:00",
@@ -853,6 +863,11 @@
     "at": "2026-11-11T22:25:07+00:00",
     "src_hash": "0da090c8d834",
     "zh": "AWS Trainium 上的開源 LLM 推論引擎，支援百萬 token 上下文與 OpenAI 相容 API"
+  },
+  "RustXNG/RustXNG": {
+    "at": "2026-12-19T19:30:00+00:00",
+    "src_hash": "d78e6ed9e4a4",
+    "zh": "基於 SearXNG、用 Rust 寫的 AI agent 自架 metasearch 與 grounding 引擎"
   },
   "RustingStudio/RustingStrata": {
     "at": "2026-11-21T21:18:30+00:00",
@@ -1469,6 +1484,11 @@
     "src_hash": "b023e79dbc5d",
     "zh": "給 Claude Code、Codex 等工具的編輯級圖表設計，54 種圖型，純 HTML 加 SVG，無陰影"
   },
+  "cayden970207/nb3-pixel-character-craft": {
+    "at": "2026-12-19T19:30:00+00:00",
+    "src_hash": "b290ebdc8264",
+    "zh": "開源 Nano Banana 3 Agent Skill，做真像素 2D 遊戲角色 sprite，含 12 種風格"
+  },
   "cayu-dev/cayu": {
     "at": "2026-10-09T20:27:19+00:00",
     "src_hash": "5f47ff0d93b2",
@@ -1480,9 +1500,9 @@
     "zh": "一份可透過 API 取用的免費 LLM 推論資源清單"
   },
   "cheaper-inference/OmniRoute": {
-    "at": "2026-12-15T12:24:54+00:00",
-    "src_hash": "5b0878ffb71b",
-    "zh": "單一 OpenAI 相容端點，516 家供應商、304 個免費模型，每月約 11.8B 免費 token"
+    "at": "2026-12-19T19:30:00+00:00",
+    "src_hash": "aa44ebc54db0",
+    "zh": "單一 OpenAI 相容端點，541 家供應商、308 個免費模型，每月約 11.8B 免費 token"
   },
   "chengyi-ai/native-subtitle-quote-image": {
     "at": "2026-10-06T20:41:13+00:00",
@@ -2685,9 +2705,9 @@
     "zh": "把 PDF、Office 等複雜文件轉成 LLM 可讀的 markdown 或 JSON，供 agentic 工作流使用"
   },
   "opendataloader-project/opendataloader-pdf": {
-    "at": "2026-10-04T18:54:49+00:00",
-    "src_hash": "3b40d6466f22",
-    "zh": "開源 PDF 解析器，輸出可供 AI 使用的資料，並處理 PDF 無障礙"
+    "at": "2026-12-19T19:30:00+00:00",
+    "src_hash": "c19b5a2d3968",
+    "zh": "開源 PDF 解析器，輸出可供 AI 使用的資料"
   },
   "openfilm/openfilm": {
     "at": "2026-11-19T22:52:21+00:00",

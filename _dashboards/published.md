@@ -1,12 +1,22 @@
-# 已發布事件（816）
+# 已發布事件（820）
 
 > 由 pulse-dashboard.py 自動產生，只列 status: published。
+
+## 2026-12-19
+- **[[Events/evt-2026-12-19-e10093|Expanding Safeguards Ai Research]]** — Anthropic · research · conf 80 · heat 未量測
+  Anthropic 發了一篇談擴大 AI 安全防護研究的文章，我們只取標題與連結，內容請看原文。
 
 ## 2026-12-18
 - **[[Events/evt-2026-12-18-4c4fb1|How we built Intelligent UI in ChatGPT]]** — OpenAI · product · conf 73 · heat 未量測
   OpenAI 公開 ChatGPT「Intelligent UI」的實作拆解：新回應格式加編譯器、執行環境與原生渲染器。
 - **[[Events/evt-2026-12-18-4d539f|Staying in the loop: Measuring human oversight of agent-mediated AI research]]** — OpenAI · research · conf 73 · heat 未量測
   OpenAI 量測 Codex 設計實驗時的決定，以及研究者能認出多少。
+- **[[Events/evt-2026-12-18-5f4976|How a small wealth firm puts ChatGPT, Codex, and dots to work]]** — OpenAI · product · conf 73 · heat 未量測
+  OpenAI 客戶案例：小型財富顧問公司 Abundance Wealth Counselors 用 ChatGPT 與 Codex 處理文書、自建工具。
+- **[[Events/evt-2026-12-18-830da0|Qodo reviews code 1.5x as fast with 50% fewer tokens]]** — OpenAI · model-capability · conf 73 · heat 未量測
+  Qodo 說換用 GPT-5.6 後程式碼審查快 1.5 倍、token 少一半。
+- **[[Events/evt-2026-12-18-8ebdbc|From better models to faster inference with Etched]]** — OpenAI · infra · conf 73 · heat 未量測
+  OpenAI 模型在 28 小時內為 Etched 晶片寫出 Kimi-K3 kernel，達到估計效能上限的 97%。
 - **[[Events/evt-2026-12-18-900852|Introducing GPT-Live-1.2 with full-duplex video]]** — OpenAI · product · conf 80 · heat 未量測
   OpenAI 發布 GPT-Live-1.2，主打全雙工影片；內文我們不轉述，請看原文。
 - **[[Events/evt-2026-12-18-9b2d6e|Market beyond your means]]** — OpenAI · product · conf 73 · heat 未量測
