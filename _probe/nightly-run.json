@@ -1,7 +1,7 @@
 {
   "date": "2026-12-19",
   "started_at": "2026-12-19 19:26Z",
-  "finished": false,
+  "finished": true,
   "cost_prev": {
     "date": "2026-12-18",
     "rows": 7,
@@ -156,6 +156,19 @@
       "status": "ok",
       "note": "rc=0",
       "at": "2026-12-19 19:30Z"
+    },
+    {
+      "id": "commit",
+      "status": "ok",
+      "note": "commit 94726b51 已推上 origin",
+      "at": "2026-12-19 19:30Z"
+    },
+    {
+      "id": "monitor",
+      "status": "ok",
+      "note": "rc=0",
+      "at": "2026-12-19 19:30Z",
+      "full_output": "pulse-monitor  2026-12-19\n  最後一次 probe: 2026-12-19（0 天前）\n  已上線=820  review=110（待處理=95／設計上擋著=15）  未 enrich=0  待處理最久=142 天（進庫天數）\n  人工判定不追=2（理由見 _dashboards/dropped.md）\n  沒收的修碼分支：0 支\n  每日精選：最後一篇 2026-12-19（0 天前）\n  潤稿鏈缺日：窗內 1 天沒有缺口\n  每日精選缺日：窗內 1 天沒有缺口\n  夜班成本（API 等價，帳本從 2026-10-01 起）\n    近 7 天 USD 4.4904｜有金額 7 天、量不到 0 天（null 0 行）、沒有帳本行 0 天\n    近 30 天 USD 18.3057｜有金額 26 天、量不到 0 天（null 0 行）、沒有帳本行 4 天\n  ── blocker 分佈 ──\n     80  thin_research_analysis\n     18  generic_entity\n     11  stale_backfill\n      4  thin_by_policy\n      1  thin_fact\n  ── 待處理卡最久的 5 則 ──\n    [142d/已enrich] Gemini Robotics 2 brings whole body intelligence to robots\n           thin_research_analysis\n    [142d/已enrich] GPU Management: Why Idle GPUs Are the New Grounded Aircraft\n           generic_entity\n    [141d/已enrich] Investigating Incidents Cybersecurity Evals\n           thin_research_analysis\n    [140d/已enrich] Ten advances in mathematics and theoretical computer science\n           thin_fact,thin_research_analysis\n    [130d/已enrich] Thinking of ACE? We Can Do It with Fewer Tokens\n           thin_research_analysis\n  ── 覆蓋範圍（近 30 天，實有語料 31 天）──\n     必盯實體                 來源   看見   事件   上線  最後看見\n     OpenAI                2  814   63   60  0d 前\n     Anthropic             1  405    9    9  0d 前\n     Google DeepMind       1   74   10    8  0d 前\n     Google                1  330   13   10  0d 前\n     Meta                  1  269    0    0  0d 前\n     Microsoft             1  267    1    1  0d 前\n     NVIDIA                1  730   31   27  0d 前\n     Hugging Face          1  106   15    7  0d 前\n     xAI                   1   18    0    0  0d 前\n     Mistral AI            1    8    0    0  0d 前\n     Alibaba               1    4    1    1  27d 前\n     DeepSeek              0  250    0    0  0d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Safe Superintelligence    0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Thinking Machines Lab    0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Cohere                0   13    0    0  5d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Perplexity            0   53    2    2  0d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Anysphere (Cursor)    0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Cognition             0    2    0    0  2d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Scale AI              0  143    0    0  0d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Z.ai                  0   14    0    0  5d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Moonshot AI           0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     MiniMax               0   74    0    0  0d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     ByteDance             0    9    0    0  0d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Baidu                 0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Tencent               0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     AMD                   1   44    0    0  0d 前\n     TSMC                  0    9    0    0  11d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Broadcom              0    1    0    0  14d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Groq                  0    5    0    0  13d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Cerebras              0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     CoreWeave             0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     AWS                   0   87    1    1  0d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     可跑來源 29 條，其中 6 條本窗口零產出：src-amd-ir, src-gh-openai-codex, src-media-theregister, src-media-venturebeat, src-mistral-news, src-qwen-blog\n     ⚠ 來源已死但每班照樣有貨 3 條：src-kol-lilianweng（最新 2026-07-04，落後 168 天，門檻 120）、src-meta-research（最新 2023-05-17，落後 1312 天，門檻 30）、src-xai-news（最新 2026-11-16，落後 33 天，門檻 14）\n     最新一筆 published 量不到：無\n"
     }
   ],
   "updated_at": "2026-12-19 19:30Z"
