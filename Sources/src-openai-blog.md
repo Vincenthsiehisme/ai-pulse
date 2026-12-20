@@ -14,12 +14,12 @@ lifecycle: "probing"
 robots_ok: true
 license_note: "titles + links only"
 endpoint: "https://openai.com/news/rss.xml"
-robots_checked_day: "2026-12-13"
+robots_checked_day: "2026-12-20"
 first_fetch_at: "2026-07-25"
-last_observed_day: "2026-12-19"
+last_observed_day: "2026-12-20"
 items_observed: 406
 events_bound: 335
-events_published: 316
+events_published: 319
 health_score: 100
 consecutive_failures: 0
 last_status: 200
@@ -36,7 +36,7 @@ last_status: 200
 | 收錄 | `probing` | 會被抓 |
 | 已觀測 | 406 筆 | 抓到了，但站方那陣子沒發東西 |
 | 有效產出 | 335 則事件 | 抓到了但聚類沒把它綁成證據 |
-| 已發布 | 316 則 | 綁上了但門禁擋著——那是設計，不是故障 |
+| 已發布 | 319 則 | 綁上了但門禁擋著——那是設計，不是故障 |
 
 > 媒體集團：**OpenAI**。獨立性是按 source + author + media group 判的，所以同一個 media_group 的兩條來源**加起來只算一個獨立聲音**。
 

@@ -14,9 +14,9 @@ lifecycle: "probing"
 robots_ok: true
 license_note: "abstract + link"
 endpoint: "https://www.microsoft.com/en-us/research/feed/"
-robots_checked_day: "2026-12-13"
+robots_checked_day: "2026-12-20"
 first_fetch_at: "2026-07-23"
-last_observed_day: "2026-12-19"
+last_observed_day: "2026-12-20"
 items_observed: 40
 events_bound: 3
 events_published: 3

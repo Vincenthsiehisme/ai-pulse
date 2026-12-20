@@ -1,11 +1,11 @@
 ---
-generated_day: '2026-12-19'
+generated_day: '2026-12-20'
 generator: scripts/pulse-dictionary-gaps.py
 ---
 
 # 字典補漏候選（跨天累積）
 
-語料範圍：**141 天**（2026-07-24 … 2026-12-19），去重後 **9374** 列。
+語料範圍：**142 天**（2026-07-24 … 2026-12-20），去重後 **9412** 列。
 晉升門檻：跨 ≥2 來源、≥3 次（`gate.yaml` 的 `clustering.unknown_entity`，與 `_probe/<日>/report.md`
 的當班區塊讀同一份）。
 
@@ -17,22 +17,22 @@ generator: scripts/pulse-dictionary-gaps.py
 
 | 候選 | 次數 | 來源數 |
 |---|---|---|
-| Show HN | 285 | 2 |
+| Show HN | 289 | 2 |
 | Apple | 196 | 7 |
 | Amazon | 163 | 7 |
 | Jensen Huang | 98 | 7 |
 | Here | 93 | 9 |
-| There | 85 | 10 |
+| There | 86 | 10 |
 | LLMs | 81 | 14 |
 | CEO | 81 | 7 |
 | LLM | 79 | 13 |
-| They | 75 | 9 |
+| They | 76 | 9 |
 | September | 73 | 8 |
 | U.S | 73 | 8 |
 | China | 73 | 9 |
-| After | 71 | 6 |
+| After | 72 | 6 |
 | Muse | 71 | 6 |
-| One | 69 | 11 |
+| One | 70 | 11 |
 | November | 67 | 8 |
 | Trump | 66 | 5 |
 | October | 62 | 8 |
@@ -72,9 +72,9 @@ generator: scripts/pulse-dictionary-gaps.py
 | Some | 34 | 9 |
 | Mac | 34 | 5 |
 | Samsung | 34 | 5 |
+| Ask HN | 34 | 2 |
 | Friday | 34 | 4 |
 | Xbox | 33 | 2 |
-| Ask HN | 32 | 2 |
 | Thursday | 31 | 6 |
 | From | 31 | 12 |
 
@@ -90,20 +90,20 @@ generator: scripts/pulse-dictionary-gaps.py
 | The Download | 108 | src-media-mit-techreview |
 | TechCrunch Disrupt | 77 | src-media-techcrunch |
 | Tags | 52 | src-kol-simonwillison |
-| Datasette | 50 | src-kol-simonwillison |
+| Datasette | 51 | src-kol-simonwillison |
 | A Blog | 46 | src-hf-blog |
 | Hi HN | 37 | src-hn-frontpage |
 | The Verge | 32 | src-media-theverge |
 | Register | 32 | src-media-techcrunch |
+| Opt | 31 | src-media-theverge |
 | Launch HN | 31 | src-hn-frontpage |
-| Opt | 30 | src-media-theverge |
 | MIT Technology Review | 28 | src-media-mit-techreview |
 | Import AI | 24 | src-kol-importai |
 | Is Hiring | 23 | src-hn-frontpage |
 | Highlights | 22 | src-gh-vllm-releases |
-| Hey HN | 20 | src-hn-frontpage |
+| Hey HN | 21 | src-hn-frontpage |
+| The Stepback | 20 | src-media-theverge |
 | GeForce NOW | 19 | src-nvidia-blog |
-| The Stepback | 19 | src-media-theverge |
 | Datasette Agent | 18 | src-kol-simonwillison |
 | Installer No | 18 | src-media-theverge |
 | Verge-iest | 18 | src-media-theverge |
@@ -115,11 +115,11 @@ generator: scripts/pulse-dictionary-gaps.py
 | FCC | 14 | src-media-theverge |
 | VCs | 13 | src-media-techcrunch |
 | Datasette Advent Day | 13 | src-kol-simonwillison |
+| Open-source | 12 | src-hn-frontpage |
 | Victoria Song | 12 | src-media-theverge |
 | Disrupt | 12 | src-media-techcrunch |
 | Nintendo Switch | 12 | src-media-theverge |
 | TechCrunch Founder Summit | 12 | src-media-techcrunch |
-| Open-source | 11 | src-hn-frontpage |
 | YC S26 | 11 | src-hn-frontpage |
 | Apple TV | 11 | src-media-theverge |
 | Series A | 11 | src-media-techcrunch |
