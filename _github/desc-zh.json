@@ -150,9 +150,9 @@
     "zh": "AI Agent 助理與開發框架，整合多個 IM 平台、LLM、外掛與 AI 功能，定位為 openclaw 的替代品"
   },
   "AtomicBot-ai/Atomic-Chat": {
-    "at": "2026-12-17T20:11:47+00:00",
-    "src_hash": "b7cb022cfb8f",
-    "zh": "給 agent 用的本機 AI 應用與推論引擎，離線執行開放權重 LLM"
+    "at": "2026-12-20T19:45:21+00:00",
+    "src_hash": "bce0b07d0655",
+    "zh": "給 agent 用的本機 AI 應用與推論引擎，100% 離線執行開放權重 LLM"
   },
   "AtomicBot-ai/atomic-agent": {
     "at": "2026-10-04T18:54:49+00:00",
@@ -195,9 +195,9 @@
     "zh": "把 agent 當函式、把想法寫成程式的 agent 原生函式語言，附 CLI、Web IDE 與即時 UI"
   },
   "CherryHQ/cherry-studio": {
-    "at": "2026-08-07T01:27:45+00:00",
-    "src_hash": "4d766d8331fc",
-    "zh": "AI 生產力工作室：智慧對話、自主 agent，內建 300 多個助理，一個介面接各家前沿 LLM"
+    "at": "2026-12-20T19:45:21+00:00",
+    "src_hash": "966528d57fca",
+    "zh": "整合模型、agent 與生產力工具的 AI 工作區"
   },
   "ChromeDevTools/chrome-devtools-mcp": {
     "at": "2026-10-03T18:55:46+00:00",
@@ -240,9 +240,9 @@
     "zh": "高效能程式碼情報 MCP server：把程式庫索引成持久知識圖，支援 158 種語言、毫秒級查詢"
   },
   "DicSeek/gemlatch": {
-    "at": "2026-12-14T06:02:29+00:00",
-    "src_hash": "5d67a25d6b01",
-    "zh": "把 Gemini 網頁端變成本地 Coding Agent 或省額子代理，走官方 MCP，Rust 單一執行檔"
+    "at": "2026-12-20T19:45:21+00:00",
+    "src_hash": "614d19ca0785",
+    "zh": "用 Gemini 網頁端省 80%-90% 主力額度，等待 0 token、最多 8 路並行，走官方 MCP"
   },
   "DietrichGebert/ponytail": {
     "at": "2026-07-27T19:23:58+00:00",
@@ -660,9 +660,9 @@
     "zh": "安卓 AI 聊天端：無損匯入酒館卡、RP 模式、RAG 記憶、AI 群聊、插件系統，相容中轉站"
   },
   "MiniMax-AI/OpenAgentCore": {
-    "at": "2026-11-20T22:29:21+00:00",
-    "src_hash": "ea74184f3db3",
-    "zh": "開源、可自架的 OpenAI Agents API，透過官方 SDK 在自己的機器跑 Codex、Claude Code"
+    "at": "2026-12-20T19:45:21+00:00",
+    "src_hash": "25efbefe7f3d",
+    "zh": "Managed Agents 的開源實作，agent 在自有沙箱跑長 session、呼叫工具"
   },
   "Mintplex-Labs/anything-llm": {
     "at": "2026-10-06T20:41:13+00:00",
@@ -853,6 +853,11 @@
     "at": "2026-11-05T21:42:35+00:00",
     "src_hash": "c96115a1a7ac",
     "zh": "高效 RSI（遞迴自我改進）研究的統一框架"
+  },
+  "RayVelez27/instalanding.ai": {
+    "at": "2026-12-20T19:45:21+00:00",
+    "src_hash": "28e81f744248",
+    "zh": "免費開源的單檔 HTML 落地頁與動態元件庫，無框架、無依賴，給人和 AI coding agent 用"
   },
   "RinDig/icm-architect": {
     "at": "2026-12-05T22:36:28+00:00",
@@ -1500,14 +1505,19 @@
     "zh": "一份可透過 API 取用的免費 LLM 推論資源清單"
   },
   "cheaper-inference/OmniRoute": {
-    "at": "2026-12-19T19:30:00+00:00",
-    "src_hash": "aa44ebc54db0",
-    "zh": "單一 OpenAI 相容端點，541 家供應商、308 個免費模型，每月約 11.8B 免費 token"
+    "at": "2026-12-20T19:45:21+00:00",
+    "src_hash": "72840daa7bd1",
+    "zh": "單一 OpenAI 相容端點，540 家供應商、311 個免費模型，每月約 11.8B 免費 token"
   },
   "chengyi-ai/native-subtitle-quote-image": {
     "at": "2026-10-06T20:41:13+00:00",
     "src_hash": "672d1ce1af70",
     "zh": "保留影片內嵌字幕、精準取幀，生成 3:4 社群長圖的 Agent Skill"
+  },
+  "chipfighter/context-attachment-manager": {
+    "at": "2026-12-20T19:45:21+00:00",
+    "src_hash": "a83842a9daaf",
+    "zh": "長 agent 任務的多模態上下文管理，壓縮後 Codex、Claude Code 仍可取回原圖"
   },
   "chutingyean/Agent-Cockpit": {
     "at": "2026-11-06T21:12:40+00:00",
@@ -1558,6 +1568,11 @@
     "at": "2026-10-23T19:40:32+00:00",
     "src_hash": "09b406e6ed1f",
     "zh": "預先索引的程式碼知識圖，隨程式變動自動同步，給多種 coding agent 用，省 token、少呼叫工具，完全本機"
+  },
+  "commithillproxy/arturia-augmented-voices": {
+    "at": "2026-12-20T19:45:21+00:00",
+    "src_hash": "83300e2c1019",
+    "zh": "Windows 外掛 Arturia Augmented Voices：混合取樣人聲與合成音層並漸變"
   },
   "converge-ai-labs/agent-foundation": {
     "at": "2026-11-04T21:40:11+00:00",
@@ -2014,6 +2029,11 @@
     "src_hash": "8f084912b825",
     "zh": "Blender 的 AI 助手與 MCP server，有視覺化對話與多 agent 流程"
   },
+  "hridaya423/kelvin": {
+    "at": "2026-12-20T19:45:21+00:00",
+    "src_hash": "2045394b883f",
+    "zh": "免費開源的 Rust PCB 設計工具，可開啟與儲存 KiCad 10 專案，附 MCP server"
+  },
   "hridaya423/phonedriver": {
     "at": "2026-12-05T22:36:28+00:00",
     "src_hash": "b894d11a3885",
@@ -2058,6 +2078,11 @@
     "at": "2026-12-08T04:47:07+00:00",
     "src_hash": "824a2e932366",
     "zh": "用 agent 做東西"
+  },
+  "igorsyrbu/openboard": {
+    "at": "2026-12-20T19:45:21+00:00",
+    "src_hash": "003daa798a6d",
+    "zh": "本機優先的現代專案管理工具，支援 Mac、Windows、Linux，附 CLI 與 MCP server"
   },
   "imfeh2/fora": {
     "at": "2026-10-16T19:09:41+00:00",
@@ -2273,6 +2298,11 @@
     "at": "2026-09-02T19:14:09+00:00",
     "src_hash": "caea6695fbfe",
     "zh": "在同一個工作區裡建 Agentic workflow 與 RAG pipeline，可部署雲端、VPC 或自架環境"
+  },
+  "lefttosolve2/open-math-agents": {
+    "at": "2026-12-20T19:45:21+00:00",
+    "src_hash": "2a203419c850",
+    "zh": "開放數學問題與 AI 已解問題的協作登記庫，供 multi-agent 研究使用"
   },
   "lemomo-ai/lemo-opuscar": {
     "at": "2026-11-15T20:41:30+00:00",
@@ -2604,6 +2634,11 @@
     "src_hash": "63fa7e5b30dd",
     "zh": "遊戲 agent：支援 20 多種 coding agent，附 100 多款可改編遊戲，可發布到多個平台"
   },
+  "nexu-io/opentv": {
+    "at": "2026-12-20T19:45:21+00:00",
+    "src_hash": "1ef7feab894b",
+    "zh": "開源的 Higgsfield 與 LibTV 替代品，200 多個短劇與動態漫畫模板，可一鍵改編"
+  },
   "ngocanhnckh/renderlint": {
     "at": "2026-11-10T21:34:44+00:00",
     "src_hash": "4718e55e1706",
@@ -2884,6 +2919,11 @@
     "src_hash": "f1370e0ea356",
     "zh": "開源 MCP 伺服器與 CLI，保護程式與模型檔，防 AI 逆向代理"
   },
+  "qybaihe/botark": {
+    "at": "2026-12-20T19:45:21+00:00",
+    "src_hash": "e7f4bcd2d662",
+    "zh": "個人 AI agent 全放進同一個原生 macOS 與 Windows 工作區，含 Grok Bot、Hermes 等"
+  },
   "qybaihe/mu": {
     "at": "2026-10-06T20:41:13+00:00",
     "src_hash": "92e124b0f584",
@@ -2968,6 +3008,11 @@
     "at": "2026-11-21T21:18:30+00:00",
     "src_hash": "7bf89d1fce5b",
     "zh": "給 AI 用的資料庫，同一筆資料可做圖、向量與分析查詢，單一 Rust 執行檔"
+  },
+  "rustyardorg/rustyard": {
+    "at": "2026-12-20T19:45:21+00:00",
+    "src_hash": "3504a3f61c9e",
+    "zh": "免費開源的 Rust 應用商店與套件管理器，含 MCP server、REST API、開放 registry"
   },
   "ruvnet/ruflo": {
     "at": "2026-10-03T18:55:46+00:00",
@@ -3460,9 +3505,9 @@
     "zh": "語音 agent 的通用記憶基礎設施，分左腦存資訊、右腦存情緒，採全串流架構以降低延遲"
   },
   "y5ez3g/facadecode": {
-    "at": "2026-11-18T22:48:54+00:00",
-    "src_hash": "c70bf5faee0b",
-    "zh": "VS Code 的多 agent 協調器，讓 Claude Code、Codex 等 CLI 跨視窗互相操作"
+    "at": "2026-12-20T19:45:21+00:00",
+    "src_hash": "2e307e8a8bf0",
+    "zh": "高效能的 agent 協作框架，附給 IDE 用的極簡 agent 面板"
   },
   "yetone/magpie": {
     "at": "2026-11-27T00:12:11+00:00",
