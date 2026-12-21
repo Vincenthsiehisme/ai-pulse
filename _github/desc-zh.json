@@ -29,6 +29,11 @@
     "src_hash": "127a6eba43ba",
     "zh": "開源的企業級 agent 建構平台"
   },
+  "1jehuang/jcode": {
+    "at": "2026-12-21T22:54:10+00:00",
+    "src_hash": "3af3de27c910",
+    "zh": "用 Rust 寫的高效能 coding agent harness，為大量 multi-agent 開發流程而設計"
+  },
   "1llu50ry/mcp-reverse": {
     "at": "2026-10-30T20:18:02+00:00",
     "src_hash": "de9459bc8928",
@@ -989,6 +994,11 @@
     "src_hash": "fb8d080c501d",
     "zh": "AI agent 攻擊框架的偵測規則、IOC 與雲端誘餌，含 KQL、Sigma、YARA、Splunk 等格式"
   },
+  "TiElixir/blender-anything": {
+    "at": "2026-12-21T22:54:10+00:00",
+    "src_hash": "394862cbfa14",
+    "zh": "用手機拍一個場所，就能在 Blender 還原成真實尺寸。這個 agent skill 先量測，並標明哪些是猜的"
+  },
   "TobyWang1996/animon": {
     "at": "2026-12-11T07:57:25+00:00",
     "src_hash": "47d5c7d11223",
@@ -1505,9 +1515,9 @@
     "zh": "一份可透過 API 取用的免費 LLM 推論資源清單"
   },
   "cheaper-inference/OmniRoute": {
-    "at": "2026-12-20T19:45:21+00:00",
-    "src_hash": "72840daa7bd1",
-    "zh": "單一 OpenAI 相容端點，540 家供應商、311 個免費模型，每月約 11.8B 免費 token"
+    "at": "2026-12-21T22:54:10+00:00",
+    "src_hash": "37b3ce725fe1",
+    "zh": "單一 OpenAI 相容端點，聚合 541 家供應商，含 311 個免費模型，MIT 開源"
   },
   "chengyi-ai/native-subtitle-quote-image": {
     "at": "2026-10-06T20:41:13+00:00",
@@ -1584,6 +1594,11 @@
     "src_hash": "9b4d064a6baf",
     "zh": "給 Claude Code 與 AI agent 用的行銷技能：轉換率優化、文案、SEO 與成長工程分析"
   },
+  "corpdock-ai/corpdock": {
+    "at": "2026-12-21T22:54:10+00:00",
+    "src_hash": "049b33e11591",
+    "zh": "面向中小企業的開源 AI Agent 工作台，Docker 3 分鐘部署，整合飛書、釘釘、企微，支援 Ollama"
+  },
   "corvo-technology/corvo-nfse": {
     "at": "2026-12-05T22:36:28+00:00",
     "src_hash": "ce425137305a",
@@ -1643,6 +1658,11 @@
     "at": "2026-11-10T21:34:44+00:00",
     "src_hash": "5102ecc4e8be",
     "zh": "訓練與擴大能量式基礎模型的開源程式碼"
+  },
+  "datawhalechina/happy-llm": {
+    "at": "2026-12-21T22:54:10+00:00",
+    "src_hash": "502e99c3c9b7",
+    "zh": "從零開始構建大模型"
   },
   "datawhalechina/hello-agents": {
     "at": "2026-07-27T19:23:58+00:00",
@@ -2005,8 +2025,8 @@
     "zh": "給 coding agent 長駐的 runtime"
   },
   "heygen-com/hyperframes": {
-    "at": "2026-11-24T02:42:56+00:00",
-    "src_hash": "7ec326056b70",
+    "at": "2026-12-21T22:54:10+00:00",
+    "src_hash": "d21a214c450b",
     "zh": "開源 AI 影片編輯器，用 Claude Code、Codex 或 Studio app 寫 HTML 輸出 MP4"
   },
   "hhblaze/DBreeze": {
@@ -2083,6 +2103,11 @@
     "at": "2026-12-20T19:45:21+00:00",
     "src_hash": "003daa798a6d",
     "zh": "本機優先的現代專案管理工具，支援 Mac、Windows、Linux，附 CLI 與 MCP server"
+  },
+  "ihou/DiffCode": {
+    "at": "2026-12-21T22:54:10+00:00",
+    "src_hash": "d7011fdb7df8",
+    "zh": "不需要 IDE 的 IDE 級 Git diff，輕量原生 App，跨 Mac、Windows、Linux"
   },
   "imfeh2/fora": {
     "at": "2026-10-16T19:09:41+00:00",

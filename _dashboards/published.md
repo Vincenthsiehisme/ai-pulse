@@ -1,6 +1,22 @@
-# 已發布事件（820）
+# 已發布事件（827）
 
 > 由 pulse-dashboard.py 自動產生，只列 status: published。
+
+## 2026-12-21
+- **[[Events/evt-2026-12-21-08abd9|From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano]]** — NVIDIA · product · conf 73 · heat 未量測
+  NVIDIA 在 Hugging Face 發文，談用 agent 控制 Isaac Sim 與 Jetson Orin Nano 上的 Microduck。
+- **[[Events/evt-2026-12-21-2164de|The next generation of game development]]** — OpenAI · product · conf 73 · heat 未量測
+  OpenAI 說用 GPT-Ada 兩週做出兩款遊戲，其中一款與電影人合作改編 CRITTERZ。
+- **[[Events/evt-2026-12-21-858a13|GPT-Ada helps physicists make progress on decades-old problems]]** — OpenAI · research · conf 73 · heat 未量測
+  OpenAI 發文談 GPT-Ada 協助物理學家推進老問題；內文我們依授權限制不轉述。
+- **[[Events/evt-2026-12-21-96d5b0|Introducing OpenAI Voyager]]** — OpenAI · product · conf 73 · heat 未量測
+  OpenAI 推出 Voyager 計畫，讓企業與研究者取得下一波 AI 能力的使用權。
+- **[[Events/evt-2026-12-21-f6899e|Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak]]** — OpenAI · model-capability · conf 73 · heat 未量測
+  OpenAI 推出資安模型 GPT-6.2 Cyber，專攻漏洞研究與二進位逆向，經 Daybreak Red 提供早期使用。
+- **[[Events/evt-2026-12-21-fab36c|Updating Claudes Constitution]]** — Anthropic · policy · conf 73 · heat 未量測
+  Anthropic 發布〈Updating Claudes Constitution〉；內文依授權限制不轉述。
+- **[[Events/evt-2026-12-21-feaaa3|Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters]]** — Liquid AI · infra · conf 73 · heat 未量測
+  Liquid AI 在 Hugging Face 發文，稱 LFM3 搭配 DFlash2 drafter 在筆電與手機上最高快 4.5 倍。
 
 ## 2026-12-19
 - **[[Events/evt-2026-12-19-e10093|Expanding Safeguards Ai Research]]** — Anthropic · research · conf 80 · heat 未量測
