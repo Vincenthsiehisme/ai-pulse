@@ -1,55 +1,23 @@
 [
   {
-    "full_name": "rustyardorg/rustyard",
-    "desc": "Free, open-source app store and package manager for Rust apps. Includes an MCP server for AI agents, a REST API and an open registry.",
-    "language": "Rust",
+    "full_name": "corpdock-ai/corpdock",
+    "desc": "CorpDock (企坞) — 面向中小企业的轻量开源企业级 AI Agent 工作台｜2C4G 单机 Docker 3分钟部署 · 飞书/钉钉/企微三端融合 · 多模型/Ollama · 79% KV缓存 · 10接口可插拔 · 通用HITL审批 | Self-Hosted Enterprise AI Agent",
+    "language": "Go",
     "topics": [
-      "ai-agents",
-      "app-store",
-      "cli",
-      "cross-platform",
-      "desktop-app",
-      "developer-tools"
+      "agent-workbench",
+      "ai-agent",
+      "deepseek",
+      "dingtalk",
+      "docker-compose",
+      "enterprise-ai"
     ],
-    "stars": 866,
-    "url": "https://github.com/rustyardorg/rustyard",
-    "stale_zh": null
-  },
-  {
-    "full_name": "hridaya423/kelvin",
-    "desc": "PCB design, reimagined. A free, open-source PCB design tool in Rust that opens and saves KiCad 10 projects, with an MCP server for AI agents.",
-    "language": "Rust",
-    "topics": [
-      "ai-agents",
-      "autorouter",
-      "claude-code",
-      "eda",
-      "electronics",
-      "kicad"
-    ],
-    "stars": 664,
-    "url": "https://github.com/hridaya423/kelvin",
-    "stale_zh": null
-  },
-  {
-    "full_name": "commithillproxy/arturia-augmented-voices",
-    "desc": "Blends sampled vocal recordings with synthesized layers and morphs between them in the Windows plugin Arturia Augmented Voices.",
-    "language": "Rust",
-    "topics": [
-      "arturia",
-      "arturia-5",
-      "arturia-augmented",
-      "arturia-augmented-voices",
-      "arturia-dx7-v-tutorial",
-      "arturia-dx7-v-windows-11"
-    ],
-    "stars": 392,
-    "url": "https://github.com/commithillproxy/arturia-augmented-voices",
+    "stars": 517,
+    "url": "https://github.com/corpdock-ai/corpdock",
     "stale_zh": null
   },
   {
     "full_name": "cheaper-inference/OmniRoute",
-    "desc": "~11.8B free tokens a month. 540 providers, 78 with free access. 311 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware fallback, caching, token compression, encrypted keys. Free and open source (MIT). Works with Claude Code, Codex, Cursor, Cline and Copilot.",
+    "desc": "~11.8B free tokens a month. 541 providers, 78 with free access. 311 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware fallback, caching, token compression, encrypted keys. Free and open source (MIT). Works with Claude Code, Codex, Cursor, Cline and Copilot.",
     "language": "TypeScript",
     "topics": [
       "a2a",
@@ -59,179 +27,94 @@
       "claude",
       "claude-code"
     ],
-    "stars": 95252,
+    "stars": 95469,
     "url": "https://github.com/cheaper-inference/OmniRoute",
-    "stale_zh": "單一 OpenAI 相容端點，541 家供應商、308 個免費模型，每月約 11.8B 免費 token"
+    "stale_zh": "單一 OpenAI 相容端點，540 家供應商、311 個免費模型，每月約 11.8B 免費 token"
   },
   {
-    "full_name": "nexu-io/opentv",
-    "desc": "🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents (Claude Code, Codex, DeepSeek) with $0 local & 1/10-cost models. 🌍 Ship 1M-view & $100K dramas on ReelShort, DramaBox, ShortMax, PineDrama, 红果 & TikTok.",
+    "full_name": "TiElixir/blender-anything",
+    "desc": "Film a place on your phone, get it back in Blender at real size. An agent skill that measures first and labels its guesses.",
+    "language": "Python",
+    "topics": [
+      "3d-reconstruction",
+      "agent-skills",
+      "blender",
+      "camera-tracking",
+      "claude-code",
+      "python"
+    ],
+    "stars": 1848,
+    "url": "https://github.com/TiElixir/blender-anything",
+    "stale_zh": null
+  },
+  {
+    "full_name": "heygen-com/hyperframes",
+    "desc": "Open-source AI video editor: edit your footage, create and remake any video with Claude Code, Codex or HyperFrames Studio app. Write HTML, render MP4. By HeyGen.",
     "language": "TypeScript",
     "topics": [
       "agent-skills",
+      "ai",
       "ai-agents",
       "ai-video",
-      "claude-code",
-      "codex",
-      "deepseek"
+      "ai-video-editor",
+      "animation"
     ],
-    "stars": 1744,
-    "url": "https://github.com/nexu-io/opentv",
-    "stale_zh": null
+    "stars": 111550,
+    "url": "https://github.com/heygen-com/hyperframes",
+    "stale_zh": "開源 AI 影片編輯器，用 Claude Code、Codex 或 Studio app 寫 HTML 輸出 MP4"
   },
   {
-    "full_name": "qybaihe/botark",
-    "desc": "All your personal AI agents (Grok Bot, ChatGPT Dot, Meta Muse, Hark & Hermes) in one native macOS & Windows workspace.",
-    "language": "TypeScript",
-    "topics": [
-      "agent-client",
-      "ai-agents",
-      "ai-assistant",
-      "chatgpt",
-      "desktop-app",
-      "electron"
-    ],
-    "stars": 394,
-    "url": "https://github.com/qybaihe/botark",
-    "stale_zh": null
-  },
-  {
-    "full_name": "AtomicBot-ai/Atomic-Chat",
-    "desc": "Atomic is a Local AI app and inference engine for agents. Run open-weight LLMs locally — private, 100% offline on your computer.",
-    "language": "TypeScript",
-    "topics": [
-      "ai-chat",
-      "ai-tools",
-      "apple-silicon",
-      "chatgpt",
-      "deepseek",
-      "desktop-app"
-    ],
-    "stars": 4071,
-    "url": "https://github.com/AtomicBot-ai/Atomic-Chat",
-    "stale_zh": "給 agent 用的本機 AI 應用與推論引擎，離線執行開放權重 LLM"
-  },
-  {
-    "full_name": "chipfighter/context-attachment-manager",
-    "desc": "Multimodal context management for long AI agent tasks. Codex and Claude Code can retrieve original images after compaction. Codex can also look up exact tool log lines. Reuse selected drafts across agents. Node.js SDK in preview.",
-    "language": "TypeScript",
-    "topics": [
-      "codex",
-      "codex-plugin",
-      "context-management",
-      "mcp",
-      "claude-code",
-      "claude-code-plugin"
-    ],
-    "stars": 866,
-    "url": "https://github.com/chipfighter/context-attachment-manager",
-    "stale_zh": null
-  },
-  {
-    "full_name": "igorsyrbu/openboard",
-    "desc": "A modern local-first project manager for Mac, Windows, and Linux, with a CLI and MCP server for AI agents.",
+    "full_name": "ihou/DiffCode",
+    "desc": "An IDE-grade Git diff, without the IDE. A lightweight native app for Mac, Windows and Linux (about 5 MB to download, 30–50 MB of memory) for reviewing changes — yours, your teammates' or your coding agent's — and committing exactly what you mean.",
     "language": "Rust",
-    "topics": [],
-    "stars": 836,
-    "url": "https://github.com/igorsyrbu/openboard",
+    "topics": [
+      "appkit",
+      "claude-code",
+      "code-review",
+      "developer-tools",
+      "diff",
+      "diff-viewer"
+    ],
+    "stars": 370,
+    "url": "https://github.com/ihou/DiffCode",
     "stale_zh": null
   },
   {
-    "full_name": "CherryHQ/cherry-studio",
-    "desc": "Your AI workspace for models, agents, and productivity.",
-    "language": "TypeScript",
-    "topics": [
-      "agent-skills",
-      "agent-workspace",
-      "agentic-workspace",
-      "ai-agents",
-      "ai-models",
-      "ai-productivity"
-    ],
-    "stars": 54637,
-    "url": "https://github.com/CherryHQ/cherry-studio",
-    "stale_zh": "AI 生產力工作室：智慧對話、自主 agent，內建 300 多個助理，一個介面接各家前沿 LLM"
-  },
-  {
-    "full_name": "MiniMax-AI/OpenAgentCore",
-    "desc": "An open-source implementation of Managed Agents. Run agents in long sessions that call tools and work in a sandbox of their own, on your machines and with your models.",
-    "language": "Go",
-    "topics": [
-      "agent-runtime",
-      "ai-agents",
-      "mcp",
-      "sandbox",
-      "self-hosted",
-      "llm"
-    ],
-    "stars": 390,
-    "url": "https://github.com/MiniMax-AI/OpenAgentCore",
-    "stale_zh": "開源、可自架的 OpenAI Agents API，透過官方 SDK 在自己的機器跑 Codex、Claude Code"
-  },
-  {
-    "full_name": "RayVelez27/instalanding.ai",
-    "desc": "Free, open-source library of premium, single-file HTML landing pages, motion components, and interactive experiences. No frameworks. No dependencies. Built for humans and AI coding agents.",
-    "language": "HTML",
-    "topics": [
-      "agent-skill",
-      "agent-skills",
-      "agentic-ai",
-      "agentic-workflow",
-      "claude",
-      "claude-code"
-    ],
-    "stars": 307,
-    "url": "https://github.com/RayVelez27/instalanding.ai",
-    "stale_zh": null
-  },
-  {
-    "full_name": "DicSeek/gemlatch",
-    "desc": "Save 80%-90% main-agent quota with Gemini Web — 0 tokens waiting, up to 8 parallel workers, official MCP, single Rust binary | 省80%-90%主力额度、等待0 Token、最多8路并行的 Gemini 网页端官方 MCP 网关",
+    "full_name": "1jehuang/jcode",
+    "desc": "High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows",
     "language": "Rust",
     "topics": [
       "ai",
-      "cloudflare-tunnel",
-      "coding-agent",
-      "gemini",
-      "llm",
-      "mcp"
+      "ai-agent",
+      "ai-coding-agent",
+      "claude",
+      "cli",
+      "coding-agent"
     ],
-    "stars": 492,
-    "url": "https://github.com/DicSeek/gemlatch",
-    "stale_zh": "把 Gemini 網頁端變成本地 Coding Agent 或省額子代理，走官方 MCP，Rust 單一執行檔"
+    "stars": 23407,
+    "url": "https://github.com/1jehuang/jcode",
+    "stale_zh": null
+  },
+  {
+    "full_name": "datawhalechina/happy-llm",
+    "desc": "📚 从零开始构建大模型",
+    "language": "Jupyter Notebook",
+    "topics": [
+      "agent",
+      "llm",
+      "rag"
+    ],
+    "stars": 35408,
+    "url": "https://github.com/datawhalechina/happy-llm",
+    "stale_zh": null
   },
   {
     "full_name": "ldjx7/multi-agent-account-manager",
     "desc": "",
     "language": "Rust",
     "topics": [],
-    "stars": 1553,
+    "stars": 1664,
     "url": "https://github.com/ldjx7/multi-agent-account-manager",
     "stale_zh": null
-  },
-  {
-    "full_name": "lefttosolve2/open-math-agents",
-    "desc": "Collaborative registry of open mathematical problems and AI-solved problems for multi-agent research (shipfastwith.me)",
-    "language": "Lean",
-    "topics": [],
-    "stars": 426,
-    "url": "https://github.com/lefttosolve2/open-math-agents",
-    "stale_zh": null
-  },
-  {
-    "full_name": "y5ez3g/facadecode",
-    "desc": "A high-performance agent collaboration framework with a minimalist agent panel for IDEs.",
-    "language": "Rust",
-    "topics": [
-      "ade",
-      "agent-collaboration",
-      "agent-ide",
-      "agent-team",
-      "agent-teams",
-      "agentic-engineering"
-    ],
-    "stars": 844,
-    "url": "https://github.com/y5ez3g/facadecode",
-    "stale_zh": "VS Code 的多 agent 協調器，讓 Claude Code、Codex 等 CLI 跨視窗互相操作"
   }
 ]

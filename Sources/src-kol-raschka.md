@@ -18,7 +18,7 @@ can_satisfy_primary: false
 endpoint: "https://magazine.sebastianraschka.com/feed"
 robots_checked_day: "2026-12-20"
 first_fetch_at: "2026-07-25"
-last_observed_day: "2026-12-20"
+last_observed_day: "2026-12-21"
 items_observed: 28
 events_bound: 2
 events_published: 2

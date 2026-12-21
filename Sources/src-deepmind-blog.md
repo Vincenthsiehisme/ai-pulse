@@ -16,7 +16,7 @@ license_note: "titles + links only"
 endpoint: "https://deepmind.google/blog/rss.xml"
 robots_checked_day: "2026-12-20"
 first_fetch_at: "2026-07-23"
-last_observed_day: "2026-12-20"
+last_observed_day: "2026-12-21"
 items_observed: 87
 events_bound: 57
 events_published: 43

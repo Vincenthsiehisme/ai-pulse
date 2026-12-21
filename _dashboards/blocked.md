@@ -1,7 +1,13 @@
-# 被門禁擋下（110）
+# 被門禁擋下（117）
 
 > status: review，未通過 readiness gate。多為行銷 PR 或非 AI 政策噪音。
 
+- **[[Events/evt-2026-12-21-08abd9|From Prompt to Action: Agentic Control of Microduck in Isaac Sim and J]]** — Hugging Face — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-21-2164de|The next generation of game development]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-21-858a13|GPT-Ada helps physicists make progress on decades-old problems]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-21-96d5b0|Introducing OpenAI Voyager]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-21-f6899e|Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
+- **[[Events/evt-2026-12-21-feaaa3|Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters]]** — Hugging Face — blockers: placeholder_content, thin_fact, missing_category, missing_track
 - **[[Events/evt-2026-12-17-2e33b6|SmolSwarm: learning to collaborate through self-distillation]]** — Hugging Face — blockers: thin_research_analysis
 - **[[Events/evt-2026-12-15-9b6e76|Building Robust and Domain-Adapted Tabular Foundation Models]]** — IBM Research — blockers: thin_research_analysis
 - **[[Events/evt-2026-12-14-ed8118|Programmatic Inference: Compiling Requests into Self-Verifying Program]]** — IBM Research — blockers: thin_research_analysis
@@ -94,6 +100,7 @@
 - **[[Events/evt-2026-05-21-814d64|We’re launching the Google DeepMind Accelerator program in Asia Pacifi]]** — Google DeepMind — blockers: stale_backfill
 - **[[Events/evt-2026-05-17-c9a5ce|Introducing Google Antigravity 2.0]]** — Google — blockers: stale_backfill
 - **[[Events/evt-2026-05-17-feeb57|Introducing Gemini Omni]]** — Google — blockers: stale_backfill
+- **[[Events/evt-2026-12-21-fab36c|Updating Claudes Constitution]]** — industry — blockers: placeholder_content, thin_by_policy, generic_entity, missing_category, missing_track
 - **[[Events/evt-2026-12-18-6da63d|The finest Qwen4 harness adapters: a single LoRA adapter for efficient]]** — industry — blockers: generic_entity
 - **[[Events/evt-2026-12-17-827472|Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness]]** — industry — blockers: thin_research_analysis, generic_entity
 - **[[Events/evt-2026-12-14-eb5f54|Is insurance the answer?]]** — industry — blockers: generic_entity
