@@ -209,6 +209,11 @@
     "src_hash": "b9464618b539",
     "zh": "給 coding agent 用的 Chrome DevTools"
   },
+  "ClickHouse/loom": {
+    "at": "2026-12-22T21:14:49+00:00",
+    "src_hash": "00fe4cdf714a",
+    "zh": "給 coding agent 的 context plane：記憶、程式碼、文件連在同一台自架伺服器"
+  },
   "ComputerUseAgent/AutoCua": {
     "at": "2026-12-15T12:24:54+00:00",
     "src_hash": "68df6ed6b1d3",
@@ -1075,9 +1080,9 @@
     "zh": "341 種程式碼動畫風格提示詞與 196 張參考靜幀，包成 Claude Code / Codex Skill"
   },
   "XinaTian/MROffice": {
-    "at": "2026-11-25T00:15:41+00:00",
-    "src_hash": "9f5245147311",
-    "zh": "開源 AI 辦公套件：瀏覽器內編輯文件、試算表、簡報與 PDF，內建 Copilot 與 MCP server"
+    "at": "2026-12-22T21:14:49+00:00",
+    "src_hash": "6af670384418",
+    "zh": "MR Office 已併入 MRNote；Copilot 可編輯 Word、Excel、PowerPoint 檔"
   },
   "YOLOW92/pagesift": {
     "at": "2026-11-24T02:42:56+00:00",
@@ -1515,9 +1520,9 @@
     "zh": "一份可透過 API 取用的免費 LLM 推論資源清單"
   },
   "cheaper-inference/OmniRoute": {
-    "at": "2026-12-21T22:54:10+00:00",
-    "src_hash": "37b3ce725fe1",
-    "zh": "單一 OpenAI 相容端點，聚合 541 家供應商，含 311 個免費模型，MIT 開源"
+    "at": "2026-12-22T21:14:49+00:00",
+    "src_hash": "72840daa7bd1",
+    "zh": "每月約 11.8B 免費 token，540 家供應商，單一 OpenAI 相容端點，MIT 開源"
   },
   "chengyi-ai/native-subtitle-quote-image": {
     "at": "2026-10-06T20:41:13+00:00",
@@ -1565,9 +1570,9 @@
     "zh": "開源自架的 ADE，像聊天 app 一樣操作，支援 Codex、Claude Code，手機可接手任務"
   },
   "codeWithNitish01/OpenUltron": {
-    "at": "2026-12-17T20:11:47+00:00",
-    "src_hash": "ee55cfacad6c",
-    "zh": "PC 語音 AI 助理「Ultron」，$0 使用，只認你的聲音，離線喚醒詞"
+    "at": "2026-12-22T21:14:49+00:00",
+    "src_hash": "7d79e346fdcd",
+    "zh": "Windows、Android 語音 AI 助理，$0；Pilot 可代操作電腦或手機，有風險會先問"
   },
   "codedogQBY/ReadAny": {
     "at": "2026-10-07T20:56:20+00:00",
@@ -2179,6 +2184,11 @@
     "src_hash": "9611f41a21e8",
     "zh": "開源系統加範本，把 Obsidian vault 變成 AI 的持久記憶，不用向量資料庫，只靠 markdown"
   },
+  "jd-opensource/AnyDive": {
+    "at": "2026-12-22T21:14:49+00:00",
+    "src_hash": "1e0bfbfd834b",
+    "zh": "Joy Future Academy 的 Anything-Use Agent 框架，以即時語音控制電腦、手機與機器人"
+  },
   "jeffhajewski/latticedb": {
     "at": "2026-08-28T19:24:01+00:00",
     "src_hash": "ab579914c613",
@@ -2500,9 +2510,9 @@
     "zh": "給 AI coding agent 的規則集，用來濾掉千篇一律的 AI 介面設計、文字與程式碼"
   },
   "mirabase/mirabase": {
-    "at": "2026-12-18T20:17:51+00:00",
-    "src_hash": "561e954b5b0d",
-    "zh": "開源 AI agent 與團隊 context 系統：共享版本化檔案與知識，context 附出處"
+    "at": "2026-12-22T21:14:49+00:00",
+    "src_hash": "b030156c3bf1",
+    "zh": "開源 AI agent context 系統：Context Compiler 把檔案與記憶編成附出處的 pack"
   },
   "mksglu/context-mode": {
     "at": "2026-12-10T06:06:51+00:00",
@@ -2878,6 +2888,11 @@
     "at": "2026-10-22T19:40:44+00:00",
     "src_hash": "ff343481c572",
     "zh": "給 AI 一副身體和一點人味：會記事、看場合的 QQ 陪聊，加上能控制安卓手機的 MCP"
+  },
+  "pingcap/tidb": {
+    "at": "2026-12-22T21:14:49+00:00",
+    "src_hash": "b7cb11569364",
+    "zh": "為難以預測的 agentic 工作負載而建，支援 ACID 交易、分析與向量搜尋，無資料孤島"
   },
   "pingdotgg/t3code": {
     "at": "2026-11-13T21:46:45+00:00",
@@ -3555,8 +3570,8 @@
     "zh": "透過 MCP 讓網頁版 AI 助理連到本機檔案、終端機、Git 與桌面工具，權限由使用者控制"
   },
   "yungSNAT/reformed-agent": {
-    "at": "2026-12-15T12:24:54+00:00",
-    "src_hash": "ca4c6bc3407c",
+    "at": "2026-12-22T21:14:49+00:00",
+    "src_hash": "73c62b992ee4",
     "zh": "Hermes Agent 的 Rust 移植版，不需要 Python 或 Node.js 就能執行"
   },
   "yzsind/wodenbase": {

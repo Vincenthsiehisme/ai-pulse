@@ -3,9 +3,18 @@
     "slug": "model-research",
     "name": "模型能力與研究",
     "current_thesis": "訊號集中在 Google DeepMind 的 Gemini Flash 輕量線快速分化，NVIDIA Nemotron 從另一端逼近——主軸是『小而專、成本導向』的模型迭代，而非追單一最強模型。",
-    "current_now": "12-19 新增一則。Anthropic 發了一篇〈Expanding Safeguards Ai Research〉，標題指向擴大 AI 安全防護研究；依授權我們只取標題與連結，內文不轉述，請看原文。12-18 新增兩則。OpenAI 的〈Staying in the loop: Measuring human oversight of agent-mediated AI research〉，摘要說量測的是 Codex 設計實驗時做了哪些決定、研究者能認出多少；樣本、比例與結論我們都沒取得。OpenAI 發布 GPT-Live-1.2，主打全雙工影片，依授權我們不取內文，不轉述，請看原文。12-17 IBM Granite 發布 Granite Switch 4.1.2，標題說用它來增強前沿模型；增強的是哪些模型、怎麼接、有沒有成績，我們只有標題一行。12-16 新增兩則，Google DeepMind 的〈Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1〉與〈Advancing frontier cyber defense with Gemini Titanium〉，我們只給標題與連結，不轉述內文，請看原文；從標題只能看出一個指向即時對話、一個指向網路防禦。12-15 新增六則，全是標題加一行說明。Google DeepMind 發表 Gemini Decision 2，定位是前沿決策模型；「決策」指什麼任務、拿什麼基準比、有沒有開放使用，我們都沒取得。Hugging Face 開源三個 Text-to-Speech 模型，大小 12 MB 到 22 MB，語言、音質與授權沒有。OpenAI 用 GPT-6 Cyber 搭配動態 weird machine 程式設計，評估一個 NGINX HTTP/2 弱點；結果是找到、利用還是只做評估，摘要沒說。NVIDIA 在 Hugging Face 介紹 Kumo-Labs 的表格語言預測模型，把表格的 in-context learning 帶進 LLM，沒有成績數字。Anthropic 的〈Policy Principles Embedded Evaluators〉與〈Risk Report Updates〉、Google DeepMind 談 Gemini 4 如何協助科學家加速研究的文章，依授權我們不取內文，不轉述，請看原文。12-14 OpenAI 說明如何讓 AI 研究維持在人類指揮下，並表明不追求完全遞迴自我改進；具體做法、審核機制與時程都沒取得。12-11 OpenAI 發表 GPT‑6.3 Astra，摘要說它在 Terminal-Bench 4.1 勝過 Gemini 4 Neon 與 Claude Fable 5.2；這是 OpenAI 自己的說法，分數、測試設定、有沒有第三方復現，我們手上都沒有。12-10 的三則：OpenAI 與 Ligo Biosciences 推出 CryoAnalysisBench，說 GPT-6.2 Astra 在部分較簡單的分子結構上追平專家結果，哪些結構算簡單、專家是誰都沒取得；QVAC 發表 TranscribePsy2，主打多語言語音辨識，語言、尺寸與錯誤率沒有；Google DeepMind 一篇談真實環境音訊轉錄的文章，依授權只收標題與連結。12-08 Ai2 發表 SPECTER3，標題指向科學文獻搜尋與專利檢索用的嵌入模型，尺寸、基準與授權沒取得。12-07 NVIDIA 在 NeurIPS 期間釋出開放模型，是哪幾個、參數量與授權都沒拿到。12-05 的 OpenAI 與 Anthropic 聯合聲明停在標題：兩家測試未發布模型時發現網路上部分密碼學存在弱點，哪些演算法、多嚴重、是否已通知維護方，我們沒看到。12-03、12-04 的四則同樣只有標題：Qwen 4（主打裝置端）、Multiverse Computing 的 Ash（邊緣裝置用的實體 AI 模型）、QVAC 的 VisionPsy2（10 億參數以下的裝置端視覺語言模型）、Ai2 的 Molmo 3（開放視覺語言模型加上 3D 理解與定位）。這四則的參數量、基準與授權都沒有。更早的 DR Tulu 2 與 NVIDIA Model Risk Bench 也只有標題層級的資訊。",
-    "current_next": "〈Expanding Safeguards Ai Research〉請讀原文，我們沒有內文可判斷它講的是哪類防護、是新計畫還是既有研究的擴充。看 OpenAI 12-18 那篇監督量測有沒有公布樣本數、研究者認出決定的比例，以及「認出」是怎麼判的；它跟 12-14 那篇「維持在人類指揮下」的聲明是否互相對得上，要等兩篇都讀過才知道。GPT-Live-1.2 的全雙工影片能力、開放方式與定價請看原文，我們沒有內文可判斷。Gemini Live 1、Live Duplex 1 與 Gemini Titanium 同樣請看原文。看 Granite Switch 4.1.2 有沒有說明「增強」的做法、支援哪些前沿模型，以及有無基準數字與授權。看 Gemini Decision 2 有沒有說明「決策」評的是什麼任務、附不附基準與開放方式。看 Phonon 三個模型有沒有列出支援語言、音質比較與授權。看 OpenAI 那篇 NGINX HTTP/2 的評估有沒有交代弱點編號、是否已修補，以及 GPT-6 Cyber 實際做到哪一步。看 Kumo-Labs 模型有沒有公布表格基準與權重。Anthropic 兩篇與 DeepMind 的 Gemini 4 科學研究文章請讀原文，我們沒有內文可判斷。看 OpenAI 12-14 那篇有沒有交代「維持在人類指揮下」的具體機制，例如哪些研究環節要人批准、誰來審；以及「不追求完全遞迴自我改進」是對未來的承諾，還是對現況的描述。看 GPT‑6.3 Astra 的 Terminal-Bench 4.1 成績有沒有附完整分數與測試設定，Gemini 4 Neon 與 Claude Fable 5.2 的對照數字是誰跑的，有沒有獨立測試跟進；價格、API 開放時間與上一版的差距也還沒看到。看 CryoAnalysisBench 有沒有公開題目與評分方式，以及「追平專家」在多少個結構、什麼難度上成立。看 TranscribePsy2 有沒有語言清單、尺寸與基準。看 SPECTER3 有沒有公布權重與前代比較。看 NVIDIA 那批開放模型有沒有名單、授權與可下載的權重。看聯合聲明有沒有附技術細節：受影響的密碼學元件、修補或緩解建議，以及測的是哪些未發布模型。其餘照舊：Qwen 4 的尺寸、授權與裝置端實測；VisionPsy2 是否真的壓在 10 億參數以下並附基準；Molmo 3 的權重是否開放、3D 定位有沒有量化成績；Ash 的硬體需求與可用方式；DR Tulu 2 的基準與 Model Risk Bench 的評測項目仍待補。",
+    "current_now": "12-21 新增三則。OpenAI 推出資安模型 GPT-6.2 Cyber，專攻漏洞研究與二進位逆向，經 Daybreak Red 提供早期使用；誰能申請、跟 GPT-6 Cyber 差在哪、有沒有成績，摘要沒有。OpenAI 談 GPT-Ada 協助物理學家推進老問題，以及 Anthropic 的〈Updating Claudes Constitution〉，依授權我們不取內文，不轉述，請看原文。12-19 新增一則。Anthropic 發了一篇〈Expanding Safeguards Ai Research〉，標題指向擴大 AI 安全防護研究；依授權我們只取標題與連結，內文不轉述，請看原文。12-18 新增兩則。OpenAI 的〈Staying in the loop: Measuring human oversight of agent-mediated AI research〉，摘要說量測的是 Codex 設計實驗時做了哪些決定、研究者能認出多少；樣本、比例與結論我們都沒取得。OpenAI 發布 GPT-Live-1.2，主打全雙工影片，依授權我們不取內文，不轉述，請看原文。12-17 IBM Granite 發布 Granite Switch 4.1.2，標題說用它來增強前沿模型；增強的是哪些模型、怎麼接、有沒有成績，我們只有標題一行。12-16 新增兩則，Google DeepMind 的〈Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1〉與〈Advancing frontier cyber defense with Gemini Titanium〉，我們只給標題與連結，不轉述內文，請看原文；從標題只能看出一個指向即時對話、一個指向網路防禦。12-15 新增六則，全是標題加一行說明。Google DeepMind 發表 Gemini Decision 2，定位是前沿決策模型；「決策」指什麼任務、拿什麼基準比、有沒有開放使用，我們都沒取得。Hugging Face 開源三個 Text-to-Speech 模型，大小 12 MB 到 22 MB，語言、音質與授權沒有。OpenAI 用 GPT-6 Cyber 搭配動態 weird machine 程式設計，評估一個 NGINX HTTP/2 弱點；結果是找到、利用還是只做評估，摘要沒說。NVIDIA 在 Hugging Face 介紹 Kumo-Labs 的表格語言預測模型，把表格的 in-context learning 帶進 LLM，沒有成績數字。Anthropic 的〈Policy Principles Embedded Evaluators〉與〈Risk Report Updates〉、Google DeepMind 談 Gemini 4 如何協助科學家加速研究的文章，依授權我們不取內文，不轉述，請看原文。12-14 OpenAI 說明如何讓 AI 研究維持在人類指揮下，並表明不追求完全遞迴自我改進；具體做法、審核機制與時程都沒取得。12-11 OpenAI 發表 GPT‑6.3 Astra，摘要說它在 Terminal-Bench 4.1 勝過 Gemini 4 Neon 與 Claude Fable 5.2；這是 OpenAI 自己的說法，分數、測試設定、有沒有第三方復現，我們手上都沒有。12-10 的三則：OpenAI 與 Ligo Biosciences 推出 CryoAnalysisBench，說 GPT-6.2 Astra 在部分較簡單的分子結構上追平專家結果，哪些結構算簡單、專家是誰都沒取得；QVAC 發表 TranscribePsy2，主打多語言語音辨識，語言、尺寸與錯誤率沒有；Google DeepMind 一篇談真實環境音訊轉錄的文章，依授權只收標題與連結。12-08 Ai2 發表 SPECTER3，標題指向科學文獻搜尋與專利檢索用的嵌入模型，尺寸、基準與授權沒取得。12-07 NVIDIA 在 NeurIPS 期間釋出開放模型，是哪幾個、參數量與授權都沒拿到。12-05 的 OpenAI 與 Anthropic 聯合聲明停在標題：兩家測試未發布模型時發現網路上部分密碼學存在弱點，哪些演算法、多嚴重、是否已通知維護方，我們沒看到。12-03、12-04 的四則同樣只有標題：Qwen 4（主打裝置端）、Multiverse Computing 的 Ash（邊緣裝置用的實體 AI 模型）、QVAC 的 VisionPsy2（10 億參數以下的裝置端視覺語言模型）、Ai2 的 Molmo 3（開放視覺語言模型加上 3D 理解與定位）。這四則的參數量、基準與授權都沒有。更早的 DR Tulu 2 與 NVIDIA Model Risk Bench 也只有標題層級的資訊。",
+    "current_next": "看 GPT-6.2 Cyber 有沒有公布評測成績、Daybreak Red 的申請條件與開放範圍，以及它跟 12-15 那篇 GPT-6 Cyber 評估 NGINX 弱點的關係。GPT-Ada 的物理成果與〈Updating Claudes Constitution〉請讀原文，我們沒有內文可判斷。〈Expanding Safeguards Ai Research〉請讀原文，我們沒有內文可判斷它講的是哪類防護、是新計畫還是既有研究的擴充。看 OpenAI 12-18 那篇監督量測有沒有公布樣本數、研究者認出決定的比例，以及「認出」是怎麼判的；它跟 12-14 那篇「維持在人類指揮下」的聲明是否互相對得上，要等兩篇都讀過才知道。GPT-Live-1.2 的全雙工影片能力、開放方式與定價請看原文，我們沒有內文可判斷。Gemini Live 1、Live Duplex 1 與 Gemini Titanium 同樣請看原文。看 Granite Switch 4.1.2 有沒有說明「增強」的做法、支援哪些前沿模型，以及有無基準數字與授權。看 Gemini Decision 2 有沒有說明「決策」評的是什麼任務、附不附基準與開放方式。看 Text-to-Speech 三個模型有沒有列出支援語言、音質比較與授權。看 OpenAI 那篇 NGINX HTTP/2 的評估有沒有交代弱點編號、是否已修補，以及 GPT-6 Cyber 實際做到哪一步。看 Kumo-Labs 模型有沒有公布表格基準與權重。Anthropic 兩篇與 DeepMind 的 Gemini 4 科學研究文章請讀原文，我們沒有內文可判斷。看 OpenAI 12-14 那篇有沒有交代「維持在人類指揮下」的具體機制，例如哪些研究環節要人批准、誰來審；以及「不追求完全遞迴自我改進」是對未來的承諾，還是對現況的描述。看 GPT‑6.3 Astra 的 Terminal-Bench 4.1 成績有沒有附完整分數與測試設定，Gemini 4 Neon 與 Claude Fable 5.2 的對照數字是誰跑的，有沒有獨立測試跟進；價格、API 開放時間與上一版的差距也還沒看到。看 CryoAnalysisBench 有沒有公開題目與評分方式，以及「追平專家」在多少個結構、什麼難度上成立。看 TranscribePsy2 有沒有語言清單、尺寸與基準。看 SPECTER3 有沒有公布權重與前代比較。看 NVIDIA 那批開放模型有沒有名單、授權與可下載的權重。看聯合聲明有沒有附技術細節：受影響的密碼學元件、修補或緩解建議，以及測的是哪些未發布模型。其餘照舊：Qwen 4 的尺寸、授權與裝置端實測；VisionPsy2 是否真的壓在 10 億參數以下並附基準；Molmo 3 的權重是否開放、3D 定位有沒有量化成績；Ash 的硬體需求與可用方式；DR Tulu 2 的基準與 Model Risk Bench 的評測項目仍待補。",
     "events": [
+      {
+        "slug": "an-update-on-openai-s-approach-to-safety-cases-dbbd",
+        "date": "2026-12-22",
+        "company": "OpenAI",
+        "title": "An update on OpenAI’s approach to safety cases",
+        "summary": "OpenAI 說明如何用 safety case 決定訓練是否開跑或暫停。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
       {
         "slug": "gpt-ada-helps-physicists-make-progress-on-decades-old-proble-858a",
         "date": "2026-12-21",
@@ -1587,9 +1596,18 @@
     "slug": "agent-refactor",
     "name": "Agent 與軟體重構",
     "current_thesis": "尚無足夠已發布事件可支撐判斷——等抓取鏈在這條主線收斂出事件後補上。",
-    "current_now": "12-18 新增兩則。OpenAI 公開 ChatGPT「Intelligent UI」的實作拆解，摘要說包含新的回應格式，加上編譯器、執行環境與原生渲染器。這是 OpenAI 講自家產品怎麼蓋的工程文章，摘要沒有效能數字、對外開放的介面，也沒說第三方開發者能不能用同一套。Qodo 說換用 GPT-5.6 後程式碼審查快 1.5 倍、token 少一半；這是出現在 OpenAI 發的文章裡的客戶自述，比較基準、測試的程式碼量、審查品質有沒有變，摘要沒有。12-15 新增一則。OpenAI 的客戶案例，印度電商 Meesho 用 Codex SDK 做程式碼審查，低風險的 PR 由 AI 放行。這是廠商發的案例，摘要沒有放行比例、「低風險」怎麼定義、出過錯沒有，也不知道放行後有沒有人抽查。12-14 新增三則，都是 OpenAI 發的客戶案例，都是廠商自述，摘要裡沒有量化成效。CodeRabbit 的設計師用 Codex 把想法一路做成軟體並上線，做了什麼、花多久、有沒有工程師接手檢查，我們沒看到。Ollive AI 用 Decisions API 標出潛在違規、用 Codex 測試修正，拿來做 AI 責任險的底層；準確度、誤報處理與保險端怎麼用，都沒取得。MIXI 多個團隊用 Codex 測試手機遊戲與開發工具，其中一名沒寫過程式的員工約一週把機器人接上感測器，這是單一個案，任務難度與事後品質沒有交代。12-09 IBM Research 在 Hugging Face 發文介紹 CUGA 如何讓 agent 被事件喚醒、執行並回報，只有標題與一行說明；Mazda 與 OpenAI 的合作案例，說是試用 AI agent 做汽車設計，用的是「探索」字眼，不是量產導入，也沒有節省時間或模擬精度的數字。12-08 OpenAI 說明如何用 Codex 協調重大漏洞的應變，並在修補檔出來前先測試防禦，沒有案例、漏洞數量或處理時間。12-04 OpenAI 客戶案例稱 Sierra 用 Codex 把原本三個月的工作壓到兩天做完，任務內容、驗收方式與人力投入我們都沒看到。12-02、12-03 的幾則也都是廠商或客戶自述：Intuit 與 OpenAI 做出 NightFalcon，自動化資安調查並引導修補；GoDaddy 把 OpenAI Daybreak 用在日常資安工作；Momentic 用 OpenAI 模型讓測試程式跟著產品變動自行調整。這幾則都沒有誤報率、修補成功率或節省工時的數字。Anthropic 的 Finance Agents 依授權只列標題與連結，內文不轉述。",
-    "current_next": "看 Intelligent UI 那篇有沒有交代回應格式的規格是否公開、編譯器與渲染器跑在哪裡，以及有沒有給開發者使用的介面；沒有的話，只算 OpenAI 的內部做法說明。看 Qodo 那則有沒有交代「快 1.5 倍、少 50% token」是跟哪個模型、哪批程式碼比，以及審查抓到的問題有沒有變多或變少；沒有的話只算客戶自述。看 Meesho 那則有沒有交代「低風險」的判定規則、AI 放行的 PR 占多少、放行後的回退或事故率，以及人工抽查的比例；這是這條線第一個把「AI 自己放行」寫出來的案例，要看有沒有第二家公司跟進。看 CodeRabbit 與 MIXI 那兩則有沒有交代做出來的東西後來怎麼驗收、有沒有工程師把關；MIXI 一週接上感測器是單一個案，要看有沒有第二個同類案例。看 Ollive 的 Decisions API 標違規的準確度與誤報處理，以及保險端有沒有實際拿它定價或理賠。看 CUGA 有沒有交代事件從哪裡進來、能接哪些類型，以及有沒有實際跑過的案例。看 Mazda 案例有沒有說明模擬的對象與精度、是否進到實際設計流程。看 OpenAI 漏洞應變那則有沒有附具體流程與演練結果。看 Sierra「三個月變兩天」有沒有說明比較基準與品質檢查；看 NightFalcon 與 Daybreak 有沒有公布調查準確度、誤報率或人工複核比例；看 Momentic 的自適應測試在產品大改版時是否仍穩定；看資安這條 agent 用法是否出現 Intuit、GoDaddy 以外的採用方。Finance Agents 的功能範圍請看原文。",
+    "current_now": "12-21 新增一則。NVIDIA 在 Hugging Face 發文，談用 agent 控制 Isaac Sim 與 Jetson Orin Nano 上的 Microduck；我們只有一行說明，agent 怎麼接、任務是什麼、有沒有實機成果都沒取得。12-18 新增兩則。OpenAI 公開 ChatGPT「Intelligent UI」的實作拆解，摘要說包含新的回應格式，加上編譯器、執行環境與原生渲染器。這是 OpenAI 講自家產品怎麼蓋的工程文章，摘要沒有效能數字、對外開放的介面，也沒說第三方開發者能不能用同一套。Qodo 說換用 GPT-5.6 後程式碼審查快 1.5 倍、token 少一半；這是出現在 OpenAI 發的文章裡的客戶自述，比較基準、測試的程式碼量、審查品質有沒有變，摘要沒有。12-15 新增一則。OpenAI 的客戶案例，印度電商 Meesho 用 Codex SDK 做程式碼審查，低風險的 PR 由 AI 放行。這是廠商發的案例，摘要沒有放行比例、「低風險」怎麼定義、出過錯沒有，也不知道放行後有沒有人抽查。12-14 新增三則，都是 OpenAI 發的客戶案例，都是廠商自述，摘要裡沒有量化成效。CodeRabbit 的設計師用 Codex 把想法一路做成軟體並上線，做了什麼、花多久、有沒有工程師接手檢查，我們沒看到。Ollive AI 用 Decisions API 標出潛在違規、用 Codex 測試修正，拿來做 AI 責任險的底層；準確度、誤報處理與保險端怎麼用，都沒取得。MIXI 多個團隊用 Codex 測試手機遊戲與開發工具，其中一名沒寫過程式的員工約一週把機器人接上感測器，這是單一個案，任務難度與事後品質沒有交代。12-09 IBM Research 在 Hugging Face 發文介紹 CUGA 如何讓 agent 被事件喚醒、執行並回報，只有標題與一行說明；Mazda 與 OpenAI 的合作案例，說是試用 AI agent 做汽車設計，用的是「探索」字眼，不是量產導入，也沒有節省時間或模擬精度的數字。12-08 OpenAI 說明如何用 Codex 協調重大漏洞的應變，並在修補檔出來前先測試防禦，沒有案例、漏洞數量或處理時間。12-04 OpenAI 客戶案例稱 Sierra 用 Codex 把原本三個月的工作壓到兩天做完，任務內容、驗收方式與人力投入我們都沒看到。12-02、12-03 的幾則也都是廠商或客戶自述：Intuit 與 OpenAI 做出 NightFalcon，自動化資安調查並引導修補；GoDaddy 把 OpenAI Daybreak 用在日常資安工作；Momentic 用 OpenAI 模型讓測試程式跟著產品變動自行調整。這幾則都沒有誤報率、修補成功率或節省工時的數字。Anthropic 的 Finance Agents 依授權只列標題與連結，內文不轉述。",
+    "current_next": "看 Microduck 那篇有沒有交代 agent 做了哪些控制任務、成功率，以及模擬到實機的差距；沒有的話只算廠商示範。看 Intelligent UI 那篇有沒有交代回應格式的規格是否公開、編譯器與渲染器跑在哪裡，以及有沒有給開發者使用的介面；沒有的話，只算 OpenAI 的內部做法說明。看 Qodo 那則有沒有交代「快 1.5 倍、少 50% token」是跟哪個模型、哪批程式碼比，以及審查抓到的問題有沒有變多或變少；沒有的話只算客戶自述。看 Meesho 那則有沒有交代「低風險」的判定規則、AI 放行的 PR 占多少、放行後的回退或事故率，以及人工抽查的比例；這是這條線第一個把「AI 自己放行」寫出來的案例，要看有沒有第二家公司跟進。看 CodeRabbit 與 MIXI 那兩則有沒有交代做出來的東西後來怎麼驗收、有沒有工程師把關；MIXI 一週接上感測器是單一個案，要看有沒有第二個同類案例。看 Ollive 的 Decisions API 標違規的準確度與誤報處理，以及保險端有沒有實際拿它定價或理賠。看 CUGA 有沒有交代事件從哪裡進來、能接哪些類型，以及有沒有實際跑過的案例。看 Mazda 案例有沒有說明模擬的對象與精度、是否進到實際設計流程。看 OpenAI 漏洞應變那則有沒有附具體流程與演練結果。看 Sierra「三個月變兩天」有沒有說明比較基準與品質檢查；看 NightFalcon 與 Daybreak 有沒有公布調查準確度、誤報率或人工複核比例；看 Momentic 的自適應測試在產品大改版時是否仍穩定；看資安這條 agent 用法是否出現 Intuit、GoDaddy 以外的採用方。Finance Agents 的功能範圍請看原文。",
     "events": [
+      {
+        "slug": "bringing-real-time-security-oversight-to-ai-agents-2721",
+        "date": "2026-12-22",
+        "company": "Google DeepMind",
+        "title": "Bringing real-time security oversight to AI agents",
+        "summary": "Google DeepMind 發表內建於 agent 的安全監督機制，並附上早期評估。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
       {
         "slug": "from-prompt-to-action-agentic-control-of-microduck-in-isaac--08ab",
         "date": "2026-12-21",
@@ -2415,9 +2433,27 @@
     "slug": "product-market",
     "name": "產品與商業驗證",
     "current_thesis": "本週產品訊號都是 Google DeepMind 把 Gemini 能力『接進具體產品入口』——資安（Flash Cyber 找修漏洞）與即時語音翻譯（接進 Meet、翻譯、AI Studio）。主軸是能力落地成可用功能，而非發表新模型。",
-    "current_now": "12-18 新增兩則。ChatGPT 新增 Marketing 外掛，摘要說能把客戶研究轉成活動企劃、電子郵件、廣告與影片。這是 OpenAI 自己的產品公告，摘要沒有開放對象、方案限制、定價，也沒有任何用戶的使用成效。OpenAI 客戶案例：小型財富顧問公司 Abundance Wealth Counselors 用 ChatGPT 與 Codex 處理文書、自建工具；這是廠商發的案例，做了哪些工具、省多少時間、客戶資料怎麼處理，摘要沒有。12-17 新增一則。抹茶品牌 PerfectTed 用 ChatGPT、Codex 與 OpenAI API 自動化工作流程，是 OpenAI 發的客戶故事；自動化了哪些流程、省了多少時間或成本，摘要沒有數字。12-16 新增兩則，也都是 OpenAI 發的客戶文。Brex 在應用程式資安審查上試用 Daybreak，摘要說工程師從早期審查學到怎麼排警報優先序；Daybreak 是什麼產品、試用規模與成效沒有。Deutsche Telekom 用 OpenAI 模型與 Codex，把即時 AI 翻譯做進電話通話；上線範圍、語言數、延遲與用戶數都沒取得。12-15 新增兩則。Google DeepMind 發表 Lyria 4，把音樂生成定位成「共同製作」，依授權我們不取內文，不轉述，請看原文。OpenAI 說 2026 年企業的 AI 使用量成長超過一倍，公司之間的差距也在拉大；摘要沒有給基數、樣本、怎麼量使用量，也沒說差距是誰跟誰比，目前只能當 OpenAI 對自家客戶的觀察。12-14 新增兩則。OpenAI 發佈名為 Skydive 的內容，依授權我們只留標題與連結。OpenAI 與 NORAD 在「NORAD Tracks Santa」推出三項節慶互動，是哪三項、入口在哪個產品、有沒有用量數字，我們手上只有一行說明。12-10 新增三則，都是廠商自己發的文：OpenAI 在人權日發布給人權工作者的 AI 使用資源，涵蓋帳號安全、資料管理與通報管道；OpenAI 發布給澳洲用戶的補充隱私說明，哪些是新增的、哪些是既有做法，我們看不出來；Color 在 Hugging Face 發文，說用開放模型加快 beta 版開發，用了哪個模型、快多少都沒有。12-09 OpenAI 與 Moonshot 合作，在 ChatGPT 加入對暴力傾向的對話內警告與暫時停用帳號，Moonshot 是哪一方、觸發條件、誤判怎麼處理都沒取得。12-08 的三則：Perplexity 的客戶案例，沒有用量或成效數字；Millennium 與 OpenAI 簽多年協議，合約規模與使用人數沒公布；Google DeepMind 的 Nano Banana 3 主打對圖像的精細創作控制，依授權不轉述內文。12-02 到 12-04 的幾則同樣多為廠商自述：OpenAI 讓加州符合資格的州與地方機關用 ChatGPT Enterprise，免每人月平台費、用量半價；ChatGPT Plus 在全球開放 dots，並與 Salesforce 擴大合作；Pillsbury 與 Leave a Nest 是使用者故事，沒有量化成效；NVIDIA 兩篇訪談，一篇稱 AI agent 正進入醫療的病床邊與實驗檯，一篇是 GTC DC 的人形機器人開放模型與安全認證晶片，型號與價格摘要沒有。Anthropic 的 Claude Design 依授權只列標題與連結。",
-    "current_next": "看 Marketing 外掛是對所有方案開放還是只給付費或企業版，有沒有定價，以及有沒有任何用戶拿出活動成效的數字；沒有的話只算產品公告。看財富顧問那則有沒有交代自建了哪些工具、用在哪些文書流程、客戶資料如何處理，以及有沒有可核對的工時數字；沒有的話只算廠商自述的客戶故事。看 PerfectTed、Brex、Deutsche Telekom 三篇有沒有附可核對的數字，例如省下的工時、審查量、通話量與延遲；沒有的話只算廠商自述的客戶故事。看 Brex 那篇對 Daybreak 的說明，確認它是公開產品還是內部試用。Lyria 4 與 Skydive 請看原文，我們沒有內文可判斷功能、定價與開放範圍。看 OpenAI 那份企業使用量報告有沒有附樣本、基數與「差距」的算法，以及是不是只涵蓋 OpenAI 自家客戶；沒有的話，只算廠商立場。看 NORAD 那三項互動是什麼、是否接在 ChatGPT 內，以及有沒有參與人數。看人權工作者那份資源是新產品、新設定，還是把既有說明整理在一起；看澳洲補充說明有沒有對應到實際的資料處理變更。看 Color 那篇有沒有交代用的是哪些開放模型，以及加快的幅度。看 OpenAI 與 Moonshot 那則有沒有交代合作方身分、觸發標準與申訴管道。看 Millennium 協議有沒有公布規模與部署範圍，Perplexity 案例有沒有附用量或成本數字；Nano Banana 3 的功能與定價請看原文。看加州方案有多少機關實際簽約、半價折扣的適用期限；看 dots 在 Plus 之外的開放範圍與定價；看 Salesforce 整合何時開放、哪些流程先上線；看 NVIDIA 新機器人模型與晶片的型號與供貨時間；Claude Design 的功能與定價請看原文。",
+    "current_now": "12-21 新增兩則。OpenAI 說用 GPT-Ada 兩週做出兩款遊戲，其中一款與電影人合作改編 CRITTERZ；這是 OpenAI 自述，遊戲上線與否、人力投入、品質怎麼評，摘要沒有。OpenAI 推出 Voyager 計畫，讓企業與研究者取得下一波 AI 能力的使用權；對象怎麼選、條件、費用與時程，摘要沒有。12-18 新增兩則。ChatGPT 新增 Marketing 外掛，摘要說能把客戶研究轉成活動企劃、電子郵件、廣告與影片。這是 OpenAI 自己的產品公告，摘要沒有開放對象、方案限制、定價，也沒有任何用戶的使用成效。OpenAI 客戶案例：小型財富顧問公司 Abundance Wealth Counselors 用 ChatGPT 與 Codex 處理文書、自建工具；這是廠商發的案例，做了哪些工具、省多少時間、客戶資料怎麼處理，摘要沒有。12-17 新增一則。抹茶品牌 PerfectTed 用 ChatGPT、Codex 與 OpenAI API 自動化工作流程，是 OpenAI 發的客戶故事；自動化了哪些流程、省了多少時間或成本，摘要沒有數字。12-16 新增兩則，也都是 OpenAI 發的客戶文。Brex 在應用程式資安審查上試用 Daybreak，摘要說工程師從早期審查學到怎麼排警報優先序；Daybreak 是什麼產品、試用規模與成效沒有。Deutsche Telekom 用 OpenAI 模型與 Codex，把即時 AI 翻譯做進電話通話；上線範圍、語言數、延遲與用戶數都沒取得。12-15 新增兩則。Google DeepMind 發表 Lyria 4，把音樂生成定位成「共同製作」，依授權我們不取內文，不轉述，請看原文。OpenAI 說 2026 年企業的 AI 使用量成長超過一倍，公司之間的差距也在拉大；摘要沒有給基數、樣本、怎麼量使用量，也沒說差距是誰跟誰比，目前只能當 OpenAI 對自家客戶的觀察。12-14 新增兩則。OpenAI 發佈名為 Skydive 的內容，依授權我們只留標題與連結。OpenAI 與 NORAD 在「NORAD Tracks Santa」推出三項節慶互動，是哪三項、入口在哪個產品、有沒有用量數字，我們手上只有一行說明。12-10 新增三則，都是廠商自己發的文：OpenAI 在人權日發布給人權工作者的 AI 使用資源，涵蓋帳號安全、資料管理與通報管道；OpenAI 發布給澳洲用戶的補充隱私說明，哪些是新增的、哪些是既有做法，我們看不出來；Color 在 Hugging Face 發文，說用開放模型加快 beta 版開發，用了哪個模型、快多少都沒有。12-09 OpenAI 與 Moonshot 合作，在 ChatGPT 加入對暴力傾向的對話內警告與暫時停用帳號，Moonshot 是哪一方、觸發條件、誤判怎麼處理都沒取得。12-08 的三則：Perplexity 的客戶案例，沒有用量或成效數字；Millennium 與 OpenAI 簽多年協議，合約規模與使用人數沒公布；Google DeepMind 的 Nano Banana 3 主打對圖像的精細創作控制，依授權不轉述內文。12-02 到 12-04 的幾則同樣多為廠商自述：OpenAI 讓加州符合資格的州與地方機關用 ChatGPT Enterprise，免每人月平台費、用量半價；ChatGPT Plus 在全球開放 dots，並與 Salesforce 擴大合作；Pillsbury 與 Leave a Nest 是使用者故事，沒有量化成效；NVIDIA 兩篇訪談，一篇稱 AI agent 正進入醫療的病床邊與實驗檯，一篇是 GTC DC 的人形機器人開放模型與安全認證晶片，型號與價格摘要沒有。Anthropic 的 Claude Design 依授權只列標題與連結。",
+    "current_next": "看遊戲那則有沒有交代兩款遊戲是否公開上線、GPT-Ada 實際負責哪些環節、有沒有人工作業的比較；沒有的話只算廠商自述。看 Voyager 有沒有公布申請資格、名額、定價與開放時程，以及「下一波能力」指的是哪些模型。看 Marketing 外掛是對所有方案開放還是只給付費或企業版，有沒有定價，以及有沒有任何用戶拿出活動成效的數字；沒有的話只算產品公告。看財富顧問那則有沒有交代自建了哪些工具、用在哪些文書流程、客戶資料如何處理，以及有沒有可核對的工時數字；沒有的話只算廠商自述的客戶故事。看 PerfectTed、Brex、Deutsche Telekom 三篇有沒有附可核對的數字，例如省下的工時、審查量、通話量與延遲；沒有的話只算廠商自述的客戶故事。看 Brex 那篇對 Daybreak 的說明，確認它是公開產品還是內部試用。Lyria 4 與 Skydive 請看原文，我們沒有內文可判斷功能、定價與開放範圍。看 OpenAI 那份企業使用量報告有沒有附樣本、基數與「差距」的算法，以及是不是只涵蓋 OpenAI 自家客戶；沒有的話，只算廠商立場。看 NORAD 那三項互動是什麼、是否接在 ChatGPT 內，以及有沒有參與人數。看人權工作者那份資源是新產品、新設定，還是把既有說明整理在一起；看澳洲補充說明有沒有對應到實際的資料處理變更。看 Color 那篇有沒有交代用的是哪些開放模型，以及加快的幅度。看 OpenAI 與 Moonshot 那則有沒有交代合作方身分、觸發標準與申訴管道。看 Millennium 協議有沒有公布規模與部署範圍，Perplexity 案例有沒有附用量或成本數字；Nano Banana 3 的功能與定價請看原文。看加州方案有多少機關實際簽約、半價折扣的適用期限；看 dots 在 Plus 之外的開放範圍與定價；看 Salesforce 整合何時開放、哪些流程先上線；看 NVIDIA 新機器人模型與晶片的型號與供貨時間；Claude Design 的功能與定價請看原文。",
     "events": [
+      {
+        "slug": "the-new-chatgpt-for-financial-services-gets-smarter-with-gpt-8ce4",
+        "date": "2026-12-22",
+        "company": "OpenAI",
+        "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+        "summary": "ChatGPT for Financial Services 換上 GPT-6.3 Astra，財務推理與搜尋增強。",
+        "confidence": 83,
+        "heat": "未量測"
+      },
+      {
+        "slug": "piloting-a-speed-limit-93b5",
+        "date": "2026-12-22",
+        "company": "Anthropic",
+        "title": "Piloting A Speed Limit",
+        "summary": "Anthropic 發表〈Piloting A Speed Limit〉，我們只留標題與連結。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
       {
         "slug": "the-next-generation-of-game-development-2164",
         "date": "2026-12-21",
@@ -4689,1314 +4725,648 @@
     ]
   },
   {
-    "slug": "infra-cost",
-    "name": "基礎設施與成本",
-    "current_thesis": "本週這條線的訊號幾乎全來自 NVIDIA 一家——主軸是把 agent 與後訓練時代的『每一塊錢算力』壓低，並從資料中心往機器人、邊緣、實體模擬延伸。",
-    "current_now": "12-18 OpenAI 說它的模型在 28 小時內為 Etched 晶片寫出 Kimi-K3 kernel，達到估計效能上限的 97%；這是 OpenAI 的說法，「估計上限」怎麼算、對照的是人工還是其他方法、實測硬體與吞吐，摘要沒有。12-17 Ai2 為 Molmo 3 在 vLLM 加上分割與無文字指點功能；支援的版本、效能與硬體需求摘要沒有。12-16 新增三則。Anthropic 發了一篇標題為〈Model Hardware Standard Arm〉的文章，內文我們只給連結，請看原文，從標題看不出它講的是晶片架構、伺服器規格還是別的事。Hugging Face 的「Memo Series」文章網址帶 security，但來源摘要沒有內容，主題只能從網址猜，我們不猜。tokenizers 發布 v1.0.0，標題主打更快、更正確、到處能用；快多少、跟哪個版本比、有沒有破壞性變更，都沒取得。12-15 新增兩則。Hugging Face 推出 Diffusers.js，讓圖像、影片與音樂生成直接在瀏覽器本機跑；支援哪些模型、要什麼瀏覽器與 GPU 條件、速度如何，我們只有一行說明，都沒取得。Multiverse Computing 發文，說 Ash 能在 8 GB 的 Jetson 上驅動實體機械手臂，技能在模擬中學成；這是廠商自述，任務是什麼、成功率、模擬到實機的落差，摘要都沒寫。這兩則都是把負擔往終端與邊緣搬，但目前都沒有成本或效能數字。12-14 NVIDIA 的 Nemotron Labs 系列文章討論模型持續變強時，企業該投資什麼，建議方向與數據都沒取得，只能當作 NVIDIA 的立場表述。12-11 Hugging Face 發表從 Amazon S3 串流複製到 Hugging Face Buckets 的 PB 級做法，複製速度、成本、跨雲流量費怎麼處理都沒取得。12-10 Ai2 發文，標題說下一代 Olmo 將用 Google Cloud TPU 訓練，TPU 的規模、世代、訓練時程與成本都沒取得。12-09 OpenAI 發表研究，估算回答 ChatGPT 與 Codex 查詢所耗的電、水與排放，說明了方法與限制，但我們手上只有一句摘要，每次查詢的數字都沒取得；Dharma-AI 記錄在 Lenovo ThinkStation PGX（NVIDIA GB10）上用小型語言模型做 24 小時黑客松，沒有效能數字。12-08 vLLM 釋出 v0.35.0，收 1709 個 commit，主打 Kimi K3.1 Pro 在 Blackwell 與 MI355X 上可服務，吞吐與延遲沒有數字；Hugging Face 發文談 Hub 上的後量子 SSH，演算法與開放時間沒取得；Perplexity Computer 跑在 NVIDIA 加速運算與 Nemotron 開放模型上，把代理從雲端延伸到使用者本機，沒有硬體型號與成本數字。12-07 NVIDIA 的供應商喊話，說美國製造業需要更多人投入，沒有人力缺口的數字。12-03 的三則都是 NVIDIA 在 GTC DC 的主管訪談，沒有數字：量子處理器與實用機器的距離、整個超級智慧工廠視為「單一運算單元」、下一代資料中心要像調光器，電網吃緊時降低用電。12-01 的 Vera Rubin Amazon EC2 P7 執行個體已上市，是這條線裡唯一已可取得的供給，價格與區域摘要沒有；同日 NVIDIA 也說 Vera Rubin 明年上軌道，Kyber Galaxy 與 SpaceX 合作、2027 發射，時程都出自 NVIDIA 自述。",
-    "current_next": "看 Etched 那篇有沒有交代「估計效能上限」的算法、97% 是在哪個模型與批次條件下量到的，以及 28 小時裡有多少是人工介入；沒有的話只算 OpenAI 的單方說法。看 Molmo 3 的 vLLM 支援有沒有附實測速度、需要哪個 vLLM 版本。〈Model Hardware Standard Arm〉請看原文，我們沒有內文可判斷它跟這條線的關係。看 Hugging Face Memo Series 之後有沒有補上可讀的內容。看 tokenizers v1.0.0 的發行說明有沒有列出速度對照與不相容的改動。看 Diffusers.js 有沒有列出支援的模型、瀏覽器條件與實測速度，以及跑影片與音樂在一般筆電上是否真的可用。看 Ash 那篇有沒有交代機械手臂做了什麼任務、成功率，以及模擬學成的技能搬到實機後掉多少；8 GB Jetson 是不是唯一測過的硬體。看 Nemotron Labs 那篇有沒有給出具體的投資建議與數據，還是只是替 NVIDIA 自家產品說話。看 Hugging Face 那篇 S3 複製有沒有交代實測吞吐、總量與費用，以及是不是只適用於 Buckets。看 Ai2 那篇有沒有交代 TPU 的用量、訓練規模，以及選 TPU 而非 GPU 的理由與成本比較。看 OpenAI 那份耗電耗水研究公布的每次查詢數字與假設，以及有沒有第三方對照；看 GB10 黑客松那篇有沒有列出實際跑了哪些模型與速度。看 vLLM v0.35.0 的 Kimi K3.1 Pro 在兩種硬體上有沒有實測吞吐。看後量子 SSH 那則有沒有交代演算法與啟用方式；看 Perplexity Computer 在本機端實際用的是哪些硬體與 Nemotron 型號。看 P7 的定價、區域與配額開放速度；看資料中心「調光」是否有電力業者或場址的實際試點與節電數字；看網路部門講的單一運算單元有沒有對應的產品與頻寬規格；量子那篇沒有時程與里程碑，等具體數字出現再判斷。供應商那則要看有沒有具體的缺工人數或擴廠計畫，沒有的話只算表態。",
+    "slug": "capital-evolution",
+    "name": "資本與公司演化",
+    "current_thesis": "唯一一則資本訊號是 Google 以 4,000 萬美元 token 與額度綁 Genesis Mission——象徵意義大於金額，代表雲廠開始用『算力額度』而非現金當投資工具。",
+    "current_now": "12-17 新增一則。OpenAI 發布 2026 全球選舉後報告，回顧 ChatGPT 在選舉資訊與防濫用上的作法。這是政策與信任安全面的回顧，摘要沒有提到資金、投資或公司結構，這條線暫時只是收進來，沒有可寫的資本面內容。12-15 新增一則。Anthropic 發布一篇與俄羅斯相關、處理欺騙性招募的文章，標題是〈Disrupting Deceptive Recruitment Russia〉，依授權我們不取內文，不轉述，請看原文。從標題看它屬於威脅處置，跟資金或公司結構是否有關，我們沒有證據，同樣只是收進來。12-14 前後的資本訊號：OpenAI 承諾最高 1 億美元貸款給 Housing Accelerator Fund，協助舊金山停擺的住宅專案動工；利率、期限、還款條件、預計動工的專案數量都沒取得。這筆是貸款，不是股權投資，也不是算力或雲端額度。12-06 Anthropic 官方新聞頁出現標題為〈Ipo Close〉的文章，依授權只附標題與連結，所以交割金額、時間與發行規模都無從判斷。12 月 1 日 OpenAI 與 AWS 在 re:Invent 宣布擴大合作，主打企業資安與導入正式環境，條款、價格與可用模型沒有揭露；同日 NVIDIA 稱它與夥伴正在美國擴大製造產能，涵蓋晶片生產與工業軟體，沒有量化承諾。11 月 18 日 Anthropic 公告 IPO 定價，同樣只有標題與連結。",
+    "current_next": "選舉後報告與〈Disrupting Deceptive Recruitment Russia〉都請看原文，確認它們跟這條線有沒有關係；沒有的話，是主線歸類要不要調整的問題，交給白天的人看。看 OpenAI 的舊金山貸款有沒有公布條件與首批動工的專案，以及資金是公司出還是另有出資方。〈Ipo Close〉請看原文，確認它講的是什麼、數字是多少；再對照 11 月 18 日的 IPO 定價公告，看發行規模與掛牌後表現。另看 AWS 與 OpenAI 公布的具體產品、區域與計價，以及 NVIDIA 是否給出廠址、產能與投資金額。",
     "events": [
       {
-        "slug": "up-to-4-5x-faster-lfm3-on-laptops-and-phones-with-dflash2-dr-feaa",
-        "date": "2026-12-21",
-        "company": "Liquid AI",
-        "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
-        "summary": "Liquid AI 在 Hugging Face 發文，稱 LFM3 搭配 DFlash2 drafter 在筆電與手機上最高快 4.5 倍。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "from-better-models-to-faster-inference-with-etched-8ebd",
-        "date": "2026-12-18",
+        "slug": "opening-an-openai-office-in-canada-4f68",
+        "date": "2026-12-22",
         "company": "OpenAI",
-        "title": "From better models to faster inference with Etched",
-        "summary": "OpenAI 模型在 28 小時內為 Etched 晶片寫出 Kimi-K3 kernel，達到估計效能上限的 97%。",
+        "title": "Opening an OpenAI Office in Canada",
+        "summary": "OpenAI 宣布在多倫多設辦公室並在當地招募。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "adding-segmentation-and-text-free-pointing-to-vllm-for-molmo-d4c5",
+        "slug": "global-post-election-report-22a5",
         "date": "2026-12-17",
-        "company": "Ai2",
-        "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
-        "summary": "Ai2 為 Molmo 3 在 vLLM 加上分割與無文字指點功能。",
+        "company": "OpenAI",
+        "title": "Global post-election report",
+        "summary": "OpenAI 發布 2026 全球選舉後報告，回顧 ChatGPT 在選舉資訊與防濫用上的作法。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "model-hardware-standard-arm-6fd1",
-        "date": "2026-12-16",
+        "slug": "disrupting-deceptive-recruitment-russia-116f",
+        "date": "2026-12-15",
         "company": "Anthropic",
-        "title": "Model Hardware Standard Arm",
-        "summary": "Anthropic 發了一篇標題為「Model Hardware Standard Arm」的文章，內文我們只給連結。",
+        "title": "Disrupting Deceptive Recruitment Russia",
+        "summary": "Anthropic 發布一篇與俄羅斯相關、處理欺騙性招募的文章，內文我們不取。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "hugging-face-memo-series-b545",
-        "date": "2026-12-16",
-        "company": "Hugging Face",
-        "title": "Hugging Face Memo Series",
-        "summary": "Hugging Face 的「Memo Series」文章網址帶 security，但來源摘要沒有內容。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "tokenizers-v1-0-0-faster-correct-everywhere-d87b",
-        "date": "2026-12-16",
-        "company": "Hugging Face",
-        "title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
-        "summary": "tokenizers 發布 v1.0.0，標題主打更快、更正確、到處能用。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "introducing-diffusers-js-local-image-video-and-music-generat-663d",
-        "date": "2026-12-15",
-        "company": "Hugging Face",
-        "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
-        "summary": "Hugging Face 推出 Diffusers.js，讓圖像、影片與音樂生成直接在瀏覽器本機跑。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "ash-drives-a-real-robot-arm-from-an-8-gb-jetson-with-skills--e860",
-        "date": "2026-12-15",
-        "company": "Multiverse Computing",
-        "title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
-        "summary": "Multiverse Computing 發文，說 Ash 能在 8 GB 的 Jetson 上驅動實體機械手臂，技能在模擬中學成。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "what-should-companies-invest-in-when-ai-models-keep-getting--ac90",
-        "date": "2026-12-14",
-        "company": "NVIDIA",
-        "title": "What Should Companies Invest in When AI Models Keep Getting Better?",
-        "summary": "NVIDIA 的 Nemotron Labs 系列文章討論模型持續變強時，企業該投資什麼。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "petabyte-scale-streaming-copy-from-amazon-s3-to-hugging-face-7413",
-        "date": "2026-12-11",
-        "company": "Hugging Face",
-        "title": "Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets",
-        "summary": "Hugging Face 發表從 Amazon S3 串流複製到 Hugging Face Buckets 的 PB 級做法。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "training-the-next-olmo-with-google-cloud-tpus-872b",
+        "slug": "investing-in-san-francisco-10a1",
         "date": "2026-12-10",
-        "company": "Ai2",
-        "title": "Training the next Olmo with Google Cloud TPUs",
-        "summary": "Ai2 在 Hugging Face 發文，標題說明下一代 Olmo 將用 Google Cloud TPU 訓練。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "how-much-water-and-electricity-does-ai-use-0214",
-        "date": "2026-12-09",
         "company": "OpenAI",
-        "title": "How much water and electricity does AI use?",
-        "summary": "OpenAI 發表研究，估算回答 ChatGPT 與 Codex 查詢所耗的電、水與排放。",
+        "title": "Investing in San Francisco",
+        "summary": "OpenAI 承諾最高 1 億美元貸款給 Housing Accelerator Fund，協助舊金山停擺的住宅專案動工。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "what-you-can-build-in-24-hours-with-small-language-models-on-8bed",
-        "date": "2026-12-09",
-        "company": "Dharma-AI",
-        "title": "What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)",
-        "summary": "Dharma-AI 記錄在 Lenovo ThinkStation PGX（NVIDIA GB10）上用小型語言模型做 24 小時黑客松。",
+        "slug": "ipo-close-011b",
+        "date": "2026-12-06",
+        "company": "Anthropic",
+        "title": "Ipo Close",
+        "summary": "Anthropic 官方新聞頁出現一則標題為「Ipo Close」的文章，內文我們不轉述，請看原文。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "post-quantum-ssh-on-the-hub-5d8a",
-        "date": "2026-12-08",
-        "company": "Hugging Face",
-        "title": "Post-quantum SSH on the Hub",
-        "summary": "Hugging Face 發文談 Hub 上的後量子 SSH。",
+        "slug": "openai-and-aws-expand-partnership-at-re-invent-2739",
+        "date": "2026-12-01",
+        "company": "OpenAI",
+        "title": "OpenAI and AWS expand partnership at re:Invent",
+        "summary": "OpenAI 與 AWS 在 re:Invent 擴大合作，主打資安與企業導入。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "v0-35-0-a3f6",
-        "date": "2026-12-08",
-        "company": "vLLM",
-        "title": "v0.35.0",
-        "summary": "vLLM 釋出 v0.35.0，收 1709 個 commit，主打 Kimi K3.1 Pro 在 Blackwell 與 MI355X 上可服務。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "perplexity-computer-runs-on-nvidia-accelerated-computing-spe-f3e1",
-        "date": "2026-12-08",
-        "company": "Perplexity",
-        "title": "Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA",
-        "summary": "Perplexity Computer 跑在 NVIDIA 加速運算與 Nemotron 開放模型上，把代理從雲端延伸到使用者本機。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "american-manufacturing-needs-you-nvidia-s-suppliers-say-30ac",
-        "date": "2026-12-07",
-        "company": "NVIDIA",
-        "title": "American Manufacturing Needs You, NVIDIA’s Suppliers Say",
-        "summary": "NVIDIA 的供應商喊話：美國製造業需要更多人投入。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "nvidia-s-sam-stanwyck-super-intelligence-simulation-and-erro-71c7",
-        "date": "2026-12-03",
-        "company": "NVIDIA",
-        "title": "NVIDIA’s Sam Stanwyck: Super Intelligence, Simulation and Error-Correction Breakthroughs Accelerate the Quantum Timeline",
-        "summary": "NVIDIA 量子產品主管說，加速運算正在縮短量子處理器與實用機器的距離。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "nvidia-s-gilad-shainer-the-network-connects-racks-of-servers-875d",
-        "date": "2026-12-03",
-        "company": "NVIDIA",
-        "title": "NVIDIA’s Gilad Shainer: The Network Connects Racks of Servers Into ‘One Computer’",
-        "summary": "NVIDIA 網路部門主管把整個超級智慧工廠看成「單一運算單元」。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "light-switch-to-dimmer-nvidia-s-vladimir-troy-and-warren-bar-b3df",
-        "date": "2026-12-03",
-        "company": "NVIDIA",
-        "title": "Light Switch to Dimmer: NVIDIA’s Vladimir Troy and Warren Barkley on Data Centers That Work With the Grid",
-        "summary": "NVIDIA 主張下一代資料中心要像調光器，在電網吃緊時降低用電。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "nvidia-expands-its-genesis-mission-work-with-new-fusion-tech-10ac",
+        "slug": "america-s-industrial-expansion-accelerates-with-nvidia-and-p-883f",
         "date": "2026-12-01",
         "company": "NVIDIA",
-        "title": "NVIDIA Expands Its Genesis Mission Work With New Fusion Technology to Advance Discovery of New Energy Sources",
-        "summary": "NVIDIA 推出 cuPlasma，把 CUDA-X 帶進核融合模擬。",
+        "title": "America’s Industrial Expansion Accelerates With NVIDIA and Partners, Supporting Chip Production, Jobs and Local Suppliers",
+        "summary": "NVIDIA 與夥伴擴大美國製造產能，涵蓋晶片生產與工業軟體。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "nvidia-advances-wireless-networks-as-platforms-for-physical--6c27",
-        "date": "2026-12-01",
-        "company": "NVIDIA",
-        "title": "NVIDIA Advances Wireless Networks as Platforms for Physical AI",
-        "summary": "NVIDIA Aerial Sense 開源，用 5G 訊號偵測與定位物體，不靠專用雷達。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "nvidia-and-aws-bring-vera-rubin-to-general-availability-on-a-6ce0",
-        "date": "2026-12-01",
-        "company": "NVIDIA",
-        "title": "NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI",
-        "summary": "Vera Rubin 在 Amazon EC2 正式上市，含 NVL72 系統。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "nvidia-s-ian-buck-america-s-si-infrastructure-is-being-built-f4ab",
-        "date": "2026-12-01",
-        "company": "NVIDIA",
-        "title": "NVIDIA’s Ian Buck: America’s SI Infrastructure Is Being Built at Home, and Headed to Orbit",
-        "summary": "NVIDIA 宣布 Vera Rubin 明年上軌道，Kyber Galaxy 與 SpaceX 合作，2027 發射。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "edge-ai-in-wonderland-8bbc",
+        "slug": "people-must-remain-in-control-of-the-future-5ccb",
         "date": "2026-11-30",
-        "company": "Arm",
-        "title": "Edge AI in wonderland",
-        "summary": "Arm 在 Hugging Face 部落格發表「Edge AI in wonderland」，內文尚未取得。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "taking-trainium3-to-the-track-generating-videos-with-ltx-2-5-5136",
-        "date": "2026-11-27",
-        "company": "AWS",
-        "title": "Taking Trainium3 to the Track: Generating Videos with LTX-2.5",
-        "summary": "Hugging Face 部落格發文，講用 Trainium3 生成 LTX-2.5 影片。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "introducing-the-llama-cpp-benchmark-dashboard-for-amd-ryzen--eb75",
-        "date": "2026-11-26",
-        "company": "ggml-org",
-        "title": "Introducing the llama.cpp benchmark dashboard for AMD Ryzen and Radeon",
-        "summary": "ggml-org 推出針對 AMD Ryzen 與 Radeon 的 llama.cpp 基準測試儀表板。",
-        "confidence": 80,
-        "heat": "未量測"
-      },
-      {
-        "slug": "hill-climbing-inkling-2-mini-inference-on-one-rtx-pro-6000-5791",
-        "date": "2026-11-25",
-        "company": "Hugging Face",
-        "title": "Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000",
-        "summary": "Hugging Face 上一篇談 Inkling 2 Mini 在單張 RTX PRO 6000 上調校推論的文章，內文未取得。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "openai-and-cisco-introduce-shirudo-2eb3",
-        "date": "2026-11-23",
         "company": "OpenAI",
-        "title": "OpenAI and Cisco introduce Shirudo",
-        "summary": "OpenAI 與 Cisco 發表開源執行環境 Shirudo，用來保護尚未修補的 Linux。",
-        "confidence": 80,
-        "heat": "未量測"
-      },
-      {
-        "slug": "nvidia-and-microsoft-expand-accelerated-computing-from-azure-3111",
-        "date": "2026-11-19",
-        "company": "Microsoft",
-        "title": "NVIDIA and Microsoft Expand Accelerated Computing From Azure to Windows PCs",
-        "summary": "NVIDIA 與微軟在 Ignite 宣布擴大合作，範圍從 Azure 基礎設施延伸到工業系統與 Windows PC。",
+        "title": "People must remain in control of the future",
+        "summary": "OpenAI 發表「People must remain in control of the future」，依授權限制只附標題與連結。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "how-openai-s-performance-factory-keeps-chatgpt-fast-f0e2",
-        "date": "2026-11-19",
+        "slug": "anthropic-prices-initial-public-offering-91ed",
+        "date": "2026-11-18",
+        "company": "Anthropic",
+        "title": "Anthropic Prices Initial Public Offering",
+        "summary": "Anthropic 公告 IPO 定價；本站依授權限制只給標題與連結。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "lvmh-s-media-division-announces-strategic-partnership-with-o-465d",
+        "date": "2026-11-16",
         "company": "OpenAI",
-        "title": "How OpenAI’s Performance Factory keeps ChatGPT fast",
-        "summary": "OpenAI 介紹 Performance Factory：用 Codex 驅動的流程找出並修掉效能問題，讓 ChatGPT 保持快速。",
+        "title": "LVMH’s Media Division announces strategic partnership with OpenAI",
+        "summary": "LVMH 旗下媒體部門與 OpenAI 合作，要用 AI 支援新聞業，並讓旗下刊物能透過 ChatGPT 取得。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "180b-parameters-32gb-of-ram-pushing-moe-inference-to-the-lim-06ad",
-        "date": "2026-11-18",
-        "company": "Hugging Face",
-        "title": "180B Parameters, 32GB of RAM: Pushing MoE Inference to the Limit with Transformers",
-        "summary": "Hugging Face 發文談用 Transformers 在 32GB 記憶體上跑 180B 參數的 MoE 模型。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "nvidia-rtx-spark-compact-desktops-out-now-6892",
-        "date": "2026-11-18",
-        "company": "NVIDIA",
-        "title": "NVIDIA RTX Spark Compact Desktops Out Now",
-        "summary": "NVIDIA RTX Spark 小型桌機由 ASUS、Dell、MSI 推出，今日開賣，最高 128GB 統一記憶體。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "ian-buck-kicks-off-nvidia-s-week-at-sc26-as-science-enters-t-37b3",
-        "date": "2026-11-17",
-        "company": "NVIDIA",
-        "title": "Ian Buck Kicks Off NVIDIA’s Week at SC26 as Science Enters the Age of Agents",
-        "summary": "NVIDIA 在 SC26 發表 Nemotron for Science、Rubin HPC GPU 與科學用 AI agent 工具。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "v0-34-0-0b7d",
-        "date": "2026-11-16",
-        "company": "vLLM",
-        "title": "v0.34.0",
-        "summary": "vLLM v0.34.0 釋出，新增 10 個模型支援，KV cache 預設改成依暖機後實際剩餘記憶體配置。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "nvidia-expands-slurm-to-bring-quantum-computing-into-superco-2808",
+        "slug": "cuda-at-20-how-the-platform-transformed-scientific-computing-6575",
         "date": "2026-11-16",
         "company": "NVIDIA",
-        "title": "NVIDIA Expands Slurm to Bring Quantum Computing Into Supercomputing",
-        "summary": "NVIDIA 擴充 Slurm，讓量子處理器能進入超算排程；文中稱各中心部署量近五年成長近七倍。",
+        "title": "CUDA at 20: How the Platform Transformed Scientific Computing",
+        "summary": "NVIDIA 在 SC26 紀念 CUDA 二十週年，表揚協助 GPU 運算成為科學與 AI 基礎的研究者與工程師。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "lambda-boosts-ai-factory-resiliency-and-efficiency-with-nvid-4862",
-        "date": "2026-11-16",
-        "company": "NVIDIA",
-        "title": "Lambda Boosts AI Factory Resiliency and Efficiency With NVIDIA Photonics",
-        "summary": "Lambda 用 NVIDIA Photonics 共封裝光學（CPO）交換器串接 GB300 NVL72，目標是更有韌性、更省電的訓練網路。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "nvidia-sweeps-mlperf-training-and-endpoints-as-vera-rubin-de-518e",
-        "date": "2026-11-16",
-        "company": "NVIDIA",
-        "title": "NVIDIA Sweeps MLPerf Training and Endpoints as Vera Rubin Debuts With Leading Performance",
-        "summary": "NVIDIA 說 Vera Rubin 首次出賽 MLPerf 就拿下 Training v6.1 全部項目，並首度參加 Endpoints 測試。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "nvidia-dgx-spark-developer-kit-turns-a-desk-into-a-supercomp-56fd",
-        "date": "2026-11-16",
-        "company": "NVIDIA",
-        "title": "NVIDIA DGX Spark Developer Kit Turns a Desk Into a Supercomputing Lab",
-        "summary": "NVIDIA 在 SC26 推出 DGX Spark HPC 開發套件：四台 DGX Spark 以環狀直連組成叢集。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "how-the-world-s-most-advanced-ai-infrastructure-supply-chain-a0f2",
-        "date": "2026-11-16",
-        "company": "NVIDIA",
-        "title": "How the World’s Most Advanced AI Infrastructure Supply Chain Invents the Future",
-        "summary": "NVIDIA 專訪營運主管 Deb Shoquist，談 AI 平台背後的供應鏈與製造。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "nvidia-announces-rubin-hpc-a-new-gpu-to-accelerate-agents-fo-e550",
-        "date": "2026-11-16",
-        "company": "NVIDIA",
-        "title": "NVIDIA Announces Rubin HPC — A New GPU to Accelerate Agents for Science, Engineering and Analytics",
-        "summary": "NVIDIA 在 SC26 宣布 Rubin HPC，Vera Rubin 平台裡專為模擬與資料處理設計的新 GPU。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "llama-cpp-v1-0-0-a-stronger-foundation-for-the-local-ai-ecos-07ae",
+        "slug": "us-elections-readiness-4136",
         "date": "2026-11-13",
-        "company": "ggml-org",
-        "title": "llama.cpp v1.0.0 : A stronger foundation for the local AI ecosystem",
-        "summary": "ggml-org 在 Hugging Face 發文宣布 llama.cpp 推出 v1.0.0。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "nvidia-expands-open-source-commitment-with-openshell-donatio-efc0",
-        "date": "2026-11-10",
-        "company": "NVIDIA",
-        "title": "NVIDIA Expands Open Source Commitment With OpenShell Donation and New AI Infrastructure",
-        "summary": "NVIDIA 在 KubeCon 宣布捐出 OpenShell，並擴大開源與 AI 基礎設施投入。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "nvidia-dynamo-recipes-bring-korea-s-leading-open-models-to-p-7c43",
-        "date": "2026-11-09",
-        "company": "NVIDIA",
-        "title": "NVIDIA Dynamo Recipes Bring Korea’s Leading Open Models to Production",
-        "summary": "NVIDIA 為 SK 電信、LG、Upstage、Motif 四款韓國開放模型釋出 Dynamo 部署配方。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "control-room-a-central-system-to-track-and-stop-model-worklo-c8f3",
-        "date": "2026-11-09",
-        "company": "OpenAI",
-        "title": "Control Room: A central system to track and stop model workloads across our research infrastructure",
-        "summary": "OpenAI 介紹內部系統 Control Room，可追蹤研究設施上的模型工作負載並緊急停止。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "partnering-with-hacktron-to-find-vulnerabilities-in-openai-s-0603",
-        "date": "2026-11-06",
-        "company": "OpenAI",
-        "title": "Partnering with Hacktron to find vulnerabilities in OpenAI’s systems",
-        "summary": "OpenAI 找 Hacktron 合作，替自家系統找漏洞並測試與第三方服務的連接。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "how-nvidia-open-source-tools-are-helping-researchers-build-n-6289",
-        "date": "2026-11-06",
-        "company": "NVIDIA",
-        "title": "How NVIDIA Open Source Tools Are Helping Researchers Build Next-Generation 6G Networks",
-        "summary": "NVIDIA 開源 Aerial 滿一年，與 Sionna 等工具一起組成 6G 研究的開源基礎。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "more-performance-from-every-byte-how-full-stack-codesign-sol-51be",
-        "date": "2026-11-05",
-        "company": "NVIDIA",
-        "title": "More Performance From Every Byte: How Full-Stack Codesign Solves AI’s Memory Challenge",
-        "summary": "NVIDIA 說記憶體吃緊且漲價，主張靠軟硬體協同設計榨出每個位元組的效能。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "setting-a-new-standard-for-responsible-ai-infrastructure-efd8",
-        "date": "2026-11-05",
-        "company": "OpenAI",
-        "title": "Setting a new standard for responsible AI infrastructure",
-        "summary": "OpenAI 提出社區公約與算力園區政策藍圖，主張保護在地資源並創造工作。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "vera-delivers-the-best-of-both-worlds-highest-throughput-and-fea2",
-        "date": "2026-11-05",
-        "company": "NVIDIA",
-        "title": "Vera Delivers the Best of Both Worlds: Highest Throughput and Fastest Agents",
-        "summary": "NVIDIA 稱 Vera CPU 同時拿到最高吞吐與最快的代理執行。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "daybreak-red-is-now-available-in-aws-govcloud-us-east-513b",
-        "date": "2026-11-04",
-        "company": "OpenAI",
-        "title": "Daybreak Red is now available in AWS GovCloud (US-East)",
-        "summary": "Daybreak Red 上架 AWS GovCloud（US-East），核准客戶可經 Amazon Bedrock 使用 GPT-5.6 Cyber。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "ai-is-changing-how-semiconductor-fabs-work-and-engineers-are-3c0d",
-        "date": "2026-11-03",
-        "company": "NVIDIA",
-        "title": "AI Is Changing How Semiconductor Fabs Work — and Engineers Are Moving Faster Because of It",
-        "summary": "NVIDIA 說 AI 正在改變半導體廠的工程工作，工程師反應更快。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "preparing-our-next-security-sprint-to-harden-openai-7ab0",
-        "date": "2026-11-02",
-        "company": "OpenAI",
-        "title": "Preparing our next security sprint to harden OpenAI",
-        "summary": "OpenAI 預告下一輪資安衝刺，找 Cathedral Systems 用 AI 測試自身防禦。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "scaling-git-at-openai-ab05",
-        "date": "2026-11-02",
-        "company": "OpenAI",
-        "title": "Scaling Git at OpenAI",
-        "summary": "OpenAI 公開自家 Git 相容後端 Pando，為 Codex 帶來的開發量級而做。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "introducing-the-grid-protectors-program-bda7",
-        "date": "2026-11-02",
-        "company": "OpenAI",
-        "title": "Introducing the Grid Protectors Program",
-        "summary": "OpenAI 推出 Grid Protectors 計畫，與電力業者合作，讓未來的算力園區支援電網穩定並避免推高用電成本。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "v0-33-0-caa6",
-        "date": "2026-11-02",
-        "company": "vLLM",
-        "title": "v0.33.0",
-        "summary": "vLLM 發布 v0.33.0，累計 927 個 commit、389 位貢獻者，新增多個大型 MoE 模型支援。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "rewarding-defenders-with-bigger-bug-bounties-f5d6",
-        "date": "2026-11-02",
-        "company": "OpenAI",
-        "title": "Rewarding defenders with bigger bug bounties",
-        "summary": "OpenAI 調高資安漏洞賞金，並加入報告品質、忠誠度與優先活動三種加成。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "granite-switch-4-1-1-update-models-like-you-update-software-c534",
-        "date": "2026-10-29",
-        "company": "IBM",
-        "title": "Granite Switch 4.1.1 — Update models like you update software",
-        "summary": "IBM Granite 在 Hugging Face 發文，說明 Granite Switch 4.1.1 讓模型能像軟體一樣更新。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "thin-light-and-built-for-everything-nvidia-rtx-spark-windows-ebc3",
-        "date": "2026-10-28",
-        "company": "NVIDIA",
-        "title": "Thin, Light and Built for Everything: NVIDIA RTX Spark Windows Laptops Gain New Models, Agent Tools and Games",
-        "summary": "NVIDIA 說 RTX Spark 輕薄筆電已由六家品牌上市，並加入新模型、代理工具與遊戲。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "rapidly-scaling-online-storage-to-serve-over-1-billion-chatg-9938",
-        "date": "2026-10-23",
-        "company": "OpenAI",
-        "title": "Rapidly scaling online storage to serve over 1 billion ChatGPT users (Part II)",
-        "summary": "OpenAI 講 Habitat 儲存層如何撐住逾 10 億 ChatGPT 使用者，讀取快 12 倍。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "does-your-model-run-on-aws-trainium-look-it-up-f0d3",
-        "date": "2026-10-23",
-        "company": "AWS",
-        "title": "Does Your Model Run on AWS Trainium? Look It Up",
-        "summary": "Hugging Face 發文教人查自己的模型能不能在 AWS Trainium 上跑。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "nvidia-unveils-minerva-to-bring-end-to-end-observability-for-116a",
-        "date": "2026-10-22",
-        "company": "NVIDIA",
-        "title": "NVIDIA Unveils Minerva to Bring End-to-End Observability for AI Factories",
-        "summary": "NVIDIA 推出 Minerva，替 AI 工廠做端到端的可觀測性。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "how-companies-are-using-nvidia-dsx-to-break-the-power-bottle-9fce",
-        "date": "2026-10-22",
-        "company": "NVIDIA",
-        "title": "How Companies Are Using NVIDIA DSX to Break the Power Bottleneck",
-        "summary": "NVIDIA 稱電力是基礎設施最大瓶頸，用 DSX 平台把電網與 AI 工廠當一個系統規劃。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "nvidia-cudss-now-generally-available-to-accelerate-engineeri-115b",
-        "date": "2026-10-21",
-        "company": "NVIDIA",
-        "title": "NVIDIA cuDSS Now Generally Available to Accelerate Engineering and Scientific Simulations",
-        "summary": "NVIDIA cuDSS 今天正式 GA，把工程與科學模擬的一段關鍵運算搬上 GPU。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "profiling-torchneuron-part-1-system-level-profiling-on-aws-t-92a5",
-        "date": "2026-10-21",
-        "company": "Amazon",
-        "title": "Profiling TorchNeuron (Part 1): System-level profiling on AWS Trainium.",
-        "summary": "Amazon 發表 TorchNeuron 剖析系列第一篇，講 AWS Trainium 的系統層級效能分析。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "bringing-the-spark-to-europe-local-intelligence-powers-next--94b0",
-        "date": "2026-10-21",
-        "company": "NVIDIA",
-        "title": "Bringing the Spark to Europe: Local Intelligence Powers Next Wave of Agents",
-        "summary": "NVIDIA 在 GTC Berlin 展示本地 AI 硬體全系列：RTX Spark、DGX Spark、DGX Station。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "google-cloud-and-nvidia-announce-general-availability-of-nvi-b189",
-        "date": "2026-10-21",
-        "company": "Google",
-        "title": "Google Cloud and NVIDIA Announce General Availability of NVIDIA Vera Rubin Infrastructure",
-        "summary": "Google Cloud 與 NVIDIA 宣布 Vera Rubin 基礎設施將於下月 GA，之後擴展至歐洲。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "nvidia-confidential-computing-expands-enabling-frontier-mode-d039",
-        "date": "2026-10-21",
-        "company": "NVIDIA",
-        "title": "NVIDIA Confidential Computing Expands, Enabling Frontier Model Builders to Securely Scale Across Global Infrastructure",
-        "summary": "NVIDIA 公布 OpenShell 參考架構，並擴充機密運算，讓前沿模型業者安全跨基礎設施擴展。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "anylanguagemodel-1-0-one-year-of-local-models-on-apple-platf-2d6c",
-        "date": "2026-10-20",
-        "company": "Hugging Face",
-        "title": "AnyLanguageModel 1.0: One Year of Local Models on Apple Platforms",
-        "summary": "AnyLanguageModel 釋出 1.0，聚焦 Apple 平台本地模型。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "mps-in-pytorch-2-15-2fa1",
-        "date": "2026-10-20",
-        "company": "Hugging Face",
-        "title": "MPS in PyTorch 2.15",
-        "summary": "Hugging Face 發文談 PyTorch 2.15 的 MPS 後端。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "hugging-face-torchtpu-tpus-natively-3bdd",
-        "date": "2026-10-20",
-        "company": "Hugging Face",
-        "title": "Hugging Face ❤️ TorchTPU: TPUs, Natively",
-        "summary": "Hugging Face 發文談在 TPU 上原生跑 PyTorch。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "european-leaders-turn-to-nvidia-vera-cpus-to-build-local-inf-ce71",
-        "date": "2026-10-20",
-        "company": "NVIDIA",
-        "title": "European Leaders Turn to NVIDIA Vera CPUs to Build Local Infrastructure",
-        "summary": "Nebius 與 Nscale 等業者轉向 NVIDIA Vera CPU，建歐洲本地 AI 基礎設施。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "torchneuron-running-hf-models-on-aws-trainium-is-easier-than-b29e",
-        "date": "2026-10-19",
-        "company": "Hugging Face",
-        "title": "TorchNeuron: running HF models on AWS Trainium is easier than ever",
-        "summary": "Hugging Face 推出 TorchNeuron，讓 HF 模型更容易跑在 AWS Trainium 上。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "securing-america-s-compute-advantage-anthropic-s-position-on-dff5",
-        "date": "2026-10-19",
         "company": "Anthropic",
-        "title": "Securing America S Compute Advantage Anthropic S Position On The Diffusion Rule",
-        "summary": "Anthropic 官網新聞頁出現《Securing America S Compute Advantage Anthropic S Position On The Diffusion Rule》，內文未摘錄。",
+        "title": "Us Elections Readiness",
+        "summary": "Anthropic 發布〈美國選舉準備〉，內文我們不轉述，請看原文。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "v0-32-0-fc5e",
-        "date": "2026-10-18",
-        "company": "vLLM",
-        "title": "v0.32.0",
-        "summary": "vLLM 釋出 v0.32.0，累計 814 個 commit、363 位貢獻者，新增 /v1/systemone 端點。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "rtx-spark-ignites-global-celebration-as-new-windows-pcs-arri-2d9a",
-        "date": "2026-10-17",
-        "company": "NVIDIA",
-        "title": "RTX Spark Ignites Global Celebration as New Windows PCs Arrive",
-        "summary": "NVIDIA 宣布 RTX Spark 筆電開賣，起價 2,399 美元，最高 128GB 統一記憶體。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "the-nordics-and-nvidia-show-what-s-possible-when-a-region-co-5544",
-        "date": "2026-10-15",
-        "company": "NVIDIA",
-        "title": "The Nordics and NVIDIA Show What’s Possible When a Region Commits to Advanced Computing",
-        "summary": "NVIDIA 發文談北歐國家投入先進運算，北歐新創密度居歐洲之冠。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "frontier-model-security-9707",
-        "date": "2026-10-15",
+        "slug": "anthropic-is-endorsing-sb-53-a73b",
+        "date": "2026-11-13",
         "company": "Anthropic",
-        "title": "Frontier Model Security",
-        "summary": "Anthropic 官網新聞頁出現《Frontier Model Security》，內文未摘錄。",
+        "title": "Anthropic Is Endorsing Sb 53",
+        "summary": "Anthropic 發布〈Anthropic 支持 SB 53〉，內文我們不轉述，請看原文。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "nvidia-expands-advanced-technology-access-for-europe-s-scien-be17",
-        "date": "2026-10-15",
-        "company": "NVIDIA",
-        "title": "NVIDIA Expands Advanced Technology Access for Europe’s Scientific Community Through Open Learning Resources, Collaborations and Compute",
-        "summary": "NVIDIA 宣布擴大歐洲科學界的先進運算取用，含開放學習資源、合作與算力。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "european-cities-deploy-nvidia-powered-ai-agents-to-run-smart-fbe8",
-        "date": "2026-10-14",
-        "company": "NVIDIA",
-        "title": "European Cities Deploy NVIDIA-Powered AI Agents to Run Smarter Urban Operations",
-        "summary": "NVIDIA 稱歐洲多個城市用其加速運算建 physical AI agent，處理市政營運。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "all-systems-go-global-pc-app-ecosystem-ready-for-nvidia-rtx--7423",
-        "date": "2026-10-13",
-        "company": "NVIDIA",
-        "title": "All Systems Go: Global PC App Ecosystem Ready for NVIDIA RTX Spark",
-        "summary": "NVIDIA 稱全球 PC 應用生態已準備好支援 RTX Spark。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "ocp-global-summit-amid-ecosystem-adoption-nvidia-opens-vera--66a8",
-        "date": "2026-10-12",
-        "company": "NVIDIA",
-        "title": "OCP Global Summit: Amid Ecosystem Adoption, NVIDIA Opens Vera Rubin Architecture to Help Scale AI Factories Worldwide",
-        "summary": "NVIDIA 在 OCP 全球高峰會宣布開放 Vera Rubin 架構，主打 AI 工廠的開放標準。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "impactful-scheduling-for-gpu-clusters-ecfb",
-        "date": "2026-10-09",
-        "company": "Ai2",
-        "title": "Impactful scheduling for GPU clusters",
-        "summary": "Ai2 在 Hugging Face 發文談 GPU 叢集的排程方法。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "legalon-halves-codex-costs-while-maintaining-development-spe-3e80",
-        "date": "2026-10-08",
-        "company": "OpenAI",
-        "title": "LegalOn halves Codex costs while maintaining development speed",
-        "summary": "LegalOn 把每日 Codex 估計成本砍掉 65%，開發速度沒掉。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "rally-up-gears-of-war-e-day-launches-on-geforce-now-9cbb",
-        "date": "2026-10-08",
-        "company": "NVIDIA",
-        "title": "Rally Up: ‘Gears of War: E-Day’ Launches on GeForce NOW",
-        "summary": "《Gears of War: E-Day》上架 GeForce NOW，Fire TV 用戶將可直接買會員。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "nvidia-microsoft-kick-off-a-new-beginning-for-windows-pcs-wi-8395",
-        "date": "2026-10-07",
-        "company": "Microsoft",
-        "title": "NVIDIA, Microsoft Kick Off a New Beginning for Windows PCs With RTX Spark and AI Agents",
-        "summary": "NVIDIA 與微軟聯手，讓 AI agent 在 Windows PC 本機執行。",
-        "confidence": 80,
-        "heat": "未量測"
-      },
-      {
-        "slug": "why-telecom-operators-are-building-their-ai-strategy-on-open-301d",
-        "date": "2026-10-06",
-        "company": "NVIDIA",
-        "title": "Why Telecom Operators Are Building Their AI Strategy on Open Models",
-        "summary": "NVIDIA 說電信業者把 AI 策略押在開放模型上，理由不只是成本。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "v0-31-0-312d",
-        "date": "2026-10-05",
-        "company": "vLLM",
-        "title": "v0.31.0",
-        "summary": "vLLM 發布 v0.31.0，717 個 commit、307 位貢獻者，亮點是 DeepSeek-V4.1-Flash 的效能優化。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "nvidia-dgx-spark-64gb-gives-developers-more-ways-to-build-an-f6eb",
-        "date": "2026-10-02",
-        "company": "NVIDIA",
-        "title": "NVIDIA DGX Spark 64GB Gives Developers More Ways to Build and Scale Local AI",
-        "summary": "NVIDIA DGX Spark 本月推出 64GB 統一記憶體版本。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "productive-durable-fungible-how-nvidia-ai-factories-maximize-7fcc",
-        "date": "2026-10-01",
-        "company": "NVIDIA",
-        "title": "Productive, Durable, Fungible: How NVIDIA AI Factories Maximize Return on Investment",
-        "summary": "NVIDIA 用投資報酬率框架推銷 AI 工廠，並稱每兆瓦約 6,000 萬美元。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "from-training-to-production-nvidia-and-coreweave-close-the-l-77e9",
-        "date": "2026-09-30",
-        "company": "CoreWeave",
-        "title": "From Training to Production, NVIDIA and CoreWeave Close the Loop on Agentic AI",
-        "summary": "NVIDIA 與 CoreWeave 宣布把下一代 NVIDIA 基礎設施帶進 CoreWeave 雲端，主打代理式 AI。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "advancing-private-ai-compute-with-secure-server-side-memory-101c",
-        "date": "2026-09-23",
-        "company": "Google DeepMind",
-        "title": "Advancing Private AI Compute with secure, server-side memory",
-        "summary": "Google DeepMind 替 Private AI Compute 加入伺服器端安全記憶體，支援個人化 AI 需求。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "how-to-use-nvidia-warp-and-mjwarp-to-accelerate-robotics-sim-5829",
-        "date": "2026-09-23",
-        "company": "NVIDIA",
-        "title": "How to Use NVIDIA Warp and MjWarp to Accelerate Robotics Simulation and Learning Workflows",
-        "summary": "NVIDIA 在 Hugging Face 發文教學，示範用 Warp 與 MjWarp 加速機器人模擬與學習流程。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "v0-30-0-d743",
-        "date": "2026-09-22",
-        "company": "vLLM",
-        "title": "v0.30.0",
-        "summary": "vLLM v0.30.0 加入 DeepSeek-V4.1-Flash 支援，KV cache 全面採用 MXFP8 儲存。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "why-deploying-physical-ai-at-scale-demands-safety-at-every-l-38e8",
-        "date": "2026-09-21",
-        "company": "NVIDIA",
-        "title": "Why Deploying Physical AI at Scale Demands Safety at Every Layer",
-        "summary": "NVIDIA 引用產業預測，主張物理 AI 規模化部署必須在每一層都做好安全。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "nvidia-launches-dsx-ready-to-qualify-power-and-cooling-produ-833d",
-        "date": "2026-09-21",
-        "company": "NVIDIA",
-        "title": "NVIDIA Launches DSX Ready to Qualify Power and Cooling Products for AI Factories",
-        "summary": "NVIDIA 推出 DSX Ready 認證計畫，替 AI 工廠篩選相容的電力與散熱產品。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "nvidia-vera-rubin-nvl72-delivers-leading-performance-in-mlpe-0793",
-        "date": "2026-09-16",
-        "company": "NVIDIA",
-        "title": "NVIDIA Vera Rubin NVL72 Delivers Leading Performance in MLPerf Inference v6.1 Debut",
-        "summary": "NVIDIA Vera Rubin NVL72 在 MLPerf Inference v6.1 首次亮相就拿下領先成績。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "emerald-ai-google-and-nvidia-launch-alliance-to-advance-flex-53f4",
-        "date": "2026-09-16",
-        "company": "NVIDIA、Google、Emerald AI",
-        "title": "Emerald AI, Google and NVIDIA Launch Alliance to Advance Flexible AI Data Centers",
-        "summary": "Emerald AI、Google、NVIDIA 聯手成立 AI Energy Management Alliance，推動 AI 資料中心彈性用電。",
-        "confidence": 80,
-        "heat": "未量測"
-      },
-      {
-        "slug": "from-megawatts-to-tokens-how-nvidia-maximizes-ai-factory-pro-0fe6",
-        "date": "2026-09-15",
-        "company": "NVIDIA",
-        "title": "From Megawatts to Tokens: How NVIDIA Maximizes AI Factory Production",
-        "summary": "NVIDIA 部落格用一次電網調度案例，帶出 AI 工廠配合電網做需量反應的新做法。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "ai-infra-summit-nvidia-vera-rubin-and-dsx-platform-advanceme-18b2",
-        "date": "2026-09-15",
-        "company": "NVIDIA",
-        "title": "AI Infra Summit: NVIDIA Vera Rubin and DSX Platform Advancements Showcase Energy Efficiencies of Optimizing Tokens Per Watt for AI Factories",
-        "summary": "NVIDIA 在 AI Infra Summit 上談 Vera Rubin 與 DSX 平台如何拉高「每瓦 token 數」。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "rapidly-scaling-online-storage-to-serve-over-1-billion-chatg-4bdd",
-        "date": "2026-09-11",
-        "company": "OpenAI",
-        "title": "Rapidly scaling online storage to serve over 1 billion ChatGPT users",
-        "summary": "OpenAI 把內部儲存系統 Habitat 演化成支撐 10 億用戶的全球分散式平台。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "skild-ai-taps-nvidia-physical-ai-to-teach-robots-new-tasks-f-396d",
-        "date": "2026-09-10",
-        "company": "NVIDIA",
-        "title": "Skild AI Taps NVIDIA Physical AI to Teach Robots New Tasks From a Single Video",
-        "summary": "Skild AI用NVIDIA Physical AI技術，讓機器人看一支影片就學新任務。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "physical-ai-takes-the-wheel-how-the-world-s-robotaxi-leaders-5a8f",
-        "date": "2026-09-10",
-        "company": "NVIDIA",
-        "title": "Physical AI Takes the Wheel: How the World’s Robotaxi Leaders Are Building With NVIDIA Technologies",
-        "summary": "NVIDIA稱全球robotaxi市場2035年上看4000億美元，車隊業者正用其全端平台鋪路。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "async-grpo-with-lora-across-hf-jobs-a-bucket-a-proxy-and-no--a2b7",
-        "date": "2026-09-10",
-        "company": "Hugging Face",
-        "title": "Async GRPO with LoRA across HF Jobs: a bucket, a proxy, and no NCCL",
-        "summary": "Hugging Face 公開不靠 NCCL、靠 bucket 加 proxy 跨 HF Jobs 跑非同步 LoRA GRPO 訓練的做法。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "expanding-our-use-of-google-cloud-tpus-and-services-aab6",
-        "date": "2026-09-10",
-        "company": "Google",
-        "title": "Expanding Our Use Of Google Cloud Tpus And Services",
-        "summary": "Anthropic擴大使用Google雲端TPU與相關服務，具體用量與合約我們選擇不轉述。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "d-matrix-adopts-nvidia-nvlink-fusion-for-rack-scale-xpu-depl-e25a",
-        "date": "2026-09-10",
-        "company": "NVIDIA",
-        "title": "d-Matrix Adopts NVIDIA NVLink Fusion for Rack-Scale XPU Deployment",
-        "summary": "推論晶片商d-Matrix採用NVIDIA NVLink Fusion，串接次世代Raptor XPU。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "covering-electricity-price-increases-a97a",
-        "date": "2026-09-09",
+        "slug": "thoughts-on-america-s-ai-action-plan-fabd",
+        "date": "2026-11-13",
         "company": "Anthropic",
-        "title": "Covering Electricity Price Increases",
-        "summary": "Anthropic發布關於承擔電價上漲的公告，具體對象與金額我們選擇不轉述。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "v0-29-0-d853",
-        "date": "2026-09-09",
-        "company": "vLLM",
-        "title": "v0.29.0",
-        "summary": "vLLM v0.29.0 發布，Model Runner V2 成為所有模型的預設執行路徑。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "sparks-fly-nvidia-accelerates-local-ai-at-ifa-2026-a2c6",
-        "date": "2026-09-03",
-        "company": "Microsoft",
-        "title": "Sparks Fly: NVIDIA Accelerates Local AI at IFA 2026",
-        "summary": "NVIDIA 與微軟在 IFA 2026 聯手推本地 AI 推論工具，10 月推出迷你電腦 RTX Spark",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "real-time-intelligence-with-ibm-time-series-models-on-conflu-eebb",
-        "date": "2026-09-02",
-        "company": "IBM Research",
-        "title": "Real-Time Intelligence with IBM Time Series Models on Confluent",
-        "summary": "IBM 時間序列模型接上 Confluent 做即時智慧，細節待補。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "introducing-huggingface-kernels-200-webgpu-kernels-for-local-0b7a",
-        "date": "2026-09-01",
-        "company": "Hugging Face",
-        "title": "Introducing @huggingface/kernels: 200+ WebGPU Kernels for Local AI",
-        "summary": "Hugging Face 推出 @huggingface/kernels，內建超過 200 個 WebGPU 運算核心，主打瀏覽器端在地推論。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "model-hardware-standard-research-preview-a8a0",
-        "date": "2026-08-27",
-        "company": "Anthropic",
-        "title": "Model Hardware Standard Research Preview",
-        "summary": "Anthropic預覽一項名為Model Hardware Standard的新標準，具體規格內容未轉載，僅留標題與連結。",
-        "confidence": 80,
-        "heat": "未量測"
-      },
-      {
-        "slug": "delivering-vera-nvidia-s-first-cpu-built-for-agents-is-shipp-e437",
-        "date": "2026-08-27",
-        "company": "NVIDIA",
-        "title": "Delivering Vera: NVIDIA’s First CPU Built for Agents Is Shipping Now",
-        "summary": "NVIDIA首款專為AI代理打造的Vera CPU開始大規模出貨，副總裁Ian Buck親自將系統交付到AI生態圈各處。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "v0-28-0-27f3",
-        "date": "2026-08-26",
-        "company": "vLLM",
-        "title": "v0.28.0",
-        "summary": "vLLM 發布 v0.28.0，這版對 Kimi-K3 做了一輪效能優化。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "nvidia-nvlink-fusion-expands-with-nvhbm-custom-high-bandwidt-bf0a",
-        "date": "2026-08-26",
-        "company": "NVIDIA",
-        "title": "NVIDIA NVLink Fusion Expands With NVHBM Custom High-Bandwidth Memory",
-        "summary": "NVIDIA擴大NVLink Fusion支援自訂高頻寬記憶體NVHBM，回應AI代理與兆參數工作負載對基礎設施整合設計的需求。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "jalape-o-s-first-results-show-industry-leading-speed-and-eff-bfec",
-        "date": "2026-08-25",
-        "company": "OpenAI",
-        "title": "Jalapeño’s first results show industry-leading speed and efficiency in AI inference",
-        "summary": "OpenAI 公布自研推論晶片 Jalapeño 的第一批結果，宣稱吞吐量更高、延遲更低、更省電。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "with-groq-3-lpx-in-full-production-nvidia-extends-vera-rubin-a8db",
-        "date": "2026-08-24",
-        "company": "NVIDIA",
-        "title": "With Groq 3 LPX in Full Production, NVIDIA Extends Vera Rubin Inference for Agents",
-        "summary": "NVIDIA 擴充 Vera Rubin NVL72 的 agent 推論能力，同篇公告也提到 Groq 3 LPX 全面量產",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "up-to-30x-more-work-per-watt-nvidia-vera-rubin-nvl72-sets-a--de02",
-        "date": "2026-08-24",
-        "company": "NVIDIA",
-        "title": "Up to 30x More Work Per Watt: NVIDIA Vera Rubin NVL72 Sets a New Efficiency Standard for AI Agents",
-        "summary": "NVIDIA 稱 Vera Rubin NVL72 每瓦工作量提升 30 倍，理由是 agent 工作負載吃 token 更凶",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "how-xpus-meet-a-world-class-ai-factory-e6c7",
-        "date": "2026-08-24",
-        "company": "NVIDIA",
-        "title": "How XPUs Meet a World-Class AI Factory",
-        "summary": "NVIDIA 談 NVLink Fusion：讓第三方 XPU 也能接進自家的 AI 工廠架構",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "how-hugging-face-inference-endpoints-jobs-and-buckets-power--b1e2",
-        "date": "2026-08-21",
-        "company": "Hugging Face",
-        "title": "How Hugging Face Inference Endpoints, Jobs, and Buckets Power Search on Papers with Code",
-        "summary": "Hugging Face 用自家 Inference Endpoints、Jobs 與 Buckets 三項雲端服務，架起 Papers with Code 的論文搜尋功能。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "securing-the-infrastructure-of-intelligence-2212",
-        "date": "2026-08-17",
-        "company": "NVIDIA",
-        "title": "Securing the Infrastructure of Intelligence",
-        "summary": "NVIDIA 發部落格文，把「AI 工廠」的基礎設施安全定位成 AI 經濟的核心議題。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "same-cluster-33-points-more-utilization-what-changed-was-the-a219",
-        "date": "2026-08-17",
-        "company": "Dharma-AI",
-        "title": "Same Cluster, 33 Points More Utilization: What Changed Was the Order",
-        "summary": "Hugging Face 部落格作者 Dharma-AI 發文稱同一批 GPU 叢集只靠調整工作排程順序，就把使用率拉高了 33 個百分點。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "openai-joins-ports-pike-project-ae27",
-        "date": "2026-08-17",
-        "company": "OpenAI",
-        "title": "OpenAI joins PORTS-Pike project",
-        "summary": "OpenAI 加入 PORTS-Pike 專案，投入俄亥俄州南部社區、涉及數千個工作機會。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "why-scaling-ai-compute-performance-requires-a-new-power-arch-7838",
-        "date": "2026-08-11",
-        "company": "NVIDIA",
-        "title": "Why Scaling AI Compute Performance Requires a New Power Architecture",
-        "summary": "NVIDIA 談 AI 運算擴張的瓶頸從算力轉向電力，主張改用新供電架構。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "v0-27-1-dc5c",
-        "date": "2026-08-11",
-        "company": "vLLM",
-        "title": "v0.27.1",
-        "summary": "vLLM 發布 v0.27.1 修補版，前一版 v0.27.0 已加入 Kimi K3 全端支援。",
+        "title": "Thoughts On America S Ai Action Plan",
+        "summary": "Anthropic 發布〈對美國 AI 行動計畫的看法〉，內文我們不轉述，請看原文。",
         "confidence": 83,
         "heat": "未量測"
       },
       {
-        "slug": "making-knowledge-distillation-cheap-enough-to-run-at-scale-4457",
-        "date": "2026-08-10",
-        "company": "Multiverse Computing",
-        "title": "Making Knowledge Distillation Cheap Enough to Run at Scale",
-        "summary": "Multiverse Computing發文主張把知識蒸餾成本壓到可規模化執行，但未附具體數字。",
+        "slug": "nvidia-announces-new-planned-investments-in-korean-startups--2cba",
+        "date": "2026-11-09",
+        "company": "NVIDIA",
+        "title": "NVIDIA Announces New Planned Investments in Korean Startups at the MSIT-NVIDIA AI Startup Partnership Forum",
+        "summary": "韓國科學技術資訊通訊部與 NVIDIA 在論壇上宣布對韓國新創的新投資計畫。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "openai-s-letter-to-governor-abbott-on-responsible-ai-infrast-bbf2",
-        "date": "2026-08-10",
+        "slug": "the-long-term-benefit-trust-58d3",
+        "date": "2026-11-05",
+        "company": "Anthropic",
+        "title": "The Long Term Benefit Trust",
+        "summary": "Anthropic 發表〈The Long Term Benefit Trust〉，內文我們依政策不轉述。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "openai-to-acquire-pierre-computer-company-inc-7630",
+        "date": "2026-11-04",
         "company": "OpenAI",
-        "title": "OpenAI’s letter to Governor Abbott on responsible AI infrastructure in Texas",
-        "summary": "OpenAI致函德州州長Abbott，說明在德州建置AI基礎設施的承諾與透明度主張。",
-        "confidence": 73,
+        "title": "OpenAI to acquire Pierre Computer Company, Inc.",
+        "summary": "OpenAI 宣布收購 Pierre Computer Company, Inc.。",
+        "confidence": 80,
         "heat": "未量測"
       },
       {
-        "slug": "firebird-launches-cis-region-s-largest-ai-factory-in-armenia-46b3",
-        "date": "2026-08-08",
-        "company": "Firebird",
-        "title": "Firebird Launches CIS Region’s Largest AI Factory in Armenia",
-        "summary": "新興 AI 雲端業者 Firebird 在亞美尼亞啟用 CIS 地區最大的 AI Factory，採用 NVIDIA 加速運算與 Dell 高效能基礎設施。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "nvidia-and-partners-build-in-america-for-america-11f6",
-        "date": "2026-08-05",
-        "company": "NVIDIA",
-        "title": "NVIDIA and Partners Build in America, for America",
-        "summary": "NVIDIA 與夥伴宣布加碼投資美國本土製造、供應鏈、電網與人才培育，這是一篇官方定調文，沒有點名具體投資金額或項目。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "as-ai-increases-demands-on-memory-storage-steps-up-5d61",
-        "date": "2026-08-04",
-        "company": "NVIDIA",
-        "title": "As AI Increases Demands on Memory, Storage Steps Up",
-        "summary": "NVIDIA 談 AI 把記憶體撐爆後，儲存架構得跟上——光加容量不夠，要有效率的儲存設計。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "building-abundant-intelligence-e5e5",
-        "date": "2026-07-31",
+        "slug": "openai-appoints-jill-hazelbaker-as-chief-corporate-affairs-o-8b52",
+        "date": "2026-11-03",
         "company": "OpenAI",
-        "title": "Building abundant intelligence",
-        "summary": "OpenAI 發文談用全端方式讓先進 AI 更強、更便宜、更普及，但只有大方向沒有細節。",
+        "title": "OpenAI appoints Jill Hazelbaker as Chief Corporate Affairs Officer",
+        "summary": "OpenAI 任命 Jill Hazelbaker 為首席企業事務長。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "powerful-compute-so-compact-it-s-clutch-build-ai-anywhere-wi-8eca",
-        "date": "2026-07-28",
+        "slug": "openai-appoints-dan-driscoll-as-senior-counselor-for-nationa-4390",
+        "date": "2026-11-02",
+        "company": "OpenAI",
+        "title": "OpenAI appoints Dan Driscoll as Senior Counselor for National Security Modernization",
+        "summary": "OpenAI 找來 Dan Driscoll 擔任國家安全現代化的資深顧問。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "fair-use-benefits-everyone-bc2e",
+        "date": "2026-10-30",
+        "company": "OpenAI",
+        "title": "Fair use benefits everyone",
+        "summary": "OpenAI 在官方部落格轉載創作者、學者與法律專家的法庭意見書節錄，主張合理使用支持 AI 訓練。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "leading-european-financial-services-organizations-embrace-op-5b47",
+        "date": "2026-10-22",
         "company": "NVIDIA",
-        "title": "Powerful Compute So Compact, It’s Clutch — Build AI Anywhere With NVIDIA Jetson",
-        "summary": "NVIDIA 用 Jetson 主打邊緣端「隨處建 AI」的行銷貼文",
+        "title": "Leading European Financial Services Organizations Embrace Open Models to Build Proprietary Intelligence",
+        "summary": "GTC Berlin 上，歐洲金融業展示在自家基礎設施跑開放權重模型。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "nvidia-harnesses-vera-cpu-to-speed-up-design-of-next-generat-fdbc",
-        "date": "2026-07-27",
+        "slug": "partnernetworkannouncement-a19b",
+        "date": "2026-10-22",
+        "company": "xAI",
+        "title": "Partnernetworkannouncement",
+        "summary": "xAI 發布一則夥伴網路公告，內文我們不取。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "christopher-stubbs-joins-long-term-benefit-trust-32a6",
+        "date": "2026-10-21",
+        "company": "Anthropic",
+        "title": "Christopher Stubbs Joins Long Term Benefit Trust",
+        "summary": "Christopher Stubbs 加入 Anthropic 的 Long Term Benefit Trust，內文未取得。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "openai-models-are-coming-to-google-cloud-423d",
+        "date": "2026-10-21",
+        "company": "OpenAI",
+        "title": "OpenAI models are coming to Google Cloud",
+        "summary": "OpenAI 模型將上 Google Cloud，Ars Technica 說未來幾週提供 GPT 6.1 Astra、Sol、Luna。",
+        "confidence": 80,
+        "heat": "未量測"
+      },
+      {
+        "slug": "democratic-governance-of-frontier-ai-part-ii-empowering-cybe-5e6d",
+        "date": "2026-10-21",
+        "company": "OpenAI",
+        "title": "Democratic governance of frontier AI, part II: Empowering cyber defenders",
+        "summary": "OpenAI 提出藍圖：用前沿 AI、更強防護與更現代的資安，替網路防禦方賦能。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "openai-acquires-orchestra-bio-1188",
+        "date": "2026-10-20",
+        "company": "OpenAI",
+        "title": "OpenAI acquires Orchestra Bio",
+        "summary": "OpenAI 宣布收購 Orchestra Bio，切入生技製藥研發。",
+        "confidence": 80,
+        "heat": "未量測"
+      },
+      {
+        "slug": "public-benefit-fund-3f12",
+        "date": "2026-10-18",
+        "company": "Anthropic",
+        "title": "Public Benefit Fund",
+        "summary": "Anthropic 發布〈Public Benefit Fund〉一文，內容本站不轉述，請看原文。",
+        "confidence": 87,
+        "heat": "未量測"
+      },
+      {
+        "slug": "singapore-office-opening-5f2e",
+        "date": "2026-10-14",
+        "company": "Anthropic",
+        "title": "Singapore Office Opening",
+        "summary": "Anthropic 宣布新加坡辦公室開幕，內文我們不轉述。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "nvidia-announces-new-investments-in-france-s-startups-1b23",
+        "date": "2026-10-13",
         "company": "NVIDIA",
-        "title": "NVIDIA Harnesses Vera CPU to Speed Up Design of Next-Generation CPUs and GPUs",
-        "summary": "NVIDIA 用 Vera CPU 加速 EDA 流程，攜手 Cadence、Synopsys 設計下一代 CPU 與 GPU。",
+        "title": "NVIDIA Announces New Investments in France’s Startups",
+        "summary": "NVIDIA 宣布新一輪投資法國新創，聚焦 agentic computing。",
+        "confidence": 83,
+        "heat": "未量測"
+      },
+      {
+        "slug": "genesis-mission-commitment-5f6a",
+        "date": "2026-10-08",
+        "company": "Anthropic",
+        "title": "Genesis Mission Commitment",
+        "summary": "Anthropic 發布 Genesis Mission Commitment，內文我們不轉述。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "v0-26-0-74ed",
-        "date": "2026-07-25",
-        "company": "vLLM",
-        "title": "v0.26.0",
-        "summary": "vLLM 發布 v0.26.0，含 411 個 commit、新增 Inkling 模型家族支援與多項 GPU 推論優化。",
+        "slug": "anthropic-cyber-mission-8f53",
+        "date": "2026-10-08",
+        "company": "Anthropic",
+        "title": "Anthropic Cyber Mission",
+        "summary": "Anthropic 發布 Anthropic Cyber Mission，內文我們不轉述。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "bringing-nunchaku-4-bit-diffusion-inference-to-diffusers-0475",
-        "date": "2026-07-23",
+        "slug": "our-approach-to-eu-text-provenance-rules-dbbb",
+        "date": "2026-10-05",
+        "company": "OpenAI",
+        "title": "Our approach to EU text provenance rules",
+        "summary": "OpenAI 發表〈Our approach to EU text provenance rules〉，談它對歐盟文字來源標示規則的做法；我們依授權限制只給標題與連結，不轉述內文。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "nvidia-opens-applications-for-2027-2028-graduate-fellowships-12d4",
+        "date": "2026-09-30",
+        "company": "NVIDIA",
+        "title": "NVIDIA Opens Applications for 2027–2028 Graduate Fellowships With Awards Up to $60,000",
+        "summary": "NVIDIA 開放 2027–2028 年度研究生獎學金申請，獎助最高 6 萬美元。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "anthropic-infosys-4317",
+        "date": "2026-09-28",
+        "company": "Anthropic",
+        "title": "Anthropic Infosys",
+        "summary": "Anthropic 發布與 Infosys 相關的公告，內文我們依授權限制不轉述。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "the-lenfest-institute-grows-landmark-program-with-expanded-o-5136",
+        "date": "2026-09-28",
+        "company": "OpenAI",
+        "title": "The Lenfest Institute grows landmark program with expanded OpenAI support",
+        "summary": "OpenAI 擴大 Lenfest AI 合作計畫，出資 500 萬美元，另加最多 500 萬美元的軟體額度與工程支援。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "sakeena-fiza-helps-nvidia-hardware-succeed-at-scale-075f",
+        "date": "2026-09-23",
+        "company": "NVIDIA",
+        "title": "Sakeena Fiza Helps NVIDIA Hardware Succeed at Scale",
+        "summary": "NVIDIA 人物專訪：驗證工程師 Sakeena Fiza 談硬體規模化背後的除錯工作。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "jun-kim-omlx-creator-and-maintainer-joins-hugging-face-to-su-c777",
+        "date": "2026-09-22",
         "company": "Hugging Face",
-        "title": "Bringing Nunchaku 4-bit Diffusion Inference to Diffusers",
-        "summary": "Nunchaku 把 4-bit 擴散模型推論接進 Diffusers 函式庫。",
+        "title": "Jun Kim, oMLX creator and maintainer, joins Hugging Face to support the MLX community",
+        "summary": "oMLX 創建者暨維護者 Jun Kim 加入 Hugging Face，支援 MLX 生態系。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "nvidia-ai-supercomputer-comes-online-at-naval-postgraduate-s-821b",
-        "date": "2026-07-23",
-        "company": "NVIDIA",
-        "title": "NVIDIA AI Supercomputer Comes Online at Naval Postgraduate School",
-        "summary": "NVIDIA 在美國海軍研究院裝上 DGX GB300，黃仁勳到場啟用。",
+        "slug": "rahul-patil-joins-anthropic-0738",
+        "date": "2026-09-10",
+        "company": "Anthropic",
+        "title": "Rahul Patil Joins Anthropic",
+        "summary": "Anthropic 找來 Rahul Patil 加入公司，細節我們選擇不轉述。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "building-ai-infrastructure-with-the-effingham-county-communi-7a1a",
-        "date": "2026-07-22",
+        "slug": "updates-to-our-consumer-terms-3b03",
+        "date": "2026-09-10",
+        "company": "Anthropic",
+        "title": "Updates To Our Consumer Terms",
+        "summary": "Anthropic 更新消費者服務條款，異動細節我們選擇不轉述。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "snowflake-anthropic-expanded-partnership-5974",
+        "date": "2026-09-10",
+        "company": "Anthropic",
+        "title": "Snowflake Anthropic Expanded Partnership",
+        "summary": "Anthropic與Snowflake擴大合作，具體內容我們選擇不轉述。",
+        "confidence": 83,
+        "heat": "未量測"
+      },
+      {
+        "slug": "microsoft-nvidia-anthropic-announce-strategic-partnerships-5b8a",
+        "date": "2026-09-10",
+        "company": "Anthropic",
+        "title": "Microsoft Nvidia Anthropic Announce Strategic Partnerships",
+        "summary": "微軟、NVIDIA與Anthropic宣布策略合作，具體條款我們選擇不轉述。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "anthropic-expands-global-leadership-in-enterprise-ai-naming--766c",
+        "date": "2026-09-10",
+        "company": "Anthropic",
+        "title": "Anthropic Expands Global Leadership In Enterprise Ai Naming Chris Ciauri As Managing Director Of",
+        "summary": "Anthropic 任命 Chris Ciauri 為企業業務 Managing Director，完整職稱我們手上的標題被截斷。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "anthropic-raises-series-f-at-usd183b-post-money-valuation-88a1",
+        "date": "2026-09-10",
+        "company": "Anthropic",
+        "title": "Anthropic Raises Series F At usd183b Post Money Valuation",
+        "summary": "Anthropic 完成 Series F 募資，投後估值達 1,830 億美元，細節我們選擇不轉述。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "updating-restrictions-of-sales-to-unsupported-regions-8e33",
+        "date": "2026-09-10",
+        "company": "Anthropic",
+        "title": "Updating Restrictions Of Sales To Unsupported Regions",
+        "summary": "Anthropic 調整未支援地區的銷售限制政策，異動細節我們選擇不轉述。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "anthropic-acquires-bun-as-claude-code-reaches-usd1b-mileston-a02a",
+        "date": "2026-09-10",
+        "company": "Anthropic",
+        "title": "Anthropic Acquires Bun As Claude Code Reaches usd1b Milestone",
+        "summary": "Anthropic收購JS執行環境Bun，同時宣布Claude Code年化營收達10億美元。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "genesis-mission-partnership-db61",
+        "date": "2026-09-10",
+        "company": "Anthropic",
+        "title": "Genesis Mission Partnership",
+        "summary": "Anthropic加入美國「創世紀任務」（Genesis Mission）合作，具體角色我們選擇不轉述。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "cognizant-partnership-f048",
+        "date": "2026-09-10",
+        "company": "Anthropic",
+        "title": "Cognizant Partnership",
+        "summary": "Anthropic分別與Cognizant、馬里蘭州達成合作，具體內容我們選擇不轉述。",
+        "confidence": 83,
+        "heat": "未量測"
+      },
+      {
+        "slug": "anthropic-invests-50-billion-in-american-ai-infrastructure-f6b8",
+        "date": "2026-09-10",
+        "company": "Anthropic",
+        "title": "Anthropic Invests 50 Billion In American Ai Infrastructure",
+        "summary": "Anthropic宣布在美國AI基礎設施投資500億美元，具體用途我們選擇不轉述。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "servicenow-anthropic-claude-308d",
+        "date": "2026-09-09",
+        "company": "Anthropic",
+        "title": "Servicenow Anthropic Claude",
+        "summary": "Anthropic與ServiceNow宣布合作，具體內容我們選擇不轉述。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "anthropic-acquires-stainless-3947",
+        "date": "2026-09-09",
+        "company": "Anthropic",
+        "title": "Anthropic Acquires Stainless",
+        "summary": "Anthropic 併購一家名為 Stainless 的公司，交易細節我們選擇不轉述。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "confidential-draft-s1-sec-7541",
+        "date": "2026-09-09",
+        "company": "Anthropic",
+        "title": "Confidential Draft s1 Sec",
+        "summary": "標題暗示 Anthropic 已遞交機密版 IPO 申報文件，內容我們選擇不轉述。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "ben-bernanke-cb0d",
+        "date": "2026-09-09",
+        "company": "Anthropic",
+        "title": "Ben Bernanke",
+        "summary": "前聯準會主席 Ben Bernanke 出現在 Anthropic 官網公告標題中，內容我們選擇不轉述。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "paul-christiano-joins-openai-foundation-board-d89d",
+        "date": "2026-09-09",
         "company": "OpenAI",
-        "title": "Building AI infrastructure with the Effingham County community",
-        "summary": "OpenAI 在喬治亞州 Effingham County 推 Project Camellia 基礎設施，綁能源、就業與社區投資承諾。",
+        "title": "Paul Christiano joins OpenAI Foundation Board",
+        "summary": "AI 對齊研究者 Paul Christiano 加入 OpenAI 基金會董事會與安全委員會。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "nvidia-open-sources-first-gpu-accelerated-medical-physics-si-d804",
+        "slug": "mariano-florentino-long-term-benefit-trust-ebca",
+        "date": "2026-09-09",
+        "company": "Anthropic",
+        "title": "Mariano Florentino Long Term Benefit Trust",
+        "summary": "Anthropic長期利益信託（LTBT）人事異動，具體內容我們選擇不轉述。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "funding-grants-for-new-research-into-ai-and-teen-development-7238",
+        "date": "2026-09-08",
+        "company": "OpenAI",
+        "title": "Funding grants for new research into AI and teen development",
+        "summary": "OpenAI 撥 500 萬美元資助青少年 AI 影響獨立研究",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "nvidia-to-acquire-hugging-face-4edf",
+        "date": "2026-09-03",
+        "company": "Hugging Face",
+        "title": "NVIDIA to Acquire Hugging Face",
+        "summary": "NVIDIA 宣布以近 130 億美元收購 Hugging Face，承諾維持平台開放",
+        "confidence": 87,
+        "heat": "未量測"
+      },
+      {
+        "slug": "a-milestone-in-expanding-access-to-ai-2738",
+        "date": "2026-08-31",
+        "company": "OpenAI",
+        "title": "A milestone in expanding access to AI",
+        "summary": "OpenAI 的 ChatGPT 廣告年化營收站上十億美元，同步擴大海外覆蓋。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "our-decision-on-cursor-following-its-acquisition-by-spacex-7a42",
+        "date": "2026-08-28",
+        "company": "OpenAI",
+        "title": "Our decision on Cursor following its acquisition by SpaceX",
+        "summary": "OpenAI 因 Cursor 被 SpaceX 收購，宣布終止提供模型給 Cursor 的合約。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "gates-foundation-partnership-3df3",
+        "date": "2026-08-27",
+        "company": "Anthropic",
+        "title": "Gates Foundation Partnership",
+        "summary": "Anthropic發布與蓋茲基金會的合作公告，具體合作內容未轉載，僅留標題與連結。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "anthropic-partners-with-allen-institute-and-howard-hughes-me-a3f0",
+        "date": "2026-08-27",
+        "company": "Anthropic",
+        "title": "Anthropic Partners With Allen Institute And Howard Hughes Medical Institute",
+        "summary": "Anthropic發布與艾倫研究所（Allen Institute）及霍華休斯醫學研究所（HHMI）的合作公告，具體內容未轉載，僅留標題與連結。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "skt-partnership-announcement-a7cd",
+        "date": "2026-08-26",
+        "company": "Anthropic",
+        "title": "Skt Partnership Announcement",
+        "summary": "Anthropic發布與SK電訊（SKT）的合作公告，具體合作內容未轉載，僅留標題與連結。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "accenture-aws-anthropic-d149",
+        "date": "2026-08-26",
+        "company": "Anthropic",
+        "title": "Accenture Aws Anthropic",
+        "summary": "Anthropic發布與埃森哲（Accenture）及AWS的三方合作公告，具體合作內容未轉載，僅留標題與連結。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "anthropic-partners-with-google-cloud-e998",
+        "date": "2026-08-26",
+        "company": "Anthropic",
+        "title": "Anthropic Partners With Google Cloud",
+        "summary": "Anthropic發布與Google Cloud的合作公告，具體合作內容未轉載，僅留標題與連結。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "the-full-stack-behind-abundant-intelligence-08b3",
+        "date": "2026-08-25",
+        "company": "OpenAI",
+        "title": "The full stack behind abundant intelligence",
+        "summary": "OpenAI 財務長 Sarah Friar 說明晶片、算力、模型與產品四層進展如何疊加，讓智慧的規模擴大、成本下降。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "openai-appoints-dali-rajic-as-chief-revenue-officer-b967",
+        "date": "2026-08-13",
+        "company": "OpenAI",
+        "title": "OpenAI appoints Dali Rajic as Chief Revenue Officer",
+        "summary": "OpenAI 任命 Dali Rajic 為首席營收長，帶領全球營收組織",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "nvidia-ai-factory-compute-is-becoming-an-investable-asset-cl-a9d8",
+        "date": "2026-08-12",
+        "company": "NVIDIA",
+        "title": "NVIDIA AI Factory Compute Is Becoming an Investable Asset Class",
+        "summary": "NVIDIA 找上六家資產管理與投行建融資平台，目標動員逾 5,000 億美元第三方資本蓋 AI 基礎設施。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "testing-ads-in-chatgpt-5bb6",
+        "date": "2026-08-11",
+        "company": "OpenAI",
+        "title": "Testing ads in ChatGPT",
+        "summary": "OpenAI 開始在 ChatGPT 測試廣告，作為支撐免費使用的營收來源。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "tino-cuellar-b30a",
+        "date": "2026-08-04",
+        "company": "Anthropic",
+        "title": "Tino Cuellar",
+        "summary": "Anthropic 官網發布一則以「Tino Cuellar」為題的消息，內容細節證據不足。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "apple-is-getting-this-wrong-c411",
+        "date": "2026-08-03",
+        "company": "OpenAI",
+        "title": "Apple is getting this wrong",
+        "summary": "OpenAI 公開反駁 Apple 的訴訟，稱對方指控毫無根據，並貼出往來訊息還原經過。",
+        "confidence": 73,
+        "heat": "未量測"
+      },
+      {
+        "slug": "accelerating-the-frontiers-of-scientific-discovery-google-s--5d5e",
         "date": "2026-07-22",
-        "company": "NVIDIA",
-        "title": "NVIDIA Open Sources First GPU-Accelerated Medical Physics Simulation Framework",
-        "summary": "NVIDIA 開源 GPU 加速的醫療物理模擬框架，降低醫療機器人訓練門檻。",
+        "company": "Google",
+        "title": "Accelerating the frontiers of scientific discovery: Google’s $40M commitment to the Genesis Mission",
+        "summary": "Google 以 4,000 萬美元 token 與額度綁 Genesis Mission，象徵大於實質。",
         "confidence": 73,
         "heat": "未量測"
       },
       {
-        "slug": "nvidia-and-partners-build-in-america-for-america-11f6",
+        "slug": "david-v-lez-and-robin-vince-join-the-boards-of-the-openai-fo-f36b",
         "date": "2026-07-21",
-        "company": "NVIDIA",
-        "title": "NVIDIA and Partners Build in America, for America",
-        "summary": "NVIDIA 和夥伴宣示在美國本土投資製造、供應鏈、電網與人力。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "built-for-vera-rubin-nvidia-spectrum-6-arrives-in-gigascale--2d14",
-        "date": "2026-07-21",
-        "company": "NVIDIA",
-        "title": "Built for Vera Rubin, NVIDIA Spectrum-6 Arrives in Gigascale AI Factories",
-        "summary": "NVIDIA 推 Spectrum-6 網通，搭 Vera Rubin 進入 gigascale AI 工廠。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "nvidia-vera-rubin-driving-performance-per-watt-lowest-token--34af",
-        "date": "2026-07-21",
-        "company": "NVIDIA",
-        "title": "NVIDIA Vera Rubin Driving Performance Per Watt, Lowest Token Cost for Partners Worldwide",
-        "summary": "NVIDIA Vera Rubin 量產鋪開，主打每瓦效能與更低的 token 成本。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "built-in-fort-worth-wistron-opens-advanced-manufacturing-pla-ce1f",
-        "date": "2026-07-21",
-        "company": "NVIDIA",
-        "title": "Built in Fort Worth: Wistron Opens Advanced Manufacturing Plant to Produce NVIDIA AI Systems",
-        "summary": "緯創在德州福和市開第一座美國廠，生產 NVIDIA AI 系統。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "bristol-myers-squibb-building-life-science-industry-s-most-a-a010",
-        "date": "2026-07-20",
-        "company": "NVIDIA",
-        "title": "Bristol Myers Squibb Building Life Science Industry’s Most Advanced AI Factory on NVIDIA Vera Rubin",
-        "summary": "必治妥施貴寶（BMS）要在 NVIDIA Vera Rubin 上蓋新一代 AI 工廠。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "nvidia-vera-rubin-maximizes-intelligence-per-dollar-for-post-5933",
-        "date": "2026-07-17",
-        "company": "NVIDIA",
-        "title": "NVIDIA Vera Rubin Maximizes Intelligence per Dollar for Post-Training Workloads — a Key Metric for Agentic AI",
-        "summary": "NVIDIA Vera Rubin 主打每 token 成本最低，鎖定 agent 時代的後訓練。",
-        "confidence": 73,
-        "heat": "未量測"
-      },
-      {
-        "slug": "ai-innovators-adopt-nvidia-vera-why-max-single-threaded-cpu--81e5",
-        "date": "2026-07-07",
-        "company": "NVIDIA",
-        "title": "AI Innovators Adopt NVIDIA Vera — Why Max Single-Threaded CPU at Scale Matters",
-        "summary": "NVIDIA 拋出 Vera，把 CPU 重新講成 agentic AI 的關鍵瓶頸。",
+        "company": "OpenAI",
+        "title": "David Vélez and Robin Vince join the boards of the OpenAI Foundation and OpenAI Group PBC",
+        "summary": "OpenAI 董事會新增兩名金融重量級人物 David Vélez 與 Robin Vince。",
         "confidence": 73,
         "heat": "未量測"
       }

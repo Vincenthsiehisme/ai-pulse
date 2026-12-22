@@ -1,6 +1,18 @@
-# 已發布事件（827）
+# 已發布事件（832）
 
 > 由 pulse-dashboard.py 自動產生，只列 status: published。
+
+## 2026-12-22
+- **[[Events/evt-2026-12-22-272177|Bringing real-time security oversight to AI agents]]** — Google DeepMind · research · conf 73 · heat 未量測
+  Google DeepMind 發表內建於 agent 的安全監督機制，並附上早期評估。
+- **[[Events/evt-2026-12-22-4f6858|Opening an OpenAI Office in Canada]]** — OpenAI · capital · conf 73 · heat 未量測
+  OpenAI 宣布在多倫多設辦公室並在當地招募。
+- **[[Events/evt-2026-12-22-8ce4ae|The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra]]** — OpenAI · product · conf 83 · heat 未量測
+  ChatGPT for Financial Services 換上 GPT-6.3 Astra，財務推理與搜尋增強。
+- **[[Events/evt-2026-12-22-93b5e0|Piloting A Speed Limit]]** — Anthropic · policy · conf 73 · heat 未量測
+  Anthropic 發表〈Piloting A Speed Limit〉，我們只留標題與連結。
+- **[[Events/evt-2026-12-22-dbbda5|An update on OpenAI’s approach to safety cases]]** — OpenAI · policy · conf 73 · heat 未量測
+  OpenAI 說明如何用 safety case 決定訓練是否開跑或暫停。
 
 ## 2026-12-21
 - **[[Events/evt-2026-12-21-08abd9|From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano]]** — NVIDIA · product · conf 73 · heat 未量測

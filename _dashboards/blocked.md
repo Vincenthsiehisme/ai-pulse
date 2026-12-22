@@ -1,11 +1,7 @@
-# 被門禁擋下（115）
+# 被門禁擋下（110）
 
 > status: review，未通過 readiness gate。多為行銷 PR 或非 AI 政策噪音。
 
-- **[[Events/evt-2026-12-22-272177|Bringing real-time security oversight to AI agents]]** — Google DeepMind — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-22-4f6858|Opening an OpenAI Office in Canada]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-22-8ce4ae|The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
-- **[[Events/evt-2026-12-22-dbbda5|An update on OpenAI’s approach to safety cases]]** — OpenAI — blockers: placeholder_content, thin_fact, missing_category, missing_track
 - **[[Events/evt-2026-12-17-2e33b6|SmolSwarm: learning to collaborate through self-distillation]]** — Hugging Face — blockers: thin_research_analysis
 - **[[Events/evt-2026-12-15-9b6e76|Building Robust and Domain-Adapted Tabular Foundation Models]]** — IBM Research — blockers: thin_research_analysis
 - **[[Events/evt-2026-12-14-ed8118|Programmatic Inference: Compiling Requests into Self-Verifying Program]]** — IBM Research — blockers: thin_research_analysis
@@ -98,7 +94,6 @@
 - **[[Events/evt-2026-05-21-814d64|We’re launching the Google DeepMind Accelerator program in Asia Pacifi]]** — Google DeepMind — blockers: stale_backfill
 - **[[Events/evt-2026-05-17-c9a5ce|Introducing Google Antigravity 2.0]]** — Google — blockers: stale_backfill
 - **[[Events/evt-2026-05-17-feeb57|Introducing Gemini Omni]]** — Google — blockers: stale_backfill
-- **[[Events/evt-2026-12-22-93b5e0|Piloting A Speed Limit]]** — industry — blockers: placeholder_content, thin_by_policy, generic_entity, missing_category, missing_track
 - **[[Events/evt-2026-12-18-6da63d|The finest Qwen4 harness adapters: a single LoRA adapter for efficient]]** — industry — blockers: generic_entity
 - **[[Events/evt-2026-12-17-827472|Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness]]** — industry — blockers: thin_research_analysis, generic_entity
 - **[[Events/evt-2026-12-14-eb5f54|Is insurance the answer?]]** — industry — blockers: generic_entity
