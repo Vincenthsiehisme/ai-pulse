@@ -3,21 +3,24 @@ id: actor-openai
 kind: company
 in_dictionary: true
 aliases: ["Open AI", "OpenAI Inc"]
-generated_day: '2026-12-21'
+generated_day: '2026-12-22'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---
 
 # OpenAI
 
-事件 **325** 則：`published` 308、`review` 17
+事件 **328** 則：`published` 312、`review` 16
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
-| 2026-12-21 | [[Events/evt-2026-12-21-f6899e\|Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak]] | review |
-| 2026-12-21 | [[Events/evt-2026-12-21-96d5b0\|Introducing OpenAI Voyager]] | review |
-| 2026-12-21 | [[Events/evt-2026-12-21-858a13\|GPT-Ada helps physicists make progress on decades-old problems]] | review |
-| 2026-12-21 | [[Events/evt-2026-12-21-2164de\|The next generation of game development]] | review |
+| 2026-12-22 | [[Events/evt-2026-12-22-dbbda5\|An update on OpenAI’s approach to safety cases]] | review |
+| 2026-12-22 | [[Events/evt-2026-12-22-8ce4ae\|The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra]] | review |
+| 2026-12-22 | [[Events/evt-2026-12-22-4f6858\|Opening an OpenAI Office in Canada]] | review |
+| 2026-12-21 | [[Events/evt-2026-12-21-f6899e\|Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak]] | published |
+| 2026-12-21 | [[Events/evt-2026-12-21-96d5b0\|Introducing OpenAI Voyager]] | published |
+| 2026-12-21 | [[Events/evt-2026-12-21-858a13\|GPT-Ada helps physicists make progress on decades-old problems]] | published |
+| 2026-12-21 | [[Events/evt-2026-12-21-2164de\|The next generation of game development]] | published |
 | 2026-12-18 | [[Events/evt-2026-12-18-9b2d6e\|Market beyond your means]] | published |
 | 2026-12-18 | [[Events/evt-2026-12-18-900852\|Introducing GPT-Live-1.2 with full-duplex video]] | published |
 | 2026-12-18 | [[Events/evt-2026-12-18-8ebdbc\|From better models to faster inference with Etched]] | published |

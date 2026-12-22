@@ -3,17 +3,18 @@ id: actor-nvidia
 kind: company
 in_dictionary: true
 aliases: ["輝達", "英偉達"]
-generated_day: '2026-12-21'
+generated_day: '2026-12-22'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---
 
 # NVIDIA
 
-事件 **178** 則：`dropped` 1、`published` 165、`review` 12
+事件 **179** 則：`dropped` 1、`published` 166、`review` 12
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
+| 2026-12-21 | [[Events/evt-2026-12-21-08abd9\|From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano]] | published |
 | 2026-12-18 | [[Events/evt-2026-12-18-ebb94a\|Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters]] | published |
 | 2026-12-15 | [[Events/evt-2026-12-15-e842a8\|NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs]] | published |
 | 2026-12-14 | [[Events/evt-2026-12-14-ac90cf\|What Should Companies Invest in When AI Models Keep Getting Better?]] | published |
