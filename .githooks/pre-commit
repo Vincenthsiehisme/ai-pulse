@@ -2,6 +2,7 @@
 # commit 前擋兩樣：staged 改動裡的密鑰（betterleaks），與測試檔新增行裡的個資格式（下面的 awk）。
 # 啟用方式只寫在 AGENTS.md〈commit 前的檢查〉，這裡不留第二份指令。
 set -e
+set +x    # 待掃的內容會存進變數；從外面繼承到 xtrace 時，shell 會在遮罩之前就把密鑰原值印出來
 if ! command -v betterleaks >/dev/null 2>&1; then
   echo "pre-commit：找不到 betterleaks（macOS：brew install betterleaks）。不裝就不能 commit，不是略過。" >&2
   exit 1
@@ -9,7 +10,7 @@ fi
 # staged 的 diff，密鑰與個資兩段檢查共用這一份。
 # 前後綴、rename 偵測與外部 diff 工具都明確指定，不讓使用者的 git 設定改掉輸出格式。
 # 先存進變數再交給後面：寫成管線的話 git 失敗會被下一段的 0 蓋掉，等於沒掃就放行。
-staged=$(git -c core.quotePath=false diff --cached -U0 --no-color --no-ext-diff --no-textconv --no-renames \
+staged=$(git -c core.quotePath=false diff --cached -U0 --no-color --no-ext-diff --no-renames \
     --src-prefix=a/ --dst-prefix=b/ --diff-filter=d)
 # 不要加 -v：betterleaks 的 -v 是把掃到的密鑰送去供應商驗證，不是印細節。兩個 =false 擋掉環境變數把驗證打開。
 # .betterleaksignore 不會自動載入，有才帶（指到不存在的檔會報錯）。

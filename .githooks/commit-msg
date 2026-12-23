@@ -2,6 +2,7 @@
 # 兩件事：commit message 裡的密鑰（betterleaks；pre-commit 執行時 message 還不存在，所以在這支），
 # 與標題格式 `<type>: <為什麼>`（DEV-STANDARDS〈Commit message〉）。啟用方式見 AGENTS.md〈commit 前的檢查〉。
 set -e
+set +x    # 待掃的內容會存進變數；從外面繼承到 xtrace 時，shell 會在遮罩之前就把密鑰原值印出來
 if ! command -v betterleaks >/dev/null 2>&1; then
   echo "commit-msg：找不到 betterleaks（macOS：brew install betterleaks）。不裝就不能 commit，不是略過。" >&2
   exit 1

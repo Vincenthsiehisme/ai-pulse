@@ -910,7 +910,8 @@ git、pip、Python，不需要 LLM 的部分可以直接變成 workflow 步驟�
 不用 `git add -A`。不能拿 AGENTS.md 第 2 條那份整體資料清單當白名單：它涵蓋所有鏈的產物，probe 會把別條鏈留下的
 `Events/`、`Digests/` 改動一起帶進來；`_config/sources.yaml`、`_config/narratives.yaml` 是按欄位分權的，整檔 stage
 會把人管的欄位也帶進來，所以 commit 前要再查一次工作樹，這兩個檔逐欄位比對 HEAD：除了機器欄位（`lifecycle`／
-`robots_ok`、`now`／`next`），任何欄位變了就失敗；或乾脆在隔離的 worktree 裡跑。`pulse-probe.py` 的 commit 失敗也不要只印 warn。
+`robots_ok`、`now`／`next`），任何欄位變了就失敗；或乾脆在隔離的 worktree 裡跑。`pulse-probe.py` 的 commit 失敗也不要只印 warn。現在 commit 失敗後呼叫端照樣寫 `ok` 心跳、回傳 0；
+betterleaks 又會把新聞網址裡的 `x-xai-…` 誤判成 xAI key，本機手跑更容易撞上（2026-12-23 PR #118 的 Codex 審查）。
 
 ---
 
