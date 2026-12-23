@@ -59,6 +59,11 @@
     "src_hash": "930b0cfbe68b",
     "zh": "Rust 寫的開源居家設計與平面圖編輯器（Sweet Home 3D 替代品），內建 MCP server"
   },
+  "AFangTeam/TriBody-Agents": {
+    "at": "2026-12-23T21:03:22+00:00",
+    "src_hash": "a9d2c8c2e644",
+    "zh": "多 Agent 監工台與 3D 軌道視圖，自動同步 Antigravity 額度與忙閒"
+  },
   "Aaryan1524/Visualize": {
     "at": "2026-12-08T04:47:07+00:00",
     "src_hash": "11592e4f7ba8",
@@ -553,6 +558,11 @@
     "at": "2026-10-14T19:51:47+00:00",
     "src_hash": "047f8745946f",
     "zh": "科學用 Agent Skills 庫：177 個驗證過的 skills 加 100 多個科學資料庫"
+  },
+  "KettuAI/Kettu": {
+    "at": "2026-12-23T21:03:22+00:00",
+    "src_hash": "1b0e28a2f1e8",
+    "zh": "Claude Code、Codex、OpenCode、Pi 等 40 多個 coding agent 並排在同一個視窗"
   },
   "Kevin-Liu-01/Claude-of-Tanks": {
     "at": "2026-11-28T22:20:25+00:00",
@@ -1514,15 +1524,20 @@
     "src_hash": "5f47ff0d93b2",
     "zh": "開源 Python 框架，用來建構並執行特定領域的長時程 agent，內建持久化執行環境"
   },
+  "ccch1mneyyy/dsh-Go": {
+    "at": "2026-12-23T21:03:22+00:00",
+    "src_hash": "96a58359e197",
+    "zh": "DeepSeek Harness、Claude Code、Codex 等 Agent 裝進手機本機運行，可遙控電腦"
+  },
   "cheahjs/free-llm-api-resources": {
     "at": "2026-07-30T19:18:19+00:00",
     "src_hash": "b39be18886ec",
     "zh": "一份可透過 API 取用的免費 LLM 推論資源清單"
   },
   "cheaper-inference/OmniRoute": {
-    "at": "2026-12-22T21:14:49+00:00",
-    "src_hash": "72840daa7bd1",
-    "zh": "每月約 11.8B 免費 token，540 家供應商，單一 OpenAI 相容端點，MIT 開源"
+    "at": "2026-12-23T21:03:22+00:00",
+    "src_hash": "37b3ce725fe1",
+    "zh": "每月約 11.8B 免費 token；541 家供應商、311 個免費模型，單一 OpenAI 相容端點，MIT 開源"
   },
   "chengyi-ai/native-subtitle-quote-image": {
     "at": "2026-10-06T20:41:13+00:00",
@@ -1563,6 +1578,11 @@
     "at": "2026-10-04T18:54:49+00:00",
     "src_hash": "1311aa16b1d0",
     "zh": "coding agent skill，做多階段資安稽核，產出經獨立驗證、機器可讀的發現"
+  },
+  "cloudspannerecosystem/spannercg": {
+    "at": "2026-12-23T21:03:22+00:00",
+    "src_hash": "d964f8f2ded2",
+    "zh": "Spanner Code Graph 讓 coding agent 取得企業程式碼庫的脈絡"
   },
   "cloveric/tarobird": {
     "at": "2026-12-01T06:18:11+00:00",
@@ -1638,6 +1658,11 @@
     "at": "2026-11-08T20:04:50+00:00",
     "src_hash": "d1645a748dc1",
     "zh": "給 AI agent 用的輕量 headless 瀏覽器，做瀏覽器自動化，可應付網站防護與登入流程"
+  },
+  "cutetailbud/ruyijs": {
+    "at": "2026-12-23T21:03:22+00:00",
+    "src_hash": "d1645a748dc1",
+    "zh": "給 AI agent 用的輕量 headless 瀏覽器，做自動化，可應付網站防護與登入流程"
   },
   "dagoSte/squadra": {
     "at": "2026-10-23T19:40:32+00:00",
@@ -2183,6 +2208,11 @@
     "at": "2026-07-30T19:18:19+00:00",
     "src_hash": "9611f41a21e8",
     "zh": "開源系統加範本，把 Obsidian vault 變成 AI 的持久記憶，不用向量資料庫，只靠 markdown"
+  },
+  "jazzenchen/agent-hud-open": {
+    "at": "2026-12-23T21:03:22+00:00",
+    "src_hash": "0daf231be86c",
+    "zh": "Claude Code、Codex 等 25+ coding agent 的 HUD，看額度與 session，一鍵跳回"
   },
   "jd-opensource/AnyDive": {
     "at": "2026-12-22T21:14:49+00:00",
@@ -2763,6 +2793,11 @@
     "at": "2026-07-29T19:13:52+00:00",
     "src_hash": "de16d13e0c60",
     "zh": "好上手的 AI 介面，支援 Ollama、OpenAI API 等"
+  },
+  "openJiuwen-ai/agent-security": {
+    "at": "2026-12-23T21:03:22+00:00",
+    "src_hash": "17accc05d3c3",
+    "zh": "openJiuwen 為 agent 做的縱深防禦：行動決策、威脅感知、沙箱隔離，涵蓋全生命週期"
   },
   "openai/codex": {
     "at": "2026-10-31T19:40:39+00:00",

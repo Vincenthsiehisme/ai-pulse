@@ -1,6 +1,10 @@
-# 已發布事件（832）
+# 已發布事件（833）
 
 > 由 pulse-dashboard.py 自動產生，只列 status: published。
+
+## 2026-12-23
+- **[[Events/evt-2026-12-23-4c4d2b|Animating worlds]]** — OpenAI · product · conf 73 · heat 未量測
+  OpenAI 預告一套讓藝術家用 AI 製作、修改可完整編輯動畫的做法。
 
 ## 2026-12-22
 - **[[Events/evt-2026-12-22-272177|Bringing real-time security oversight to AI agents]]** — Google DeepMind · research · conf 73 · heat 未量測

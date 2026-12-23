@@ -1,4 +1,4 @@
-# 被門禁擋下（111）
+# 被門禁擋下（110）
 
 > status: review，未通過 readiness gate。多為行銷 PR 或非 AI 政策噪音。
 
@@ -94,7 +94,6 @@
 - **[[Events/evt-2026-05-21-814d64|We’re launching the Google DeepMind Accelerator program in Asia Pacifi]]** — Google DeepMind — blockers: stale_backfill
 - **[[Events/evt-2026-05-17-c9a5ce|Introducing Google Antigravity 2.0]]** — Google — blockers: stale_backfill
 - **[[Events/evt-2026-05-17-feeb57|Introducing Gemini Omni]]** — Google — blockers: stale_backfill
-- **[[Events/evt-2026-12-23-4c4d2b|Animating worlds]]** — industry — blockers: placeholder_content, thin_fact, generic_entity, missing_category, missing_track
 - **[[Events/evt-2026-12-18-6da63d|The finest Qwen4 harness adapters: a single LoRA adapter for efficient]]** — industry — blockers: generic_entity
 - **[[Events/evt-2026-12-17-827472|Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness]]** — industry — blockers: thin_research_analysis, generic_entity
 - **[[Events/evt-2026-12-14-eb5f54|Is insurance the answer?]]** — industry — blockers: generic_entity
