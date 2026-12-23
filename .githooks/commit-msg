@@ -1,9 +1,10 @@
 #!/bin/sh
-# 兩件事：commit message 裡的密鑰（gitleaks；pre-commit 執行時 message 還不存在，所以在這支），
+# 兩件事：commit message 裡的密鑰（betterleaks；pre-commit 執行時 message 還不存在，所以在這支），
 # 與標題格式 `<type>: <為什麼>`（DEV-STANDARDS〈Commit message〉）。啟用方式見 AGENTS.md〈commit 前的檢查〉。
 set -e
-if ! command -v gitleaks >/dev/null 2>&1; then
-  echo "commit-msg：找不到 gitleaks（macOS：brew install gitleaks）。不裝就不能 commit，不是略過。" >&2
+set +x    # 待掃的內容會存進變數；從外面繼承到 xtrace 時，shell 會在遮罩之前就把密鑰原值印出來
+if ! command -v betterleaks >/dev/null 2>&1; then
+  echo "commit-msg：找不到 betterleaks（macOS：brew install betterleaks）。不裝就不能 commit，不是略過。" >&2
   exit 1
 fi
 # git commit -v（或 commit.verbose=true）會把 staged diff 接在切線底下，那段不會進 commit message，不切掉的話
@@ -35,7 +36,8 @@ else
     printf '%s\n' "$message" > "$1"
   fi
 fi
-if ! printf '%s\n' "$message" | gitleaks stdin -v --redact --no-banner; then
+# 不要加 -v：betterleaks 的 -v 是把掃到的密鑰送去供應商驗證，不是印細節。兩個 =false 擋掉環境變數把驗證打開。
+if ! printf '%s\n' "$message" | betterleaks stdin --redact --no-banner --log-level warn --validate=false --analyze=false; then
   echo "commit-msg：commit message 裡有疑似密鑰，commit 已擋下。改掉 message 再 commit。" >&2
   exit 1
 fi
