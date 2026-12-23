@@ -1,39 +1,68 @@
 [
   {
-    "full_name": "codeWithNitish01/OpenUltron",
-    "desc": "Your own voice AI assistant for Windows and Android, for $0. Talk to it, or let Pilot use your PC or phone for you. Asks before anything risky. Free AI keys or fully offline. Open source, built on Stanford's OpenJarvis.",
-    "language": "Python",
+    "full_name": "ccch1mneyyy/dsh-Go",
+    "desc": "dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。",
+    "language": "Dart",
     "topics": [
       "ai-agent",
-      "ai-assistant",
       "android",
-      "computer-use",
-      "jarvis",
-      "llm"
+      "android-app",
+      "coding-agent",
+      "deepseek",
+      "deepseek-harness"
     ],
-    "stars": 3064,
-    "url": "https://github.com/codeWithNitish01/OpenUltron",
-    "stale_zh": "PC 語音 AI 助理「Ultron」，$0 使用，只認你的聲音，離線喚醒詞"
+    "stars": 71275,
+    "url": "https://github.com/ccch1mneyyy/dsh-Go",
+    "stale_zh": null
   },
   {
-    "full_name": "yungSNAT/reformed-agent",
-    "desc": "Reformed Agent: a Rust port of Hermes Agent that runs without Python or Node.js.",
-    "language": "Rust",
+    "full_name": "cutetailbud/ruyijs",
+    "desc": "This is a lightweight, headless browser purpose-built for AI agents (such as Codex or Claude Code) to perform browser automation tasks; it is designed to navigate through various web protection systems, login processes, and reverse-engineering scenarios",
+    "language": "C++",
     "topics": [
-      "ai-agent",
-      "cli",
-      "mcp",
-      "rust",
-      "tui",
-      "llm"
+      "anti-bot",
+      "automation",
+      "firefox",
+      "headless-browser",
+      "javascript",
+      "python"
     ],
-    "stars": 1146,
-    "url": "https://github.com/yungSNAT/reformed-agent",
-    "stale_zh": "Hermes Agent 的 Rust 移植版，不需要 Python 或 Node.js 就能執行"
+    "stars": 1762,
+    "url": "https://github.com/cutetailbud/ruyijs",
+    "stale_zh": null
+  },
+  {
+    "full_name": "cloudspannerecosystem/spannercg",
+    "desc": "Spanner Code Graph empowers coding agents with enterprise codebase context.",
+    "language": "TypeScript",
+    "topics": [
+      "code-graph",
+      "code-graphs",
+      "spanner-graph"
+    ],
+    "stars": 3079,
+    "url": "https://github.com/cloudspannerecosystem/spannercg",
+    "stale_zh": null
+  },
+  {
+    "full_name": "KettuAI/Kettu",
+    "desc": "Beauty is productivity. Claude Code, Codex, OpenCode, Pi and 40+ more coding agents, side by side in one window.",
+    "language": "TypeScript",
+    "topics": [
+      "agent-client-protocol",
+      "agentic-coding",
+      "ai-agents",
+      "ai-coding",
+      "claude-code",
+      "codex"
+    ],
+    "stars": 1910,
+    "url": "https://github.com/KettuAI/Kettu",
+    "stale_zh": null
   },
   {
     "full_name": "cheaper-inference/OmniRoute",
-    "desc": "~11.8B free tokens a month. 540 providers, 78 with free access. 311 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware fallback, caching, token compression, encrypted keys. Free and open source (MIT). Works with Claude Code, Codex, Cursor, Cline and Copilot.",
+    "desc": "~11.8B free tokens a month. 541 providers, 78 with free access. 311 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware fallback, caching, token compression, encrypted keys. Free and open source (MIT). Works with Claude Code, Codex, Cursor, Cline and Copilot.",
     "language": "TypeScript",
     "topics": [
       "a2a",
@@ -43,81 +72,58 @@
       "claude",
       "claude-code"
     ],
-    "stars": 95682,
+    "stars": 95910,
     "url": "https://github.com/cheaper-inference/OmniRoute",
-    "stale_zh": "單一 OpenAI 相容端點，聚合 541 家供應商，含 311 個免費模型，MIT 開源"
+    "stale_zh": "每月約 11.8B 免費 token，540 家供應商，單一 OpenAI 相容端點，MIT 開源"
   },
   {
-    "full_name": "ClickHouse/loom",
-    "desc": "The context plane for coding agents: memory, code and docs linked on one self-hosted server. Lessons follow your code and get flagged when it changes.",
-    "language": "Python",
+    "full_name": "jazzenchen/agent-hud-open",
+    "desc": "A HUD for Claude Code, Codex and 25 more coding agents. Know your quotas, tokens and sessions at a glance, answer requests and jump back in one click. On Mac, Windows and Linux, your phone and your watch.",
+    "language": "Rust",
     "topics": [
-      "agent-memory",
-      "agentic-memory",
-      "ai-memory",
-      "claude-code",
-      "claude-code-plugin",
-      "clickhouse"
-    ],
-    "stars": 388,
-    "url": "https://github.com/ClickHouse/loom",
-    "stale_zh": null
-  },
-  {
-    "full_name": "mirabase/mirabase",
-    "desc": "Give your agents precise context. Mirabase is an open-source context system for AI agents, the Agentic Dropbox: files in, context out. The Context Compiler turns versioned files, searchable knowledge and long-term memory into one cited, token-budgeted context pack per task. One Space shared by Claude Code, Codex, Cursor and any MCP client.",
-    "language": "TypeScript",
-    "topics": [
-      "agent-context",
-      "agent-memory",
-      "agentic-rag",
       "ai-agents",
-      "ai-memory",
-      "claude-code"
-    ],
-    "stars": 1218,
-    "url": "https://github.com/mirabase/mirabase",
-    "stale_zh": "開源 AI agent 與團隊 context 系統：共享版本化檔案與知識，context 附出處"
-  },
-  {
-    "full_name": "XinaTian/MROffice",
-    "desc": "MR Office is now part of MRNote → github.com/mrnote-ai/MRNote. The open-source editors closest to Microsoft Office (documents, spreadsheets, presentations, PDF, code) continue there with the MRNote AI workspace: notebooks, canvas, databases, calendar. Copilot edits real Word, Excel and PowerPoint files; MCP for Claude, ChatGPT, Codex.",
-    "language": "TypeScript",
-    "topics": [
-      "ai",
-      "ai-agent",
+      "antigravity",
+      "apple-watch",
       "claude-code",
       "codex",
-      "copilot",
-      "cursor"
+      "coding-agents"
     ],
-    "stars": 4884,
-    "url": "https://github.com/XinaTian/MROffice",
-    "stale_zh": "開源 AI 辦公套件：瀏覽器內編輯文件、試算表、簡報與 PDF，內建 Copilot 與 MCP server"
-  },
-  {
-    "full_name": "pingcap/tidb",
-    "desc": "TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbors. No infrastructure ceiling.",
-    "language": "Go",
-    "topics": [
-      "agent",
-      "agent-context",
-      "agent-memory",
-      "agentic",
-      "ai",
-      "cloud-native"
-    ],
-    "stars": 40882,
-    "url": "https://github.com/pingcap/tidb",
+    "stars": 1728,
+    "url": "https://github.com/jazzenchen/agent-hud-open",
     "stale_zh": null
   },
   {
-    "full_name": "jd-opensource/AnyDive",
-    "desc": "A unified Anything-Use Agent (AUA) framework by Joy Future Academy for real-time, interruptible voice control of computers, phones, and robots.",
-    "language": "JavaScript",
+    "full_name": "AFangTeam/TriBody-Agents",
+    "desc": "Multi-agent cockpit and 3D orbit with automatic Antigravity quota and activity tracking. 三体多 Agent 监工台，自动同步反重力额度与忙闲。",
+    "language": "Python",
+    "topics": [
+      "3d-visualization",
+      "ai-agents",
+      "claude",
+      "cockpit",
+      "codex",
+      "developer-tools"
+    ],
+    "stars": 417,
+    "url": "https://github.com/AFangTeam/TriBody-Agents",
+    "stale_zh": null
+  },
+  {
+    "full_name": "openJiuwen-ai/agent-security",
+    "desc": "agent-security is openJiuwen's defense-in-depth capability repository designed for agents. Through the coordination of multi-layered capabilities—such as action decision-making, threat perception, and sandbox isolation—it provides endogenous, full-lifecycle security protection for agents.",
+    "language": "Python",
     "topics": [],
-    "stars": 735,
-    "url": "https://github.com/jd-opensource/AnyDive",
+    "stars": 454,
+    "url": "https://github.com/openJiuwen-ai/agent-security",
+    "stale_zh": null
+  },
+  {
+    "full_name": "ldjx7/multi-agent-account-manager",
+    "desc": "",
+    "language": "Rust",
+    "topics": [],
+    "stars": 1857,
+    "url": "https://github.com/ldjx7/multi-agent-account-manager",
     "stale_zh": null
   }
 ]

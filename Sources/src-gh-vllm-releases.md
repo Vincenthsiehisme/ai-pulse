@@ -16,13 +16,13 @@ license_note: "release notes + link"
 endpoint: "vllm-project/vllm"
 robots_checked_day:
 first_fetch_at: "2026-07-23"
-last_observed_day: "2026-12-21"
+last_observed_day: "2026-12-23"
 items_observed: 31
 events_bound: 10
 events_published: 10
-health_score: 85
-consecutive_failures: 1
-last_status: "error"
+health_score: 93
+consecutive_failures: 0
+last_status: 200
 ---
 
 # vllm-project（src-gh-vllm-releases）

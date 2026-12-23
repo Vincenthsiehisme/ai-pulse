@@ -3,20 +3,20 @@ id: actor-openai
 kind: company
 in_dictionary: true
 aliases: ["Open AI", "OpenAI Inc"]
-generated_day: '2026-12-22'
+generated_day: '2026-12-23'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---
 
 # OpenAI
 
-事件 **328** 則：`published` 312、`review` 16
+事件 **328** 則：`published` 315、`review` 13
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
-| 2026-12-22 | [[Events/evt-2026-12-22-dbbda5\|An update on OpenAI’s approach to safety cases]] | review |
-| 2026-12-22 | [[Events/evt-2026-12-22-8ce4ae\|The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra]] | review |
-| 2026-12-22 | [[Events/evt-2026-12-22-4f6858\|Opening an OpenAI Office in Canada]] | review |
+| 2026-12-22 | [[Events/evt-2026-12-22-dbbda5\|An update on OpenAI’s approach to safety cases]] | published |
+| 2026-12-22 | [[Events/evt-2026-12-22-8ce4ae\|The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra]] | published |
+| 2026-12-22 | [[Events/evt-2026-12-22-4f6858\|Opening an OpenAI Office in Canada]] | published |
 | 2026-12-21 | [[Events/evt-2026-12-21-f6899e\|Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak]] | published |
 | 2026-12-21 | [[Events/evt-2026-12-21-96d5b0\|Introducing OpenAI Voyager]] | published |
 | 2026-12-21 | [[Events/evt-2026-12-21-858a13\|GPT-Ada helps physicists make progress on decades-old problems]] | published |

@@ -1,1351 +1,1351 @@
 {
   "obra/superpowers": {
-    "stars": 342318,
-    "ts": 1797973699.657939,
-    "rank_velocity": 9,
+    "stars": 342848,
+    "ts": 1798059481.080857,
+    "rank_velocity": 10,
     "rank_surge": null
   },
   "NousResearch/hermes-agent": {
-    "stars": 275472,
-    "ts": 1797973699.657939,
-    "rank_velocity": 25,
+    "stars": 275724,
+    "ts": 1798059481.080857,
+    "rank_velocity": null,
     "rank_surge": null
   },
   "Snailclimb/JavaGuide": {
-    "stars": 159947,
-    "ts": 1797973699.657939,
+    "stars": 159970,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "langflow-ai/langflow": {
-    "stars": 157438,
-    "ts": 1797973699.657939,
+    "stars": 157456,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "langgenius/dify": {
-    "stars": 163553,
-    "ts": 1797973699.657939,
+    "stars": 163597,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "langchain-ai/langchain": {
-    "stars": 151105,
-    "ts": 1797973699.657939,
+    "stars": 151141,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "msitarzewski/agency-agents": {
-    "stars": 177352,
-    "ts": 1797973699.657939,
+    "stars": 177524,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "browser-use/browser-use": {
-    "stars": 124128,
-    "ts": 1797973699.657939,
+    "stars": 124206,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "google-gemini/gemini-cli": {
-    "stars": 110193,
-    "ts": 1797973699.657939,
+    "stars": 110206,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "DietrichGebert/ponytail": {
-    "stars": 218282,
-    "ts": 1797973699.657939,
-    "rank_velocity": 8,
+    "stars": 218794,
+    "ts": 1798059481.080857,
+    "rank_velocity": 11,
     "rank_surge": null
   },
   "thedotmack/claude-mem": {
-    "stars": 123857,
-    "ts": 1797973699.657939,
+    "stars": 123959,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "infiniflow/ragflow": {
-    "stars": 95797,
-    "ts": 1797973699.657939,
+    "stars": 95830,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "OpenHands/OpenHands": {
-    "stars": 96134,
-    "ts": 1797973699.657939,
+    "stars": 96199,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "lobehub/lobehub": {
-    "stars": 86855,
-    "ts": 1797973699.657939,
+    "stars": 86877,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "addyosmani/agent-skills": {
-    "stars": 126274,
-    "ts": 1797973699.657939,
+    "stars": 126465,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "bytedance/deer-flow": {
-    "stars": 86705,
-    "ts": 1797973699.657939,
+    "stars": 86742,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "earendil-works/pi": {
-    "stars": 128478,
-    "ts": 1797973699.657939,
-    "rank_velocity": 13,
+    "stars": 128923,
+    "ts": 1798059481.080857,
+    "rank_velocity": 14,
     "rank_surge": null
   },
   "hiyouga/LlamaFactory": {
-    "stars": 76673,
-    "ts": 1797973699.657939,
+    "stars": 76692,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "koala73/worldmonitor": {
-    "stars": 96033,
-    "ts": 1797973699.657939,
+    "stars": 96089,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "thedaviddias/Front-End-Checklist": {
-    "stars": 75068,
-    "ts": 1797973699.657939,
+    "stars": 75072,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "microsoft/ai-agents-for-beginners": {
-    "stars": 83916,
-    "ts": 1797973699.657939,
+    "stars": 83986,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Leonxlnx/taste-skill": {
-    "stars": 132422,
-    "ts": 1797973699.657939,
-    "rank_velocity": 15,
+    "stars": 132867,
+    "ts": 1798059481.080857,
+    "rank_velocity": 13,
     "rank_surge": null
   },
   "code-yeongyu/oh-my-openagent": {
-    "stars": 71623,
-    "ts": 1797973699.657939,
+    "stars": 71629,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ruvnet/ruflo": {
-    "stars": 84964,
-    "ts": 1797973699.657939,
+    "stars": 85061,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "shanraisshan/claude-code-best-practice": {
-    "stars": 75146,
-    "ts": 1797973699.657939,
-    "rank_velocity": 20,
+    "stars": 75414,
+    "ts": 1798059481.080857,
+    "rank_velocity": null,
     "rank_surge": null
   },
   "headroomlabs-ai/headroom": {
-    "stars": 82469,
-    "ts": 1797973699.657939,
+    "stars": 82512,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "mem0ai/mem0": {
-    "stars": 70841,
-    "ts": 1797973699.657939,
+    "stars": 70889,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Panniantong/Agent-Reach": {
-    "stars": 122966,
-    "ts": 1797973699.657939,
+    "stars": 123193,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "crewAIInc/crewAI": {
-    "stars": 62142,
-    "ts": 1797973699.657939,
+    "stars": 62180,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "mvanhorn/last30days-skill": {
-    "stars": 86765,
-    "ts": 1797973699.657939,
-    "rank_velocity": 23,
+    "stars": 87070,
+    "ts": 1798059481.080857,
+    "rank_velocity": 21,
     "rank_surge": null
   },
   "aaif-goose/goose": {
-    "stars": 58070,
-    "ts": 1797973699.657939,
+    "stars": 58131,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "CherryHQ/cherry-studio": {
-    "stars": 54717,
-    "ts": 1797973699.657939,
+    "stars": 54746,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "jeecgboot/JeecgBoot": {
-    "stars": 48857,
-    "ts": 1797973699.657939,
+    "stars": 48859,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "microsoft/qlib": {
-    "stars": 51315,
-    "ts": 1797973699.657939,
+    "stars": 51374,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "HKUDS/nanobot": {
-    "stars": 50933,
-    "ts": 1797973699.657939,
+    "stars": 50948,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "zhayujie/CowAgent": {
-    "stars": 48465,
-    "ts": 1797973699.657939,
+    "stars": 48475,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "affaan-m/ECC": {
-    "stars": 326769,
-    "ts": 1797973699.657939,
-    "rank_velocity": 10,
+    "stars": 327432,
+    "ts": 1798059481.080857,
+    "rank_velocity": 9,
     "rank_surge": null
   },
   "Significant-Gravitas/AutoGPT": {
-    "stars": 188679,
-    "ts": 1797973699.657939,
+    "stars": 188692,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ollama/ollama": {
-    "stars": 191082,
-    "ts": 1797973699.657939,
+    "stars": 191200,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "huggingface/transformers": {
-    "stars": 170159,
-    "ts": 1797973699.657939,
+    "stars": 170210,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "firecrawl/firecrawl": {
-    "stars": 223079,
-    "ts": 1797973699.657939,
-    "rank_velocity": 18,
+    "stars": 223434,
+    "ts": 1798059481.080857,
+    "rank_velocity": 19,
     "rank_surge": null
   },
   "open-webui/open-webui": {
-    "stars": 161755,
-    "ts": 1797973699.657939,
+    "stars": 161853,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ggml-org/llama.cpp": {
-    "stars": 140259,
-    "ts": 1797973699.657939,
+    "stars": 140407,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "rasbt/LLMs-from-scratch": {
-    "stars": 110392,
-    "ts": 1797973699.657939,
+    "stars": 110430,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "harry0703/MoneyPrinterTurbo": {
-    "stars": 150332,
-    "ts": 1797973699.657939,
+    "stars": 150522,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Graphify-Labs/graphify": {
-    "stars": 163965,
-    "ts": 1797973699.657939,
-    "rank_velocity": 16,
+    "stars": 164336,
+    "ts": 1798059481.080857,
+    "rank_velocity": 18,
     "rank_surge": null
   },
   "TauricResearch/TradingAgents": {
-    "stars": 127074,
-    "ts": 1797973699.657939,
+    "stars": 127170,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "JuliusBrussee/caveman": {
-    "stars": 128248,
-    "ts": 1797973699.657939,
+    "stars": 128429,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "vllm-project/vllm": {
-    "stars": 99354,
-    "ts": 1797973699.657939,
+    "stars": 99405,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "opendatalab/MinerU": {
-    "stars": 85560,
-    "ts": 1797973699.657939,
+    "stars": 85626,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "unclecode/crawl4ai": {
-    "stars": 89310,
-    "ts": 1797973699.657939,
+    "stars": 89355,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "rtk-ai/rtk": {
-    "stars": 90793,
-    "ts": 1797973699.657939,
+    "stars": 90927,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "unslothai/unsloth": {
-    "stars": 84953,
-    "ts": 1797973699.657939,
+    "stars": 85044,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "datawhalechina/hello-agents": {
-    "stars": 90670,
-    "ts": 1797973699.657939,
+    "stars": 90791,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Mintplex-Labs/anything-llm": {
-    "stars": 69513,
-    "ts": 1797973699.657939,
+    "stars": 69548,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "pathwaycom/pathway": {
-    "stars": 61839,
-    "ts": 1797973699.657939,
+    "stars": 61836,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "sansan0/TrendRadar": {
-    "stars": 64658,
-    "ts": 1797973699.657939,
+    "stars": 64718,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "asgeirtj/system_prompts_leaks": {
-    "stars": 75052,
-    "ts": 1797973699.657939,
+    "stars": 75098,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "upstash/context7": {
-    "stars": 66825,
-    "ts": 1797973699.657939,
+    "stars": 66870,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "zylon-ai/private-gpt": {
-    "stars": 57693,
-    "ts": 1797973699.657939,
+    "stars": 57694,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "run-llama/llama_index": {
-    "stars": 53363,
-    "ts": 1797973699.657939,
+    "stars": 53379,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "milvus-io/milvus": {
-    "stars": 46931,
-    "ts": 1797973699.657939,
+    "stars": 46940,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "abhigyanpatwari/GitNexus": {
-    "stars": 49275,
-    "ts": 1797973699.657939,
+    "stars": 49287,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "HKUDS/LightRAG": {
-    "stars": 41278,
-    "ts": 1797973699.657939,
+    "stars": 41301,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "langchain-ai/langgraph": {
-    "stars": 46658,
-    "ts": 1797973699.657939,
+    "stars": 46711,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "microsoft/graphrag": {
-    "stars": 37181,
-    "ts": 1797973699.657939,
+    "stars": 37198,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "VectifyAI/PageIndex": {
-    "stars": 41417,
-    "ts": 1797973699.657939,
+    "stars": 41416,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "onyx-dot-app/onyx": {
-    "stars": 33897,
-    "ts": 1797973699.657939,
+    "stars": 33908,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "HKUDS/DeepTutor": {
-    "stars": 68766,
-    "ts": 1797973699.657939,
+    "stars": 68912,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "simstudioai/sim": {
-    "stars": 30337,
-    "ts": 1797973699.657939,
+    "stars": 30361,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "getzep/graphiti": {
-    "stars": 33783,
-    "ts": 1797973699.657939,
+    "stars": 33860,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "labring/FastGPT": {
-    "stars": 30221,
-    "ts": 1797973699.657939,
+    "stars": 30224,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "opendataloader-project/opendataloader-pdf": {
-    "stars": 30750,
-    "ts": 1797973699.657939,
+    "stars": 30766,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "volcengine/OpenViking": {
-    "stars": 43968,
-    "ts": 1797973699.657939,
+    "stars": 44025,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "deepset-ai/haystack": {
-    "stars": 27301,
-    "ts": 1797973699.657939,
+    "stars": 27315,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "apify/crawlee": {
-    "stars": 26823,
-    "ts": 1797973699.657939,
+    "stars": 26828,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "microsoft/playwright-mcp": {
-    "stars": 41341,
-    "ts": 1797973699.657939,
+    "stars": 41377,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "DeusData/codebase-memory-mcp": {
-    "stars": 50273,
-    "ts": 1797973699.657939,
+    "stars": 50309,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "github/github-mcp-server": {
-    "stars": 35480,
-    "ts": 1797973699.657939,
+    "stars": 35507,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "PrefectHQ/fastmcp": {
-    "stars": 29086,
-    "ts": 1797973699.657939,
+    "stars": 29099,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "activepieces/activepieces": {
-    "stars": 26251,
-    "ts": 1797973699.657939,
+    "stars": 26267,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "googleapis/mcp-toolbox": {
-    "stars": 17333,
-    "ts": 1797973699.657939,
+    "stars": 17343,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "GLips/Figma-Context-MCP": {
-    "stars": 16475,
-    "ts": 1797973699.657939,
+    "stars": 16477,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "MODSetter/SurfSense": {
-    "stars": 17556,
-    "ts": 1797973699.657939,
+    "stars": 17562,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "casdoor/casdoor": {
-    "stars": 15150,
-    "ts": 1797973699.657939,
+    "stars": 15158,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "t8y2/dbx": {
-    "stars": 34304,
-    "ts": 1797973699.657939,
+    "stars": 34409,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "modelcontextprotocol/inspector": {
-    "stars": 11542,
-    "ts": 1797973699.657939,
+    "stars": 11551,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "mcp-use/mcp-use": {
-    "stars": 11093,
-    "ts": 1797973699.657939,
+    "stars": 11095,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "awslabs/mcp": {
-    "stars": 10062,
-    "ts": 1797973699.657939,
+    "stars": 10061,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "wonderwhy-er/DesktopCommanderMCP": {
-    "stars": 10679,
-    "ts": 1797973699.657939,
+    "stars": 10684,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "xberg-io/xberg": {
-    "stars": 9734,
-    "ts": 1797973699.657939,
+    "stars": 9735,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "webiny/webiny-js": {
-    "stars": 8055,
-    "ts": 1797973699.657939,
+    "stars": 8054,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "modelcontextprotocol/registry": {
     "stars": 7595,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "firecrawl/firecrawl-mcp-server": {
-    "stars": 8128,
-    "ts": 1797973699.657939,
+    "stars": 8134,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "CursorTouch/Windows-MCP": {
-    "stars": 13152,
-    "ts": 1797973699.657939,
+    "stars": 13177,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "kucherenko/jscpd": {
-    "stars": 6731,
-    "ts": 1797973699.657939,
+    "stars": 6738,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Gentleman-Programming/engram": {
-    "stars": 8649,
-    "ts": 1797973699.657939,
+    "stars": 8659,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "mobile-next/mobile-mcp": {
-    "stars": 11524,
-    "ts": 1797973699.657939,
+    "stars": 11543,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "FlorianBruniaux/claude-code-ultimate-guide": {
-    "stars": 7758,
-    "ts": 1797973699.657939,
+    "stars": 7762,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "rocketride-org/rocketride-server": {
-    "stars": 19811,
-    "ts": 1797973699.657939,
+    "stars": 19804,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "nanbingxyz/5ire": {
-    "stars": 5382,
-    "ts": 1797973699.657939,
+    "stars": 5383,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "mock-server/mockserver-monorepo": {
     "stars": 5027,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "openclaw/Peekaboo": {
-    "stars": 5657,
-    "ts": 1797973699.657939,
+    "stars": 5662,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "modelcontextprotocol/go-sdk": {
-    "stars": 5497,
-    "ts": 1797973699.657939,
+    "stars": 5501,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "exa-labs/exa-mcp-server": {
-    "stars": 5362,
-    "ts": 1797973699.657939,
+    "stars": 5365,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "prest/prest": {
     "stars": 4644,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "AstrBotDevs/AstrBot": {
-    "stars": 48708,
-    "ts": 1797973699.657939,
+    "stars": 48740,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "heygen-com/hyperframes": {
-    "stars": 112110,
-    "ts": 1797973699.657939,
-    "rank_velocity": 7,
+    "stars": 112821,
+    "ts": 1798059481.080857,
+    "rank_velocity": 8,
     "rank_surge": null
   },
   "medusajs/medusa": {
-    "stars": 37838,
-    "ts": 1797973699.657939,
+    "stars": 37856,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "openai/openai-agents-python": {
-    "stars": 31489,
-    "ts": 1797973699.657939,
+    "stars": 31518,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "mastra-ai/mastra": {
-    "stars": 30338,
-    "ts": 1797973699.657939,
+    "stars": 30359,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "micro/go-micro": {
     "stars": 23076,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "elizaOS/eliza": {
-    "stars": 20004,
-    "ts": 1797973699.657939,
+    "stars": 20010,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "pydantic/pydantic-ai": {
-    "stars": 21874,
-    "ts": 1797973699.657939,
+    "stars": 21906,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "agent0ai/agent-zero": {
-    "stars": 20210,
-    "ts": 1797973699.657939,
+    "stars": 20214,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "camel-ai/camel": {
-    "stars": 18156,
-    "ts": 1797973699.657939,
+    "stars": 18160,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "xbtlin/ai-berkshire": {
-    "stars": 17539,
-    "ts": 1797973699.657939,
+    "stars": 17545,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "wanshuiyin/Auto-claude-code-research-in-sleep": {
-    "stars": 21197,
-    "ts": 1797973699.657939,
+    "stars": 21257,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "langchain4j/langchain4j": {
-    "stars": 13546,
-    "ts": 1797973699.657939,
+    "stars": 13553,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "pestphp/pest": {
-    "stars": 11809,
-    "ts": 1797973699.657939,
+    "stars": 11810,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "livekit/agents": {
-    "stars": 15987,
-    "ts": 1797973699.657939,
+    "stars": 16010,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "TEN-framework/ten-framework": {
-    "stars": 11284,
-    "ts": 1797973699.657939,
+    "stars": 11286,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "VoltAgent/voltagent": {
-    "stars": 11206,
-    "ts": 1797973699.657939,
+    "stars": 11216,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "OpenRLHF/OpenRLHF": {
-    "stars": 10235,
-    "ts": 1797973699.657939,
+    "stars": 10238,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "TencentCloud/TencentDB-Agent-Memory": {
-    "stars": 31621,
-    "ts": 1797973699.657939,
+    "stars": 31638,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "MervinPraison/PraisonAI": {
-    "stars": 10613,
-    "ts": 1797973699.657939,
+    "stars": 10616,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "omnigent-ai/omnigent": {
-    "stars": 11899,
-    "ts": 1797973699.657939,
+    "stars": 11916,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "2FastLabs/agent-squad": {
-    "stars": 7821,
-    "ts": 1797973699.657939,
+    "stars": 7822,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "withastro/flue": {
-    "stars": 8749,
-    "ts": 1797973699.657939,
+    "stars": 8751,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "kyegomez/swarms": {
     "stars": 7481,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "open-multi-agent/open-multi-agent": {
-    "stars": 7188,
-    "ts": 1797973699.657939,
+    "stars": 7192,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "deanpeters/Product-Manager-Skills": {
-    "stars": 8445,
-    "ts": 1797973699.657939,
+    "stars": 8454,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "sgl-project/sglang": {
-    "stars": 40114,
-    "ts": 1797973699.657939,
+    "stars": 40141,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "lyogavin/airllm": {
-    "stars": 44564,
-    "ts": 1797973699.657939,
+    "stars": 44598,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "kvcache-ai/ktransformers": {
-    "stars": 19809,
-    "ts": 1797973699.657939,
+    "stars": 19811,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "stas00/ml-engineering": {
     "stars": 19907,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "jundot/omlx": {
-    "stars": 26137,
-    "ts": 1797973699.657939,
+    "stars": 26187,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "alibaba/MNN": {
-    "stars": 16829,
-    "ts": 1797973699.657939,
+    "stars": 16837,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "NVIDIA/TensorRT-LLM": {
-    "stars": 15341,
-    "ts": 1797973699.657939,
+    "stars": 15351,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "LMCache/LMCache": {
-    "stars": 12678,
-    "ts": 1797973699.657939,
+    "stars": 12685,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "RunanywhereAI/runanywhere-sdks": {
-    "stars": 10355,
-    "ts": 1797973699.657939,
+    "stars": 10357,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "xorbitsai/inference": {
-    "stars": 9744,
-    "ts": 1797973699.657939,
+    "stars": 9747,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "oumi-ai/oumi": {
-    "stars": 9450,
-    "ts": 1797973699.657939,
+    "stars": 9452,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "bentoml/BentoML": {
     "stars": 8993,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "EricLBuehler/mistral.rs": {
-    "stars": 7969,
-    "ts": 1797973699.657939,
+    "stars": 7970,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "kvcache-ai/Mooncake": {
-    "stars": 7348,
-    "ts": 1797973699.657939,
+    "stars": 7353,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Andyyyy64/whichllm": {
-    "stars": 6944,
-    "ts": 1797973699.657939,
+    "stars": 6940,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "cactus-compute/cactus": {
-    "stars": 15612,
-    "ts": 1797973699.657939,
+    "stars": 15620,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "gpustack/gpustack": {
-    "stars": 6278,
-    "ts": 1797973699.657939,
+    "stars": 6282,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "vllm-project/semantic-router": {
-    "stars": 6860,
-    "ts": 1797973699.657939,
+    "stars": 6880,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "huggingface/text-embeddings-inference": {
-    "stars": 5180,
-    "ts": 1797973699.657939,
+    "stars": 5182,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "algorithmicsuperintelligence/optillm": {
     "stars": 4370,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ModelTC/LightLLM": {
-    "stars": 4392,
-    "ts": 1797973699.657939,
+    "stars": 4393,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "OpenCSGs/csghub": {
-    "stars": 4096,
-    "ts": 1797973699.657939,
+    "stars": 4098,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "llm-d/llm-d": {
-    "stars": 5526,
-    "ts": 1797973699.657939,
+    "stars": 5533,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Osmantic/ODS": {
     "stars": 8323,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "raullenchai/Rapid-MLX": {
     "stars": 4286,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "NVIDIA/Model-Optimizer": {
-    "stars": 5859,
-    "ts": 1797973699.657939,
+    "stars": 5858,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "thu-pacman/chitu": {
-    "stars": 3030,
-    "ts": 1797973699.657939,
+    "stars": 3031,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "spiceai/spiceai": {
-    "stars": 3148,
-    "ts": 1797973699.657939,
+    "stars": 3149,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "containers/ramalama": {
-    "stars": 3142,
-    "ts": 1797973699.657939,
+    "stars": 3144,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "redis/redis": {
-    "stars": 78120,
-    "ts": 1797973699.657939,
+    "stars": 78048,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "pingcap/tidb": {
-    "stars": 40882,
-    "ts": 1797973699.657939,
+    "stars": 40887,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "qdrant/qdrant": {
-    "stars": 36142,
-    "ts": 1797973699.657939,
+    "stars": 36160,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "weaviate/weaviate": {
-    "stars": 17010,
-    "ts": 1797973699.657939,
+    "stars": 17013,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "apache/doris": {
-    "stars": 16340,
-    "ts": 1797973699.657939,
+    "stars": 16339,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "alibaba/zvec": {
-    "stars": 16365,
-    "ts": 1797973699.657939,
+    "stars": 16367,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "manticoresoftware/manticoresearch": {
-    "stars": 12130,
-    "ts": 1797973699.657939,
+    "stars": 12133,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "oceanbase/oceanbase": {
     "stars": 10485,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "paradedb/paradedb": {
-    "stars": 9631,
-    "ts": 1797973699.657939,
+    "stars": 9632,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "HelixDB/helix-db": {
-    "stars": 6401,
-    "ts": 1797973699.657939,
+    "stars": 6402,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "infiniflow/infinity": {
     "stars": 4803,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "unum-cloud/USearch": {
-    "stars": 4437,
-    "ts": 1797973699.657939,
+    "stars": 4436,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "oceanbase/seekdb": {
-    "stars": 3287,
-    "ts": 1797973699.657939,
+    "stars": 3286,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "microsoft/DiskANN": {
-    "stars": 1986,
-    "ts": 1797973699.657939,
+    "stars": 1987,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "matrixorigin/matrixone": {
     "stars": 2077,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "milvus-io/pymilvus": {
-    "stars": 1432,
-    "ts": 1797973699.657939,
+    "stars": 1435,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "tickernelz/opencode-mem": {
-    "stars": 1967,
-    "ts": 1797973699.657939,
+    "stars": 1970,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "zilliztech/VectorDBBench": {
     "stars": 1211,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ArcadeData/arcadedb": {
-    "stars": 1316,
-    "ts": 1797973699.657939,
+    "stars": 1317,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "orneryd/NornicDB": {
-    "stars": 949,
-    "ts": 1797973699.657939,
+    "stars": 948,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "usemoss/moss": {
     "stars": 6409,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Pometry/Raphtory": {
     "stars": 661,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "hhblaze/DBreeze": {
-    "stars": 582,
-    "ts": 1797973699.657939,
+    "stars": 581,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "pinecone-io/python-sdk": {
     "stars": 458,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "rush-db/rushdb": {
     "stars": 393,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "jacob-bd/gemini-notebook-mcp-cli": {
-    "stars": 6767,
-    "ts": 1797973699.657939,
+    "stars": 6776,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ZhuLinsen/daily_stock_analysis": {
-    "stars": 78542,
-    "ts": 1797973699.657939,
-    "rank_velocity": 12,
+    "stars": 78637,
+    "ts": 1798059481.080857,
+    "rank_velocity": null,
     "rank_surge": null
   },
   "bojieli/ai-agent-book": {
-    "stars": 61956,
-    "ts": 1797973699.657939,
+    "stars": 62019,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Luce-Org/lucebox": {
-    "stars": 3077,
-    "ts": 1797973699.657939,
+    "stars": 3090,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "simular-ai/Agent-S": {
-    "stars": 13290,
-    "ts": 1797973699.657939,
+    "stars": 13313,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "drumih/turbo-fieldfare": {
     "stars": 7510,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "scrypster/muninndb": {
     "stars": 339,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "makenotion/notion-mcp-server": {
-    "stars": 4757,
-    "ts": 1797973699.657939,
+    "stars": 4758,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "modelcontextprotocol/python-sdk": {
-    "stars": 25219,
-    "ts": 1797973699.657939,
+    "stars": 25233,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "modelcontextprotocol/typescript-sdk": {
-    "stars": 13959,
-    "ts": 1797973699.657939,
+    "stars": 13974,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "pipecat-ai/pipecat": {
-    "stars": 18098,
-    "ts": 1797973699.657939,
+    "stars": 18124,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "mlc-ai/web-llm": {
-    "stars": 19505,
-    "ts": 1797973699.657939,
+    "stars": 19507,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "skyzh/tiny-llm": {
-    "stars": 5867,
-    "ts": 1797973699.657939,
+    "stars": 5869,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "FareedKhan-dev/kimi-k3-in-c": {
-    "stars": 13441,
-    "ts": 1797973699.657939,
+    "stars": 13479,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "superlinked/sie": {
-    "stars": 3605,
-    "ts": 1797973699.657939,
+    "stars": 3606,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "multica-ai/multica": {
-    "stars": 61347,
-    "ts": 1797973699.657939,
+    "stars": 61519,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "virgiliojr94/book-to-skill": {
-    "stars": 40724,
-    "ts": 1797973699.657939,
+    "stars": 40783,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "apify/apify-mcp-server": {
-    "stars": 22064,
-    "ts": 1797973699.657939,
+    "stars": 22210,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "jeffhajewski/latticedb": {
-    "stars": 771,
-    "ts": 1797973699.657939,
+    "stars": 772,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "MemPalace/mempalace": {
-    "stars": 61086,
-    "ts": 1797973699.657939,
+    "stars": 61121,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "The-Vibe-Company/Quivr": {
-    "stars": 39714,
-    "ts": 1797973699.657939,
+    "stars": 39718,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "The-Vibe-Company/quivr": {
-    "stars": 39714,
-    "ts": 1797973699.657939,
+    "stars": 39718,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "budtmo/docker-android": {
-    "stars": 16331,
-    "ts": 1797973699.657939,
+    "stars": 16337,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Agents365-ai/drawio-skill": {
-    "stars": 11429,
-    "ts": 1797973699.657939,
+    "stars": 11468,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "jingyaogong/minimind": {
-    "stars": 77704,
-    "ts": 1797973699.657939,
+    "stars": 77756,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Gentleman-Programming/gentle-ai": {
-    "stars": 10082,
-    "ts": 1797973699.657939,
+    "stars": 10098,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "coreyhaines31/marketingskills": {
-    "stars": 67836,
-    "ts": 1797973699.657939,
+    "stars": 68083,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "vllm-project/vllm-ascend": {
-    "stars": 3561,
-    "ts": 1797973699.657939,
+    "stars": 3574,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Evil0ctal/Douyin_TikTok_Download_API": {
-    "stars": 22081,
-    "ts": 1797973699.657939,
+    "stars": 22118,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "genkit-ai/genkit": {
-    "stars": 6743,
-    "ts": 1797973699.657939,
+    "stars": 6744,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "seleniumbase/SeleniumBase": {
-    "stars": 13343,
-    "ts": 1797973699.657939,
+    "stars": 13344,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Tencent/WeKnora": {
-    "stars": 39843,
-    "ts": 1797973699.657939,
+    "stars": 39909,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ageerle/ruoyi-ai": {
-    "stars": 5870,
-    "ts": 1797973699.657939,
+    "stars": 5874,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Human-Agent-Society/reef": {
-    "stars": 7617,
-    "ts": 1797973699.657939,
+    "stars": 7624,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "blader/humanizer": {
-    "stars": 83551,
-    "ts": 1797973699.657939,
-    "rank_velocity": 21,
+    "stars": 83875,
+    "ts": 1798059481.080857,
+    "rank_velocity": 20,
     "rank_surge": null
   },
   "BuilderIO/agent-native": {
     "stars": 7888,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "open-slide/open-slide": {
     "stars": 10415,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "getsentry/MobileBuildMCP": {
-    "stars": 6683,
-    "ts": 1797973699.657939,
+    "stars": 6685,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "vllm-project/llm-compressor": {
-    "stars": 4050,
-    "ts": 1797973699.657939,
+    "stars": 4053,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
@@ -1356,2966 +1356,2960 @@
     "rank_surge": null
   },
   "uxlfoundation/oneDNN": {
-    "stars": 4113,
-    "ts": 1797973699.657939,
+    "stars": 4114,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Helldez/BigMoeOnEdge": {
-    "stars": 1706,
-    "ts": 1797973699.657939,
+    "stars": 1713,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Nehanth/pooled": {
-    "stars": 694,
-    "ts": 1797973699.657939,
+    "stars": 695,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "gufo-org/gufo": {
-    "stars": 1728,
-    "ts": 1797973699.657939,
+    "stars": 1741,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "mudler/LocalAI": {
-    "stars": 51087,
-    "ts": 1797973699.657939,
+    "stars": 51106,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "janhq/jan": {
-    "stars": 46822,
-    "ts": 1797973699.657939,
+    "stars": 46843,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "tinyhumansai/openhuman": {
-    "stars": 43283,
-    "ts": 1797973699.657939,
+    "stars": 43301,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "langfuse/langfuse": {
-    "stars": 38939,
-    "ts": 1797973699.657939,
+    "stars": 38983,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Zackriya-Solutions/meetily": {
-    "stars": 33636,
-    "ts": 1797973699.657939,
+    "stars": 33659,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "QwenLM/qwen-code": {
-    "stars": 31533,
-    "ts": 1797973699.657939,
+    "stars": 31542,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "mlflow/mlflow": {
-    "stars": 29373,
-    "ts": 1797973699.657939,
+    "stars": 29386,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "vercel/ai": {
-    "stars": 28694,
-    "ts": 1797973699.657939,
+    "stars": 28710,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "1Panel-dev/MaxKB": {
-    "stars": 23718,
-    "ts": 1797973699.657939,
+    "stars": 23731,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "openobserve/openobserve": {
-    "stars": 23478,
-    "ts": 1797973699.657939,
+    "stars": 23490,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "google/adk-python": {
-    "stars": 22794,
-    "ts": 1797973699.657939,
+    "stars": 22805,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "dyad-sh/dyad": {
-    "stars": 22659,
-    "ts": 1797973699.657939,
+    "stars": 22679,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "eosphoros-ai/DB-GPT": {
-    "stars": 20436,
-    "ts": 1797973699.657939,
+    "stars": 20442,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Canner/WrenAI": {
-    "stars": 18606,
-    "ts": 1797973699.657939,
+    "stars": 18611,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "HBAI-Ltd/Toonflow-app": {
-    "stars": 25038,
-    "ts": 1797973699.657939,
+    "stars": 25114,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Unstructured-IO/unstructured": {
-    "stars": 16021,
-    "ts": 1797973699.657939,
+    "stars": 16018,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "AgriciDaniel/claude-obsidian": {
-    "stars": 17283,
-    "ts": 1797973699.657939,
+    "stars": 17299,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "botpress/botpress": {
-    "stars": 15036,
-    "ts": 1797973699.657939,
+    "stars": 15035,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "e2b-dev/E2B": {
-    "stars": 15334,
-    "ts": 1797973699.657939,
+    "stars": 15348,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "nanobrowser/nanobrowser": {
-    "stars": 14643,
-    "ts": 1797973699.657939,
+    "stars": 14651,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "browseros-ai/BrowserOS": {
-    "stars": 14787,
-    "ts": 1797973699.657939,
+    "stars": 14791,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "bentoml/OpenLLM": {
-    "stars": 12639,
-    "ts": 1797973699.657939,
+    "stars": 12638,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "huggingface/chat-ui": {
-    "stars": 11084,
-    "ts": 1797973699.657939,
+    "stars": 11088,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "deeplethe/utopia": {
-    "stars": 7947,
-    "ts": 1797973699.657939,
+    "stars": 7953,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "truefoundry/trueforge": {
     "stars": 7367,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "AlephAITech/WorkBuddyGuide": {
-    "stars": 4038,
-    "ts": 1797973699.657939,
+    "stars": 4043,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "elie222/rakazo": {
-    "stars": 12408,
-    "ts": 1797973699.657939,
+    "stars": 12475,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "makecindy/cindy": {
-    "stars": 11391,
-    "ts": 1797973699.657939,
+    "stars": 11443,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Pinvou/pinvou-agent": {
-    "stars": 2944,
-    "ts": 1797973699.657939,
+    "stars": 2946,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "risa-labs-inc/BossConsole": {
     "stars": 813,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "whitecircle/halo": {
-    "stars": 2760,
-    "ts": 1797973699.657939,
+    "stars": 2762,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "rome-os/rome": {
-    "stars": 1173,
-    "ts": 1797973699.657939,
+    "stars": 1190,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Playa-Cyrene/Cyrene-Agent": {
-    "stars": 841,
-    "ts": 1797973699.657939,
+    "stars": 843,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "qunqin24/Pulse": {
     "stars": 711,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "jzjzzzzzzz/agent-me": {
     "stars": 614,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "oriveo/oriveo": {
-    "stars": 522,
-    "ts": 1797973699.657939,
+    "stars": 523,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "useagenthq/useagent": {
-    "stars": 1017,
-    "ts": 1797973699.657939,
+    "stars": 1025,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "tirth8205/code-review-graph": {
-    "stars": 33260,
-    "ts": 1797973699.657939,
+    "stars": 33276,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "OtterMind/Chat2DB": {
-    "stars": 28390,
-    "ts": 1797973699.657939,
+    "stars": 28392,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Fosowl/agenticSeek": {
-    "stars": 27764,
-    "ts": 1797973699.657939,
+    "stars": 27763,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "NanmiCoder/cc-haha": {
-    "stars": 15911,
-    "ts": 1797973699.657939,
+    "stars": 15922,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "EverMind-AI/EverOS": {
-    "stars": 14134,
-    "ts": 1797973699.657939,
+    "stars": 14152,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "codexu/note-gen": {
-    "stars": 13156,
-    "ts": 1797973699.657939,
+    "stars": 13158,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "EKKOLearnAI/ekko-studio": {
-    "stars": 12066,
-    "ts": 1797973699.657939,
+    "stars": 12110,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "LearningCircuit/local-deep-research": {
-    "stars": 9866,
-    "ts": 1797973699.657939,
+    "stars": 9873,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "di-sukharev/opencommit": {
     "stars": 7556,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "JerryZLiu/Dayflow": {
-    "stars": 7631,
-    "ts": 1797973699.657939,
+    "stars": 7638,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "BlockRunAI/ClawRouter": {
     "stars": 6676,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "modelscope/FunClip": {
-    "stars": 6729,
-    "ts": 1797973699.657939,
+    "stars": 6731,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "KunAgent/Kun": {
-    "stars": 6397,
-    "ts": 1797973699.657939,
+    "stars": 6398,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "lemonade-sdk/lemonade": {
-    "stars": 6510,
-    "ts": 1797973699.657939,
+    "stars": 6509,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "maziyarpanahi/openmed": {
-    "stars": 6304,
-    "ts": 1797973699.657939,
+    "stars": 6306,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "CaviraOSS/LongMemory": {
-    "stars": 4654,
-    "ts": 1797973699.657939,
+    "stars": 4656,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "gptme/gptme": {
-    "stars": 4512,
-    "ts": 1797973699.657939,
+    "stars": 4513,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "SciSharp/LLamaSharp": {
     "stars": 3836,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "twinnydotdev/twinny": {
-    "stars": 3736,
-    "ts": 1797973699.657939,
+    "stars": 3737,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "whiteguo233/OpenBiliClaw": {
-    "stars": 3957,
-    "ts": 1797973699.657939,
+    "stars": 3960,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "edison7009/EchoBird": {
-    "stars": 3636,
-    "ts": 1797973699.657939,
+    "stars": 3640,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "liaohch3/claude-tap": {
-    "stars": 3396,
-    "ts": 1797973699.657939,
+    "stars": 3397,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "av/harbor": {
-    "stars": 3308,
-    "ts": 1797973699.657939,
+    "stars": 3310,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "off-grid-ai/OGAM": {
-    "stars": 3957,
-    "ts": 1797973699.657939,
+    "stars": 3966,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "blazickjp/arxiv-mcp-server": {
-    "stars": 3353,
-    "ts": 1797973699.657939,
+    "stars": 3356,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "codedogQBY/ReadAny": {
-    "stars": 3106,
-    "ts": 1797973699.657939,
+    "stars": 3110,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "tigerless-labs/agent-memory": {
-    "stars": 3001,
-    "ts": 1797973699.657939,
+    "stars": 3019,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "MemTensor/memmy-agent": {
-    "stars": 2415,
-    "ts": 1797973699.657939,
+    "stars": 2417,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ShenSeanChen/waku-agent": {
-    "stars": 2509,
-    "ts": 1797973699.657939,
+    "stars": 2516,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "aoci-spec/aoci-code": {
-    "stars": 3398,
-    "ts": 1797973699.657939,
+    "stars": 3406,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "EXXETA/exxperts": {
     "stars": 543,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "n8n-io/n8n": {
-    "stars": 214989,
-    "ts": 1797973699.657939,
+    "stars": 215085,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "apache/airflow": {
-    "stars": 48043,
-    "ts": 1797973699.657939,
+    "stars": 48056,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Skyvern-AI/skyvern": {
-    "stars": 23739,
-    "ts": 1797973699.657939,
+    "stars": 23745,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "triggerdotdev/trigger.dev": {
-    "stars": 17004,
-    "ts": 1797973699.657939,
+    "stars": 17008,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "bytedance/flowgram.ai": {
-    "stars": 8659,
-    "ts": 1797973699.657939,
+    "stars": 8661,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "darrenhinde/OpenAgentsControl": {
-    "stars": 5007,
-    "ts": 1797973699.657939,
+    "stars": 5008,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "foryourhealth111-pixel/Vibe-Skills": {
-    "stars": 3885,
-    "ts": 1797973699.657939,
+    "stars": 3887,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "n8n-io/n8n-docs": {
-    "stars": 1897,
-    "ts": 1797973699.657939,
+    "stars": 1898,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "rulego/rulego": {
     "stars": 1659,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "obsei/obsei": {
     "stars": 1462,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "cloudposse/atmos": {
     "stars": 1436,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "hexabot-ai/Hexabot": {
     "stars": 1167,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "bytechefhq/bytechef": {
     "stars": 1073,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "agent-sh/agentsys": {
-    "stars": 1041,
-    "ts": 1797973699.657939,
+    "stars": 1040,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Rheosoph/flow-like": {
     "stars": 995,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Dong90/oh-my-taiyiforge": {
-    "stars": 789,
-    "ts": 1797973699.657939,
+    "stars": 790,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "alfredxw/denova": {
-    "stars": 1106,
-    "ts": 1797973699.657939,
+    "stars": 1107,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "owainlewis/machinist": {
-    "stars": 659,
-    "ts": 1797973699.657939,
+    "stars": 660,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ohdearquant/lionagi": {
     "stars": 412,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "haunchen/n8n-skills": {
-    "stars": 425,
-    "ts": 1797973699.657939,
+    "stars": 426,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "vercel-labs/agent-browser": {
-    "stars": 56699,
-    "ts": 1797973699.657939,
+    "stars": 56747,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "citrolabs/ego-lite": {
-    "stars": 29307,
-    "ts": 1797973699.657939,
+    "stars": 29494,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "jo-inc/camofox-browser": {
-    "stars": 12804,
-    "ts": 1797973699.657939,
+    "stars": 12808,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Tencent/BrowserSkill": {
-    "stars": 11188,
-    "ts": 1797973699.657939,
+    "stars": 11202,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "nottelabs/notte": {
     "stars": 2146,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "skalesapp/skales": {
-    "stars": 2258,
-    "ts": 1797973699.657939,
+    "stars": 2257,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "tinyfish-io/agentql": {
     "stars": 1528,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "platonai/Browser4": {
     "stars": 1206,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "kernel/kernel-images": {
-    "stars": 1199,
-    "ts": 1797973699.657939,
+    "stars": 1200,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "mvanhorn/agentcookie": {
     "stars": 903,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Purewhiter/mobilegym": {
-    "stars": 890,
-    "ts": 1797973699.657939,
+    "stars": 891,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "w3c/webdriver": {
     "stars": 724,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "nirholas/XActions": {
-    "stars": 697,
-    "ts": 1797973699.657939,
+    "stars": 701,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Hacker-Valley-Media/Interceptor": {
-    "stars": 717,
-    "ts": 1797973699.657939,
+    "stars": 716,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "redf0x1/camofox-browser": {
-    "stars": 471,
-    "ts": 1797973699.657939,
+    "stars": 472,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "kunchenguid/chrome-devtools-axi": {
     "stars": 472,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Bin-Huang/camoufox-cli": {
     "stars": 371,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "RunanywhereAI/on-device-browser-agent": {
     "stars": 307,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ludwig-ai/ludwig": {
-    "stars": 11794,
-    "ts": 1797973699.657939,
+    "stars": 11793,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "iflytek/astron-agent": {
-    "stars": 8954,
-    "ts": 1797973699.657939,
+    "stars": 8956,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "OpenBMB/UltraRAG": {
-    "stars": 5776,
-    "ts": 1797973699.657939,
+    "stars": 5775,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "iflytek/astron-rpa": {
     "stars": 5247,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "langwatch/langwatch": {
-    "stars": 5095,
-    "ts": 1797973699.657939,
+    "stars": 5096,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "beelzebub-labs/beelzebub": {
     "stars": 2314,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "polterguy/magic": {
     "stars": 1265,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "9tigerio/db2rest": {
     "stars": 477,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "anomalyco/opencode": {
-    "stars": 235336,
-    "ts": 1797973699.657939,
-    "rank_velocity": null,
+    "stars": 235634,
+    "ts": 1798059481.080857,
+    "rank_velocity": 23,
     "rank_surge": null
   },
   "anthropics/claude-code": {
-    "stars": 160126,
-    "ts": 1797973699.657939,
+    "stars": 160240,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "farion1231/cc-switch": {
-    "stars": 163230,
-    "ts": 1797973699.657939,
-    "rank_velocity": null,
+    "stars": 163504,
+    "ts": 1798059481.080857,
+    "rank_velocity": 25,
     "rank_surge": null
   },
   "openai/codex": {
-    "stars": 139663,
-    "ts": 1797973699.657939,
+    "stars": 139798,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "nexu-io/open-design": {
-    "stars": 113124,
-    "ts": 1797973699.657939,
+    "stars": 113243,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "stablyai/orca": {
-    "stars": 204687,
-    "ts": 1797973699.657939,
+    "stars": 207601,
+    "ts": 1798059481.080857,
     "rank_velocity": 1,
     "rank_surge": null
   },
   "colbymchenry/codegraph": {
-    "stars": 80854,
-    "ts": 1797973699.657939,
+    "stars": 80968,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ansible/ansible": {
-    "stars": 71941,
-    "ts": 1797973699.657939,
+    "stars": 71966,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "cline/cline": {
-    "stars": 72300,
-    "ts": 1797973699.657939,
+    "stars": 72317,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "openinterpreter/openinterpreter": {
-    "stars": 69118,
-    "ts": 1797973699.657939,
+    "stars": 69124,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ChromeDevTools/chrome-devtools-mcp": {
-    "stars": 64082,
-    "ts": 1797973699.657939,
+    "stars": 64232,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ayghri/i-have-adhd": {
-    "stars": 67452,
-    "ts": 1797973699.657939,
+    "stars": 67579,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "K-Dense-AI/scientific-agent-skills": {
-    "stars": 61381,
-    "ts": 1797973699.657939,
+    "stars": 61513,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "LibreChat-AI/LibreChat": {
-    "stars": 48479,
-    "ts": 1797973699.657939,
+    "stars": 48535,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "alibaba/open-code-review": {
-    "stars": 59939,
-    "ts": 1797973699.657939,
-    "rank_velocity": null,
+    "stars": 60313,
+    "ts": 1798059481.080857,
+    "rank_velocity": 17,
     "rank_surge": null
   },
   "herdrdev/herdr": {
-    "stars": 56207,
-    "ts": 1797973699.657939,
+    "stars": 56269,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "luongnv89/claude-howto": {
-    "stars": 48089,
-    "ts": 1797973699.657939,
+    "stars": 48103,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ToolJet/ToolJet": {
-    "stars": 41403,
-    "ts": 1797973699.657939,
+    "stars": 41404,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "wshobson/agents": {
-    "stars": 44041,
-    "ts": 1797973699.657939,
+    "stars": 44068,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Yeachan-Heo/oh-my-claudecode": {
-    "stars": 41408,
-    "ts": 1797973699.657939,
+    "stars": 41414,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "genspark-ai/genoffice": {
-    "stars": 15699,
-    "ts": 1797973699.657939,
+    "stars": 15785,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "zai-org/ZCode": {
-    "stars": 9264,
-    "ts": 1797973699.657939,
+    "stars": 9270,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "miqdadbadjuber/anti-slop": {
-    "stars": 11763,
-    "ts": 1797973699.657939,
+    "stars": 11804,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "yetone/magpie": {
-    "stars": 51322,
-    "ts": 1797973699.657939,
+    "stars": 51618,
+    "ts": 1798059481.080857,
     "rank_velocity": 24,
     "rank_surge": null
   },
   "eternityspring/shuohao-skills": {
-    "stars": 7915,
-    "ts": 1797973699.657939,
+    "stars": 7951,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "yetone/cumora": {
-    "stars": 4399,
-    "ts": 1797973699.657939,
+    "stars": 4397,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "fuxicodex/Fuxi": {
     "stars": 3036,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "vercel-labs/fx": {
-    "stars": 4405,
-    "ts": 1797973699.657939,
+    "stars": 4408,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Nanako0129/sepia": {
-    "stars": 4134,
-    "ts": 1797973699.657939,
+    "stars": 4141,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "HarnessRouter/harnessrouter": {
-    "stars": 4797,
-    "ts": 1797973699.657939,
+    "stars": 4804,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "zeronsh/zeron": {
-    "stars": 3999,
-    "ts": 1797973699.657939,
+    "stars": 4005,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "lennney/stop-that-shit": {
-    "stars": 4277,
-    "ts": 1797973699.657939,
+    "stars": 4278,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "redhat-et/ripwire": {
-    "stars": 2633,
-    "ts": 1797973699.657939,
+    "stars": 2638,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "QoderAI/better-harness": {
-    "stars": 2506,
-    "ts": 1797973699.657939,
+    "stars": 2507,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "danyuchn/asd-ste100-skill": {
-    "stars": 7631,
-    "ts": 1797973699.657939,
+    "stars": 7656,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "hardbeat920/monocode": {
-    "stars": 4520,
-    "ts": 1797973699.657939,
+    "stars": 4538,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Kritt-ai/open-kritt": {
     "stars": 2863,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "dzhng/jevgrep": {
-    "stars": 3391,
-    "ts": 1797973699.657939,
+    "stars": 3393,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "coldteadotai/pr-lens": {
-    "stars": 2500,
-    "ts": 1797973699.657939,
+    "stars": 2502,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Paritok-official/paritok-4b-v1": {
     "stars": 1421,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "boyang-hu/website-rebuild-skill": {
-    "stars": 2001,
-    "ts": 1797973699.657939,
+    "stars": 2005,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "LodyAI/Lody": {
-    "stars": 1962,
-    "ts": 1797973699.657939,
+    "stars": 1964,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "alexgreensh/attention-span": {
-    "stars": 1673,
-    "ts": 1797973699.657939,
+    "stars": 1674,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "vshulcz/deja-vu": {
-    "stars": 1971,
-    "ts": 1797973699.657939,
+    "stars": 1978,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "kharmanskyi/open-steps": {
     "stars": 506,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "autonomous-ai/openharness": {
-    "stars": 1607,
-    "ts": 1797973699.657939,
+    "stars": 1608,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "context-labs/whip": {
-    "stars": 890,
-    "ts": 1797973699.657939,
+    "stars": 889,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "garrytan/gstack": {
-    "stars": 145419,
-    "ts": 1797973699.657939,
+    "stars": 145542,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Alishahryar1/free-claude-code": {
-    "stars": 81581,
-    "ts": 1797973699.657939,
+    "stars": 81737,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "router-for-me/CLIProxyAPI": {
-    "stars": 61145,
-    "ts": 1797973699.657939,
+    "stars": 61196,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Imbad0202/academic-research-skills": {
-    "stars": 61502,
-    "ts": 1797973699.657939,
+    "stars": 61605,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "cathrynlavery/diagram-design": {
-    "stars": 83601,
-    "ts": 1797973699.657939,
+    "stars": 83778,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "musistudio/claude-code-router": {
-    "stars": 38678,
-    "ts": 1797973699.657939,
+    "stars": 38694,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "anthropics/claude-plugins-official": {
-    "stars": 50435,
-    "ts": 1797973699.657939,
+    "stars": 50505,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "JCodesMore/ai-website-cloner-template": {
-    "stars": 41411,
-    "ts": 1797973699.657939,
+    "stars": 41445,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "can1357/oh-my-pi": {
-    "stars": 41800,
-    "ts": 1797973699.657939,
+    "stars": 41869,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "BytePioneer-AI/codex-host": {
-    "stars": 4344,
-    "ts": 1797973699.657939,
+    "stars": 4374,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "vinzdg/codenotch": {
-    "stars": 3260,
-    "ts": 1797973699.657939,
+    "stars": 3265,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "zenstory-ai/drama-skills": {
-    "stars": 6132,
-    "ts": 1797973699.657939,
+    "stars": 6176,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Louis-CFM/coucou": {
-    "stars": 7740,
-    "ts": 1797973699.657939,
+    "stars": 7741,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "duty1g/x64dbg-mcp-server": {
-    "stars": 3033,
-    "ts": 1797973699.657939,
+    "stars": 3038,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "rehan-remade/universal-modder": {
-    "stars": 10297,
-    "ts": 1797973699.657939,
+    "stars": 10320,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Raymondhou0917/speak-human-tw": {
-    "stars": 1296,
-    "ts": 1797973699.657939,
+    "stars": 1298,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "kerpopule/hermes-jev-skills": {
-    "stars": 1409,
-    "ts": 1797973699.657939,
+    "stars": 1410,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "agentverse-os/AgentVerse-OS": {
-    "stars": 1404,
-    "ts": 1797973699.657939,
+    "stars": 1403,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "karanb192/itr-wala": {
-    "stars": 899,
-    "ts": 1797973699.657939,
+    "stars": 900,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "panxunying/ai-coding-welfare": {
-    "stars": 1678,
-    "ts": 1797973699.657939,
+    "stars": 1686,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "mattpocock/skills": {
-    "stars": 355376,
-    "ts": 1797973699.657939,
+    "stars": 356147,
+    "ts": 1798059481.080857,
     "rank_velocity": 5,
     "rank_surge": null
   },
   "anthropics/skills": {
-    "stars": 210883,
-    "ts": 1797973699.657939,
-    "rank_velocity": 19,
+    "stars": 211269,
+    "ts": 1798059481.080857,
+    "rank_velocity": 16,
     "rank_surge": null
   },
   "tt-a1i/archify": {
-    "stars": 113377,
-    "ts": 1797973699.657939,
-    "rank_velocity": 17,
+    "stars": 113677,
+    "ts": 1798059481.080857,
+    "rank_velocity": 22,
     "rank_surge": null
   },
   "agentscope-ai/QwenPaw": {
-    "stars": 38665,
-    "ts": 1797973699.657939,
+    "stars": 38694,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "alibaba/nacos": {
-    "stars": 33595,
-    "ts": 1797973699.657939,
+    "stars": 33598,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "vercel-labs/skills": {
-    "stars": 44698,
-    "ts": 1797973699.657939,
+    "stars": 44827,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "iOfficeAI/OfficeCLI": {
-    "stars": 34218,
-    "ts": 1797973699.657939,
+    "stars": 34269,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "googleworkspace/cli": {
-    "stars": 32874,
-    "ts": 1797973699.657939,
+    "stars": 32897,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "jakubkrehel/skills": {
-    "stars": 14490,
-    "ts": 1797973699.657939,
+    "stars": 14554,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "larashero3-dotcom/lieflat-charts": {
-    "stars": 7229,
-    "ts": 1797973699.657939,
+    "stars": 7248,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "AminBlg/SimpleEnglish": {
-    "stars": 4920,
-    "ts": 1797973699.657939,
+    "stars": 4924,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "0xsline/OpenChatCut": {
-    "stars": 3733,
-    "ts": 1797973699.657939,
+    "stars": 3752,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "tourmind-com/Tourmind-Booking-Skills": {
-    "stars": 2452,
-    "ts": 1797973699.657939,
+    "stars": 2454,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "kaankiziltug/logo-design-skill": {
-    "stars": 9841,
-    "ts": 1797973699.657939,
+    "stars": 9898,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "feitangyuan/onetake": {
-    "stars": 5310,
-    "ts": 1797973699.657939,
+    "stars": 5326,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "chengyi-ai/native-subtitle-quote-image": {
-    "stars": 3061,
-    "ts": 1797973699.657939,
+    "stars": 3062,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Zyrexnn/Cybermes": {
     "stars": 1123,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "nanaism/yomiyasu": {
-    "stars": 3851,
-    "ts": 1797973699.657939,
+    "stars": 3859,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ApodexAI/FrontierAgent": {
     "stars": 5081,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "calmrocks/ai-engineer-notebooks": {
-    "stars": 796,
-    "ts": 1797973699.657939,
+    "stars": 797,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "THU-MAIC/OpenMAIC": {
-    "stars": 48727,
-    "ts": 1797973699.657939,
+    "stars": 48920,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "HKUDS/Vibe-Trading": {
-    "stars": 42339,
-    "ts": 1797973699.657939,
-    "rank_velocity": 6,
+    "stars": 43085,
+    "ts": 1798059481.080857,
+    "rank_velocity": 7,
     "rank_surge": null
   },
   "agentscope-ai/agentscope": {
-    "stars": 37893,
-    "ts": 1797973699.657939,
+    "stars": 37939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "jnMetaCode/agency-agents-zh": {
-    "stars": 22900,
-    "ts": 1797973699.657939,
+    "stars": 22914,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "camel-ai/owl": {
-    "stars": 20210,
-    "ts": 1797973699.657939,
+    "stars": 20213,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "arc53/DocsGPT": {
-    "stars": 18432,
-    "ts": 1797973699.657939,
+    "stars": 18426,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "gastownhall/gastown": {
-    "stars": 19171,
-    "ts": 1797973699.657939,
+    "stars": 19190,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "muratcankoylan/Agent-Skills-for-Context-Engineering": {
-    "stars": 18567,
-    "ts": 1797973699.657939,
+    "stars": 18570,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "HKUDS/DeepCode": {
-    "stars": 16947,
-    "ts": 1797973699.657939,
+    "stars": 16949,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "OpenByteInc/QuantDinger": {
-    "stars": 14613,
-    "ts": 1797973699.657939,
+    "stars": 14631,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "aden-hive/hive": {
-    "stars": 11243,
-    "ts": 1797973699.657939,
+    "stars": 11245,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "spinabot/brigade": {
-    "stars": 11390,
-    "ts": 1797973699.657939,
+    "stars": 11389,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "OpenPipe/ART": {
-    "stars": 10961,
-    "ts": 1797973699.657939,
+    "stars": 10970,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "TencentCloud/Octop": {
-    "stars": 13813,
-    "ts": 1797973699.657939,
+    "stars": 13878,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "totec448-spec/chat-on-steroids": {
-    "stars": 5981,
-    "ts": 1797973699.657939,
+    "stars": 5983,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "agentconnect-md/agentconnect": {
     "stars": 1583,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ant-research/AntOmniEvo": {
-    "stars": 1233,
-    "ts": 1797973699.657939,
+    "stars": 1232,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "sandbox-quantum/switch": {
-    "stars": 5485,
-    "ts": 1797973699.657939,
+    "stars": 5508,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "s0ld13rr/pentestcode": {
-    "stars": 1363,
-    "ts": 1797973699.657939,
+    "stars": 1372,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "angusdevgo/Seep-Reverse-Lab": {
-    "stars": 2902,
-    "ts": 1797973699.657939,
+    "stars": 2903,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "keli-wen/agy-staff": {
     "stars": 983,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Nanako0129/pilotfish": {
-    "stars": 723,
-    "ts": 1797973699.657939,
+    "stars": 722,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "edenfunf/reelmimic": {
-    "stars": 2122,
-    "ts": 1797973699.657939,
+    "stars": 2130,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "simonlin1212/vibe-astock": {
-    "stars": 1298,
-    "ts": 1797973699.657939,
+    "stars": 1301,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "inclusionAI/Avernet": {
-    "stars": 623,
-    "ts": 1797973699.657939,
+    "stars": 624,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "agentpit-io/hunter-community": {
     "stars": 606,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "naw103/foremerge": {
     "stars": 415,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "dream-num/dsh-univer-office": {
-    "stars": 814,
-    "ts": 1797973699.657939,
+    "stars": 815,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Kevin-Liu-01/Claude-of-Tanks": {
-    "stars": 588,
-    "ts": 1797973699.657939,
+    "stars": 589,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Jaxton07/percho": {
-    "stars": 586,
-    "ts": 1797973699.657939,
+    "stars": 588,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "sno-ai/sno-station": {
     "stars": 1035,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "lbx154/Argus": {
     "stars": 329,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "FuRongJun-1999/dsh-memory": {
-    "stars": 811,
-    "ts": 1797973699.657939,
+    "stars": 813,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "DuarteSantos8/openGym": {
-    "stars": 27355,
-    "ts": 1797973699.657939,
+    "stars": 27510,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "okf-memory/okf-agent-memory": {
-    "stars": 904,
-    "ts": 1797973699.657939,
+    "stars": 905,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "20000419/fauxnix": {
     "stars": 793,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "jianruntech/geo-score": {
     "stars": 38,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "iannuttall/seo": {
-    "stars": 695,
-    "ts": 1797973699.657939,
+    "stars": 698,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "HexRaysSA/ida-mcp": {
-    "stars": 1847,
-    "ts": 1797973699.657939,
+    "stars": 1855,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "mrmps/classifier-dev": {
-    "stars": 443,
-    "ts": 1797973699.657939,
+    "stars": 444,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "mrpulor-gh/nuphus-mcp": {
-    "stars": 337,
-    "ts": 1797973699.657939,
+    "stars": 338,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "yuezhiai/jonex": {
-    "stars": 2253,
-    "ts": 1797973699.657939,
+    "stars": 2281,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "youngyangyang04/llm-master": {
-    "stars": 1945,
-    "ts": 1797973699.657939,
+    "stars": 1954,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "amitshekhariitbhu/ai-system-design": {
-    "stars": 1232,
-    "ts": 1797973699.657939,
+    "stars": 1238,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "modelscope/ms-cookbook": {
-    "stars": 566,
-    "ts": 1797973699.657939,
+    "stars": 567,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Johnson-Durui/Companion-Space": {
-    "stars": 998,
-    "ts": 1797973699.657939,
+    "stars": 1001,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "CyberSunil/LLMVault": {
-    "stars": 382,
-    "ts": 1797973699.657939,
+    "stars": 383,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "topoteretes/cognee": {
-    "stars": 34133,
-    "ts": 1797973699.657939,
+    "stars": 34154,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "nanocoai/nanoclaw": {
-    "stars": 31340,
-    "ts": 1797973699.657939,
+    "stars": 31347,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "rohitg00/agentmemory": {
-    "stars": 31059,
-    "ts": 1797973699.657939,
+    "stars": 31068,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "gastownhall/beads": {
-    "stars": 29783,
-    "ts": 1797973699.657939,
+    "stars": 29814,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "mksglu/context-mode": {
-    "stars": 43907,
-    "ts": 1797973699.657939,
+    "stars": 44135,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "NevaMind-AI/memU": {
-    "stars": 14683,
-    "ts": 1797973699.657939,
+    "stars": 14686,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "MemTensor/MemOS": {
-    "stars": 12686,
-    "ts": 1797973699.657939,
+    "stars": 12689,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "StarTrail-org/PixelRAG": {
-    "stars": 11480,
-    "ts": 1797973699.657939,
+    "stars": 11479,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "akitaonrails/ai-memory": {
-    "stars": 17244,
-    "ts": 1797973699.657939,
+    "stars": 17280,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "osaurus-ai/osaurus": {
-    "stars": 8333,
-    "ts": 1797973699.657939,
+    "stars": 8334,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "plastic-labs/honcho": {
-    "stars": 8589,
-    "ts": 1797973699.657939,
+    "stars": 8593,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "TokenRhythm/opensquilla": {
     "stars": 7106,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "outsourc-e/hermes-workspace": {
-    "stars": 6901,
-    "ts": 1797973699.657939,
+    "stars": 6900,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "liliMozi/openhanako": {
-    "stars": 6928,
-    "ts": 1797973699.657939,
+    "stars": 6929,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ModelEngine-Group/nexent": {
-    "stars": 6450,
-    "ts": 1797973699.657939,
+    "stars": 6454,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "eugeniughelbur/obsidian-second-brain": {
-    "stars": 5763,
-    "ts": 1797973699.657939,
+    "stars": 5769,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "sandbaseai/sandbase-harness": {
     "stars": 643,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "MaxFreedomPollard/Compartment": {
     "stars": 470,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ling-kong-ran/pisper": {
     "stars": 301,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Apeireth/Apeireth": {
     "stars": 371,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "scenario-labs/skills": {
-    "stars": 5962,
-    "ts": 1797973699.657939,
+    "stars": 6012,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
-    "rank_surge": 24
+    "rank_surge": null
   },
   "clavia-labs/tardigrade": {
-    "stars": 571,
-    "ts": 1797973699.657939,
+    "stars": 573,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "zj-unicom-ai/UniEmployee": {
-    "stars": 1030,
-    "ts": 1797973699.657939,
+    "stars": 1033,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "HarnessMD/munder-difflin": {
-    "stars": 10719,
-    "ts": 1797973699.657939,
+    "stars": 10725,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "flyteorg/flyte": {
     "stars": 7814,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "AtomicBot-ai/atomic-agent": {
-    "stars": 3661,
-    "ts": 1797973699.657939,
+    "stars": 3662,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "synergycodes/workflowbuilder": {
     "stars": 468,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ThinkWatchProject/ThinkWatch-Lite": {
     "stars": 939,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "0xethanq/astra-quant-agent": {
-    "stars": 436,
-    "ts": 1797973699.657939,
+    "stars": 437,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "kris-hansen/comanda": {
     "stars": 338,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "omnirush-ai/omnirush-gui": {
-    "stars": 5175,
-    "ts": 1797973699.657939,
+    "stars": 5172,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "lemomo-ai/lemo-opuscar": {
-    "stars": 32054,
-    "ts": 1797973699.657939,
-    "rank_velocity": 14,
+    "stars": 32511,
+    "ts": 1798059481.080857,
+    "rank_velocity": 12,
     "rank_surge": null
   },
   "QingYunA/answer-me-with-html": {
-    "stars": 7072,
-    "ts": 1797973699.657939,
+    "stars": 7084,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "vibheksoni/stealth-browser-mcp": {
     "stars": 3451,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "codewhale-hq/Codewhale": {
-    "stars": 41312,
-    "ts": 1797973699.657939,
+    "stars": 41313,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Vincentwei1021/video-talkcraft": {
-    "stars": 2935,
-    "ts": 1797973699.657939,
+    "stars": 2949,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Vincentwei1021/video-shotcraft": {
-    "stars": 28432,
-    "ts": 1797973699.657939,
+    "stars": 28640,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "OrchestratorInc/agent-orchestrator": {
-    "stars": 16107,
-    "ts": 1797973699.657939,
+    "stars": 16135,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "qybaihe/mu": {
     "stars": 633,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "aerovato/operator-memory": {
     "stars": 547,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Ryder-Sun/Meldwork": {
     "stars": 1509,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "OnyxAxisOwO/ObsidianArc": {
-    "stars": 756,
-    "ts": 1797973699.657939,
+    "stars": 753,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "objectbox/objectbox-java": {
     "stars": 4631,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "elstongun/leviathan": {
     "stars": 890,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "amitshekhariitbhu/llm-inference-engineering": {
-    "stars": 578,
-    "ts": 1797973699.657939,
+    "stars": 580,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Agent-Field/CodeAF": {
-    "stars": 982,
-    "ts": 1797973699.657939,
+    "stars": 986,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Oldcircle/geo-sleuth": {
-    "stars": 8831,
-    "ts": 1797973699.657939,
+    "stars": 8853,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "carnot-tech/jinba-consulting-pptx-skill": {
-    "stars": 1717,
-    "ts": 1797973699.657939,
+    "stars": 1719,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ganeshmshetty/openclip": {
-    "stars": 938,
-    "ts": 1797973699.657939,
+    "stars": 943,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "nano-muse/nanoMuse": {
-    "stars": 4845,
-    "ts": 1797973699.657939,
+    "stars": 4885,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Javis603/token-monitor": {
-    "stars": 4892,
-    "ts": 1797973699.657939,
+    "stars": 4912,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "cayu-dev/cayu": {
-    "stars": 965,
-    "ts": 1797973699.657939,
+    "stars": 973,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "langchain-ai/open-swe": {
-    "stars": 11348,
-    "ts": 1797973699.657939,
+    "stars": 11349,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "zenstory-ai/novel-to-game": {
-    "stars": 1432,
-    "ts": 1797973699.657939,
+    "stars": 1439,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ccfos/nightingale": {
-    "stars": 13597,
-    "ts": 1797973699.657939,
+    "stars": 13598,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "jiabaobei/memory-bridge": {
-    "stars": 616,
-    "ts": 1797973699.657939,
+    "stars": 617,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "rociiu/talorys": {
     "stars": 1506,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "paperclipai/paperclip": {
-    "stars": 123740,
-    "ts": 1797973699.657939,
+    "stars": 123938,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "seyedehsanhadi/sloptrim": {
-    "stars": 459,
-    "ts": 1797973699.657939,
+    "stars": 458,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ultraworkers/claw-code": {
-    "stars": 194180,
-    "ts": 1797973699.657939,
+    "stars": 194136,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "oil-oil/oil-ui": {
-    "stars": 4793,
-    "ts": 1797973699.657939,
+    "stars": 4815,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "agentvivekkumar/dontbemichael": {
-    "stars": 1574,
-    "ts": 1797973699.657939,
+    "stars": 1579,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "emo-xiaoyu/harness-mix": {
-    "stars": 627,
-    "ts": 1797973699.657939,
+    "stars": 628,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "VoltAgent/official-mcp-servers": {
-    "stars": 455,
-    "ts": 1797973699.657939,
+    "stars": 456,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "with-pebbly/aseprite-ai-artist": {
-    "stars": 905,
-    "ts": 1797973699.657939,
+    "stars": 909,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "b4rtaz/distributed-llama": {
-    "stars": 3165,
-    "ts": 1797973699.657939,
+    "stars": 3167,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "StartLuxLabs/StartLux-Decision": {
-    "stars": 1816,
-    "ts": 1797973699.657939,
+    "stars": 1821,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Dicklesworthstone/llm_aided_ocr": {
     "stars": 3013,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "test-zeus-ai/testzeus-hercules": {
     "stars": 1294,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "dragonked2/alphacode": {
-    "stars": 795,
-    "ts": 1797973699.657939,
+    "stars": 797,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Arekejoker/qwen21-nsfw-pose-skill": {
-    "stars": 5939,
-    "ts": 1797973699.657939,
+    "stars": 5999,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "vercel-labs/agent-skills": {
-    "stars": 36230,
-    "ts": 1797973699.657939,
+    "stars": 36282,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "wangmiaozero/pi-harness": {
-    "stars": 389,
-    "ts": 1797973699.657939,
+    "stars": 390,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "LingCore/WinShun": {
-    "stars": 2333,
-    "ts": 1797973699.657939,
+    "stars": 2371,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "pathwaycom/serviette": {
-    "stars": 58556,
-    "ts": 1797973699.657939,
+    "stars": 58552,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "browser-use/browser-harness": {
-    "stars": 19568,
-    "ts": 1797973699.657939,
+    "stars": 19570,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "thesysdev/open-intelligent-ui": {
-    "stars": 1263,
-    "ts": 1797973699.657939,
+    "stars": 1280,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "eat-pray-ai/yutu": {
-    "stars": 765,
-    "ts": 1797973699.657939,
+    "stars": 766,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "imfeh2/fora": {
     "stars": 319,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "kajisho5/ffmpeg-skill": {
-    "stars": 18512,
-    "ts": 1797973699.657939,
-    "rank_velocity": null,
-    "rank_surge": null
-  },
-  "soumatheusgomes/vibe-coding-toolkit": {
-    "stars": 2702,
-    "ts": 1797973699.657939,
+    "stars": 18609,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "harbor-framework/harbor": {
-    "stars": 8329,
-    "ts": 1797973699.657939,
+    "stars": 8359,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "scaleapi/agentenv-framework": {
     "stars": 478,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "baidu-baige/LoongSage": {
     "stars": 2107,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "arielshad/3d-asset-server": {
     "stars": 381,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "xerj-org/xerj": {
-    "stars": 28032,
-    "ts": 1797973699.657939,
+    "stars": 28040,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "DevDock-AI/claude-unlimited": {
-    "stars": 414,
-    "ts": 1797973699.657939,
+    "stars": 416,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "DayuanJiang/next-ai-draw-io": {
-    "stars": 37669,
-    "ts": 1797973699.657939,
+    "stars": 37684,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "microsoft/autogen": {
-    "stars": 62047,
-    "ts": 1797973699.657939,
+    "stars": 62042,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "scenario-labs/blender-plugin": {
-    "stars": 2042,
-    "ts": 1797973699.657939,
+    "stars": 2041,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "allenv0/SCM": {
     "stars": 534,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "himovo/movo": {
-    "stars": 884,
-    "ts": 1797973699.657939,
+    "stars": 897,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "perplexityai/SPACE": {
-    "stars": 2203,
-    "ts": 1797973699.657939,
+    "stars": 2205,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "1jehuang/jcode": {
-    "stars": 23703,
-    "ts": 1797973699.657939,
-    "rank_velocity": 22,
+    "stars": 23941,
+    "ts": 1798059481.080857,
+    "rank_velocity": null,
     "rank_surge": null
   },
   "Vincentwei1021/mg-styles-15": {
-    "stars": 5034,
-    "ts": 1797973699.657939,
+    "stars": 5053,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "cranebeaker/coop-anything": {
-    "stars": 2357,
-    "ts": 1797973699.657939,
+    "stars": 2360,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "activeing123/mcptoon": {
-    "stars": 454,
-    "ts": 1797973699.657939,
+    "stars": 453,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "LumaryLabsLLC/muxin": {
-    "stars": 495,
-    "ts": 1797973699.657939,
+    "stars": 496,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "FengZhenfei/carrel": {
-    "stars": 467,
-    "ts": 1797973699.657939,
+    "stars": 435,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "VITASID57/bluntcore-intimacy-lab": {
-    "stars": 1442,
-    "ts": 1797973699.657939,
+    "stars": 1476,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
-    "rank_surge": 23
+    "rank_surge": null
   },
   "yvgude/lean-ctx": {
-    "stars": 3996,
-    "ts": 1797973699.657939,
+    "stars": 3995,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Leonxlnx/earshot": {
-    "stars": 7658,
-    "ts": 1797973699.657939,
+    "stars": 7724,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "N4darae/shrt": {
     "stars": 3433,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "alchaincyf/huashu-motion": {
-    "stars": 3822,
-    "ts": 1797973699.657939,
+    "stars": 3838,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Graphicle-AI/graphicle": {
     "stars": 666,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "sitor-ai/frametell": {
-    "stars": 587,
-    "ts": 1797973699.657939,
+    "stars": 588,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "zhinkgit/embeddedskills": {
-    "stars": 858,
-    "ts": 1797973699.657939,
+    "stars": 860,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "simbasjungles/free-my-tv": {
-    "stars": 7300,
-    "ts": 1797973699.657939,
+    "stars": 7323,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "AhmadHassan-BTed/AutoSwarm-Shadow-Adapter": {
-    "stars": 5123,
-    "ts": 1797973699.657939,
+    "stars": 5122,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "homarr-labs/dashboard-icons": {
-    "stars": 9312,
-    "ts": 1797973699.657939,
+    "stars": 9318,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "finereli/whatsapp-mcp": {
-    "stars": 431,
-    "ts": 1797973699.657939,
+    "stars": 430,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "kividbio/kividb": {
-    "stars": 1118,
-    "ts": 1797973699.657939,
+    "stars": 1126,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "jonaslsaa/pi-optchat": {
-    "stars": 465,
-    "ts": 1797973699.657939,
+    "stars": 464,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "AMAP-ML/LongHorizon-Harness": {
     "stars": 1938,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "aimod-cc/Agent2API": {
-    "stars": 4042,
-    "ts": 1797973699.657939,
+    "stars": 4077,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "cheaper-inference/OmniRoute": {
-    "stars": 95682,
-    "ts": 1797973699.657939,
+    "stars": 95910,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "juliobsz/skills": {
-    "stars": 2066,
-    "ts": 1797973699.657939,
+    "stars": 2077,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "promptfoo/promptfoo": {
-    "stars": 28740,
-    "ts": 1797973699.657939,
+    "stars": 28774,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "abacusai/abacusai-bot": {
-    "stars": 701,
-    "ts": 1797973699.657939,
+    "stars": 704,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "dagoSte/squadra": {
-    "stars": 1052,
-    "ts": 1797973699.657939,
+    "stars": 1051,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "JiangNanGenius/floe-agent": {
     "stars": 594,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ComputerUseAgent/AutoCua": {
-    "stars": 2374,
-    "ts": 1797973699.657939,
+    "stars": 2400,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ollaya-dev/ollaya": {
-    "stars": 1539,
-    "ts": 1797973699.657939,
+    "stars": 1540,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ctoldigital/axuse": {
     "stars": 822,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "INSANE0777/Awwwards-mcp": {
-    "stars": 1371,
-    "ts": 1797973699.657939,
+    "stars": 1396,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "kuafuai/andee": {
     "stars": 4319,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "opensec-git/Pi-Bolt": {
-    "stars": 1134,
-    "ts": 1797973699.657939,
+    "stars": 1178,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
-    "rank_surge": 13
+    "rank_surge": null
   },
   "google/elephant-goldfish-model": {
-    "stars": 27956,
-    "ts": 1797973699.657939,
+    "stars": 28085,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "holaboss-ai/holaOS": {
-    "stars": 11258,
-    "ts": 1797973699.657939,
+    "stars": 11255,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "kestra-io/kestra": {
-    "stars": 30557,
-    "ts": 1797973699.657939,
+    "stars": 30578,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "MaryCache/imozuru": {
-    "stars": 2099,
-    "ts": 1797973699.657939,
+    "stars": 2103,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "eliasbiondo/antirion": {
     "stars": 432,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "t3dotgg/tstack": {
-    "stars": 5378,
-    "ts": 1797973699.657939,
+    "stars": 5396,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "morganlinton/BeautifulRust": {
-    "stars": 2383,
-    "ts": 1797973699.657939,
+    "stars": 2384,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "keptinventory/kept": {
-    "stars": 742,
-    "ts": 1797973699.657939,
+    "stars": 749,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "peonist-ai/halogen-flash-server": {
-    "stars": 1676,
-    "ts": 1797973699.657939,
+    "stars": 1677,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "C4rohan/Lampline": {
     "stars": 69,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Nutlope/hallmark": {
-    "stars": 72096,
-    "ts": 1797973699.657939,
+    "stars": 72329,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "OpenSenseNova/SenseNova-RoboRSI": {
-    "stars": 1484,
-    "ts": 1797973699.657939,
+    "stars": 1483,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Pal-AI-Lab/Cortico": {
-    "stars": 396,
-    "ts": 1797973699.657939,
+    "stars": 397,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "pullboard-dev/pullboard": {
-    "stars": 867,
-    "ts": 1797973699.657939,
+    "stars": 868,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "BrowserMCP/mcp": {
-    "stars": 7531,
-    "ts": 1797973699.657939,
+    "stars": 7534,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "VanGong1999/FDE": {
-    "stars": 553,
-    "ts": 1797973699.657939,
+    "stars": 555,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "xming521/WeClone": {
-    "stars": 18496,
-    "ts": 1797973699.657939,
+    "stars": 18494,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "QuantumNous/new-api": {
-    "stars": 54017,
-    "ts": 1797973699.657939,
+    "stars": 54097,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "MiniMax-AI/OpenAgentCore": {
-    "stars": 402,
-    "ts": 1797973699.657939,
+    "stars": 403,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "pbakaus/impeccable": {
-    "stars": 129708,
-    "ts": 1797973699.657939,
-    "rank_velocity": 11,
+    "stars": 130139,
+    "ts": 1798059481.080857,
+    "rank_velocity": 15,
     "rank_surge": null
   },
   "shinshin86/mesh-avatar-studio": {
-    "stars": 2741,
-    "ts": 1797973699.657939,
+    "stars": 2753,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "DenisSergeevitch/ex-ussr-kinship-research": {
-    "stars": 3287,
-    "ts": 1797973699.657939,
+    "stars": 3365,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "flohoeller/affectui": {
-    "stars": 2097,
-    "ts": 1797973699.657939,
+    "stars": 2213,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "liketrek/TREK": {
-    "stars": 16521,
-    "ts": 1797973699.657939,
+    "stars": 16548,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Sallyn0225/eidolon-sc": {
-    "stars": 488,
-    "ts": 1797973699.657939,
+    "stars": 489,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "uclanlp/OpenVLHarness": {
-    "stars": 722,
-    "ts": 1797973699.657939,
+    "stars": 727,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "vercel-labs/workflow-builder-template": {
-    "stars": 1261,
-    "ts": 1797973699.657939,
+    "stars": 1265,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "microsoft/TokenEconomizer": {
-    "stars": 9624,
-    "ts": 1797973699.657939,
+    "stars": 9663,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Donchitos/Claude-Code-Game-Studios": {
-    "stars": 44049,
-    "ts": 1797973699.657939,
+    "stars": 44201,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "alirezarezvani/claude-skills": {
-    "stars": 31548,
-    "ts": 1797973699.657939,
+    "stars": 31586,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "jiwoochris/artex-global": {
-    "stars": 6779,
-    "ts": 1797973699.657939,
+    "stars": 6809,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "reason-machines/reason-network": {
-    "stars": 1927,
-    "ts": 1797973699.657939,
+    "stars": 1932,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "macro-inc/macro": {
-    "stars": 7161,
-    "ts": 1797973699.657939,
+    "stars": 7172,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "trymirai/uzu": {
-    "stars": 3691,
-    "ts": 1797973699.657939,
+    "stars": 3697,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ekzhang/resin": {
-    "stars": 487,
-    "ts": 1797973699.657939,
+    "stars": 488,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "respanai/respan-gateway": {
     "stars": 1622,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "wenxuanzhang1209-cyber/meetdo": {
     "stars": 311,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "adongwanai/AgentGuide": {
-    "stars": 12981,
-    "ts": 1797973699.657939,
+    "stars": 13000,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "N1nEmAn/sapper-v2": {
-    "stars": 3148,
-    "ts": 1797973699.657939,
+    "stars": 3159,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "PurpleDoubleD/locally-uncensored": {
-    "stars": 10103,
-    "ts": 1797973699.657939,
+    "stars": 10147,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "patch-gg/pixelfx": {
-    "stars": 13710,
-    "ts": 1797973699.657939,
+    "stars": 13850,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "tettethu/VibeGame": {
-    "stars": 420,
-    "ts": 1797973699.657939,
+    "stars": 421,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Nasiko-Labs/nasiko": {
-    "stars": 11845,
-    "ts": 1797973699.657939,
+    "stars": 11843,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "sqliteai/sqlite-vector": {
-    "stars": 1250,
-    "ts": 1797973699.657939,
+    "stars": 1251,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Tracer-Cloud/opensre": {
-    "stars": 18449,
-    "ts": 1797973699.657939,
+    "stars": 18454,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "modelflare-ai/AnyModelBot": {
-    "stars": 5404,
-    "ts": 1797973699.657939,
+    "stars": 5403,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "mvdctop/Movie_Data_Capture": {
-    "stars": 7463,
-    "ts": 1797973699.657939,
+    "stars": 7462,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "browser-use/bux": {
     "stars": 465,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "caru-ini/stack-diagram": {
-    "stars": 3373,
-    "ts": 1797973699.657939,
+    "stars": 3379,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "beenuar/AiSOC": {
-    "stars": 9400,
-    "ts": 1797973699.657939,
+    "stars": 9471,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Neywa-Labs/mlx-vlm": {
-    "stars": 6035,
-    "ts": 1797973699.657939,
+    "stars": 6039,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "kortix-ai/CompanyOS": {
-    "stars": 20947,
-    "ts": 1797973699.657939,
+    "stars": 20956,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "elvarofficial/teardown": {
-    "stars": 5391,
-    "ts": 1797973699.657939,
+    "stars": 5410,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "RUC-NLPIR/FlashRSI": {
-    "stars": 527,
-    "ts": 1797973699.657939,
+    "stars": 530,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "converge-ai-labs/agent-foundation": {
-    "stars": 2492,
-    "ts": 1797973699.657939,
+    "stars": 2494,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "lexifina/global-law": {
-    "stars": 2571,
-    "ts": 1797973699.657939,
+    "stars": 2574,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "trailhq/Trail-Code": {
-    "stars": 11864,
-    "ts": 1797973699.657939,
+    "stars": 11868,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "wici-ai/inferssd": {
-    "stars": 1179,
-    "ts": 1797973699.657939,
+    "stars": 1187,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "liguobao/ds-harness-remote": {
-    "stars": 5014,
-    "ts": 1797973699.657939,
+    "stars": 5056,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "noskillish/bankmcp": {
-    "stars": 355,
-    "ts": 1797973699.657939,
+    "stars": 357,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Interactive-Active-AI/NextTransformer": {
     "stars": 528,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ZiChuanLan/agent-purge": {
-    "stars": 2779,
-    "ts": 1797973699.657939,
+    "stars": 2817,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "davila7/claude-code-templates": {
-    "stars": 35178,
-    "ts": 1797973699.657939,
+    "stars": 35200,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "NVIDIA/auto-ontology": {
-    "stars": 20798,
-    "ts": 1797973699.657939,
+    "stars": 20871,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "xiajiajun516/dsh-config-manager": {
     "stars": 459,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "apache/pinot": {
     "stars": 6189,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "microsoft/LLMLingua": {
-    "stars": 7129,
-    "ts": 1797973699.657939,
+    "stars": 7135,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "a2ui-project/a2ui": {
-    "stars": 20026,
-    "ts": 1797973699.657939,
+    "stars": 20190,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "JosssphZhou/poki": {
-    "stars": 2901,
-    "ts": 1797973699.657939,
+    "stars": 2912,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "everyinfra/everyinfra-agent-plugins": {
-    "stars": 2109,
-    "ts": 1797973699.657939,
+    "stars": 2178,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "muaaz9329/cheap-ag": {
-    "stars": 359,
-    "ts": 1797973699.657939,
+    "stars": 363,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "elie222/botdirectory.ai": {
-    "stars": 392,
-    "ts": 1797973699.657939,
+    "stars": 394,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "davidondrej/cloudroom": {
-    "stars": 2900,
-    "ts": 1797973699.657939,
+    "stars": 2914,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "yjid/kensaku": {
-    "stars": 2187,
-    "ts": 1797973699.657939,
+    "stars": 2190,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "GabrieleLozupone/kokon": {
-    "stars": 573,
-    "ts": 1797973699.657939,
+    "stars": 574,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "alexsergivan/kwant": {
-    "stars": 741,
-    "ts": 1797973699.657939,
+    "stars": 742,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "mostlygeek/llama-swap": {
-    "stars": 6581,
-    "ts": 1797973699.657939,
+    "stars": 6588,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "jbexta/AgentPilot": {
     "stars": 575,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "OpenMontageInc/OpenMontage": {
-    "stars": 90440,
-    "ts": 1797973699.657939,
+    "stars": 90653,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "sarpstar/cinecode": {
-    "stars": 3577,
-    "ts": 1797973699.657939,
+    "stars": 3621,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "tigerless-labs/seo-ops": {
     "stars": 992,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "anomalyco/browse": {
-    "stars": 1578,
-    "ts": 1797973699.657939,
+    "stars": 1602,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "shanselman/sandbox-mcp": {
-    "stars": 516,
-    "ts": 1797973699.657939,
+    "stars": 517,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "datamllab/OpenEBFM": {
-    "stars": 703,
-    "ts": 1797973699.657939,
+    "stars": 712,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "AhmadHassan-BTed/JinaClip": {
-    "stars": 4114,
-    "ts": 1797973699.657939,
+    "stars": 4113,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "hamedgitty/bloks": {
-    "stars": 365,
-    "ts": 1797973699.657939,
+    "stars": 363,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Vincentwei1021/anything2explainer": {
-    "stars": 4231,
-    "ts": 1797973699.657939,
+    "stars": 4249,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "janestreet/agent_skills": {
-    "stars": 21279,
-    "ts": 1797973699.657939,
+    "stars": 21456,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "huaxialucaicaizi/ai-startup-skills": {
-    "stars": 930,
-    "ts": 1797973699.657939,
+    "stars": 931,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ngocanhnckh/renderlint": {
-    "stars": 795,
-    "ts": 1797973699.657939,
+    "stars": 796,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "WealthyV/openchatx-mcp": {
     "stars": 403,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Zaneris/passenger": {
-    "stars": 2480,
-    "ts": 1797973699.657939,
+    "stars": 2513,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Anil-matcha/suparagent": {
-    "stars": 7399,
-    "ts": 1797973699.657939,
+    "stars": 7402,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "RunanywhereAI/trnrt": {
     "stars": 1662,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "OmniJev/Flide": {
-    "stars": 627,
-    "ts": 1797973699.657939,
+    "stars": 629,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Bai-Cute/big-blue-fish-desktop-pet": {
     "stars": 443,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "nndeploy/nndeploy": {
     "stars": 1918,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "EL4CTEO/blender-skills": {
-    "stars": 7104,
-    "ts": 1797973699.657939,
+    "stars": 7219,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "mattabate/life-distributable": {
-    "stars": 517,
-    "ts": 1797973699.657939,
+    "stars": 519,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Zleap-AI/SAG-Wiki": {
-    "stars": 2229,
-    "ts": 1797973699.657939,
+    "stars": 2240,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "n8n-io/nod": {
-    "stars": 7919,
-    "ts": 1797973699.657939,
+    "stars": 7944,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "obsidianmd/obsidian-skills": {
-    "stars": 59644,
-    "ts": 1797973699.657939,
+    "stars": 59733,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "chekusu/yobiru": {
     "stars": 436,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "czlonkowski/n8n-mcp": {
-    "stars": 23444,
-    "ts": 1797973699.657939,
+    "stars": 23450,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "gogoymh/auto-ontology-mcp": {
-    "stars": 660,
-    "ts": 1797973699.657939,
+    "stars": 661,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "canivel/dynolab": {
-    "stars": 425,
-    "ts": 1797973699.657939,
+    "stars": 456,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
-    "rank_surge": null
+    "rank_surge": 16
   },
   "agentes-chat/agentes-chat": {
-    "stars": 2440,
-    "ts": 1797973699.657939,
+    "stars": 2451,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ythx-101/x-tweet-fetcher": {
     "stars": 1036,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "pingdotgg/t3code": {
-    "stars": 108694,
-    "ts": 1797973699.657939,
+    "stars": 109747,
+    "ts": 1798059481.080857,
     "rank_velocity": 3,
     "rank_surge": null
   },
   "konlu/story-studio": {
-    "stars": 1859,
-    "ts": 1797973699.657939,
+    "stars": 1870,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ythx-101/live-panel-skill": {
     "stars": 895,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "mdiri-ai/SoduWork": {
-    "stars": 10434,
-    "ts": 1797973699.657939,
+    "stars": 10433,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "qybaihe/bla": {
-    "stars": 9113,
-    "ts": 1797973699.657939,
+    "stars": 9194,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "eust-w/opengeniemaster": {
     "stars": 506,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "eduwxyz/tucano": {
-    "stars": 594,
-    "ts": 1797973699.657939,
+    "stars": 597,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
@@ -4327,1555 +4321,1585 @@
   },
   "SonicloudTech/mouse-mcp": {
     "stars": 757,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "chipfighter/context-attachment-manager": {
-    "stars": 920,
-    "ts": 1797973699.657939,
+    "stars": 947,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "aicodeking/pandacode": {
-    "stars": 1685,
-    "ts": 1797973699.657939,
+    "stars": 1694,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "zhaoxuya520/reverse-skill": {
-    "stars": 46712,
-    "ts": 1797973699.657939,
+    "stars": 46737,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "dualface/ste-zh": {
-    "stars": 943,
-    "ts": 1797973699.657939,
+    "stars": 944,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "streamlit/streamlit": {
-    "stars": 46912,
-    "ts": 1797973699.657939,
+    "stars": 46939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "OpenTodoApp/OpenTodo": {
-    "stars": 1909,
-    "ts": 1797973699.657939,
+    "stars": 1959,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "SLEEPYBQ/MemoSync": {
-    "stars": 496,
-    "ts": 1797973699.657939,
+    "stars": 497,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "huawei-csl/MACaQ": {
-    "stars": 453,
-    "ts": 1797973699.657939,
+    "stars": 457,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "0sec-labs/0security": {
-    "stars": 2039,
-    "ts": 1797973699.657939,
+    "stars": 2046,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "sherwinvishesh/OpenGSO": {
-    "stars": 366,
-    "ts": 1797973699.657939,
+    "stars": 365,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "1llu50ry/Decompile": {
-    "stars": 670,
-    "ts": 1797973699.657939,
+    "stars": 671,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "simplexai-labs/linger": {
-    "stars": 6964,
-    "ts": 1797973699.657939,
+    "stars": 6989,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "kubai087/kubai-icons": {
-    "stars": 2280,
-    "ts": 1797973699.657939,
+    "stars": 2304,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "crow-hq/llm-wiki-v2": {
-    "stars": 364,
-    "ts": 1797973699.657939,
+    "stars": 365,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "sybil-solutions/inference-optimisation-skill": {
-    "stars": 3841,
-    "ts": 1797973699.657939,
+    "stars": 3850,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ysunyang4/Nexus": {
     "stars": 564,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "franzenzenhofer/big-arrow-on-the-screen": {
     "stars": 897,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "y5ez3g/facadecode": {
-    "stars": 931,
-    "ts": 1797973699.657939,
+    "stars": 967,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "erkamyaman/rust-anything": {
-    "stars": 18048,
-    "ts": 1797973699.657939,
+    "stars": 18168,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "GetStream/Agents": {
-    "stars": 8257,
-    "ts": 1797973699.657939,
+    "stars": 8261,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "relatedb/relate": {
-    "stars": 950,
-    "ts": 1797973699.657939,
+    "stars": 957,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "T-Crypt/berth": {
-    "stars": 317,
-    "ts": 1797973699.657939,
+    "stars": 318,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "eclipse-theia/theia": {
     "stars": 21852,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Tencent/LoopForge": {
-    "stars": 7056,
-    "ts": 1797973699.657939,
+    "stars": 7106,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "oxylabs/Agent-browser": {
     "stars": 660,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Leonxlnx/cinetic": {
-    "stars": 10310,
-    "ts": 1797973699.657939,
+    "stars": 11470,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
-    "rank_surge": 3
+    "rank_surge": 10
   },
   "google-labs-code/stitch-skills": {
-    "stars": 18734,
-    "ts": 1797973699.657939,
+    "stars": 18839,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Marker-Inc-Korea/AutoRAG": {
-    "stars": 6103,
-    "ts": 1797973699.657939,
+    "stars": 6116,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "molly554/whiteboard-ai-tutor": {
-    "stars": 650,
-    "ts": 1797973699.657939,
+    "stars": 653,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "iamajmeena/neonclipping": {
-    "stars": 3745,
-    "ts": 1797973699.657939,
+    "stars": 3768,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ghorbelhamdi/buddy-android": {
-    "stars": 595,
-    "ts": 1797973699.657939,
+    "stars": 607,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "golutra/golutra": {
-    "stars": 3890,
-    "ts": 1797973699.657939,
+    "stars": 3891,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ruc-datalab/EvoOntology": {
-    "stars": 1454,
-    "ts": 1797973699.657939,
+    "stars": 1462,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "dllm-labs/mojo-dllm": {
-    "stars": 628,
-    "ts": 1797973699.657939,
+    "stars": 629,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "RustingStudio/RustingStrata": {
-    "stars": 1196,
-    "ts": 1797973699.657939,
+    "stars": 1214,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "alexeyw/lot-map": {
-    "stars": 1315,
-    "ts": 1797973699.657939,
+    "stars": 1317,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Loopera-ai/loopera": {
     "stars": 556,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Protocol-zero-0/compound-memory": {
     "stars": 338,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Moh4696/cinematic-skill": {
-    "stars": 2193,
-    "ts": 1797973699.657939,
+    "stars": 2220,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "pugarte7/spanish-top-tech-companies": {
-    "stars": 674,
-    "ts": 1797973699.657939,
+    "stars": 675,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "pavrus117/ai-os-maps-guide": {
-    "stars": 392,
-    "ts": 1797973699.657939,
+    "stars": 393,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "YOLOW92/pagesift": {
-    "stars": 326,
-    "ts": 1797973699.657939,
+    "stars": 327,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "flowagi-eu/nyno": {
     "stars": 448,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "EL4CTEO/fast-anything": {
-    "stars": 8183,
-    "ts": 1797973699.657939,
+    "stars": 8198,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ThreatDefence/agentic-attack-detections": {
-    "stars": 2432,
-    "ts": 1797973699.657939,
+    "stars": 2481,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "QwenLM/Qwen-Live-Harness": {
-    "stars": 358,
-    "ts": 1797973699.657939,
+    "stars": 359,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "sous-labs/songe": {
-    "stars": 1360,
-    "ts": 1797973699.657939,
+    "stars": 1362,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "oomol-lab/open-flow": {
-    "stars": 322,
-    "ts": 1797973699.657939,
+    "stars": 323,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "pierridotite/mobile-agent-testers": {
-    "stars": 5229,
-    "ts": 1797973699.657939,
+    "stars": 5281,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "XinaTian/MROffice": {
-    "stars": 4884,
-    "ts": 1797973699.657939,
+    "stars": 4925,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
-    "rank_surge": 19
+    "rank_surge": null
   },
   "jtydhr88/screenwriting-skills": {
-    "stars": 2401,
-    "ts": 1797973699.657939,
+    "stars": 2411,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "boringmarketer/boring-marketing-skills": {
-    "stars": 1116,
-    "ts": 1797973699.657939,
+    "stars": 1138,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "AetherLabsAI/RSIAgent": {
     "stars": 640,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "datamllab/HarborRL": {
-    "stars": 582,
-    "ts": 1797973699.657939,
+    "stars": 596,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Fei-Craft/DS-Bot": {
-    "stars": 10908,
-    "ts": 1797973699.657939,
+    "stars": 10944,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "qier222/YesPlayMusic": {
-    "stars": 34151,
-    "ts": 1797973699.657939,
+    "stars": 34173,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "BeehiveInnovations/pal-mcp-server": {
-    "stars": 11930,
-    "ts": 1797973699.657939,
+    "stars": 11934,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "usamahz/cpu-performance-engineering": {
     "stars": 1178,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "21stware/bowel": {
-    "stars": 1600,
-    "ts": 1797973699.657939,
+    "stars": 1610,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "WeWorker/WeWorker": {
     "stars": 1155,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "mankidev/antialgorithm": {
-    "stars": 2150,
-    "ts": 1797973699.657939,
+    "stars": 2205,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "felipebasurto/unslop-ui": {
-    "stars": 1272,
-    "ts": 1797973699.657939,
+    "stars": 1277,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "google-research/paper-orchestra": {
-    "stars": 8158,
-    "ts": 1797973699.657939,
+    "stars": 8216,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "scasella/claude-flightdeck": {
-    "stars": 422,
-    "ts": 1797973699.657939,
+    "stars": 425,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "SXP-Simon/Panache": {
-    "stars": 1168,
-    "ts": 1797973699.657939,
+    "stars": 1178,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Dongbumlee/ontosmith": {
     "stars": 326,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "opensetlabs/openset-llm": {
-    "stars": 1933,
-    "ts": 1797973699.657939,
+    "stars": 1950,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "jammaru/sakutto": {
     "stars": 343,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "mutonby/openshorts": {
-    "stars": 10779,
-    "ts": 1797973699.657939,
+    "stars": 10798,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "alesha-pro/llm.asm": {
-    "stars": 9396,
-    "ts": 1797973699.657939,
+    "stars": 9438,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "qianyiai/KuroCat": {
-    "stars": 3662,
-    "ts": 1797973699.657939,
+    "stars": 3695,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "artemnovitckii/claude-animation-skills": {
-    "stars": 3587,
-    "ts": 1797973699.657939,
+    "stars": 3698,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "duyunzhoudyz/dyz-gongwen-skills": {
-    "stars": 1085,
-    "ts": 1797973699.657939,
+    "stars": 1091,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "nocobase/nocobase": {
-    "stars": 25341,
-    "ts": 1797973699.657939,
+    "stars": 25359,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "zhouxiaoka/autoclip": {
-    "stars": 24848,
-    "ts": 1797973699.657939,
+    "stars": 24934,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "nexu-io/opengame": {
-    "stars": 7467,
-    "ts": 1797973699.657939,
+    "stars": 7537,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "LunarXuan/image-prompt-reverse": {
-    "stars": 1575,
-    "ts": 1797973699.657939,
+    "stars": 1582,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "xikhar/papercraft": {
-    "stars": 5125,
-    "ts": 1797973699.657939,
+    "stars": 5171,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "alibaba/spring-ai-alibaba": {
-    "stars": 11277,
-    "ts": 1797973699.657939,
+    "stars": 11282,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ldjx7/multi-agent-account-manager": {
-    "stars": 1739,
-    "ts": 1797973699.657939,
+    "stars": 1857,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
-    "rank_surge": null
+    "rank_surge": 17
   },
   "oracle-devrel/oracle-ai-developer-hub": {
     "stars": 4525,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "modelsphere/modelsphere": {
-    "stars": 695,
-    "ts": 1797973699.657939,
+    "stars": 694,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "oss-invisible/playwright_mcp": {
-    "stars": 609,
-    "ts": 1797973699.657939,
+    "stars": 604,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "0xfe-project/eta": {
-    "stars": 604,
-    "ts": 1797973699.657939,
+    "stars": 618,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "dualface/kander": {
-    "stars": 359,
-    "ts": 1797973699.657939,
+    "stars": 363,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Burns1028/moa-plus": {
-    "stars": 626,
-    "ts": 1797973699.657939,
+    "stars": 644,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "gosom/google-maps-scraper": {
-    "stars": 8917,
-    "ts": 1797973699.657939,
+    "stars": 8944,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "sol1560/Captae": {
-    "stars": 2585,
-    "ts": 1797973699.657939,
+    "stars": 2615,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "cskwork/scopeweaver": {
     "stars": 1313,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "zuiho-kai/bothouse": {
     "stars": 372,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Johnson-Durui/ApexCluster": {
     "stars": 336,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "cloveric/tarobird": {
-    "stars": 851,
-    "ts": 1797973699.657939,
+    "stars": 869,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "erkamyaman/safe-anything": {
-    "stars": 1339,
-    "ts": 1797973699.657939,
+    "stars": 1348,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "emirmrkaljevic/usb-rea": {
-    "stars": 614,
-    "ts": 1797973699.657939,
+    "stars": 1319,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
-    "rank_surge": null
+    "rank_surge": 1
   },
   "hridaya423/phonedriver": {
-    "stars": 501,
-    "ts": 1797973699.657939,
+    "stars": 502,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "jaisurya-dev-art/rigby2d": {
-    "stars": 664,
-    "ts": 1797973699.657939,
+    "stars": 684,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "anthropics/claude-code-playground": {
-    "stars": 1781,
-    "ts": 1797973699.657939,
+    "stars": 1784,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "sun168567/cc-desk-tunnel": {
-    "stars": 1829,
-    "ts": 1797973699.657939,
+    "stars": 1842,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "AgriciDaniel/claude-seo": {
-    "stars": 36597,
-    "ts": 1797973699.657939,
+    "stars": 36694,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "erkamyaman/unslop-anything": {
-    "stars": 5082,
-    "ts": 1797973699.657939,
+    "stars": 5151,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Aenvo/MuseLink": {
-    "stars": 908,
-    "ts": 1797973699.657939,
-    "rank_velocity": null,
-    "rank_surge": null
-  },
-  "athola/claude-night-market": {
-    "stars": 361,
-    "ts": 1797973699.657939,
+    "stars": 913,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "everyinfra/seo-skills": {
-    "stars": 2020,
-    "ts": 1797973699.657939,
+    "stars": 2132,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": 25
   },
   "failsafe-security/artex": {
-    "stars": 1377,
-    "ts": 1797973699.657939,
+    "stars": 1395,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "infinitary-labs/infinitary-apps": {
-    "stars": 1811,
-    "ts": 1797973699.657939,
+    "stars": 1850,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "flyhero/antumi": {
-    "stars": 1374,
-    "ts": 1797973699.657939,
+    "stars": 1388,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "mocasus/unprompted": {
-    "stars": 740,
-    "ts": 1797973699.657939,
+    "stars": 742,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ankurmans/caldrin-search-oss": {
-    "stars": 941,
-    "ts": 1797973699.657939,
+    "stars": 943,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ItzCrazyKns/Vane": {
-    "stars": 38638,
-    "ts": 1797973699.657939,
+    "stars": 38655,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Luofeng-Cloud/WeChat-AI-AutoReply": {
-    "stars": 328,
-    "ts": 1797973699.657939,
+    "stars": 327,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "hindsightai/hindsight": {
-    "stars": 75873,
-    "ts": 1797973699.657939,
+    "stars": 76055,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "FutureMLS-Lab/FlashStates": {
     "stars": 451,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "achimala/dream-loop": {
-    "stars": 2862,
-    "ts": 1797973699.657939,
+    "stars": 2868,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "PaddlePaddle/PaddleOCR": {
-    "stars": 94846,
-    "ts": 1797973699.657939,
+    "stars": 94891,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "mttydev/miao": {
-    "stars": 538,
-    "ts": 1797973699.657939,
+    "stars": 539,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "henrydaum/second-brain": {
     "stars": 704,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "hyperbrowserai/HyperAgent": {
     "stars": 1646,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "microsoft/FreeHand": {
-    "stars": 14195,
-    "ts": 1797973699.657939,
+    "stars": 14379,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ZWD11/house-plan-designer": {
-    "stars": 1262,
-    "ts": 1797973699.657939,
+    "stars": 1295,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "corvo-technology/corvo-nfse": {
-    "stars": 576,
-    "ts": 1797973699.657939,
+    "stars": 577,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ShinMegamiBoson/lookatmyquant": {
-    "stars": 1494,
-    "ts": 1797973699.657939,
+    "stars": 1503,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ovis-sh/ovis": {
-    "stars": 2468,
-    "ts": 1797973699.657939,
+    "stars": 2476,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "openqodex/openqodex": {
-    "stars": 1679,
-    "ts": 1797973699.657939,
+    "stars": 1683,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "phuryn/product-engineering": {
-    "stars": 1275,
-    "ts": 1797973699.657939,
+    "stars": 1279,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "wangrongding/wechat-bot": {
-    "stars": 11640,
-    "ts": 1797973699.657939,
+    "stars": 11654,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "arwidcool/BetterSPICE": {
-    "stars": 848,
-    "ts": 1797973699.657939,
+    "stars": 865,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "weavon/weavon": {
-    "stars": 1392,
-    "ts": 1797973699.657939,
+    "stars": 1406,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "philippgille/chromem-go": {
     "stars": 1081,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "talgent-work/workbench": {
     "stars": 268,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "clipy-recorder/clipy": {
-    "stars": 5148,
-    "ts": 1797973699.657939,
+    "stars": 5216,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ibelick/skills": {
-    "stars": 3747,
-    "ts": 1797973699.657939,
+    "stars": 3781,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Aaryan1524/Visualize": {
-    "stars": 2581,
-    "ts": 1797973699.657939,
+    "stars": 2649,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Derrors/iphone-control": {
-    "stars": 735,
-    "ts": 1797973699.657939,
+    "stars": 762,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "thetahealth/ironm": {
-    "stars": 596,
-    "ts": 1797973699.657939,
+    "stars": 625,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "3dneweraai/3d-new-era-ai": {
-    "stars": 428,
-    "ts": 1797973699.657939,
+    "stars": 431,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Vibha-Ramprakash/claude-video-effects": {
-    "stars": 1644,
-    "ts": 1797973699.657939,
+    "stars": 1656,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "abdiraimov-otabek/dashboard-design-skill": {
-    "stars": 1647,
-    "ts": 1797973699.657939,
+    "stars": 1658,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "xikhar/pixelcore": {
-    "stars": 3452,
-    "ts": 1797973699.657939,
+    "stars": 3514,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "andrew-babo/muse4ai": {
-    "stars": 2811,
-    "ts": 1797973699.657939,
+    "stars": 2824,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "openJiuwen-ai/agent-security": {
-    "stars": 410,
-    "ts": 1797973699.657939,
+    "stars": 454,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
-    "rank_surge": null
+    "rank_surge": 12
   },
   "wrong-nebula/sculta": {
-    "stars": 36013,
-    "ts": 1797973699.657939,
-    "rank_velocity": 4,
+    "stars": 36776,
+    "ts": 1798059481.080857,
+    "rank_velocity": 6,
     "rank_surge": null
   },
   "morajabi/poo": {
-    "stars": 807,
-    "ts": 1797973699.657939,
+    "stars": 809,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "weaviate/weaviate-examples": {
     "stars": 330,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "sarvarbekabdupattoyev/dictator-win": {
-    "stars": 1295,
-    "ts": 1797973699.657939,
+    "stars": 1294,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Veloresearch/kinetic": {
-    "stars": 320,
-    "ts": 1797973699.657939,
+    "stars": 322,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "jackwener/OpenCLI": {
-    "stars": 33726,
-    "ts": 1797973699.657939,
+    "stars": 33749,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "mdpsec/bug-bounty-hunting-prompts": {
-    "stars": 1087,
-    "ts": 1797973699.657939,
+    "stars": 1125,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "QwinkleTee/fastsh": {
-    "stars": 2792,
-    "ts": 1797973699.657939,
+    "stars": 2808,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Fangx-AI/geo-doctor": {
     "stars": 605,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "sfumato-ai/seppia": {
-    "stars": 1023,
-    "ts": 1797973699.657939,
+    "stars": 1074,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
-    "rank_surge": 14
+    "rank_surge": null
   },
   "TobyWang1996/animon": {
-    "stars": 370,
-    "ts": 1797973699.657939,
+    "stars": 381,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "rush86999/atom": {
     "stars": 916,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "shogo-labs/shogo-ai": {
-    "stars": 409,
-    "ts": 1797973699.657939,
+    "stars": 410,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "cloudflare/security-audit-skill": {
-    "stars": 89638,
-    "ts": 1797973699.657939,
+    "stars": 89845,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "sybil-solutions/skill-distill": {
-    "stars": 1634,
-    "ts": 1797973699.657939,
+    "stars": 1645,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "mukul975/Anthropic-Cybersecurity-Skills": {
-    "stars": 38002,
-    "ts": 1797973699.657939,
+    "stars": 38056,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "sailry/sailry-harness": {
     "stars": 579,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "lefttosolve2/open-math-agents": {
-    "stars": 445,
-    "ts": 1797973699.657939,
+    "stars": 449,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ClickHouse/loom": {
-    "stars": 388,
-    "ts": 1797973699.657939,
+    "stars": 395,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
-    "rank_surge": 9
+    "rank_surge": null
   },
   "Covex-Code/covex-neuron": {
-    "stars": 3448,
-    "ts": 1797973699.657939,
+    "stars": 3446,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ningbainb/deepseek-harness-desktop": {
-    "stars": 1003,
-    "ts": 1797973699.657939,
+    "stars": 1004,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "dansugc/reverse-engineer-marketing": {
-    "stars": 1679,
-    "ts": 1797973699.657939,
+    "stars": 1683,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Misakago/langcore-live2d-studio": {
-    "stars": 3905,
-    "ts": 1797973699.657939,
+    "stars": 3978,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "bohr109/cs329z-learning-notes": {
-    "stars": 816,
-    "ts": 1797973699.657939,
+    "stars": 862,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
-    "rank_surge": null
+    "rank_surge": 23
   },
   "droidrun/mobilerun": {
-    "stars": 10455,
-    "ts": 1797973699.657939,
+    "stars": 10469,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "zapier/AutomationBench": {
-    "stars": 466,
-    "ts": 1797973699.657939,
+    "stars": 470,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "oxylabs/agent-browser": {
     "stars": 660,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "cosinusalpha/webctl": {
     "stars": 418,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Dodaios/ste80-humanizer": {
-    "stars": 1445,
-    "ts": 1797973699.657939,
+    "stars": 1452,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "maomada/KubeAtlas": {
     "stars": 338,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "yungSNAT/reformed-agent": {
-    "stars": 1146,
-    "ts": 1797973699.657939,
+    "stars": 1148,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
-    "rank_surge": 2
+    "rank_surge": null
   },
   "enwove/flyx": {
-    "stars": 403,
-    "ts": 1797973699.657939,
+    "stars": 414,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "sherwinvishesh/Intelligent-Model-Router": {
-    "stars": 1110,
-    "ts": 1797973699.657939,
+    "stars": 1107,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "DicSeek/gemlatch": {
-    "stars": 512,
-    "ts": 1797973699.657939,
+    "stars": 521,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "VoltAgent/claude-code-skills": {
-    "stars": 38488,
-    "ts": 1797973699.657939,
+    "stars": 38518,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "gogoymh/ontology-anything": {
-    "stars": 1789,
-    "ts": 1797973699.657939,
+    "stars": 1831,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "rlaope/deepseek-bot": {
     "stars": 306,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "niki914/zafiro": {
-    "stars": 439,
-    "ts": 1797973699.657939,
+    "stars": 441,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Exploit-Garbage/Plumb": {
-    "stars": 897,
-    "ts": 1797973699.657939,
+    "stars": 904,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "rryam/VecturaKit": {
     "stars": 329,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "GoogleCloudPlatform/knowledge-compiler": {
-    "stars": 431,
-    "ts": 1797973699.657939,
+    "stars": 434,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "mit-han-lab/EvolvingInfra": {
-    "stars": 466,
-    "ts": 1797973699.657939,
+    "stars": 465,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "walidboulanouar/freefall": {
-    "stars": 40066,
-    "ts": 1797973699.657939,
+    "stars": 41497,
+    "ts": 1798059481.080857,
     "rank_velocity": 2,
     "rank_surge": null
   },
   "Gradiated/grad": {
-    "stars": 1607,
-    "ts": 1797973699.657939,
+    "stars": 1659,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "clipy-recorder/video-to-markdown": {
-    "stars": 771,
-    "ts": 1797973699.657939,
+    "stars": 790,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
-    "rank_surge": 16
+    "rank_surge": null
   },
   "pguso/ai-agents-from-scratch": {
-    "stars": 4943,
-    "ts": 1797973699.657939,
+    "stars": 4944,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "codeWithNitish01/OpenUltron": {
-    "stars": 3064,
-    "ts": 1797973699.657939,
+    "stars": 3470,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
-    "rank_surge": 6
+    "rank_surge": 7
   },
   "openfilm/openfilm": {
-    "stars": 11094,
-    "ts": 1797973699.657939,
+    "stars": 11163,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "KnowifyLab/Understand-Anything": {
-    "stars": 97390,
-    "ts": 1797973699.657939,
+    "stars": 97479,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "jazzenchen/agent-hud-open": {
-    "stars": 1582,
-    "ts": 1797973699.657939,
+    "stars": 1728,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
-    "rank_surge": null
+    "rank_surge": 13
   },
   "mikutyan4/P-Accept": {
-    "stars": 1602,
-    "ts": 1797973699.657939,
+    "stars": 1640,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "future-agi/omega": {
-    "stars": 2822,
-    "ts": 1797973699.657939,
+    "stars": 2979,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
-    "rank_surge": 18
+    "rank_surge": 24
   },
   "RayVelez27/instalanding.ai": {
     "stars": 310,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ShawTim/gemini-app2api": {
-    "stars": 576,
-    "ts": 1797973699.657939,
+    "stars": 582,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "datawhalechina/happy-llm": {
-    "stars": 35417,
-    "ts": 1797973699.657939,
+    "stars": 35434,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "RustXNG/RustXNG": {
-    "stars": 1623,
-    "ts": 1797973699.657939,
+    "stars": 1651,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "yzsind/wodenbase": {
-    "stars": 533,
-    "ts": 1797973699.657939,
+    "stars": 544,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "lyonzin/knowledge-rag": {
     "stars": 319,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "SparkofSpike/Brain4Agent": {
-    "stars": 555,
-    "ts": 1797973699.657939,
+    "stars": 580,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "AtomicBot-ai/Atomic-Chat": {
-    "stars": 4269,
-    "ts": 1797973699.657939,
+    "stars": 4298,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "StanislavV01/pdfctx": {
-    "stars": 1105,
-    "ts": 1797973699.657939,
+    "stars": 1187,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
-    "rank_surge": null
+    "rank_surge": 15
   },
   "PopostAI/popost": {
-    "stars": 8799,
-    "ts": 1797973699.657939,
+    "stars": 9878,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
-    "rank_surge": 12
+    "rank_surge": 9
   },
   "darrenprx/lolPing": {
-    "stars": 1996,
-    "ts": 1797973699.657939,
+    "stars": 1998,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "doorlessai/explainer-video": {
-    "stars": 5357,
-    "ts": 1797973699.657939,
+    "stars": 5785,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
-    "rank_surge": 21
+    "rank_surge": 14
   },
   "TubeLabHQ/youtube-research-skills": {
-    "stars": 1725,
-    "ts": 1797973699.657939,
+    "stars": 1744,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "pibotspace/PiBot": {
-    "stars": 1032,
-    "ts": 1797973699.657939,
+    "stars": 1042,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ssesweb/local-mcp": {
-    "stars": 535,
-    "ts": 1797973699.657939,
+    "stars": 548,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "allswebtech/hoprig": {
-    "stars": 1181,
-    "ts": 1797973699.657939,
+    "stars": 1180,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "mirabase/mirabase": {
-    "stars": 1218,
-    "ts": 1797973699.657939,
+    "stars": 1290,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
-    "rank_surge": 10
+    "rank_surge": 19
   },
   "priyankavergadia/fde-cookbook": {
-    "stars": 357,
-    "ts": 1797973699.657939,
+    "stars": 364,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "didilili/mianstack": {
-    "stars": 326,
-    "ts": 1797973699.657939,
+    "stars": 327,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "tensorpass/aiconnect": {
-    "stars": 496,
-    "ts": 1797973699.657939,
+    "stars": 613,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
-    "rank_surge": 1
+    "rank_surge": 4
   },
   "dtyq/magic": {
-    "stars": 5091,
-    "ts": 1797973699.657939,
+    "stars": 5092,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "kurbaitaev/ghost-editor": {
-    "stars": 1501,
-    "ts": 1797973699.657939,
+    "stars": 1515,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "HyunSeob/droidpod": {
-    "stars": 871,
-    "ts": 1797973699.657939,
+    "stars": 921,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
-    "rank_surge": 5
+    "rank_surge": 22
   },
   "MiaoWuNYA/rikkahub-sillytavern-android": {
-    "stars": 309,
-    "ts": 1797973699.657939,
+    "stars": 312,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Generated-Computers/GCPU": {
-    "stars": 356,
-    "ts": 1797973699.657939,
+    "stars": 363,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "khoj-ai/khoj": {
-    "stars": 38517,
-    "ts": 1797973699.657939,
+    "stars": 38521,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "danielwh2/ply2d": {
-    "stars": 3037,
-    "ts": 1797973699.657939,
+    "stars": 3097,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "KettuAI/Kettu": {
-    "stars": 1695,
-    "ts": 1797973699.657939,
+    "stars": 1910,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
-    "rank_surge": null
+    "rank_surge": 8
   },
   "nexu-io/opentv": {
-    "stars": 2198,
-    "ts": 1797973699.657939,
+    "stars": 2337,
+    "ts": 1798059481.080857,
+    "rank_velocity": null,
+    "rank_surge": 18
+  },
+  "cayden970207/nb3-pixel-character-craft": {
+    "stars": 1605,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": 11
   },
-  "cayden970207/nb3-pixel-character-craft": {
-    "stars": 1448,
-    "ts": 1797973699.657939,
-    "rank_velocity": null,
-    "rank_surge": 17
-  },
   "jd-opensource/AnyDive": {
-    "stars": 735,
-    "ts": 1797973699.657939,
+    "stars": 763,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
-    "rank_surge": 20
+    "rank_surge": null
   },
   "AFangTeam/TriBody-Agents": {
-    "stars": 398,
-    "ts": 1797973699.657939,
+    "stars": 417,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "codepawl/crucible": {
-    "stars": 1236,
-    "ts": 1797973699.657939,
+    "stars": 1239,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Fazmin/AILearningGuide": {
     "stars": 330,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "pinecone-io/examples": {
     "stars": 3047,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ihou/DiffCode": {
-    "stars": 397,
-    "ts": 1797973699.657939,
+    "stars": 419,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
-    "rank_surge": 15
+    "rank_surge": null
   },
   "AIPexStudio/AIPex": {
     "stars": 1297,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "qybaihe/botark": {
-    "stars": 418,
-    "ts": 1797973699.657939,
+    "stars": 423,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "igorsyrbu/openboard": {
-    "stars": 1211,
-    "ts": 1797973699.657939,
+    "stars": 1282,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
-    "rank_surge": 4
+    "rank_surge": 20
   },
   "rustyardorg/rustyard": {
-    "stars": 1195,
-    "ts": 1797973699.657939,
+    "stars": 1361,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
-    "rank_surge": 7
+    "rank_surge": 6
   },
   "hridaya423/kelvin": {
-    "stars": 872,
-    "ts": 1797973699.657939,
+    "stars": 1004,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
-    "rank_surge": 8
+    "rank_surge": 5
   },
   "commithillproxy/arturia-augmented-voices": {
     "stars": 392,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Jagritii05/LocalPill": {
     "stars": 331,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ArtificialAnalysis/Tokedex": {
-    "stars": 321,
-    "ts": 1797973699.657939,
+    "stars": 333,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Armur-Ai/Pentest-Swarm-AI": {
-    "stars": 3802,
-    "ts": 1797973699.657939,
+    "stars": 3813,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "pardnchiu/Agenvoy": {
-    "stars": 746,
-    "ts": 1797973699.657939,
+    "stars": 748,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "TiElixir/blender-anything": {
-    "stars": 1961,
-    "ts": 1797973699.657939,
+    "stars": 2075,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
-    "rank_surge": 22
+    "rank_surge": 21
   },
   "Leonxlnx/cook": {
-    "stars": 1256,
-    "ts": 1797973699.657939,
+    "stars": 1262,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Moh4696/inkworks-skill": {
-    "stars": 1141,
-    "ts": 1797973699.657939,
+    "stars": 1160,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "chen9965/shift": {
-    "stars": 1406,
-    "ts": 1797973699.657939,
+    "stars": 1411,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "slow-app07/presonus-notion-7": {
     "stars": 393,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "corpdock-ai/corpdock": {
-    "stars": 475,
-    "ts": 1797973699.657939,
+    "stars": 588,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
-    "rank_surge": null
+    "rank_surge": 3
   },
   "tokenfunplus/cove": {
-    "stars": 303,
-    "ts": 1797973699.657939,
+    "stars": 272,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "tisfeng/Easydict": {
-    "stars": 15708,
-    "ts": 1797973699.657939,
+    "stars": 15721,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "OthersideAI/self-operating-computer": {
-    "stars": 10326,
-    "ts": 1797973699.657939,
+    "stars": 10327,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "mirli-ai/soundbox": {
-    "stars": 551,
-    "ts": 1797973699.657939,
+    "stars": 562,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "qdrant/qdrant-js": {
     "stars": 474,
-    "ts": 1797973699.657939,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "openai/evals": {
-    "stars": 19987,
-    "ts": 1797973699.657939,
+    "stars": 19990,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "BetaStreetOmnis/xhs_ai_publisher": {
-    "stars": 2104,
-    "ts": 1797973699.657939,
+    "stars": 2105,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "cutetailbud/ruyijs": {
-    "stars": 1685,
-    "ts": 1797973699.657939,
+    "stars": 1762,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "ccch1mneyyy/dsh-Go": {
-    "stars": 70300,
-    "ts": 1797973699.657939,
-    "rank_velocity": null,
+    "stars": 71275,
+    "ts": 1798059481.080857,
+    "rank_velocity": 4,
     "rank_surge": null
   },
   "cloudspannerecosystem/spannercg": {
-    "stars": 2220,
-    "ts": 1797973699.657939,
+    "stars": 3079,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
-    "rank_surge": null
+    "rank_surge": 2
   },
   "dabingfy-dot/solo-to-team-skills": {
-    "stars": 1240,
-    "ts": 1797973699.657939,
+    "stars": 1242,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "kriasoft/react-starter-kit": {
-    "stars": 23749,
-    "ts": 1797973699.657939,
+    "stars": 23751,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "bubu-brain-com/skills": {
-    "stars": 356,
-    "ts": 1797973699.657939,
+    "stars": 359,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   },
   "Riley-Coyote/mnemos-mcp": {
-    "stars": 300,
-    "ts": 1797973699.657939,
+    "stars": 302,
+    "ts": 1798059481.080857,
+    "rank_velocity": null,
+    "rank_surge": null
+  },
+  "JacobTheJacobs/claude-lean": {
+    "stars": 506,
+    "ts": 1798059481.080857,
+    "rank_velocity": null,
+    "rank_surge": null
+  },
+  "athola/night-market-flow": {
+    "stars": 363,
+    "ts": 1798059481.080857,
+    "rank_velocity": null,
+    "rank_surge": null
+  },
+  "modelscope/ms-swift": {
+    "stars": 16360,
+    "ts": 1798059481.080857,
+    "rank_velocity": null,
+    "rank_surge": null
+  },
+  "GUYI-AI/gugu": {
+    "stars": 526,
+    "ts": 1798059481.080857,
+    "rank_velocity": null,
+    "rank_surge": null
+  },
+  "thom-heinrich/piratecontextprotocol": {
+    "stars": 478,
+    "ts": 1798059481.080857,
+    "rank_velocity": null,
+    "rank_surge": null
+  },
+  "AetherLabsAI/GameAnything": {
+    "stars": 301,
+    "ts": 1798059481.080857,
     "rank_velocity": null,
     "rank_surge": null
   }

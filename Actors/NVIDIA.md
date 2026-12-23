@@ -3,7 +3,7 @@ id: actor-nvidia
 kind: company
 in_dictionary: true
 aliases: ["輝達", "英偉達"]
-generated_day: '2026-12-22'
+generated_day: '2026-12-23'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---
