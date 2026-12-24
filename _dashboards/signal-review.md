@@ -1,5 +1,5 @@
 ---
-generated_day: "2026-12-23"
+generated_day: "2026-12-24"
 ---
 
 # 待回答：我上次說要看什麼，結果呢
@@ -9,7 +9,7 @@ generated_day: "2026-12-23"
 
 **這一頁不判定任何事。** 它只是把該問的問題整理出來讓人回答。為什麼不自動判定，見 `docs/design/2026-08-11-theme-tracking-revisited.md`。
 
-待回答 **818** 則／已裁決 **26** 則。
+待回答 **819** 則／已裁決 **26** 則。
 
 回答方式：
 
@@ -30,8 +30,8 @@ python scripts/pulse-signal-review.py --answer <sid> \
 - **`model-research#0226329a`** — model-research
   > 看 OpenAI 12-22 那篇 safety case 有沒有交代「開跑或暫停」的判準、由誰決定，以及相對 9-28 早期指引改了什麼；沒有的話只算方針說明，不算已執行的做法。看 GPT-6.2 Cyber 有沒有公布評測成績、Daybreak Red 的申請條件與開放範圍，以及它跟 12-15 那篇 GPT-6 Cyber 評估 NGINX 弱點的關係。GPT-Ada 的物理成果、〈Updating Claudes Constitution〉與〈Expanding Safeguards Ai Research〉請讀原文，我們沒有內文可判斷。看 OpenAI 12-18 那篇監督量測有沒有公布樣本數、研究者認出決定的比例，以及「認出」是怎麼判的；它跟 12-14 那篇「維持在人類指揮下」的聲明對不對得上，要兩篇都讀過才知道。GPT-Live-1.2 的全雙工影片能力、開放方式與定價請看原文。Gemini Live 1、Live Duplex 1 與 Gemini Titanium 同樣請看原文。看 Granite Switch 4.1.2 有沒有說明「增強」的做法、支援哪些前沿模型，以及有無基準數字與授權。看 Gemini Decision 2 有沒有說明「決策」評的是什麼任務、附不附基準與開放方式。看 Text-to-Speech 三個模型有沒有列出支援語言、音質比較與授權。看 NGINX HTTP/2 那篇有沒有交代弱點編號、是否已修補，以及 GPT-6 Cyber 實際做到哪一步。看 Kumo-Labs 模型有沒有公布表格基準與權重。Anthropic 兩篇與 DeepMind 的 Gemini 4 科學研究文章請讀原文。看 OpenAI 12-14 那篇有沒有交代「維持在人類指揮下」的具體機制，例如哪些研究環節要人批准、誰來審；以及「不追求完全遞迴自我改進」是對未來的承諾，還是對現況的描述。看 GPT‑6.3 Astra 的 Terminal-Bench 4.1 成績有沒有附完整分數與測試設定，Gemini 4 Neon 與 Claude Fable 5.2 的對照數字是誰跑的，有沒有獨立測試跟進；價格、API 開放時間與上一版的差距也還沒看到。看 CryoAnalysisBench 有沒有公開題目與評分方式，以及「追平專家」在多少個結構、什麼難度上成立。看 TranscribePsy2 有沒有語言清單、尺寸與基準。看 SPECTER3 有沒有公布權重與前代比較。看 NVIDIA 那批開放模型有沒有名單、授權與可下載的權重。看聯合聲明有沒有附技術細節：受影響的密碼學元件、修補或緩解建議，以及測的是哪些未發布模型。其餘照舊：Qwen 4 的尺寸、授權與裝置端實測；VisionPsy2 是否真的壓在 10 億參數以下並附基準；Molmo 3 的權重是否開放、3D 定位有沒有量化成績；Ash 的硬體需求與可用方式；DR Tulu 2 的基準與 Model Risk Bench 的評測項目仍待補。
 
-- **`product-market#d10f5806`** — product-market
-  > 看 Financial Services 換上 GPT-6.3 Astra 後有沒有附財務任務的基準或客戶數字、哪些方案能用、價格有沒有變；沒有的話只算產品公告。〈Piloting A Speed Limit〉請看原文，我們沒有內文可判斷它是產品、政策還是內部試驗。看遊戲那則有沒有交代兩款遊戲是否公開上線、GPT-Ada 實際負責哪些環節、有沒有人工作業的比較；沒有的話只算廠商自述。看 Voyager 有沒有公布申請資格、名額、定價與開放時程，以及「下一波能力」指的是哪些模型。看 Marketing 外掛是對所有方案開放還是只給付費或企業版，有沒有定價，以及有沒有任何用戶拿出活動成效的數字；沒有的話只算產品公告。看財富顧問那則有沒有交代自建了哪些工具、用在哪些文書流程、客戶資料如何處理，以及有沒有可核對的工時數字；沒有的話只算廠商自述的客戶故事。看 PerfectTed、Brex、Deutsche Telekom 三篇有沒有附可核對的數字，例如省下的工時、審查量、通話量與延遲；沒有的話只算廠商自述的客戶故事。看 Brex 那篇對 Daybreak 的說明，確認它是公開產品還是內部試用。Lyria 4 與 Skydive 請看原文，我們沒有內文可判斷功能、定價與開放範圍。看 OpenAI 那份企業使用量報告有沒有附樣本、基數與「差距」的算法，以及是不是只涵蓋 OpenAI 自家客戶；沒有的話，只算廠商立場。看 NORAD 那三項互動是什麼、是否接在 ChatGPT 內，以及有沒有參與人數。看人權工作者那份資源是新產品、新設定，還是把既有說明整理在一起；看澳洲補充說明有沒有對應到實際的資料處理變更。看 Color 那篇有沒有交代用的是哪些開放模型，以及加快的幅度。看 OpenAI 與 Moonshot 那則有沒有交代合作方身分、觸發標準與申訴管道。看 Millennium 協議有沒有公布規模與部署範圍，Perplexity 案例有沒有附用量或成本數字；Nano Banana 3 的功能與定價請看原文。看加州方案有多少機關實際簽約、半價折扣的適用期限；看 dots 在 Plus 之外的開放範圍與定價；看 Salesforce 整合何時開放、哪些流程先上線；看 NVIDIA 新機器人模型與晶片的型號與供貨時間；Claude Design 的功能與定價請看原文。
+- **`product-market#ed6c16bb`** — product-market
+  > 看〈Animating worlds〉後續有沒有交代是否已開放使用、對哪些方案或對象、用的是哪個模型，以及有沒有創作者的實際成品；沒有的話只算預告。看 Financial Services 換上 GPT-6.3 Astra 後有沒有附財務任務的基準或客戶數字、哪些方案能用、價格有沒有變；沒有的話只算產品公告。〈Piloting A Speed Limit〉請看原文，我們沒有內文可判斷它是產品、政策還是內部試驗。看遊戲那則有沒有交代兩款遊戲是否公開上線、GPT-Ada 實際負責哪些環節、有沒有人工作業的比較；沒有的話只算廠商自述。看 Voyager 有沒有公布申請資格、名額、定價與開放時程，以及「下一波能力」指的是哪些模型。看 Marketing 外掛是對所有方案開放還是只給付費或企業版，有沒有定價與用戶的活動成效數字；沒有的話只算產品公告。看財富顧問、PerfectTed、Brex、Deutsche Telekom 幾篇有沒有附可核對的數字，例如省下的工時、審查量、通話量與延遲；沒有的話只算廠商自述的客戶故事。看 Brex 那篇對 Daybreak 的說明，確認它是公開產品還是內部試用。Lyria 4、Skydive、Nano Banana 3 與 Claude Design 請看原文，我們沒有內文可判斷功能、定價與開放範圍。看 OpenAI 那份企業使用量報告有沒有附樣本、基數與「差距」的算法，以及是不是只涵蓋自家客戶；沒有的話只算廠商立場。看 NORAD 那三項互動是什麼、是否接在 ChatGPT 內。看人權工作者資源是新產品還是把既有說明整理在一起，澳洲補充說明有沒有對應到實際的資料處理變更。看 OpenAI 與 Moonshot 那則有沒有交代合作方身分、觸發標準與申訴管道。看 Millennium 協議有沒有公布規模與部署範圍，Perplexity 與 Color 案例有沒有附用量、模型與加快幅度的數字。看加州方案有多少機關實際簽約、半價折扣的適用期限；看 dots 在 Plus 之外的開放範圍與定價；看 Salesforce 整合何時開放、哪些流程先上線；看 NVIDIA 新機器人模型與晶片的型號與供貨時間。
 
 - **`capital-evolution#ba6b748f`** — capital-evolution
   > 看 OpenAI 多倫多辦公室有沒有公布人數、投資規模與開張時程；沒有的話，只算據點消息，不算資本訊號。選舉後報告與〈Disrupting Deceptive Recruitment Russia〉都請看原文，確認它們跟這條線有沒有關係；沒有的話，是主線歸類要不要調整的問題，交給白天的人看。看 OpenAI 的舊金山貸款有沒有公布條件與首批動工的專案，以及資金是公司出還是另有出資方。〈Ipo Close〉請看原文，確認它講的是什麼、數字是多少；再對照 11 月 18 日的 IPO 定價公告，看發行規模與掛牌後表現。另看 AWS 與 OpenAI 公布的具體產品、區域與計價，以及 NVIDIA 是否給出廠址、產能與投資金額。
@@ -42,7 +42,7 @@ python scripts/pulse-signal-review.py --answer <sid> \
 - **`global-map#b4108729`** — global-map
   > 看 NVIDIA 阿拉伯語那篇有沒有附辨識錯誤率、方言涵蓋範圍，以及「提示語言」影響多大；沒有數字的話，它歸在這條線的理由偏弱，主線歸類可由白天的人再看。〈The judgement bubble〉看全文有沒有談到特定國家或制度，沒有的話，它不算區域落地，主線歸類同樣交給白天的人。看 CANOS 有沒有點名合作的電網業者與地區，以及毫秒級緩解壅塞是實測還是模擬；沒有的話先當研究發表。看 Genesis Mission 是否公布專案清單、經費與已產出的成果；看智利合作是否公布預算、參與的政府部門與首批新創名單；看北約合作是否公布參與機構與第一批可驗證的漏洞發現與修補成果；看 King's Trust 課程是否開跑、首批受訓人數；看 Anthropic 加拿大那篇原文是投資、合作還是據點；看韓國業者後續是否公布與 NVIDIA 的機器人或實體 AI 專案。
 
-## 事件層（812）
+## 事件層（813）
 
 - **`evt-2026-07-07-81e525#9653fa46`** — evt-2026-07-07-81e525
   > 獨立的 agent 工作負載 benchmark、Vera 的實際規格與供貨時間。
@@ -2479,3 +2479,6 @@ python scripts/pulse-signal-review.py --answer <sid> \
 
 - **`evt-2026-12-22-dbbda5#45c7aa0a`** — evt-2026-12-22-dbbda5
   > OpenAI 是否公開一份實際的 safety case 範例或暫停紀錄，以及其他前沿實驗室是否發表可對照的框架。
+
+- **`evt-2026-12-23-4c4d2b#c2a70d1d`** — evt-2026-12-23-4c4d2b
+  > OpenAI 是否公布這項功能的名稱、開放對象與時程，以及「可編輯」具體指哪些元素（角色、鏡頭、時間軸等）；原文見 https://openai.com/index/animating-worlds。

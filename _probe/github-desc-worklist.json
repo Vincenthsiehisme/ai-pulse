@@ -1,128 +1,74 @@
 [
   {
-    "full_name": "ccch1mneyyy/dsh-Go",
-    "desc": "dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。",
-    "language": "Dart",
+    "full_name": "thom-heinrich/piratecontextprotocol",
+    "desc": "A link is all you need to connect your LLM to anything you control. That's the premise behind PCP (Pirate Context Protocol). No plugin, SDK, or vendor approval. PCP writes over GET (we know it's evil) because opening a link is the one thing almost every AI agent can do. Created by Thom Heinrich.",
+    "language": "Python",
     "topics": [
-      "ai-agent",
-      "android",
-      "android-app",
-      "coding-agent",
-      "deepseek",
-      "deepseek-harness"
+      "agent-to-agent",
+      "ai-agents",
+      "capability-urls",
+      "hypermedia",
+      "llm",
+      "mcp"
     ],
-    "stars": 71275,
-    "url": "https://github.com/ccch1mneyyy/dsh-Go",
+    "stars": 760,
+    "url": "https://github.com/thom-heinrich/piratecontextprotocol",
     "stale_zh": null
   },
   {
-    "full_name": "cutetailbud/ruyijs",
-    "desc": "This is a lightweight, headless browser purpose-built for AI agents (such as Codex or Claude Code) to perform browser automation tasks; it is designed to navigate through various web protection systems, login processes, and reverse-engineering scenarios",
+    "full_name": "HKUDS/DeepTutor",
+    "desc": "DeepTutor: Lifelong Personalized Tutoring. Open-Source Home: https://deeptutor.info",
+    "language": "Python",
+    "topics": [
+      "ai-agents",
+      "ai-tutor",
+      "clawbot",
+      "cli-tool",
+      "deepresearch",
+      "interactive-learning"
+    ],
+    "stars": 69067,
+    "url": "https://github.com/HKUDS/DeepTutor",
+    "stale_zh": "DeepTutor：終身個人化家教，開源，文件在 https://deeptutor.info"
+  },
+  {
+    "full_name": "sfumato-ai/seppia",
+    "desc": "Bare-metal C++20/CUDA LLM inference for Qwen4-35B-A3B, Qwen3.6-35B-A3B, NemoChonk-Nano-95B-A7B, Muse-Glimmer-1.5-30B & Inkling-2-Mini — 718 tok/s live chat (906 tok/s code DFlash2, 787 tok/s Native MTP), 1M context + Vision on one 24 GiB GPU, zero Python",
     "language": "C++",
     "topics": [
-      "anti-bot",
-      "automation",
-      "firefox",
-      "headless-browser",
-      "javascript",
-      "python"
+      "blackwell",
+      "cplusplus",
+      "cuda",
+      "gguf",
+      "inference",
+      "inkling"
     ],
-    "stars": 1762,
-    "url": "https://github.com/cutetailbud/ruyijs",
-    "stale_zh": null
+    "stars": 1115,
+    "url": "https://github.com/sfumato-ai/seppia",
+    "stale_zh": "C++20/CUDA LLM 推論，單張 24 GiB GPU 跑 Qwen4-35B-A3B 達 718 tok/s"
   },
   {
-    "full_name": "cloudspannerecosystem/spannercg",
-    "desc": "Spanner Code Graph empowers coding agents with enterprise codebase context.",
-    "language": "TypeScript",
-    "topics": [
-      "code-graph",
-      "code-graphs",
-      "spanner-graph"
-    ],
-    "stars": 3079,
-    "url": "https://github.com/cloudspannerecosystem/spannercg",
-    "stale_zh": null
-  },
-  {
-    "full_name": "KettuAI/Kettu",
-    "desc": "Beauty is productivity. Claude Code, Codex, OpenCode, Pi and 40+ more coding agents, side by side in one window.",
-    "language": "TypeScript",
-    "topics": [
-      "agent-client-protocol",
-      "agentic-coding",
-      "ai-agents",
-      "ai-coding",
-      "claude-code",
-      "codex"
-    ],
-    "stars": 1910,
-    "url": "https://github.com/KettuAI/Kettu",
-    "stale_zh": null
-  },
-  {
-    "full_name": "cheaper-inference/OmniRoute",
-    "desc": "~11.8B free tokens a month. 541 providers, 78 with free access. 311 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware fallback, caching, token compression, encrypted keys. Free and open source (MIT). Works with Claude Code, Codex, Cursor, Cline and Copilot.",
-    "language": "TypeScript",
-    "topics": [
-      "a2a",
-      "ai-agents",
-      "ai-gateway",
-      "anthropic",
-      "claude",
-      "claude-code"
-    ],
-    "stars": 95910,
-    "url": "https://github.com/cheaper-inference/OmniRoute",
-    "stale_zh": "每月約 11.8B 免費 token，540 家供應商，單一 OpenAI 相容端點，MIT 開源"
-  },
-  {
-    "full_name": "jazzenchen/agent-hud-open",
-    "desc": "A HUD for Claude Code, Codex and 25 more coding agents. Know your quotas, tokens and sessions at a glance, answer requests and jump back in one click. On Mac, Windows and Linux, your phone and your watch.",
+    "full_name": "Zleap-AI/SAG-Wiki",
+    "desc": "A free, open-source platform for managing knowledge locally",
     "language": "Rust",
     "topics": [
-      "ai-agents",
-      "antigravity",
-      "apple-watch",
-      "claude-code",
-      "codex",
-      "coding-agents"
+      "knowledge-base",
+      "knowledge-graph",
+      "rag",
+      "rust",
+      "sag",
+      "sag-wiki"
     ],
-    "stars": 1728,
-    "url": "https://github.com/jazzenchen/agent-hud-open",
-    "stale_zh": null
-  },
-  {
-    "full_name": "AFangTeam/TriBody-Agents",
-    "desc": "Multi-agent cockpit and 3D orbit with automatic Antigravity quota and activity tracking. 三体多 Agent 监工台，自动同步反重力额度与忙闲。",
-    "language": "Python",
-    "topics": [
-      "3d-visualization",
-      "ai-agents",
-      "claude",
-      "cockpit",
-      "codex",
-      "developer-tools"
-    ],
-    "stars": 417,
-    "url": "https://github.com/AFangTeam/TriBody-Agents",
-    "stale_zh": null
-  },
-  {
-    "full_name": "openJiuwen-ai/agent-security",
-    "desc": "agent-security is openJiuwen's defense-in-depth capability repository designed for agents. Through the coordination of multi-layered capabilities—such as action decision-making, threat perception, and sandbox isolation—it provides endogenous, full-lifecycle security protection for agents.",
-    "language": "Python",
-    "topics": [],
-    "stars": 454,
-    "url": "https://github.com/openJiuwen-ai/agent-security",
-    "stale_zh": null
+    "stars": 2253,
+    "url": "https://github.com/Zleap-AI/SAG-Wiki",
+    "stale_zh": "給人和 agent 用的輕量知識庫，主打索引快、檢索準"
   },
   {
     "full_name": "ldjx7/multi-agent-account-manager",
     "desc": "",
     "language": "Rust",
     "topics": [],
-    "stars": 1857,
+    "stars": 1958,
     "url": "https://github.com/ldjx7/multi-agent-account-manager",
     "stale_zh": null
   }

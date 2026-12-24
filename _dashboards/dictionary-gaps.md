@@ -1,11 +1,11 @@
 ---
-generated_day: '2026-12-23'
+generated_day: '2026-12-24'
 generator: scripts/pulse-dictionary-gaps.py
 ---
 
 # 字典補漏候選（跨天累積）
 
-語料範圍：**145 天**（2026-07-24 … 2026-12-23），去重後 **9603** 列。
+語料範圍：**146 天**（2026-07-24 … 2026-12-24），去重後 **9649** 列。
 晉升門檻：跨 ≥2 來源、≥3 次（`gate.yaml` 的 `clustering.unknown_entity`，與 `_probe/<日>/report.md`
 的當班區塊讀同一份）。
 
@@ -17,11 +17,11 @@ generator: scripts/pulse-dictionary-gaps.py
 
 | 候選 | 次數 | 來源數 |
 |---|---|---|
-| Show HN | 296 | 2 |
+| Show HN | 299 | 2 |
 | Apple | 198 | 7 |
 | Amazon | 168 | 7 |
-| Jensen Huang | 98 | 7 |
-| Here | 93 | 9 |
+| Jensen Huang | 99 | 7 |
+| Here | 94 | 9 |
 | There | 90 | 10 |
 | CEO | 82 | 7 |
 | LLM | 81 | 13 |
@@ -29,14 +29,14 @@ generator: scripts/pulse-dictionary-gaps.py
 | They | 78 | 9 |
 | After | 75 | 6 |
 | September | 74 | 8 |
+| U.S | 74 | 8 |
 | China | 74 | 9 |
-| U.S | 73 | 8 |
+| One | 73 | 11 |
 | Muse | 73 | 6 |
-| One | 72 | 11 |
 | Trump | 68 | 5 |
 | November | 68 | 8 |
-| October | 63 | 8 |
-| Linux | 61 | 6 |
+| October | 64 | 8 |
+| Linux | 62 | 6 |
 | Huang | 61 | 6 |
 | With | 58 | 10 |
 | Pro | 58 | 9 |
@@ -44,38 +44,38 @@ generator: scripts/pulse-dictionary-gaps.py
 | Python | 56 | 5 |
 | Chinese | 52 | 8 |
 | Rust | 52 | 3 |
-| Android | 51 | 4 |
+| Android | 52 | 4 |
+| Windows | 51 | 6 |
 | San Francisco | 50 | 10 |
-| Windows | 50 | 6 |
 | AI-generated | 49 | 9 |
 | AI-powered | 48 | 10 |
 | July | 46 | 10 |
 | These | 46 | 8 |
 | Astra | 45 | 7 |
+| SpaceX | 44 | 9 |
 | Last | 44 | 7 |
-| SpaceX | 42 | 9 |
 | IPO | 42 | 9 |
 | Best Buy | 41 | 2 |
 | Tuesday | 40 | 7 |
 | Learn | 40 | 6 |
 | API | 40 | 6 |
 | Wednesday | 39 | 5 |
+| Ask HN | 39 | 2 |
 | Monday | 38 | 7 |
 | YouTube | 38 | 7 |
-| Ask HN | 38 | 2 |
 | August | 38 | 8 |
 | Building | 37 | 14 |
+| Elon Musk | 37 | 5 |
 | While | 37 | 4 |
 | Research | 36 | 8 |
-| Elon Musk | 36 | 5 |
+| Europe | 35 | 9 |
 | June | 35 | 7 |
+| December | 35 | 7 |
+| Opus | 35 | 7 |
 | Mac | 35 | 5 |
 | Samsung | 35 | 5 |
 | Friday | 35 | 4 |
-| Europe | 34 | 9 |
 | Some | 34 | 9 |
-| December | 34 | 7 |
-| Opus | 34 | 7 |
 | Xbox | 34 | 2 |
 
 ## 單來源高頻（觀察用，不列入晉升）
@@ -89,7 +89,7 @@ generator: scripts/pulse-dictionary-gaps.py
 |---|---|---|
 | The Download | 111 | src-media-mit-techreview |
 | TechCrunch Disrupt | 77 | src-media-techcrunch |
-| Datasette | 54 | src-kol-simonwillison |
+| Datasette | 55 | src-kol-simonwillison |
 | Tags | 53 | src-kol-simonwillison |
 | A Blog | 48 | src-hf-blog |
 | Hi HN | 38 | src-hn-frontpage |
@@ -109,9 +109,9 @@ generator: scripts/pulse-dictionary-gaps.py
 | Verge-iest | 18 | src-media-theverge |
 | Installer | 18 | src-media-theverge |
 | The Algorithm | 17 | src-media-mit-techreview |
+| Datasette Advent Day | 17 | src-kol-simonwillison |
 | Roundtables | 16 | src-media-mit-techreview |
 | Verge | 16 | src-media-theverge |
-| Datasette Advent Day | 16 | src-kol-simonwillison |
 | PlayStation | 15 | src-media-theverge |
 | FCC | 14 | src-media-theverge |
 | VCs | 13 | src-media-techcrunch |
@@ -130,6 +130,7 @@ generator: scripts/pulse-dictionary-gaps.py
 | Startup Battlefield | 10 | src-media-techcrunch |
 | Moscone West | 10 | src-media-techcrunch |
 | October Prime Day | 10 | src-media-theverge |
+| Tell HN | 10 | src-hn-frontpage |
 | AMENDMENTS | 9 | src-ep-itre |
 | Establishing | 9 | src-ep-itre |
 | Regulations | 9 | src-ep-itre |
@@ -137,7 +138,6 @@ generator: scripts/pulse-dictionary-gaps.py
 | Related | 9 | src-hn-frontpage |
 | Decoder | 9 | src-media-theverge |
 | YC S23 | 9 | src-hn-frontpage |
-| Tell HN | 9 | src-hn-frontpage |
 | At TechCrunch Disrupt | 8 | src-media-techcrunch |
 | Woot | 8 | src-media-theverge |
 | Bose | 8 | src-media-theverge |
