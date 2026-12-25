@@ -1,5 +1,69 @@
 [
   {
+    "full_name": "erfanzar/inferrax",
+    "desc": "Independent Rust + Metal 4.1 LLM inference and serving engine for Apple Silicon — runs 95B MoE models in ~23 GiB RAM",
+    "language": "Rust",
+    "topics": [
+      "anthropic-api",
+      "apple-silicon",
+      "inference",
+      "llm",
+      "metal",
+      "mlx"
+    ],
+    "stars": 790,
+    "url": "https://github.com/erfanzar/inferrax",
+    "stale_zh": null
+  },
+  {
+    "full_name": "ghorbelhamdi/buddy-android",
+    "desc": "Android AI assistant in a floating bubble: Claude Code, Codex, OpenCode, Hermes, Gemini (Antigravity CLI) or Grok use your phone for you: read the screen, tap, type. On your own plan or a model on the phone. Open source, no root, no PC.",
+    "language": "Java",
+    "topics": [
+      "accessibility",
+      "ai-agent",
+      "ai-assistant",
+      "android",
+      "android-app",
+      "android-automation"
+    ],
+    "stars": 686,
+    "url": "https://github.com/ghorbelhamdi/buddy-android",
+    "stale_zh": "Android 浮動泡泡 AI 助理，讓 Claude Code、Codex 等替你讀螢幕、點按、輸入，開源免 root"
+  },
+  {
+    "full_name": "LodyAI/Lody",
+    "desc": "Open-source (Apache-2.0) workspace for Claude Code, Codex, Antigravity & ACP coding agents on desktop & mobile — parallel Git worktrees, local-first sync, and team session sharing.",
+    "language": "TypeScript",
+    "topics": [
+      "agent",
+      "agentic-workflow",
+      "coding-agent",
+      "collaboration",
+      "local-first",
+      "multi-agent"
+    ],
+    "stars": 2160,
+    "url": "https://github.com/LodyAI/Lody",
+    "stale_zh": "讓團隊在手機與桌面共用 coding agent"
+  },
+  {
+    "full_name": "clipy-recorder/video-to-markdown",
+    "desc": "Convert video to Markdown for AI agents: YouTube to Markdown, Loom or MP4, with a timestamped transcript, key moments and screenshots. Open source, no account.",
+    "language": "Shell",
+    "topics": [
+      "ai-agents",
+      "arec",
+      "claude-code",
+      "cli",
+      "clipy",
+      "codex"
+    ],
+    "stars": 962,
+    "url": "https://github.com/clipy-recorder/video-to-markdown",
+    "stale_zh": "YouTube、Loom、MP4 轉成 AI agent 讀的 Markdown：逐字稿、重點時刻、截圖，開源免帳號"
+  },
+  {
     "full_name": "thom-heinrich/piratecontextprotocol",
     "desc": "A link is all you need to connect your LLM to anything you control. That's the premise behind PCP (Pirate Context Protocol). No plugin, SDK, or vendor approval. PCP writes over GET (we know it's evil) because opening a link is the one thing almost every AI agent can do. Created by Thom Heinrich.",
     "language": "Python",
@@ -11,8 +75,24 @@
       "llm",
       "mcp"
     ],
-    "stars": 760,
+    "stars": 900,
     "url": "https://github.com/thom-heinrich/piratecontextprotocol",
+    "stale_zh": null
+  },
+  {
+    "full_name": "Labsandwhite66/tal-u-no-lx",
+    "desc": "For Windows users who want local AI without setup, Tal U No Lx runs a self-contained LLM workspace on your own machine.",
+    "language": "Rust",
+    "topics": [
+      "linux",
+      "music-production",
+      "no-lx",
+      "synthesizer",
+      "tal",
+      "tal-u"
+    ],
+    "stars": 409,
+    "url": "https://github.com/Labsandwhite66/tal-u-no-lx",
     "stale_zh": null
   },
   {
@@ -27,9 +107,25 @@
       "deepresearch",
       "interactive-learning"
     ],
-    "stars": 69067,
+    "stars": 69208,
     "url": "https://github.com/HKUDS/DeepTutor",
     "stale_zh": "DeepTutor：終身個人化家教，開源，文件在 https://deeptutor.info"
+  },
+  {
+    "full_name": "mirabase/mirabase",
+    "desc": "Open-source memory and context system for AI agents: files in, context out. Versioned files, searchable knowledge and long-term memory, compiled into one cited, token-budgeted context pack per task. One Space shared by Claude Code, Codex, Cursor and any MCP client.",
+    "language": "TypeScript",
+    "topics": [
+      "agent-context",
+      "agent-memory",
+      "agentic-rag",
+      "ai-agents",
+      "ai-memory",
+      "claude-code"
+    ],
+    "stars": 1630,
+    "url": "https://github.com/mirabase/mirabase",
+    "stale_zh": "開源 AI agent context 系統：Context Compiler 把檔案與記憶編成附出處的 pack"
   },
   {
     "full_name": "sfumato-ai/seppia",
@@ -43,7 +139,7 @@
       "inference",
       "inkling"
     ],
-    "stars": 1115,
+    "stars": 1167,
     "url": "https://github.com/sfumato-ai/seppia",
     "stale_zh": "C++20/CUDA LLM 推論，單張 24 GiB GPU 跑 Qwen4-35B-A3B 達 718 tok/s"
   },
@@ -59,17 +155,72 @@
       "sag",
       "sag-wiki"
     ],
-    "stars": 2253,
+    "stars": 2262,
     "url": "https://github.com/Zleap-AI/SAG-Wiki",
     "stale_zh": "給人和 agent 用的輕量知識庫，主打索引快、檢索準"
   },
   {
-    "full_name": "ldjx7/multi-agent-account-manager",
-    "desc": "",
+    "full_name": "cloveric/tarobird",
+    "desc": "Open-source, self-hosted ADE (agentic development environment) that works like a chat app (IM). Run Claude Code, Codex, Antigravity and other CLI agents on your computer and remote control them from your phone. Free on macOS, Windows, iOS, Android.",
+    "language": "TypeScript",
+    "topics": [
+      "ade",
+      "agent-orchestration",
+      "agentic-development-environment",
+      "ai-agents",
+      "ai-assistant",
+      "antigravity"
+    ],
+    "stars": 921,
+    "url": "https://github.com/cloveric/tarobird",
+    "stale_zh": "開源自架的 ADE，像聊天 app 一樣操作，支援 Codex、Claude Code，手機可接手任務"
+  },
+  {
+    "full_name": "clipy-recorder/clipy",
+    "desc": "Open-source AI screen recorder and Loom alternative for Mac, Windows and Linux. Record your screen and talk: AI agents like Claude Code, Codex and Cursor get the transcript, key moments and screenshots.",
     "language": "Rust",
-    "topics": [],
-    "stars": 1958,
-    "url": "https://github.com/ldjx7/multi-agent-account-manager",
+    "topics": [
+      "ai-agents",
+      "ai-screen-recorder",
+      "claude-code",
+      "claude-code-mod",
+      "claude-code-plugin",
+      "codex"
+    ],
+    "stars": 5784,
+    "url": "https://github.com/clipy-recorder/clipy",
+    "stale_zh": "開源 AI 螢幕錄影：邊錄邊講，Claude Code、Codex 等 agent 取得逐字稿與截圖"
+  },
+  {
+    "full_name": "av/harbor",
+    "desc": "Stop configuring your AI stack. Start using it. One command brings a complete pre-wired LLM stack with hundreds of services to explore.",
+    "language": "Python",
+    "topics": [
+      "cli",
+      "docker",
+      "docker-compose",
+      "llm",
+      "tools",
+      "ai"
+    ],
+    "stars": 3359,
+    "url": "https://github.com/av/harbor",
+    "stale_zh": null
+  },
+  {
+    "full_name": "bpx03/QEngine",
+    "desc": "Fast open-source (MIT) LLM engine for NVIDIA RTX 3000/4000/5000 cards, Linux and Windows. Runs Mistral 5 Nano, Muse Glimmer 1.5, Qwen4-35B-A3B, Qwen3.8-27B, Qwen3.8-Flash-Next, DeepSeek-V4.1-Flash, GLM-5.3-Flash, gpt-oss-120B and Inkling-2-Mini on one to three 24 GB cards. OpenAI and Anthropic API, up to 1M context.",
+    "language": "C++",
+    "topics": [
+      "anthropic-api",
+      "cuda",
+      "deepseek",
+      "glm",
+      "gpt-oss",
+      "llm"
+    ],
+    "stars": 311,
+    "url": "https://github.com/bpx03/QEngine",
     "stale_zh": null
   }
 ]

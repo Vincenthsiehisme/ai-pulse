@@ -1,11 +1,11 @@
 ---
-generated_day: '2026-12-24'
+generated_day: '2026-12-25'
 generator: scripts/pulse-dictionary-gaps.py
 ---
 
 # 字典補漏候選（跨天累積）
 
-語料範圍：**146 天**（2026-07-24 … 2026-12-24），去重後 **9649** 列。
+語料範圍：**147 天**（2026-07-24 … 2026-12-25），去重後 **9686** 列。
 晉升門檻：跨 ≥2 來源、≥3 次（`gate.yaml` 的 `clustering.unknown_entity`，與 `_probe/<日>/report.md`
 的當班區塊讀同一份）。
 
@@ -17,20 +17,20 @@ generator: scripts/pulse-dictionary-gaps.py
 
 | 候選 | 次數 | 來源數 |
 |---|---|---|
-| Show HN | 299 | 2 |
+| Show HN | 303 | 2 |
 | Apple | 198 | 7 |
 | Amazon | 168 | 7 |
-| Jensen Huang | 99 | 7 |
+| Jensen Huang | 100 | 7 |
 | Here | 94 | 9 |
 | There | 90 | 10 |
 | CEO | 82 | 7 |
 | LLM | 81 | 13 |
 | LLMs | 81 | 14 |
-| They | 78 | 9 |
+| They | 79 | 9 |
+| China | 75 | 9 |
 | After | 75 | 6 |
 | September | 74 | 8 |
 | U.S | 74 | 8 |
-| China | 74 | 9 |
 | One | 73 | 11 |
 | Muse | 73 | 6 |
 | Trump | 68 | 5 |
@@ -38,13 +38,13 @@ generator: scripts/pulse-dictionary-gaps.py
 | October | 64 | 8 |
 | Linux | 62 | 6 |
 | Huang | 61 | 6 |
-| With | 58 | 10 |
+| With | 59 | 10 |
 | Pro | 58 | 9 |
 | When | 57 | 13 |
 | Python | 56 | 5 |
+| Android | 53 | 4 |
 | Chinese | 52 | 8 |
 | Rust | 52 | 3 |
-| Android | 52 | 4 |
 | Windows | 51 | 6 |
 | San Francisco | 50 | 10 |
 | AI-generated | 49 | 9 |
@@ -54,13 +54,14 @@ generator: scripts/pulse-dictionary-gaps.py
 | Astra | 45 | 7 |
 | SpaceX | 44 | 9 |
 | Last | 44 | 7 |
+| Ask HN | 42 | 2 |
 | IPO | 42 | 9 |
 | Best Buy | 41 | 2 |
 | Tuesday | 40 | 7 |
 | Learn | 40 | 6 |
 | API | 40 | 6 |
 | Wednesday | 39 | 5 |
-| Ask HN | 39 | 2 |
+| Opus | 39 | 7 |
 | Monday | 38 | 7 |
 | YouTube | 38 | 7 |
 | August | 38 | 8 |
@@ -70,12 +71,11 @@ generator: scripts/pulse-dictionary-gaps.py
 | Research | 36 | 8 |
 | Europe | 35 | 9 |
 | June | 35 | 7 |
+| Some | 35 | 9 |
 | December | 35 | 7 |
-| Opus | 35 | 7 |
 | Mac | 35 | 5 |
 | Samsung | 35 | 5 |
 | Friday | 35 | 4 |
-| Some | 34 | 9 |
 | Xbox | 34 | 2 |
 
 ## 單來源高頻（觀察用，不列入晉升）
@@ -89,8 +89,8 @@ generator: scripts/pulse-dictionary-gaps.py
 |---|---|---|
 | The Download | 111 | src-media-mit-techreview |
 | TechCrunch Disrupt | 77 | src-media-techcrunch |
-| Datasette | 55 | src-kol-simonwillison |
-| Tags | 53 | src-kol-simonwillison |
+| Datasette | 56 | src-kol-simonwillison |
+| Tags | 54 | src-kol-simonwillison |
 | A Blog | 48 | src-hf-blog |
 | Hi HN | 38 | src-hn-frontpage |
 | The Verge | 34 | src-media-theverge |
@@ -99,17 +99,17 @@ generator: scripts/pulse-dictionary-gaps.py
 | Opt | 31 | src-media-theverge |
 | Launch HN | 31 | src-hn-frontpage |
 | Import AI | 24 | src-kol-importai |
+| Highlights | 23 | src-gh-vllm-releases |
 | Is Hiring | 23 | src-hn-frontpage |
-| Highlights | 22 | src-gh-vllm-releases |
 | Hey HN | 21 | src-hn-frontpage |
 | The Stepback | 20 | src-media-theverge |
 | GeForce NOW | 19 | src-nvidia-blog |
+| Datasette Advent Day | 19 | src-kol-simonwillison |
 | Datasette Agent | 18 | src-kol-simonwillison |
 | Installer No | 18 | src-media-theverge |
 | Verge-iest | 18 | src-media-theverge |
 | Installer | 18 | src-media-theverge |
 | The Algorithm | 17 | src-media-mit-techreview |
-| Datasette Advent Day | 17 | src-kol-simonwillison |
 | Roundtables | 16 | src-media-mit-techreview |
 | Verge | 16 | src-media-theverge |
 | PlayStation | 15 | src-media-theverge |

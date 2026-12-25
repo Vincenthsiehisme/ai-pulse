@@ -17,7 +17,7 @@ can_satisfy_primary: false
 endpoint: "https://arstechnica.com/ai/feed/"
 robots_checked_day: "2026-12-20"
 first_fetch_at: "2026-07-26"
-last_observed_day: "2026-12-24"
+last_observed_day: "2026-12-25"
 items_observed: 345
 events_bound: 11
 events_published: 11
