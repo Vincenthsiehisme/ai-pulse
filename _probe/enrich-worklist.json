@@ -1,19 +1,49 @@
 [
   {
-    "id": "evt-2026-12-23-4c4d2b",
-    "path": "evt-2026-12-23-4c4d2b.md",
-    "title": "Animating worlds",
+    "id": "evt-2026-12-23-1060f6",
+    "path": "evt-2026-12-23-1060f6.md",
+    "title": "A Sonnet for Another Machine",
     "fingerprint": null,
     "facet": "update",
-    "company_guess": "industry",
+    "company_guess": "OpenAI",
     "independent_sources": 1,
     "tier_evidence": 1,
     "evidence": [
       {
         "source_id": "src-openai-blog",
-        "url": "https://openai.com/index/animating-worlds",
-        "title": "Animating worlds",
-        "summary": " A deeper preview of how artists can use AI to create and refine fully editable animations. ",
+        "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+        "title": "A Sonnet for Another Machine",
+        "summary": " OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control. ",
+        "availability": "has_text",
+        "availability_reason": "",
+        "writing_hint": "內容在手上，照證據寫。"
+      }
+    ],
+    "availability": {
+      "counts": {
+        "has_text": 1,
+        "unfetched": 0,
+        "withheld": 0
+      },
+      "needs_source_link": false,
+      "reasons": []
+    }
+  },
+  {
+    "id": "evt-2026-12-25-c80414",
+    "path": "evt-2026-12-25-c80414.md",
+    "title": "v0.36.0",
+    "fingerprint": null,
+    "facet": "update",
+    "company_guess": "NVIDIA",
+    "independent_sources": 1,
+    "tier_evidence": 1,
+    "evidence": [
+      {
+        "source_id": "src-gh-vllm-releases",
+        "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+        "title": "v0.36.0",
+        "summary": "# v0.36.0\r\n\r\n## Highlights\r\n\r\nThis release features 1,055 commits from 427 contributors (107 new)!\r\n\r\n* **New models & multimodal support**: Qwen4 MoE across NVIDIA, AMD ROCm, and Intel XPU with RedHat NVFP4 and DGX Spark recipes (#71659, #71866, #60650, #74366); Amazon-FMR Ergo on NVIDIA and AMD MI",
         "availability": "has_text",
         "availability_reason": "",
         "writing_hint": "內容在手上，照證據寫。"

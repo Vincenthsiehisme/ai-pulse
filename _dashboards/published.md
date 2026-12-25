@@ -1,8 +1,14 @@
-# 已發布事件（833）
+# 已發布事件（835）
 
 > 由 pulse-dashboard.py 自動產生，只列 status: published。
 
+## 2026-12-25
+- **[[Events/evt-2026-12-25-c80414|v0.36.0]]** — vLLM · infra · conf 73 · heat 未量測
+  vLLM 釋出 v0.36.0，累計 1,055 個 commit、427 位貢獻者，新增 Qwen4 MoE 等模型支援。
+
 ## 2026-12-23
+- **[[Events/evt-2026-12-23-1060f6|A Sonnet for Another Machine]]** — OpenAI · research · conf 73 · heat 未量測
+  OpenAI 發表研究，檢視多個 AI 代理組成團隊時出現的非預期創作與社交行為。
 - **[[Events/evt-2026-12-23-4c4d2b|Animating worlds]]** — OpenAI · product · conf 73 · heat 未量測
   OpenAI 預告一套讓藝術家用 AI 製作、修改可完整編輯動畫的做法。
 

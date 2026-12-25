@@ -415,9 +415,9 @@
     "zh": "開源 AI 短劇與漫劇創作平台，含劇本、分鏡、素材管理、圖像與影片生成，可本地部署"
   },
   "HKUDS/DeepTutor": {
-    "at": "2026-12-13T06:11:38+00:00",
-    "src_hash": "828dff8b4346",
-    "zh": "DeepTutor：終身個人化家教，開源，文件在 https://deeptutor.info"
+    "at": "2026-12-25T21:04:30+00:00",
+    "src_hash": "1de809758d43",
+    "zh": "DeepTutor：終身個人化家教，開源，官網 https://deeptutor.info"
   },
   "HKUDS/LightRAG": {
     "at": "2026-10-13T20:55:59+00:00",
@@ -579,6 +579,11 @@
     "src_hash": "4426ad662c17",
     "zh": "LMCache：用目前最快的 KV Cache 層，加速你的 LLM 推論"
   },
+  "Labsandwhite66/tal-u-no-lx": {
+    "at": "2026-12-25T21:04:30+00:00",
+    "src_hash": "944d996c57b0",
+    "zh": "給 Windows 使用者的免設定本機 AI：Tal U No Lx 在自己電腦上跑獨立的 LLM 工作區"
+  },
   "LearningCircuit/local-deep-research": {
     "at": "2026-10-16T19:09:41+00:00",
     "src_hash": "3853bf8e57ec",
@@ -620,9 +625,9 @@
     "zh": "免費開源的 Windows 快速搜尋啟動器，支援拼音搜檔、全文搜尋、剪貼簿歷史與 MCP"
   },
   "LodyAI/Lody": {
-    "at": "2026-10-04T18:54:49+00:00",
-    "src_hash": "4c49715d9da8",
-    "zh": "讓團隊在手機與桌面共用 coding agent"
+    "at": "2026-12-25T21:04:30+00:00",
+    "src_hash": "f0f9781b64ec",
+    "zh": "開源 (Apache-2.0) coding agent 工作區，桌面手機皆可，平行 Git worktree"
   },
   "Loopera-ai/loopera": {
     "at": "2026-10-03T18:55:46+00:00",
@@ -1140,9 +1145,9 @@
     "zh": "一套人設通用多個 coding agent，替換或注入 system prompt，附本機網頁控制台"
   },
   "Zleap-AI/SAG-Wiki": {
-    "at": "2026-11-11T22:25:07+00:00",
-    "src_hash": "f9a94e6a9e12",
-    "zh": "給人和 agent 用的輕量知識庫，主打索引快、檢索準"
+    "at": "2026-12-25T21:04:30+00:00",
+    "src_hash": "f3e251af1f21",
+    "zh": "免費開源、在本機管理知識的平台"
   },
   "Zyrexnn/Cybermes": {
     "at": "2026-10-04T18:54:49+00:00",
@@ -1384,6 +1389,11 @@
     "src_hash": "1dd75592ba52",
     "zh": "蒐集 ChatGPT、Claude、Gemini 等各家外流的 system prompt，每天更新"
   },
+  "av/harbor": {
+    "at": "2026-12-25T21:04:30+00:00",
+    "src_hash": "4430da867155",
+    "zh": "不用再設定 AI 環境：一個指令帶起預先接好的完整 LLM 環境，上百種服務可試用"
+  },
   "ayghri/i-have-adhd": {
     "at": "2026-10-03T18:55:46+00:00",
     "src_hash": "6be6744d183c",
@@ -1433,6 +1443,11 @@
     "at": "2026-11-04T21:40:11+00:00",
     "src_hash": "f4686e4666f8",
     "zh": "開源的 GPT/LLM agent 建置與部署平台"
+  },
+  "bpx03/QEngine": {
+    "at": "2026-12-25T21:04:30+00:00",
+    "src_hash": "2a6ed230690f",
+    "zh": "開源 (MIT) LLM 引擎，給 NVIDIA RTX 3000/4000/5000 顯卡，最高 1M context"
   },
   "breakstageaxe61/genspark-claw": {
     "at": "2026-10-19T20:49:33+00:00",
@@ -1565,14 +1580,14 @@
     "zh": "TypeScript 框架，圍繞不可變事件日誌建構模組化 agent"
   },
   "clipy-recorder/clipy": {
-    "at": "2026-12-09T22:37:06+00:00",
-    "src_hash": "e6f1b6f6368f",
-    "zh": "開源 AI 螢幕錄影：邊錄邊講，Claude Code、Codex 等 agent 取得逐字稿與截圖"
+    "at": "2026-12-25T21:04:30+00:00",
+    "src_hash": "6cd8e3ca6ddd",
+    "zh": "開源 AI 螢幕錄影、Loom 替代品：邊錄邊講，agent 取得逐字稿與截圖"
   },
   "clipy-recorder/video-to-markdown": {
-    "at": "2026-12-18T20:17:51+00:00",
-    "src_hash": "da7931f61f0d",
-    "zh": "YouTube、Loom、MP4 轉成 AI agent 讀的 Markdown：逐字稿、重點時刻、截圖，開源免帳號"
+    "at": "2026-12-25T21:04:30+00:00",
+    "src_hash": "267ec1a74774",
+    "zh": "把 YouTube、Loom、MP4 轉成給 AI agent 讀的 Markdown，開源免帳號"
   },
   "cloudflare/security-audit-skill": {
     "at": "2026-10-04T18:54:49+00:00",
@@ -1585,9 +1600,9 @@
     "zh": "Spanner Code Graph 讓 coding agent 取得企業程式碼庫的脈絡"
   },
   "cloveric/tarobird": {
-    "at": "2026-12-01T06:18:11+00:00",
-    "src_hash": "af12601042f4",
-    "zh": "開源自架的 ADE，像聊天 app 一樣操作，支援 Codex、Claude Code，手機可接手任務"
+    "at": "2026-12-25T21:04:30+00:00",
+    "src_hash": "9c4f3d2eed64",
+    "zh": "開源自架 ADE，像聊天 app 般操作 Claude Code、Codex，手機可遠端遙控"
   },
   "codeWithNitish01/OpenUltron": {
     "at": "2026-12-22T21:14:49+00:00",
@@ -1829,6 +1844,11 @@
     "src_hash": "1adeafc2aa29",
     "zh": "利用平行圖運算的高效能向量資料庫"
   },
+  "erfanzar/inferrax": {
+    "at": "2026-12-25T21:04:30+00:00",
+    "src_hash": "076668bc43ec",
+    "zh": "Rust + Metal 的 Apple Silicon LLM 推論引擎，95B MoE 約佔 23 GiB RAM"
+  },
   "erkamyaman/rust-anything": {
     "at": "2026-11-27T00:12:11+00:00",
     "src_hash": "bab36185ab3c",
@@ -1960,9 +1980,9 @@
     "zh": "用 C/C++ 做 LLM 推論"
   },
   "ghorbelhamdi/buddy-android": {
-    "at": "2026-11-20T22:29:21+00:00",
-    "src_hash": "571602425af2",
-    "zh": "Android 浮動泡泡 AI 助理，讓 Claude Code、Codex 等替你讀螢幕、點按、輸入，開源免 root"
+    "at": "2026-12-25T21:04:30+00:00",
+    "src_hash": "d2d61b948e91",
+    "zh": "Android 浮動泡泡 AI 助理，讓 Claude Code、Codex 等代你操作手機，開源免 root"
   },
   "github/github-mcp-server": {
     "at": "2026-10-04T18:54:49+00:00",
@@ -2540,9 +2560,9 @@
     "zh": "給 AI coding agent 的規則集，用來濾掉千篇一律的 AI 介面設計、文字與程式碼"
   },
   "mirabase/mirabase": {
-    "at": "2026-12-22T21:14:49+00:00",
-    "src_hash": "b030156c3bf1",
-    "zh": "開源 AI agent context 系統：Context Compiler 把檔案與記憶編成附出處的 pack"
+    "at": "2026-12-25T21:04:30+00:00",
+    "src_hash": "16e51c901bd3",
+    "zh": "開源 AI agent 記憶與 context 系統：檔案進、附出處的 context pack 出"
   },
   "mksglu/context-mode": {
     "at": "2026-12-10T06:06:51+00:00",
@@ -3160,9 +3180,9 @@
     "zh": "本機偵測 AI 寫作痕跡的工具，替 agent 存的文字檔評分，只用 Python 標準庫"
   },
   "sfumato-ai/seppia": {
-    "at": "2026-12-11T07:57:25+00:00",
-    "src_hash": "c95347e08986",
-    "zh": "C++20/CUDA LLM 推論，單張 24 GiB GPU 跑 Qwen4-35B-A3B 達 718 tok/s"
+    "at": "2026-12-25T21:04:30+00:00",
+    "src_hash": "919cedec06a2",
+    "zh": "C++20/CUDA LLM 推論，單張 24 GiB GPU 跑 Qwen4-35B-A3B 718 tok/s"
   },
   "sgaofen/humanizer-local-model": {
     "at": "2026-10-17T18:04:23+00:00",
@@ -3328,6 +3348,11 @@
     "at": "2026-12-09T22:37:06+00:00",
     "src_hash": "929769d1ea57",
     "zh": "看得到訓練、飲食與睡眠資料的開源 AI 健身教練，有鏡頭動作檢查，變更前先問你"
+  },
+  "thom-heinrich/piratecontextprotocol": {
+    "at": "2026-12-25T21:04:30+00:00",
+    "src_hash": "99999122ac0a",
+    "zh": "PCP (Pirate Context Protocol)：一條連結就讓 LLM 連上你控制的任何東西"
   },
   "thomasunise/casecite": {
     "at": "2026-11-22T21:25:06+00:00",
