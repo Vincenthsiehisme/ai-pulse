@@ -3663,6 +3663,30 @@ with tempfile.TemporaryDirectory() as _bdtd:
     acase("GitHub 榜：抓取全失敗時不寫 board.json，保留上一份",
           [_bd_rc3c, _bd_bp.read_bytes() == _bd_board_b], [0, True])
 
+    # 抓取全失敗也沒有新榜：出頁與覆蓋率走快照沒更新那一份碼，取自現有 board.json。
+    # 先放一份佔位的 dist 與固定時間的 board：沿用舊 dist、或用當下時間，比對都會不等。
+    _bd_bp.write_text(_json.dumps(dict(_bd_board, generated=_bd_fixed),
+                                  ensure_ascii=False, indent=2), encoding="utf-8")
+    _bd_board_fx = _bd_bp.read_bytes()
+    _bd_state_fx = (_bdv / "_github" / "state.json").read_bytes()
+    (_bdv / "dist" / "data" / "github.json").write_text('{"measured": false}', encoding="utf-8")
+    (_bdv / "_github" / "desc-coverage.json").unlink(missing_ok=True)
+    _bd_rc8, _bd_o8, _, _ = _bd_main(_bdv, ["--snapshot"], {})
+    _bd_html8 = _bd_txt(_bdv, "dist", "github", "index.html")
+    _bd_cov8 = _bd_rd(_bdv, "_github", "desc-coverage.json") or {}
+    acase("GitHub 榜 F-3：抓取全失敗而 board.json 在時，github.json 等於 board 加譯文、頁面時間是 board 的 generated"
+          "（寫佔位的話同一班的 desc-prep 回 2、清單不更新，而線上明明有榜）",
+          [_bd_rc8, _bd_rd(_bdv, "dist", "data", "github.json") == dict(_bd_gj1, generated=_bd_fixed),
+           _bd_cnt(_bd_html8, f"更新 {_bd_fixed}"), _bd_cnt(_bd_html8, f"更新於 {_bd_fixed}")],
+          [0, True, 1, 1])
+    acase("GitHub 榜 F-3：抓取全失敗時 desc-coverage 照 board 量（4 條、1 條有譯文），"
+          "board.json 與 state.json 一個 byte 都不變，stdout 看得出抓取全失敗",
+          [_bd_cov8.get("ranked"), _bd_cov8.get("with_zh"), _bd_bp.read_bytes() == _bd_board_fx,
+           (_bdv / "_github" / "state.json").read_bytes() == _bd_state_fx,
+           "抓取全失敗" in _bd_o8, "取自 _github/board.json" in _bd_o8, "快照沒更新" in _bd_o8],
+          [4, 1, True, True, True, True, False])
+    _bd_bp.write_bytes(_bd_board_b)
+
     # render-only 與快照旗標不能併用。
     try:
         _bd_main(_bdv, ["--render-only", "--snapshot"], None)
@@ -3683,6 +3707,10 @@ with tempfile.TemporaryDirectory() as _bdtd:
     _bd_rc4b, _, _bd_e4b, _ = _bd_main(_bdv, [], _bd_changed)
     acase("GitHub 榜：快照沒更新的抓取班遇到壞 board.json → exit 2，訊息帶路徑，不寫輸出",
           [_bd_rc4b, str(_bd_bp) in _bd_e4b, (_bdv / "dist").exists()], [2, True, False])
+    _bd_rc4c, _bd_o4c, _bd_e4c, _ = _bd_main(_bdv, ["--snapshot"], {})
+    acase("GitHub 榜 F-3：抓取全失敗又遇到壞 board.json → exit 2，訊息帶路徑，不寫輸出，stdout 仍看得出抓取全失敗",
+          [_bd_rc4c, str(_bd_bp) in _bd_e4c, (_bdv / "dist").exists(), "抓取全失敗" in _bd_o4c],
+          [2, True, False, True])
     _bd_bp.write_text(_json.dumps({"generated": "x", "count": 0}), encoding="utf-8")
     _bd_rc5, _, _bd_e5, _ = _bd_main(_bdv, ["--render-only"], None)
     acase("GitHub 榜：board.json 缺 repos → exit 2，訊息帶路徑",
@@ -3722,6 +3750,18 @@ with tempfile.TemporaryDirectory() as _bdtd:
            _bd_cov7.get("ranked", "MISSING"), _bd_cov7.get("with_zh", "MISSING"),
            _bd_bp.exists()],
           [0, False, [], None, None, False])
+    shutil.rmtree(_bdv / "dist", ignore_errors=True)
+    (_bdv / "_github" / "desc-coverage.json").unlink(missing_ok=True)
+    _bd_state_9 = (_bdv / "_github" / "state.json").read_bytes()
+    _bd_rc9, _bd_o9, _, _ = _bd_main(_bdv, ["--snapshot"], {})
+    _bd_gj9 = _bd_rd(_bdv, "dist", "data", "github.json") or {}
+    _bd_cov9 = _bd_rd(_bdv, "_github", "desc-coverage.json") or {}
+    acase("GitHub 榜 F-3：抓取全失敗且 board.json 不存在 → measured:false 佔位、覆蓋率兩格 null，"
+          "不生 board.json、不動 state.json",
+          [_bd_rc9, _bd_gj9.get("measured"), _bd_gj9.get("repos"),
+           _bd_cov9.get("ranked", "MISSING"), _bd_cov9.get("with_zh", "MISSING"), _bd_bp.exists(),
+           (_bdv / "_github" / "state.json").read_bytes() == _bd_state_9, "抓取全失敗" in _bd_o9],
+          [0, False, [], None, None, False, True, True])
 
 # data-refresh.yml 的 pulse-github 那一步要帶快照旗標。少了它 do_snapshot 恆為假，
 # board.json 永遠不再寫、state.json 也不再更新，而 CI 全綠、網站停在舊榜。
@@ -10858,6 +10898,80 @@ for _gp_fail in (False, True):
         acase("候選池（實跑）：GraphQL 整批失敗時快照照寫、state 一個都不剪",
               [_gp_rc, sorted(_gp_st), _gp_m and _gp_m.group(3)],
               [0, ["known/active", "known/archived", "known/unknown", "srch/one"], "0"])
+
+# ── 大小寫（references/github-board.md〈大小寫〉）：GitHub 的 owner/repo 不分大小寫，回傳寫法會換 ──
+# 比對用小寫 key、顯示用 GitHub 回的寫法。壞掉時同一個 repo 在榜上兩列，或突然變首次觀測。
+_cs_pool, _cs_info, _cs_rec, _ = _gp_collect(
+    _GP_CFG, {"ACME/kit": {"stars": 1, "ts": 1}, "Known/Active": {"stars": 1, "ts": 1}},
+    lambda q: [_gp_item("acme/KIT" if "created:>" in q else "Acme/Kit", 5000)],
+    lambda names: {n: _gp_node(n, 1200, 2, name="known/ACTIVE") for n in names}, _CL_NOW)
+acase("大小寫 F-7：搜尋結果之間、搜尋與 state 之間只差大小寫算同一個 repo（留第一次出現的那筆、不再交給 GraphQL）；"
+      "補量的列顯示 GitHub 回的 nameWithOwner，不是 state 記的舊寫法",
+      [[(k, r["full_name"], r["name"]) for k, r in _cs_pool.items()], _cs_rec["gql"], _cs_info["drop"]],
+      [[("Acme/Kit", "Acme/Kit", "Kit"), ("known/ACTIVE", "known/ACTIVE", "ACTIVE")],
+       [["Known/Active"]], []])
+acase("大小寫 F-7：state 併重複——留 ts 最新的；ts 相同留名次最前的；再相同取字串排序在前的；"
+      "整筆留不拆開拼，池子裡有的改用池子的寫法，只有一筆的原樣不動",
+      [_ghm2.one_spelling({"a/New": {"stars": 1, "ts": 9}, "A/new": {"stars": 2, "ts": 5, "rank_surge": 1}}),
+       _ghm2.one_spelling({"a/R": {"ts": 5, "rank_surge": None}, "A/r": {"ts": 5, "rank_surge": 3}}),
+       _ghm2.one_spelling({"a/t": {"ts": 5, "stars": 1}, "A/T": {"ts": 5, "stars": 1}}),
+       _ghm2.one_spelling({"a/x": {"ts": 5}, "b/Y": {"ts": 6}}, {"A/X": {}})],
+      [{"a/New": {"stars": 1, "ts": 9}}, {"A/r": {"ts": 5, "rank_surge": 3}},
+       {"A/T": {"ts": 5, "stars": 1}}, {"A/X": {"ts": 5}, "b/Y": {"ts": 6}}])
+# 走真的 main()：基線、上次名次、譯文都掛在另一種寫法上，state 另有一筆更舊的重複。
+with tempfile.TemporaryDirectory() as _cstd:
+    _csv = Path(_cstd)
+    (_csv / "_config").mkdir()
+    (_csv / "_github").mkdir()
+    (_csv / "_config" / "github.yaml").write_text(
+        _yaml.safe_dump(_GH_CFG_REAL, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    (_csv / "_github" / "state.json").write_text(_json.dumps({
+        "ACME/KIT": {"stars": 100, "ts": _gp_prev - 864000, "rank_velocity": 9, "rank_surge": None},
+        "acme/kit": {"stars": 29000, "ts": _gp_prev, "rank_velocity": 4, "rank_surge": None},
+        "Tool/Box": {"stars": 800, "ts": _gp_prev, "rank_velocity": None, "rank_surge": 2},
+        "gone/One": {"stars": 800, "ts": _gp_prev, "rank_velocity": None, "rank_surge": None},
+        "GONE/one": {"stars": 800, "ts": _gp_prev, "rank_velocity": None, "rank_surge": None}}),
+        encoding="utf-8")
+    (_csv / "_github" / "desc-zh.json").write_text(_json.dumps(
+        {"aCME/kit": {"zh": "工具包", "src_hash": _gu.src_hash("d"), "at": "t"}}), encoding="utf-8")
+    _cs_gql = []
+
+    def _cs_graphql(names):
+        _cs_gql.append(list(names))
+        return {n: (None if n.lower() == "gone/one" else
+                    dict(_gp_node_now(n, 900, 1), nameWithOwner="tool/box")) for n in names}
+
+    _cs_rc, _, _ = _gp_main(_csv, ["--snapshot"], lambda q: [_gp_item("Acme/Kit", 30000)], _cs_graphql)
+    _cs_st = _bd_rd(_csv, "_github", "state.json") or {}
+    _cs_gj = _bd_rd(_csv, "dist", "data", "github.json") or {}
+acase("大小寫 F-7（實跑）：榜上一個 repo 一列、顯示 GitHub 的寫法；星數基線、上次名次、譯文都接得上，不變成首次觀測",
+      [_cs_rc,
+       [(r["full_name"], r["is_new"], r["prev_stars"], r["rank_prev_velocity"], r.get("desc_zh"))
+        for r in _cs_gj.get("repos") or []],
+       [(r["full_name"], r["is_new"], r["prev_stars"], r["rank_prev_surge"])
+        for r in _cs_gj.get("surging") or []]],
+      [0, [("Acme/Kit", False, 29000, 4, "工具包")], [("tool/box", False, 800, 2)]])
+acase("大小寫 F-7（實跑）：state 的重複先併再問 GraphQL（一個 repo 只問一次），寫回後一個 repo 一筆，"
+      "確定刪除的兩種寫法一起剪掉",
+      [_cs_gql, sorted(_cs_st), _cs_st.get("Acme/Kit", {}).get("stars")],
+      [[["GONE/one", "Tool/Box"]], ["Acme/Kit", "tool/box"], 30000])
+_cs_store = {"Acme/Kit": {"zh": "舊", "src_hash": _gu.src_hash("d"), "at": "2026-01-01"},
+             "acme/kit": {"zh": "新", "src_hash": _gu.src_hash("d"), "at": "2026-02-01"}}
+_cs_rows = [{"full_name": "ACME/KIT", "desc": "d"}]
+acase("大小寫 F-7：譯文庫不分大小寫找（attach 掛得上、pending 不重排），兩種寫法都在時用 at 最新的",
+      [_gu.attach([dict(_cs_rows[0])], _cs_store)[0]["desc_zh"], _gu.pending(_cs_rows, _cs_store)],
+      ["新", []])
+_cs_old = _gu.put(_cs_store, "ACME/KIT", {"zh": "重譯", "src_hash": "h", "at": "2026-03-01"})
+acase("大小寫 F-7：寫回譯文時舊寫法一起換掉（留著的話庫裡一個 repo 兩筆），並回得出原本那筆",
+      [_cs_old.get("zh"), {k: v["zh"] for k, v in _cs_store.items()}], ["新", {"ACME/KIT": "重譯"}])
+with tempfile.TemporaryDirectory() as _cs2td:
+    _cs2v = _P2(_cs2td)
+    (_cs2v / "_github").mkdir()
+    (_cs2v / "_github" / "desc-zh.json").write_text(_json.dumps(
+        {"ACME/kit": {"zh": "舊句", "src_hash": "x", "at": "2026-01-01"}}), encoding="utf-8")
+    _run_apply(_cs2v, {"acme/kit": _ZH}, board=_BOARD, worklist=_WORK)
+    acase("大小寫 F-7（實跑）：desc-apply 走 put，舊寫法那筆不留",
+          sorted(_bd_rd(_cs2v, "_github", "desc-zh.json") or {}), ["acme/kit"])
 
 # ── PR #106 審查返工（2026-09-30）：GraphQL 欄位級錯誤、Search 空 items／incomplete、星數 null ──
 # F-1：data.rN 是 dict 但某個欄位被置 null（errors[].path = ["rN", "pushedAt"]）。pushedAt 為 null

@@ -173,8 +173,8 @@ def main():
             rejected.append((full_name, why, zh))
             print(f"  [退件] {full_name}\n         {why}\n         「{zh}」{washed}")
             continue
-        before = store.get(full_name, {}).get("zh")
-        store[full_name] = {"zh": zh, "src_hash": ghdesc.src_hash(src), "at": stamp}
+        before = ghdesc.put(store, full_name, {
+            "zh": zh, "src_hash": ghdesc.src_hash(src), "at": stamp}).get("zh")
         ok.append(full_name)
         tag = "重譯" if before else "新增"
         print(f"  [{tag}] {full_name}\n         「{zh}」{washed}")

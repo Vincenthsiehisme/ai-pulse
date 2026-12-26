@@ -567,14 +567,6 @@ mutations:
     survives: false
     why: ""
 
-  - id: M63
-    title: "那一班沒抓到榜單就寫 0（API 額度問題被印成「榜上一條中文都沒有」）"
-    file: pulse-github.py
-    find: "        write_desc_coverage(vault, now, None, None)"
-    replace: "        write_desc_coverage(vault, now, 0, 0)"
-    survives: false
-    why: ""
-
   - id: M64
     title: "量不到也標成異常（把問不到 GitHub 算成翻譯鏈壞了）"
     file: pulse-monitor.py
@@ -600,14 +592,6 @@ mutations:
     file: pulse-github-desc-prep.py
     find: "    if doc is None or doc.get(\"measured\") is False:"
     replace: "    if False:"
-    survives: false
-    why: ""
-
-  - id: M67
-    title: "抓取全失敗的佔位榜單不標記（下游把它讀成「今天沒有 repo 上榜」）"
-    file: pulse-github.py
-    find: "                            \"measured\": False}, ensure_ascii=False, indent=2),"
-    replace: "                            \"measured\": True}, ensure_ascii=False, indent=2),"
     survives: false
     why: ""
 
@@ -3458,16 +3442,16 @@ mutations:
   - id: M432
     title: "快照沒更新時 desc-coverage 只算星速榜（分母比畫面窄，名字卻叫「中文描述」）"
     file: pulse-github.py
-    find: "            write_desc_coverage(vault, now, len(listed), n_zh)\n"
-    replace: "            write_desc_coverage(vault, now, len(doc[\"repos\"]), n_zh)\n"
+    find: "    write_desc_coverage(vault, now, len(listed), n_zh)\n    print("
+    replace: "    write_desc_coverage(vault, now, len(doc[\"repos\"]), n_zh)\n    print("
     survives: false
     why: ""
 
   - id: M433
     title: "快照沒更新的班次遇到壞 board.json 時 exit 0（同一班的 desc-prep 照跑，量的是佔位）"
     file: pulse-github.py
-    find: "            print(f\"[error] {e}\", file=sys.stderr)\n            return 2"
-    replace: "            print(f\"[error] {e}\", file=sys.stderr)\n            return 0"
+    find: "        return 2\n    kept = "
+    replace: "        return 0\n    kept = "
     survives: false
     why: ""
 
@@ -3482,8 +3466,8 @@ mutations:
   - id: M435
     title: "快照沒更新的班次還去抓一次（用不到的 API 額度，而且抓到的榜不會被用）"
     file: pulse-github.py
-    find: "        try:\n            doc, present = emit_board(vault, args.out, now)"
-    replace: "        collect(cfg, token, now, state)\n        try:\n            doc, present = emit_board(vault, args.out, now)"
+    find: "        return serve_board(vault, args.out, now, \"快照沒更新，不抓\", why)"
+    replace: "        collect(cfg, token, now, state)\n        return serve_board(vault, args.out, now, \"快照沒更新，不抓\", why)"
     survives: false
     why: ""
 
@@ -4418,5 +4402,110 @@ mutations:
     file: lib/zhtext.py
     find: "    if _squash(zh) == _squash(src) and not is_name_only(src):\n        return None\n"
     replace: ""
+    survives: false
+    why: ""
+
+  # ── 第七十七輪（2026-12-26）：GitHub 榜抓取全失敗取自 board、repo 名比對不分大小寫 ──────────
+  - id: M532
+    title: "抓取全失敗那班不讀 board、寫佔位與覆蓋率 null（F-3 改回去：desc-prep 讀不到榜，而線上明明有）"
+    file: pulse-github.py
+    find: "        return serve_board(vault, args.out, now, \"抓取全失敗\", \"抓取全失敗\")"
+    replace: "        out, stamp = vault / args.out, clock.display_stamp(now)\n        (out / \"data\").mkdir(parents=True, exist_ok=True)\n        (out / \"github\").mkdir(parents=True, exist_ok=True)\n        if not (out / \"data\" / \"github.json\").exists():\n            (out / \"data\" / \"github.json\").write_text(json.dumps(\n                {\"generated\": stamp, \"count\": 0, \"repos\": [], \"measured\": False}), encoding=\"utf-8\")\n        (out / \"github\" / \"index.html\").write_text(gh_page(stamp, cfg[\"categories\"]), encoding=\"utf-8\")\n        write_desc_coverage(vault, now, None, None)\n        return 0"
+    survives: false
+    why: ""
+
+  - id: M533
+    title: "抓取全失敗的 stdout 不印那一行（board 壞掉那班 log 看不出是抓取全失敗）"
+    file: pulse-github.py
+    find: "        print(f\"pulse-github  抓取全失敗，board.json 未更新  {cost}\""
+    replace: "        print(f\"pulse-github  board.json 未更新  {cost}\""
+    survives: false
+    why: ""
+
+  - id: M534
+    title: "搜尋結果之間去重分大小寫（同一個 repo 兩列）"
+    file: pulse-github.py
+    find: "if not full or ghdesc.repo_key(full) in have:"
+    replace: "if not full or full in seen:"
+    survives: false
+    why: ""
+
+  - id: M535
+    title: "搜尋與 state 比對分大小寫（搜到的又交給 GraphQL 補量，榜上兩列）"
+    file: pulse-github.py
+    find: "if ghdesc.repo_key(k) not in have)"
+    replace: "if k not in seen)"
+    survives: false
+    why: ""
+
+  - id: M536
+    title: "補量的列用 state 記的舊寫法顯示，不用 GitHub 回的 nameWithOwner"
+    file: pulse-github.py
+    find: "            shown = node[\"nameWithOwner\"]"
+    replace: "            shown = full"
+    survives: false
+    why: ""
+
+  - id: M537
+    title: "state 不改用池子的寫法（基線與上次名次接不上，老 repo 變首次觀測，寫回後兩筆）"
+    file: pulse-github.py
+    find: "    state = one_spelling(state, current)\n"
+    replace: ""
+    survives: false
+    why: ""
+
+  - id: M538
+    title: "state 讀進來不先併重複（同一個 repo 問兩次 GraphQL，刪除的只剪掉一種寫法）"
+    file: pulse-github.py
+    find: "    state = one_spelling(state)\n"
+    replace: ""
+    survives: false
+    why: ""
+
+  - id: M539
+    title: "state 併重複時不看 ts（留到舊基線，星速量的是十天前到今天）"
+    file: pulse-github.py
+    find: "        return -(snap.get(\"ts\") or 0), min(ranks"
+    replace: "        return 0, min(ranks"
+    survives: false
+    why: ""
+
+  - id: M540
+    title: "state 併重複時不看名次（有名次的那筆被丟掉，在榜上的 repo 被標成新進榜）"
+    file: pulse-github.py
+    find: "min(ranks, default=float(\"inf\")), full"
+    replace: "0, full"
+    survives: false
+    why: ""
+
+  - id: M541
+    title: "掛譯文分大小寫（寫法一換，既有譯文掛不上）"
+    file: lib/ghdesc.py
+    find: "        entry = known.get(repo_key(r.get(\"full_name\"))) or {}\n        zh = (entry.get(\"zh\") or \"\").strip()\n        r[\"desc_zh\"]"
+    replace: "        entry = store.get(r.get(\"full_name\")) or {}\n        zh = (entry.get(\"zh\") or \"\").strip()\n        r[\"desc_zh\"]"
+    survives: false
+    why: ""
+
+  - id: M542
+    title: "待譯清單分大小寫（譯過的又排進來重譯）"
+    file: lib/ghdesc.py
+    find: "        entry = known.get(repo_key(r.get(\"full_name\"))) or {}\n        zh = (entry.get(\"zh\") or \"\").strip()\n        if zh"
+    replace: "        entry = store.get(r.get(\"full_name\")) or {}\n        zh = (entry.get(\"zh\") or \"\").strip()\n        if zh"
+    survives: false
+    why: ""
+
+  - id: M543
+    title: "寫回譯文不清舊寫法（譯文庫一個 repo 兩筆）"
+    file: lib/ghdesc.py
+    find: "    for k in [k for k in store if repo_key(k) == key]:\n        del store[k]\n"
+    replace: ""
+    survives: false
+    why: ""
+
+  - id: M544
+    title: "desc-apply 直接寫 store 不走 put（舊寫法那筆留著）"
+    file: pulse-github-desc-apply.py
+    find: "before = ghdesc.put(store, full_name, {"
+    replace: "before = store.setdefault(full_name, {"
     survives: false
     why: ""
