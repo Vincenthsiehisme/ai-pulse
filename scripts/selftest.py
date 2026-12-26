@@ -1219,6 +1219,68 @@ _c5 = _cov({"window_days": 30, "max_silent_days": 14,
 acase("覆蓋率：有 entity_hits 時以它為準，不用自己的 regex 覆寫聚類的判定",
       _c5["must_watch"][0]["corpus_hits"], 0)
 
+with open(os.path.join(_HERE, "..", "_config", "entities.yaml"), encoding="utf-8") as _f:
+    _ent_real = _yaml.safe_load(_f)
+
+# 看見產品線就是看見公司（references/health-alarms.md 同名一節）。2026-12-22 起 Alibaba
+# 連四晚誤報：Qwen 天天在語料裡，看門狗只認 `alibaba` 這個 id。
+_ENT_LINES = {
+    "companies": [{"id": "openai", "canonical": "OpenAI", "aliases": []},
+                  {"id": "meta", "canonical": "Meta", "aliases": []}],
+    "product_lines": [{"id": "gpt", "canonical": "GPT", "company": "openai"},
+                      {"id": "llama", "canonical": "Llama", "company": "meta"},
+                      {"id": "orphan", "canonical": "Orphan"}],
+    "infrastructure": [{"id": "chip", "canonical": "Chip", "company": "openai"}],
+    "frameworks": [{"id": "transformers", "canonical": "Transformers",
+                    "company": "openai"}]}
+
+
+def _cov_lines(*hits, first="2026-07-25T01:00:00+00:00"):
+    cfg = dict(_SRC_OK, coverage_watch=_watch_oa())
+    rows = [{"title": "x", "summary": "", "entity_hits": h,
+             "first_observed_at": first} for h in hits]
+    return _mm.coverage(_vault({"2026-07-25": rows},
+                               {"s-oa": "2026-06-01T01:00:00+00:00"}),
+                        _TODAY, cfg, _ENT_LINES)["must_watch"][0]
+
+
+_cl = _cov_lines(["gpt"], ["openai", "gpt"], ["openai"])
+acase("覆蓋率：只命中產品線也算看見這家公司，公司與產品線同列只算一筆"
+      "（不算的話，聚類說這是它的事件、看門狗說它沉默，兩把尺各說各話）",
+      [_cl["corpus_hits"], _cl["last_seen"], _cl["reason"]], [3, "2026-07-25", None])
+acase("覆蓋率：直接提到公司與只提到產品分開記，同列兩種都有的算直接提到"
+      "（只看 line_hits 的話，兩筆都直接提到跟只有一筆直接提到長得一樣"
+      "——2026-12-26 Codex 審 #120 抓到）",
+      [[x["direct_hits"], x["line_only_hits"], x["line_hits"]] for x in
+       (_cl, _cov_lines(["openai", "gpt"], ["openai", "gpt"], ["openai"]))],
+      [[2, 1, {"gpt": 2}], [3, 0, {"gpt": 2}]])
+_cl_old = _cov_lines(["gpt"], first="2026-07-01T01:00:00+00:00")
+acase("覆蓋率：今天又抓到的舊文，只靠產品線看見的要停在第一次抓到那天"
+      "（用語料目錄的日期，一篇舊文每天重抓就讓沉默天數每天歸零，警報永遠不響"
+      "——2026-12-26 Codex 審 #120 抓到）",
+      [_cl_old["corpus_hits"], _cl_old["last_seen"], _cl_old["silent_days"],
+       _cl_old["reason"]], [1, "2026-07-01", 24, "silent"])
+acase("覆蓋率：舊文與新文都有時取新的那篇（只釘舊文會叫的話，一個永遠叫的版本也會全綠）",
+      [_mm.coverage(_vault({"2026-07-25": [
+          {"title": "x", "summary": "", "entity_hits": ["gpt"], "first_observed_at": f}
+          for f in ("2026-07-20T01:00:00+00:00", "2026-06-01T01:00:00+00:00")]},
+          {"s-oa": "2026-06-01T01:00:00+00:00"}), _TODAY,
+          dict(_SRC_OK, coverage_watch=_watch_oa()), _ENT_LINES)["must_watch"][0][k]
+       for k in ("last_seen", "reason")], ["2026-07-20", None])
+_cl_no = _cov_lines(["gpt"], first=None)
+acase("覆蓋率：讀不出首次觀測日的只計數、不更新「最後看見」（量不到不能當成今天）",
+      [_cl_no["corpus_hits"], _cl_no["last_seen"], _cl_no["reason"]], [1, None, "silent"])
+acase("覆蓋率：首次觀測日在語料日之後（時鐘壞了）就用語料日，不讓「最後看見」跑到未來",
+      _cov_lines(["gpt"], first="2026-08-30T01:00:00+00:00")["last_seen"], "2026-07-25")
+_cl2 = _cov_lines(["llama"], ["orphan"], ["chip"], ["transformers"])
+acase("覆蓋率：別家的產品線、沒寫公司的產品線、infrastructure 與 frameworks 都不算"
+      "（`transformers` 是一般用語，算進去 Hugging Face 就永遠不會沉默）",
+      [_cl2["corpus_hits"], _cl2["line_hits"], _cl2["reason"]], [0, {}, "silent"])
+acase("覆蓋率：正式字典裡 Qwen 掛在 Alibaba 底下、transformers 不算 Hugging Face",
+      ["qwen" in _mm.product_lines_of(_ent_real).get("alibaba", set()),
+       "transformers" in _mm.product_lines_of(_ent_real).get("huggingface", set())],
+      [True, False])
+
 _c6 = _cov({"window_days": 30, "max_silent_days": 14,
             "must_watch": [{"entity_id": "meta", "label": "Meta"}]},
            {"official_sources": [{"id": "s-m", "owner": "Meta", "lifecycle": "active"}]},
@@ -6612,6 +6674,19 @@ acase("退回重寫：交棒訊息帶著 dry-run 的退件原文，規則照舊�
        "enrich-runbook.md" in _nl.bounce_handoff(_nl_stages["github-desc-write"], ""),
        "github-desc-result.json" in _nl.bounce_handoff(_nl_stages["github-desc-write"], "")],
       [True, True, True])
+# 2026-12-24：退回的 title-write 把結果存成 `_probe/title-zh-result.json`，比對擋下，整晚沒 commit。
+_nl_writers = [x for x in _nl_stages.values() if x["kind"] == "narrative"]
+acase("交棒：每一段的兩種交棒訊息都寫明結果檔放在 repo 根目錄"
+      "（只給檔名的話，寫作端會放在清單旁邊的 _probe/，那一晚整晚作廢）",
+      [len(_nl_writers),
+       [x["id"] for x in _nl_writers
+        if f"{x['result']}（放在 repo 根目錄" not in _nl.narrative_handoff(x, 3)],
+       [x["id"] for x in _nl_writers
+        if f"{x['result']}（放在 repo 根目錄" not in _nl.bounce_handoff(x, "")]],
+      [5, [], []])
+acase("交棒：說在根目錄的檔，真的是比對放行的那幾個（訊息與 ROOT_RESULT_FILES 對得上）",
+      sorted(x["result"] for x in _nl_writers), sorted(_nl.ROOT_RESULT_FILES))
+
 acase("退回重寫：交棒訊息第一行只放 [narrative] <stage-id>，跟一般交棒同一個形狀"
       "（nightly-shell.sh 拿那一行後面整串當 stage id 記成本；多一個字，那一棒的花費就記不到"
       "——2026-10-04 Codex 審 #109 抓到）",

@@ -236,6 +236,20 @@ def stale_source_row(today, items, last_published, frequency, stale_source_days)
     }
 
 
+def product_lines_of(entities_cfg):
+    """公司 id → 它的產品線 id 集合。來自 entities.yaml `product_lines` 的 `company:`。
+
+    **刻意比 `pulse-cluster.infer_company()` 窄**：那邊連 infrastructure／frameworks 也往上
+    解析，這裡不收，因為 `transformers` 這種一般用語會讓 Hugging Face 永遠不沉默。
+    規格 references/health-alarms.md〈看見它的產品線，就是看見這家公司〉。
+    """
+    out = {}
+    for item in entities_cfg.get("product_lines") or []:
+        if item.get("company"):
+            out.setdefault(item["company"], set()).add(item["id"])
+    return out
+
+
 def coverage(vault, today, sources_cfg, entities_cfg, stale_source_days=None):
     """→ 覆蓋範圍快照。純計數，不判斷、不寫檔。
 
@@ -253,6 +267,8 @@ def coverage(vault, today, sources_cfg, entities_cfg, stale_source_days=None):
         for item in entities_cfg.get(sec) or []:
             canon[item["id"]] = [item["canonical"], *(item.get("aliases") or [])]
 
+    lines_of = product_lines_of(entities_cfg)
+
     watched = []
     for w in watch_list:
         eid = w["entity_id"]
@@ -266,6 +282,10 @@ def coverage(vault, today, sources_cfg, entities_cfg, stale_source_days=None):
             "_re": _alias_pattern(terms),
             "sources": [], "corpus_hits": 0, "events": 0, "published": 0,
             "last_seen": None, "alias_hits": {},
+            # corpus_hits ＝ direct_hits ＋ line_only_hits。line_hits 是每條產品線出現幾次，
+            # 跟公司同列的也算，所以它回答不了「只有產品被提到的有幾筆」。
+            "_lines": lines_of.get(eid, set()),
+            "direct_hits": 0, "line_only_hits": 0, "line_hits": {},
         })
 
     # ---------------------------------------------------------------- corpus 層
@@ -300,15 +320,27 @@ def coverage(vault, today, sources_cfg, entities_cfg, stale_source_days=None):
                 # 兩把尺量出不同數字的話，該信的是聚類那把。
                 hits = row.get("entity_hits")
                 blob = _norm(f"{row.get('title', '')} {row.get('summary', '')}")
+                # 語料每天重抓同一篇舊文。只靠產品線看見的，時鐘停在第一次抓到那天。
+                # 量不到首次觀測日就不更新時鐘（那一筆照樣計數）。
+                first = _as_date(row.get("first_observed_at"))
                 for w in watched:
+                    lines = []
                     if isinstance(hits, list):
-                        matched = w["entity_id"] in hits
+                        # Qwen 出現就是 Alibaba 出現。只認公司自己的 id 的話，這把尺會跟
+                        # 聚類分岔：同一則新聞那邊算 Alibaba 的事件，這邊說它沉默。
+                        lines = sorted(w["_lines"].intersection(hits))
+                        direct = w["entity_id"] in hits
                     else:
-                        matched = bool(w["_re"] and w["_re"].search(blob))
-                    if not matched:
+                        direct = bool(w["_re"] and w["_re"].search(blob))
+                    if not direct and not lines:
                         continue
                     w["corpus_hits"] += 1
-                    w["last_seen"] = max(w["last_seen"], d) if w["last_seen"] else d
+                    w["direct_hits" if direct else "line_only_hits"] += 1
+                    seen_on = d if direct else (min(first, d) if first else None)
+                    if seen_on and (w["last_seen"] is None or seen_on > w["last_seen"]):
+                        w["last_seen"] = seen_on
+                    for line in lines:
+                        w["line_hits"][line] = w["line_hits"].get(line, 0) + 1
                     if w["_re"]:
                         for hit in set(w["_re"].findall(blob)):
                             w["alias_hits"][hit] = w["alias_hits"].get(hit, 0) + 1
@@ -357,6 +389,7 @@ def coverage(vault, today, sources_cfg, entities_cfg, stale_source_days=None):
 
     for w in watched:
         w.pop("_re")
+        w.pop("_lines")
         w["silent_days"] = (today - w["last_seen"]).days if w["last_seen"] else None
         w["last_seen"] = w["last_seen"].isoformat() if w["last_seen"] else None
         # 兩種警報，成因完全不同，不可混為一談：

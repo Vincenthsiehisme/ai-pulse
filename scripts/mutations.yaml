@@ -4509,3 +4509,83 @@ mutations:
     replace: "before = store.setdefault(full_name, {"
     survives: false
     why: ""
+
+  - id: M545
+    title: "看門狗只認公司 id，不認它的產品線（Qwen 天天有，Alibaba 照樣被判沉默）"
+    file: pulse-monitor.py
+    find: "if not direct and not lines:"
+    replace: "if not direct:"
+    survives: false
+    why: ""
+
+  - id: M546
+    title: "產品線的歸屬不看公司（任何產品線都算每一家看見）"
+    file: pulse-monitor.py
+    find: "lines_of.get(eid, set())"
+    replace: "set().union(*lines_of.values())"
+    survives: false
+    why: ""
+
+  - id: M547
+    title: "frameworks 也往上算（一般用語 transformers 讓 Hugging Face 永遠不沉默）"
+    file: pulse-monitor.py
+    find: "    for item in entities_cfg.get(\"product_lines\") or []:\n"
+    replace: "    for item in (entities_cfg.get(\"product_lines\") or []) + (entities_cfg.get(\"frameworks\") or []):\n"
+    survives: false
+    why: ""
+
+  - id: M548
+    title: "靠產品線看見的筆數不記（分不出是公司被提到還是產品被提到）"
+    file: pulse-monitor.py
+    find: "                    for line in lines:\n"
+    replace: "                    for line in []:\n"
+    survives: false
+    why: ""
+
+  - id: M549
+    title: "交棒訊息只給檔名、不寫放哪（寫作端存到 _probe/，整晚作廢）"
+    file: pulse-nightly.py
+    find: "（放在 repo 根目錄，不是 _probe/）"
+    replace: ""
+    survives: false
+    why: ""
+
+  - id: M550
+    title: "退回重寫那一則繞過 result_line（12-24 出事的就是這一則）"
+    file: pulse-nightly.py
+    find: "存回 {result_line(spec)}。"
+    replace: "存回 {spec['result']}。"
+    survives: false
+    why: ""
+
+  - id: M551
+    title: "只靠產品線看見的也用語料目錄日期（舊文每天重抓就續命，警報永遠不響）"
+    file: pulse-monitor.py
+    find: "seen_on = d if direct else (min(first, d) if first else None)"
+    replace: "seen_on = d"
+    survives: false
+    why: ""
+
+  - id: M552
+    title: "首次觀測日讀不出來就當今天（量不到被當成剛看見）"
+    file: pulse-monitor.py
+    find: "(min(first, d) if first else None)"
+    replace: "(min(first, d) if first else d)"
+    survives: false
+    why: ""
+
+  - id: M553
+    title: "首次觀測日不夾在語料日以內（時鐘壞掉時「最後看見」跑到未來）"
+    file: pulse-monitor.py
+    find: "(min(first, d) if first else None)"
+    replace: "first"
+    survives: false
+    why: ""
+
+  - id: M554
+    title: "只提到產品的也記成直接提到（分不出警報為什麼解除）"
+    file: pulse-monitor.py
+    find: "w[\"direct_hits\" if direct else \"line_only_hits\"] += 1"
+    replace: "w[\"direct_hits\"] += 1"
+    survives: false
+    why: ""
