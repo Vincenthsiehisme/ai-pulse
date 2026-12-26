@@ -974,6 +974,11 @@
     "src_hash": "4b363ff68d17",
     "zh": "0.8B 到 27B 的開放決策模型，一次輸出各選項的校準機率，沒把握才補一段短思考"
   },
+  "TargetZero1/paperbat": {
+    "at": "2026-12-26T19:52:24+00:00",
+    "src_hash": "fa5e7d429368",
+    "zh": "純 Rust 離線 Acrobat 替代品：PDF Studio 桌面版、30 指令 CLI、MCP server"
+  },
   "TauricResearch/TradingAgents": {
     "at": "2026-12-05T22:36:28+00:00",
     "src_hash": "58cddc38c4cc",
@@ -1578,6 +1583,11 @@
     "at": "2026-10-03T18:55:46+00:00",
     "src_hash": "d394cc6d149b",
     "zh": "TypeScript 框架，圍繞不可變事件日誌建構模組化 agent"
+  },
+  "clipy-recorder/claude-watch-video": {
+    "at": "2026-12-26T19:52:24+00:00",
+    "src_hash": "037d108c00f3",
+    "zh": "用 /watch 讓 Claude 看 YouTube、Loom、MP4，回答附時間戳。開源、免帳號"
   },
   "clipy-recorder/clipy": {
     "at": "2026-12-25T21:04:30+00:00",
@@ -3639,6 +3649,11 @@
     "src_hash": "a614c964d6cf",
     "zh": "相容 MySQL 的高效能資料庫，支援 HTAP 混合負載，內建 AI 檢索"
   },
+  "zach0028/oxil": {
+    "at": "2026-12-26T19:52:24+00:00",
+    "src_hash": "aac511873972",
+    "zh": "Mac 本機引擎，零冷啟動：純 Rust + Direct Metal 4，支援 MLX、FITQ、GGUF v3"
+  },
   "zaxiu88888/issue-rag": {
     "at": "2026-11-13T21:46:45+00:00",
     "src_hash": "62b6158509c7",
@@ -3658,6 +3673,11 @@
     "at": "2026-10-08T20:58:31+00:00",
     "src_hash": "58211d0efc4e",
     "zh": "逆向工程、授權滲透測試與資安研究的 skill 路由包，可自動路由並按需準備工具鏈"
+  },
+  "zhenbai123/GPT-code-video-skills": {
+    "at": "2026-12-26T19:52:24+00:00",
+    "src_hash": "57dec072ae5c",
+    "zh": "用程式碼生成影片的技能包，GPT、Claude、Gemini 等皆可用；含影片逆向拆解、反推提示詞、662 個技能"
   },
   "zhouxiaoka/autoclip": {
     "at": "2026-12-02T13:24:32+00:00",
