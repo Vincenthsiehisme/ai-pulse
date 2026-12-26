@@ -4513,8 +4513,8 @@ mutations:
   - id: M545
     title: "看門狗只認公司 id，不認它的產品線（Qwen 天天有，Alibaba 照樣被判沉默）"
     file: pulse-monitor.py
-    find: "matched = w[\"entity_id\"] in hits or bool(lines)"
-    replace: "matched = w[\"entity_id\"] in hits"
+    find: "if not direct and not lines:"
+    replace: "if not direct:"
     survives: false
     why: ""
 
@@ -4555,5 +4555,37 @@ mutations:
     file: pulse-nightly.py
     find: "存回 {result_line(spec)}。"
     replace: "存回 {spec['result']}。"
+    survives: false
+    why: ""
+
+  - id: M551
+    title: "只靠產品線看見的也用語料目錄日期（舊文每天重抓就續命，警報永遠不響）"
+    file: pulse-monitor.py
+    find: "seen_on = d if direct else (min(first, d) if first else None)"
+    replace: "seen_on = d"
+    survives: false
+    why: ""
+
+  - id: M552
+    title: "首次觀測日讀不出來就當今天（量不到被當成剛看見）"
+    file: pulse-monitor.py
+    find: "(min(first, d) if first else None)"
+    replace: "(min(first, d) if first else d)"
+    survives: false
+    why: ""
+
+  - id: M553
+    title: "首次觀測日不夾在語料日以內（時鐘壞掉時「最後看見」跑到未來）"
+    file: pulse-monitor.py
+    find: "(min(first, d) if first else None)"
+    replace: "first"
+    survives: false
+    why: ""
+
+  - id: M554
+    title: "只提到產品的也記成直接提到（分不出警報為什麼解除）"
+    file: pulse-monitor.py
+    find: "w[\"direct_hits\" if direct else \"line_only_hits\"] += 1"
+    replace: "w[\"direct_hits\"] += 1"
     survives: false
     why: ""

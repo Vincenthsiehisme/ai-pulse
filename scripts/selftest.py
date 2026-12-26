@@ -1235,9 +1235,10 @@ _ENT_LINES = {
                     "company": "openai"}]}
 
 
-def _cov_lines(*hits):
+def _cov_lines(*hits, first="2026-07-25T01:00:00+00:00"):
     cfg = dict(_SRC_OK, coverage_watch=_watch_oa())
-    rows = [{"title": "x", "summary": "", "entity_hits": h} for h in hits]
+    rows = [{"title": "x", "summary": "", "entity_hits": h,
+             "first_observed_at": first} for h in hits]
     return _mm.coverage(_vault({"2026-07-25": rows},
                                {"s-oa": "2026-06-01T01:00:00+00:00"}),
                         _TODAY, cfg, _ENT_LINES)["must_watch"][0]
@@ -1247,9 +1248,30 @@ _cl = _cov_lines(["gpt"], ["openai", "gpt"], ["openai"])
 acase("覆蓋率：只命中產品線也算看見這家公司，公司與產品線同列只算一筆"
       "（不算的話，聚類說這是它的事件、看門狗說它沉默，兩把尺各說各話）",
       [_cl["corpus_hits"], _cl["last_seen"], _cl["reason"]], [3, "2026-07-25", None])
-acase("覆蓋率：靠產品線看見的筆數另外記在 line_hits"
-      "（混在一起的話，分不出這家是被直接提到，還是只有產品被提到）",
-      _cl["line_hits"], {"gpt": 2})
+acase("覆蓋率：直接提到公司與只提到產品分開記，同列兩種都有的算直接提到"
+      "（只看 line_hits 的話，兩筆都直接提到跟只有一筆直接提到長得一樣"
+      "——2026-12-26 Codex 審 #120 抓到）",
+      [[x["direct_hits"], x["line_only_hits"], x["line_hits"]] for x in
+       (_cl, _cov_lines(["openai", "gpt"], ["openai", "gpt"], ["openai"]))],
+      [[2, 1, {"gpt": 2}], [3, 0, {"gpt": 2}]])
+_cl_old = _cov_lines(["gpt"], first="2026-07-01T01:00:00+00:00")
+acase("覆蓋率：今天又抓到的舊文，只靠產品線看見的要停在第一次抓到那天"
+      "（用語料目錄的日期，一篇舊文每天重抓就讓沉默天數每天歸零，警報永遠不響"
+      "——2026-12-26 Codex 審 #120 抓到）",
+      [_cl_old["corpus_hits"], _cl_old["last_seen"], _cl_old["silent_days"],
+       _cl_old["reason"]], [1, "2026-07-01", 24, "silent"])
+acase("覆蓋率：舊文與新文都有時取新的那篇（只釘舊文會叫的話，一個永遠叫的版本也會全綠）",
+      [_mm.coverage(_vault({"2026-07-25": [
+          {"title": "x", "summary": "", "entity_hits": ["gpt"], "first_observed_at": f}
+          for f in ("2026-07-20T01:00:00+00:00", "2026-06-01T01:00:00+00:00")]},
+          {"s-oa": "2026-06-01T01:00:00+00:00"}), _TODAY,
+          dict(_SRC_OK, coverage_watch=_watch_oa()), _ENT_LINES)["must_watch"][0][k]
+       for k in ("last_seen", "reason")], ["2026-07-20", None])
+_cl_no = _cov_lines(["gpt"], first=None)
+acase("覆蓋率：讀不出首次觀測日的只計數、不更新「最後看見」（量不到不能當成今天）",
+      [_cl_no["corpus_hits"], _cl_no["last_seen"], _cl_no["reason"]], [1, None, "silent"])
+acase("覆蓋率：首次觀測日在語料日之後（時鐘壞了）就用語料日，不讓「最後看見」跑到未來",
+      _cov_lines(["gpt"], first="2026-08-30T01:00:00+00:00")["last_seen"], "2026-07-25")
 _cl2 = _cov_lines(["llama"], ["orphan"], ["chip"], ["transformers"])
 acase("覆蓋率：別家的產品線、沒寫公司的產品線、infrastructure 與 frameworks 都不算"
       "（`transformers` 是一般用語，算進去 Hugging Face 就永遠不會沉默）",
