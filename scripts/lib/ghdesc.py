@@ -7,7 +7,7 @@
 
 這一層只做三件事，都是機械的：
 
-  1. 存：`_github/desc-zh.json`，`full_name → {zh, src_hash, at}`。
+  1. 存：`_github/desc-zh.json`，`full_name → {zh, src_hash, at}`。查找不分大小寫（見 repo_key）。
   2. 綁：`src_hash` 是**當下那句英文原文**的雜湊。上游改了描述 → 雜湊對不上 → 中文
      自動失效退回原文，並重新排進待譯清單。少了這一步，repo 改版之後榜上會掛著
      一句看起來很合理、其實在講舊版本的中文——那比沒有中文糟得多。
@@ -56,14 +56,40 @@ def save(vault, store: dict) -> None:
                  encoding="utf-8")
 
 
+def repo_key(full_name) -> str:
+    """repo 名 → 比對用的 key。GitHub 的 owner／repo 不分大小寫，同一個 repo 回傳的寫法可能換。
+
+    只用來比對，不拿來顯示：畫面與存檔都保留 GitHub 回的寫法
+    （references/github-board.md〈大小寫〉）。
+    """
+    return str(full_name or "").lower()
+
+
+def by_key(store) -> dict:
+    """譯文庫 → {repo_key: entry}。同一個 repo 有兩種寫法時留 `at` 最新的那筆。"""
+    return {repo_key(k): v for k, v in
+            sorted(store.items(), key=lambda kv: (str(kv[1].get("at") or ""), kv[0]))}
+
+
+def put(store, full_name, entry):
+    """寫一筆譯文，只差大小寫的舊寫法一起換掉（庫裡一個 repo 只留一筆）。回原本那筆或 {}。"""
+    key = repo_key(full_name)
+    old = by_key(store).get(key) or {}
+    for k in [k for k in store if repo_key(k) == key]:
+        del store[k]
+    store[full_name] = entry
+    return old
+
+
 def attach(repos, store):
     """把有效中文掛進 repo dict（就地修改並回傳）。
 
     有效＝存過、非空、且 src_hash 對得上當下的英文原文。
     對不上就當沒有——寧可顯示英文，不可顯示對不上原文的中文。
     """
+    known = by_key(store)
     for r in repos:
-        entry = store.get(r.get("full_name")) or {}
+        entry = known.get(repo_key(r.get("full_name"))) or {}
         zh = (entry.get("zh") or "").strip()
         r["desc_zh"] = zh if zh and entry.get("src_hash") == src_hash(r.get("desc")) else ""
     return repos
@@ -131,8 +157,9 @@ def doc_union(doc):
 def pending(repos, store):
     """→ 還沒有有效中文的 repo（待譯清單）。順序沿用榜單順序＝重要的先譯。"""
     out = []
+    known = by_key(store)
     for r in repos:
-        entry = store.get(r.get("full_name")) or {}
+        entry = known.get(repo_key(r.get("full_name"))) or {}
         zh = (entry.get("zh") or "").strip()
         if zh and entry.get("src_hash") == src_hash(r.get("desc")):
             continue

@@ -40,14 +40,15 @@ _github/state.json 的 schema（2026-08-01 起，每筆四個欄位）：
 兩個模式（規格與理由見 references/github-board.md）：
 
   抓取模式（預設，data-refresh 用）  快照有更新：打 Search、算榜、把榜寫進 _github/board.json；
-                                     快照沒更新：不抓，出頁與 desc-coverage 取自現有 board.json
+                                     快照沒更新：不抓，出頁與 desc-coverage 取自現有 board.json；
+                                     抓取全失敗：同樣取自現有 board.json
   --render-only（pages 用）          不打網路、不讀 token、不寫 state／desc-coverage；
                                      讀 board.json 掛譯文，出 github.json 與頁面
 
 榜只在 data-refresh 算一次。pages 每次 push 都跑，重算的話基線是幾分鐘前的快照，
 baseline_days 變 0.0、星速被 days 的 0.5 下限放大成 2×delta（2026-09-30 量到）。
 
-紅線：抓取＋度量全確定性；API 失敗不炸整條鏈（沿用上次 github.json）。
+紅線：抓取＋度量全確定性；API 失敗不炸整條鏈（出現有的 _github/board.json）。
 用法：VAULT_DIR=/path/to/AI-Pulse GITHUB_TOKEN=... python scripts/pulse-github.py
       VAULT_DIR=/path/to/AI-Pulse python scripts/pulse-github.py --render-only
 依賴：requests, PyYAML。
@@ -248,7 +249,7 @@ def collect(cfg, token, now, state):
     cutoff = clock.utc_date_str(now - timedelta(days=cfg["active_days"]))
     born = clock.utc_date_str(now - timedelta(days=cfg["new_repo_days"]))
     cats = cfg["categories"]
-    seen = {}
+    seen, have = {}, set()          # have 是 repo_key：只差大小寫的算同一個 repo
     calls = failed = 0
     # 依分類順序、每類依 query 順序打；同一個 repo 只留第一次出現的那筆。找到它的是哪一類的
     # query 不影響它的分類（classify 只看 topics）。第二次專撈近 new_repo_days 天新建的：
@@ -266,7 +267,7 @@ def collect(cfg, token, now, state):
                     continue
                 for it in items:
                     full = it.get("full_name")
-                    if not full or full in seen:
+                    if not full or ghdesc.repo_key(full) in have:
                         continue
                     if excluded(full, it.get("description"), cfg):
                         continue
@@ -275,6 +276,7 @@ def collect(cfg, token, now, state):
                         print(f"  [warn] search 結果 {full} 的 stargazers_count 是 "
                               f"{it.get('stargazers_count')!r}，這一筆不進池", file=sys.stderr)
                         continue
+                    have.add(ghdesc.repo_key(full))
                     seen[full] = pool_row(
                         full, it.get("name"), it.get("html_url"), it.get("description"),
                         it["stargazers_count"], it.get("language"), it.get("topics"),
@@ -309,7 +311,8 @@ def track_known(state, seen, cfg, token, cutoff):
 
     回 (filled, drop, unknown)：unknown 是這次沒有明確結果的個數（整批失敗那一批全算），印在 stdout。
     """
-    todo = sorted(k for k in state if k not in seen)
+    have = {ghdesc.repo_key(k) for k in seen}
+    todo = sorted(k for k in state if ghdesc.repo_key(k) not in have)
     filled, drop, unknown = {}, [], 0
     for i in range(0, len(todo), GRAPHQL_BATCH):
         batch = todo[i:i + GRAPHQL_BATCH]
@@ -341,12 +344,34 @@ def track_known(state, seen, cfg, token, cutoff):
                 continue
             topics = [((n or {}).get("topic") or {}).get("name")
                       for n in ((node.get("repositoryTopics") or {}).get("nodes") or [])]
-            filled[full] = pool_row(
-                full, full.partition("/")[2], node.get("url"), node.get("description"),
+            # 顯示用 GitHub 現在的寫法，不用 state 記的舊寫法（上面已確定兩者只差大小寫）。
+            shown = node["nameWithOwner"]
+            filled[shown] = pool_row(
+                shown, shown.partition("/")[2], node.get("url"), node.get("description"),
                 node["stargazerCount"], (node.get("primaryLanguage") or {}).get("name"),
                 [t for t in topics if t], node.get("createdAt"), node.get("pushedAt"),
                 cfg["categories"])
     return filled, sorted(drop), unknown
+
+
+def one_spelling(state, current=()):
+    """純函式：state 裡只差大小寫的同一個 repo 併成一筆；`current` 有的改用它的寫法。
+
+    併的時候留 ts 最新的，ts 相同留名次最前面的，再相同取字串排序在前的。整筆留、不拆開拼：
+    stars 與 rank_* 要是同一次快照的。規格見 references/github-board.md〈大小寫〉。
+    """
+    def order(item):
+        full, snap = item
+        ranks = [snap[k] for k in ("rank_velocity", "rank_surge") if snap.get(k) is not None]
+        return -(snap.get("ts") or 0), min(ranks, default=float("inf")), full
+
+    best = {}
+    for item in state.items():
+        key = ghdesc.repo_key(item[0])
+        if key not in best or order(item) < order(best[key]):
+            best[key] = item
+    shown = {ghdesc.repo_key(full): full for full in current}
+    return {shown.get(key, full): snap for key, (full, snap) in best.items()}
 
 
 # 竄升榜的最低基數。相對成長率在低基數上會爆掉：10 顆星變 20 顆就是 +100%，
@@ -822,7 +847,7 @@ def load_board(vault):
 def emit_board(vault, out_dir, now):
     """讀 board.json、掛譯文、寫 dist/data/github.json 與頁面。回 (doc, 有沒有 board)。
 
-    **--render-only 與「抓取模式但快照沒更新」共用這一份碼**：兩者出的頁都必須是線上
+    **--render-only 與抓取模式沒有新榜的班次（serve_board）共用這一份碼**：出的頁都必須是線上
     顯示的那份榜（board.json），desc-prep 讀的 dist/data/github.json 與 desc-coverage
     量的也是它。分成兩份碼，就會各自漂成量不同的榜。
     board.json 不存在寫 measured:false 佔位（stderr 印一行）；壞掉 raise BoardError，
@@ -876,6 +901,33 @@ def render_only(vault, out_dir):
     return 0
 
 
+def serve_board(vault, out_dir, now, what, why):
+    """抓取模式沒有新榜的班次（快照沒更新、抓取全失敗）：出現有的 board.json 並量覆蓋率。回離開碼。
+
+    `what` 與 `why` 只用在 stdout 那一行，讓 log 分得出是哪一種。不寫 board.json 與 state.json。
+    """
+    try:
+        doc, present = emit_board(vault, out_dir, now)
+    except BoardError as e:
+        print(f"[error] {e}", file=sys.stderr)
+        return 2
+    kept = f"[snapshot 未更新：{why}，board.json 未更新]  → data/github.json + github/"
+    if not present:
+        # 沒有 board 可取：量不到的兩格寫 null，不寫 0（紅線 8）——寫 0 會讓「量不到榜」
+        # 看起來跟「榜上一條中文都沒有」一樣。中文有幾條照樣量得到，那只是數檔案。
+        write_desc_coverage(vault, now, ranked_n=None, with_zh_n=None)
+        print(f"pulse-github  {what}；_github/board.json 不存在，出 measured:false 佔位  {kept}")
+        return 0
+    listed = ghdesc.doc_union(doc)
+    n_zh = sum(1 for r in listed if r.get("desc_zh"))
+    write_desc_coverage(vault, now, len(listed), n_zh)
+    print(f"pulse-github  {what}；出頁取自 _github/board.json"
+          f"（generated={doc.get('generated')}，榜={len(doc['repos'])}"
+          f"＋竄升={len(doc.get('surging') or [])}，去重 {len(listed)}）  "
+          f"中文描述={n_zh}/{len(listed)}  {kept}")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="dist")
@@ -897,6 +949,7 @@ def main():
 
     state_path = vault / "_github" / "state.json"
     state = json.loads(state_path.read_text("utf-8")) if state_path.exists() else {}
+    state = one_spelling(state)
 
     # 一天只跑一班時 --snapshot 就夠。一天跑很多班時它會班班覆蓋基線，而 rank() 的
     # days 有 max(..., 0.5) 下限——基線才隔兩小時，Δ 卻被除以半天，星速就變成一個
@@ -916,32 +969,24 @@ def main():
         # 快照沒更新：這一班不重排榜。用年輕基線重排的那份榜線上不會顯示，而同一班的
         # desc-prep 與 write_desc_coverage 都讀 dist/data/github.json——量到的會是一份
         # 沒人看得到的榜。所以出頁與覆蓋率一律取自現有 board.json（線上那份），也不必抓。
-        try:
-            doc, present = emit_board(vault, args.out, now)
-        except BoardError as e:
-            print(f"[error] {e}", file=sys.stderr)
-            return 2
         why = (f"基線才 {age_h:.1f} 小時大，還沒到門檻" if age_h is not None
                else "沒有快照旗標")
-        if present:
-            listed = ghdesc.doc_union(doc)
-            n_zh = sum(1 for r in listed if r.get("desc_zh"))
-            write_desc_coverage(vault, now, len(listed), n_zh)
-            print(f"pulse-github  快照沒更新，不抓；出頁取自 _github/board.json"
-                  f"（generated={doc.get('generated')}，榜={len(doc['repos'])}"
-                  f"＋竄升={len(doc.get('surging') or [])}，去重 {len(listed)}）  "
-                  f"中文描述={n_zh}/{len(listed)}  [snapshot 未更新：{why}，board.json 未更新]"
-                  "  → data/github.json + github/")
-        else:
-            # 沒有 board 可取：兩格寫 null，不寫 0（沿用抓取全失敗那條路的語意）。
-            write_desc_coverage(vault, now, ranked_n=None, with_zh_n=None)
-            print(f"pulse-github  快照沒更新，不抓；_github/board.json 不存在，出 measured:false 佔位"
-                  f"  [snapshot 未更新：{why}，board.json 未更新]  → data/github.json + github/")
-        return 0
+        return serve_board(vault, args.out, now, "快照沒更新，不抓", why)
 
     current, info = collect(cfg, token, now, state)
     cost = (f"Search {info['search_calls']} 次、耗時 {info['elapsed_s']:.0f} 秒、"
             f"GraphQL 補量 {info['graphql_filled']} 個")
+    if not current:
+        # 抓取全失敗：這一班沒有新榜，跟快照沒更新一樣出現有 board.json 那份，不炸鏈。
+        # 這一行先印：board 壞掉時 serve_board 回 2，log 仍要看得出這班抓取全失敗。
+        print("[warn] 本次未取得任何 repo（API 失敗或額度）——保留上次榜單", file=sys.stderr)
+        print(f"pulse-github  抓取全失敗，board.json 未更新  {cost}"
+              f"（Search 失敗 {info['search_failed']} 次）")
+        return serve_board(vault, args.out, now, "抓取全失敗", "抓取全失敗")
+
+    # 基線改用這次池子的寫法：下面的排名、名次變動與寫回都用 full_name 直接查 state。
+    state = one_spelling(state, current)
+
     # 榜單頁把這個字串直接印給讀者看（上面那段 JS 的 `d.generated`），
     # 所以它走顯示層的時鐘、帶「台北時間」四個字。見 references/timezones.md。
     generated = clock.display_stamp(now)
@@ -949,29 +994,6 @@ def main():
     out = vault / args.out
     (out / "data").mkdir(parents=True, exist_ok=True)
     (out / "github").mkdir(parents=True, exist_ok=True)
-
-    if not current:
-        # 抓取全失敗：沿用上次 github.json，不覆寫成空、不炸鏈
-        print("[warn] 本次未取得任何 repo（API 失敗或額度）——保留上次榜單", file=sys.stderr)
-        print(f"pulse-github  抓取全失敗，board.json 未更新  {cost}"
-              f"（Search 失敗 {info['search_failed']} 次）")
-        if not (out / "data" / "github.json").exists():
-            # 佔位檔要標成「沒量到」。少了 measured 這一格，這份 0 條的榜單
-            # 跟「今天真的沒有 repo 上榜」在下游眼裡一模一樣——
-            # pulse-github-desc-prep 會照著回報「0 條待譯」，然後翻譯這件事
-            # 就在沒有人知道的情況下停擺（紅線 8）。
-            (out / "data" / "github.json").write_text(
-                json.dumps({"generated": generated, "count": 0, "repos": [],
-                            "measured": False}, ensure_ascii=False, indent=2),
-                encoding="utf-8")
-        # 這一班沒有新榜；分頁照設定檔的分類畫（這份 dist 不部署，pages 出的頁讀 board.json）。
-        (out / "github" / "index.html").write_text(gh_page(generated, cfg["categories"]),
-                                                   encoding="utf-8")
-        # 這一班量不到榜單，但**中文有幾條照樣量得到**（那只是數檔案）。
-        # 量不到的兩格寫 null，不寫 0（紅線 8）——寫 0 會讓「今天問不到 GitHub」
-        # 看起來跟「今天榜上一條中文都沒有」一樣。
-        write_desc_coverage(vault, now, None, None)
-        return 0
 
     tier_split = cfg["tier_split"]
     ranked, surging = rank(current, state, now, cfg.get("top_n", 25), tier_split)

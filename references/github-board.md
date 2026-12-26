@@ -13,13 +13,13 @@
 
 | 角色 | 誰 | 讀什麼 | 寫什麼 |
 |---|---|---|---|
-| 算 | `data-refresh.yml` 跑 `pulse-github.py --snapshot-if-older-than 20`（抓取模式） | GitHub Search API 與 GraphQL（〈候選池〉）、`_github/state.json`（快照沒更新時改讀 `board.json`，見下） | `_github/state.json`、`_github/board.json`（只在快照有更新時）、`_github/desc-coverage.json`、`dist/data/github.json`、`dist/github/index.html` |
+| 算 | `data-refresh.yml` 跑 `pulse-github.py --snapshot-if-older-than 20`（抓取模式） | GitHub Search API 與 GraphQL（〈候選池〉）、`_github/state.json`（快照沒更新或抓取全失敗時出頁改讀 `board.json`，見下） | `_github/state.json`、`_github/board.json`（只在快照有更新時）、`_github/desc-coverage.json`、`dist/data/github.json`、`dist/github/index.html` |
 | 存 | `data-refresh.yml` 的 `git add -A`（不用改） | | 把 `_github/board.json` 一起 commit 進 `main` |
 | 出頁 | `pages.yml` 跑 `pulse-github.py --render-only` | `_github/board.json`、`_github/desc-zh.json` | `dist/data/github.json`、`dist/github/index.html` |
 
 抓取模式照舊寫 `dist/data/github.json`：data-refresh 後面的 `pulse-github-desc-prep.py` 讀的
 是它。那份 `dist` 不部署，部署的是 pages 自己出的那份，所以這一份的內容必須與 pages 出的是同一份榜
-（快照沒更新的班次取自 `board.json`，見〈抓取模式〉）。
+（快照沒更新、抓取全失敗的班次都取自 `board.json`，見〈抓取模式〉）。
 
 ## 兩個模式
 
@@ -30,16 +30,23 @@
 **`do_snapshot` 為真**：行為照舊（打 Search、算 `rank()`、更新 `state.json`），另外把算好的榜原子寫進
 `_github/board.json`。
 
-- 抓取全失敗（`collect()` 回空）：不寫 `board.json`，保留上一份。
+- 抓取全失敗（`collect()` 回空）：不寫 `board.json` 與 `state.json`，保留上一份；出頁與覆蓋率走
+  〈沒有新榜的班次〉那一份碼。stdout 另有一行「抓取全失敗」帶 Search 次數與失敗次數，board 壞掉時也照印。
 - 內容與 `dist/data/github.json` 是同一個 dict，**不含 `desc_zh` 欄**。譯文屬於敘述，在出頁時
   才掛，掛在 `board.json` 裡會讓「榜的事實」與「當下有沒有譯文」綁成同一份檔案。
 - 寫檔順序：先 `board.json`、後 `state.json`。反過來的話，state 寫成功、board 沒寫成功，下一班
   的基線就太新，`--snapshot-if-older-than` 擋住，榜要等 20 小時才補得上。
 
 **`do_snapshot` 為假**（基線未達門檻，或沒帶任何快照旗標）：**不抓、不重排、不寫 `board.json`**
-（一個 byte 都不動），stdout 那行印「board.json 未更新」與「出頁取自 _github/board.json」。
-`dist/data/github.json`、頁面與 `_github/desc-coverage.json` 的榜一律取自現有 `board.json`，掛譯文
-的方式與 `--render-only` **是同一份碼**（`emit_board()`）。
+（一個 byte 都不動），出頁走〈沒有新榜的班次〉。
+
+#### 沒有新榜的班次
+
+快照沒更新、抓取全失敗，兩種班次都沒有新榜，走同一支 `serve_board()`：stdout 那行印
+「board.json 未更新」與「出頁取自 _github/board.json」。`dist/data/github.json`、頁面（更新時間用 board 的
+`generated`）與 `_github/desc-coverage.json` 的榜一律取自現有 `board.json`，掛譯文的方式與 `--render-only`
+**是同一份碼**（`emit_board()`）。抓取全失敗那班以前寫佔位、不讀 board：CI 的 `dist/` 是乾淨的，
+同一班的 desc-prep 讀到佔位就回 2，覆蓋率寫 null，而線上明明有榜。
 
 為什麼不能另排一份：同一班後面的 `pulse-github-desc-prep.py` 預設讀 `dist/data/github.json`，
 `write_desc_coverage()` 量的也是同一份榜。用年輕基線重排的榜線上不會顯示，desc-prep 與覆蓋率量到的
@@ -56,7 +63,7 @@
 | 情況 | 行為 |
 |---|---|
 | `board.json` 存在且合法 | 用 `ghdesc.attach` 掛 `_github/desc-zh.json` 的譯文，寫 `dist/data/github.json` 與 `dist/github/index.html`；資料的 `generated` 與**頁面頁首、頁尾的「更新」時間**都用 board 的 `generated`（榜是那一刻算的，不是出頁當下） |
-| `board.json` 不存在 | 寫 `measured: false` 佔位（格式同抓取全失敗那份），stderr 印一行，exit 0；佔位頁沒有榜的時間可沿用，更新時間用當下，並在後面標「（佔位頁：尚無榜單）」 |
+| `board.json` 不存在 | 寫 `measured: false` 佔位（佔位只有 `emit_board()` 這一份），stderr 印一行，exit 0；佔位頁沒有榜的時間可沿用，更新時間用當下，並在後面標「（佔位頁：尚無榜單）」 |
 | 存在但不是合法 JSON、不是 object、缺 `repos`、或缺 `generated` | exit 2，訊息帶路徑；不寫任何輸出檔 |
 
 `--render-only` 不能與 `--snapshot`、`--snapshot-if-older-than` 併用（argparse 直接拒）。
@@ -178,7 +185,7 @@
 
 第二次專撈近 `new_repo_days`（90）天新建的 repo：它們星數還小，在第一次的前 40 名裡排不上。
 兩次都帶 `pushed:>`，入池條件（近 `active_days` 天有推送）只有一份。依 `full_name` 去重，第一次
-出現的那筆留下；`exclude` 照舊。
+出現的那筆留下（比對不分大小寫，見〈大小寫〉）；`exclude` 照舊。
 
 - **限速。** 每次 Search 之間 `time.sleep(2.1)`，第一次之前不睡。Search API 登入後上限每分鐘 30 次；
   間隔 2.1 秒，任何 60 秒的窗口最多 29 次。六類共 15 個 query、30 次 Search，這一段約 61 秒加上
@@ -220,6 +227,19 @@
 
 效果：`state.json` 已知、45 天內有推送的 repo 每晚都量到，非首次觀測的列 `baseline_days` 是
 「上一晚到這一晚」（< 1.5），不再有掉出搜尋幾天、回來時帶著六天基線的列。
+
+### 大小寫
+
+GitHub 的 owner／repo 名不分大小寫，回傳的寫法卻可能換（2026-12-25 的 `state.json` 裡有兩對只差大小寫的
+同一個 repo，兩筆各自每晚更新）。所以**比對一律用小寫 key（`ghdesc.repo_key`），顯示一律用 GitHub 回的寫法**：
+
+- 搜尋結果之間、搜尋結果與 `state.json` 之間，大小寫不同算同一個 repo，只留第一次出現的那筆；
+  搜尋已經找到的不再交給 GraphQL。GraphQL 補量的列顯示名稱用回傳的 `nameWithOwner`。
+- `state.json` 的 key 仍是 `owner/repo` 原寫法，但一個 repo 只有一筆。讀進來時 `one_spelling()` 把只差大小寫的
+  併成一筆：留 `ts` 最新的；`ts` 相同留名次最前面的；再相同取字串排序在前的。星數與名次整筆一起留，不拆開拼，
+  它們要是同一次快照的。這次進池的 repo 再改用池子的寫法，星數基線與上次名次因此接得上，寫回後也只剩一筆。
+- `desc-zh.json` 同理：`attach`／`pending` 不分大小寫找譯文，寫回（`ghdesc.put`）時舊寫法那筆一起換掉。
+- 遷移不用跑腳本，下一次快照寫回時自己併完。回滾：檔案格式沒變，舊碼讀得動。
 
 ## `board.json` schema
 
