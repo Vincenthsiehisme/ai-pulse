@@ -236,6 +236,20 @@ def stale_source_row(today, items, last_published, frequency, stale_source_days)
     }
 
 
+def product_lines_of(entities_cfg):
+    """公司 id → 它的產品線 id 集合。來自 entities.yaml `product_lines` 的 `company:`。
+
+    **刻意比 `pulse-cluster.infer_company()` 窄**：那邊連 infrastructure／frameworks 也往上
+    解析，這裡不收，因為 `transformers` 這種一般用語會讓 Hugging Face 永遠不沉默。
+    規格 references/health-alarms.md〈看見它的產品線，就是看見這家公司〉。
+    """
+    out = {}
+    for item in entities_cfg.get("product_lines") or []:
+        if item.get("company"):
+            out.setdefault(item["company"], set()).add(item["id"])
+    return out
+
+
 def coverage(vault, today, sources_cfg, entities_cfg, stale_source_days=None):
     """→ 覆蓋範圍快照。純計數，不判斷、不寫檔。
 
@@ -253,6 +267,8 @@ def coverage(vault, today, sources_cfg, entities_cfg, stale_source_days=None):
         for item in entities_cfg.get(sec) or []:
             canon[item["id"]] = [item["canonical"], *(item.get("aliases") or [])]
 
+    lines_of = product_lines_of(entities_cfg)
+
     watched = []
     for w in watch_list:
         eid = w["entity_id"]
@@ -266,6 +282,9 @@ def coverage(vault, today, sources_cfg, entities_cfg, stale_source_days=None):
             "_re": _alias_pattern(terms),
             "sources": [], "corpus_hits": 0, "events": 0, "published": 0,
             "last_seen": None, "alias_hits": {},
+            # 靠產品線看見的筆數，按產品線分。corpus_hits 有數字而 alias_hits 是空的時候，
+            # 這一格說得出那些數字從哪來。
+            "_lines": lines_of.get(eid, set()), "line_hits": {},
         })
 
     # ---------------------------------------------------------------- corpus 層
@@ -301,14 +320,20 @@ def coverage(vault, today, sources_cfg, entities_cfg, stale_source_days=None):
                 hits = row.get("entity_hits")
                 blob = _norm(f"{row.get('title', '')} {row.get('summary', '')}")
                 for w in watched:
+                    lines = []
                     if isinstance(hits, list):
-                        matched = w["entity_id"] in hits
+                        # Qwen 出現就是 Alibaba 出現。只認公司自己的 id 的話，這把尺會跟
+                        # 聚類分岔：同一則新聞那邊算 Alibaba 的事件，這邊說它沉默。
+                        lines = sorted(w["_lines"].intersection(hits))
+                        matched = w["entity_id"] in hits or bool(lines)
                     else:
                         matched = bool(w["_re"] and w["_re"].search(blob))
                     if not matched:
                         continue
                     w["corpus_hits"] += 1
                     w["last_seen"] = max(w["last_seen"], d) if w["last_seen"] else d
+                    for line in lines:
+                        w["line_hits"][line] = w["line_hits"].get(line, 0) + 1
                     if w["_re"]:
                         for hit in set(w["_re"].findall(blob)):
                             w["alias_hits"][hit] = w["alias_hits"].get(hit, 0) + 1
@@ -357,6 +382,7 @@ def coverage(vault, today, sources_cfg, entities_cfg, stale_source_days=None):
 
     for w in watched:
         w.pop("_re")
+        w.pop("_lines")
         w["silent_days"] = (today - w["last_seen"]).days if w["last_seen"] else None
         w["last_seen"] = w["last_seen"].isoformat() if w["last_seen"] else None
         # 兩種警報，成因完全不同，不可混為一談：

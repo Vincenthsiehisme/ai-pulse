@@ -359,6 +359,35 @@ entry **自己**被觀察了幾天，起算點取它底下那些來源之中**�
 `_corpus/<day>/`，而本檔第 3 條（`lag < 0` 一律紅）會抓到它，訊息也正確地指向
 「日期壞了」而不是「來源死了」。在覆蓋率這一層再判一次，只會多一個指錯方向的警報。
 
+## 看見它的產品線，就是看見這家公司
+
+> 實作：`pulse-monitor.py` 的 `product_lines_of()` 與 `coverage()`。不一致時以本節為準（紅線 9）。
+
+`--alert-coverage` 問的是「這家公司在語料裡多久沒出現」。語料每一列的 `entity_hits`
+記的是**字面命中的那個實體**：標題寫 Qwen，記的是 `qwen`，不會順手記 `alibaba`。
+聚類那邊知道這件事，`pulse-cluster.py` 的 `infer_company()` 會用 `entities.yaml` 的
+`company:` 往上解析；看門狗以前只認公司自己的 id。**同一則新聞，一邊算 Alibaba 的事件，
+另一邊說 Alibaba 沒出現過。**
+
+2026-12-22 起 Alibaba 連四晚觸警就是這樣來的：語料裡最後一則寫到 Alibaba 這個字的是
+2026-11-22，而同一段時間 Qwen 的新聞幾乎每天都在。
+
+**規則：`entity_hits` 命中公司本身，或命中 `product_lines` 裡 `company:` 指到它的任何一條，
+都算看見。** 靠產品線看見的筆數另外記在 `line_hits`（`--json` 看得到），分得出這家是
+被直接提到，還是只有它的產品被提到。
+
+**只算 `product_lines`，不算 `infrastructure` 與 `frameworks`。** 這裡刻意比
+`infer_company()` 窄。那兩節也有 `company:`，但裡面有一般用語：`transformers` 掛在
+Hugging Face 底下，而講 Transformer 架構的文章天天有。把它算進去，Hugging Face 的
+「看見」會從 108 筆變 231 筆（2026-12-25 的 30 天窗口），多出來的不是它的動靜。
+假陽性會讓警報失效，這一層寧可少算。
+
+**這條規則放寬了警報，代價要知道。** 拿 2026-08-25 到 12-25 的語料重算，xAI（10-30、10-31）
+與 Mistral（11-29）原本會叫的三天也不再叫：那幾天公司名沒出現，Grok 與 Mistral 的模型有。
+
+**它也不回答「官方來源還活著嗎」。** 別人一直在談 Qwen，`src-qwen-blog` 自己停更一年多，
+這一格照樣是綠的。那件事看健康頁的「本窗口零產出」與「來源已死但每班照樣有貨」兩行。
+
 ## 零產出不是沉默
 
 > 實作：`pulse-probe.py` 的 `adapt_sitemap()`（填 `diag`）、`zero_yield_reason()`

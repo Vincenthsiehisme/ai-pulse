@@ -514,13 +514,20 @@ def do_narrative(vault, spec, recorded):
             {"worklist": meta})
 
 
+def result_line(spec):
+    """結果檔寫在哪。**位置要寫出來，不能只給檔名**：清單在 `_probe/`，只看到檔名的寫作端
+    會把結果放在清單旁邊，快照比對擋下，整晚不 commit（2026-12-24）。
+    """
+    return f"{spec['result']}（放在 repo 根目錄，不是 _probe/）"
+
+
 def narrative_handoff(spec, count):
     """停下來的時候印什麼。**規則本身不複製過來**，只指到 runbook。"""
     return "\n".join([
         f"[narrative] {spec['id']}",
         f"  清單：{spec['worklist']}（{count} 筆）",
         f"  規則：{spec['rules']}",
-        f"  產出：{spec['result']}　{spec['produces']}",
+        f"  產出：{result_line(spec)}　{spec['produces']}",
         "  紅線：判斷不由你決定發不發、只依證據不編造、去 AI 口吻"
         "（scripts/enrich-runbook.md 開頭三條）",
         f"  寫完再跑一次 `python3 scripts/pulse-nightly.py run`，它會從這裡接回去。",
@@ -536,7 +543,7 @@ def bounce_handoff(spec, dry_out):
     return "\n".join([
         f"[narrative] {spec['id']}",
         f"  退回重寫：apply 的 --dry-run 退了下面幾條。只改 [退件] 那幾條、照理由改，"
-        f"其他條原樣留著，存回 {spec['result']}。",
+        f"其他條原樣留著，存回 {result_line(spec)}。",
         "  [拒寫] 的不用動（清單舊了，不是寫錯）。一晚只退回一次，第二次還被退的照樣寫入並記進摘要。",
         f"  規則：{spec['rules']}",
         f"  改完再跑一次 `python3 scripts/pulse-nightly.py run`，它會從這裡接回去。",
