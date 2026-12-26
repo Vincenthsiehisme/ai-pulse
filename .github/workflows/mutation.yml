@@ -62,10 +62,15 @@ jobs:
     # 17 分 53 秒（run 37076449417），離牆兩分鐘。PR #109 加到 487 條、#110 再加 10 條，
     # 每片多一兩條加上 selftest 變長，估最慢一片 18.4～18.8 分鐘，runner 慢一點就被砍。
     # 10 片每片約 49 條，估最慢一片約 14.6 分鐘。
+    #
+    # 2026-12-26 從 10 片加到 12 片：538 條分 10 片、每片約 54 條，同一天三輪共 5 片撞 20 分鐘牆被砍
+    # （main 的 #119、PR #121 兩輪；跑過的全是 killed）。selftest 變長，一條中位數 17.6 秒、最慢的 runner
+    # 22.3 秒（40 片實測），10 片最慢要 20.6 分鐘。12 片每片 45 條，照同一批 runner 估最慢 17.3 分鐘。
+    # 量的時候別拿 log 每行的時間戳當速度：輸出接管線時有緩衝，前 13 分鐘一行都不印，再一次吐三十幾條。
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -80,7 +85,7 @@ jobs:
       - name: Mutation inventory
         env:
           VAULT_DIR: ${{ github.workspace }}
-        run: python scripts/mutate.py --shard ${{ matrix.shard }}/10
+        run: python scripts/mutate.py --shard ${{ matrix.shard }}/12
       # 還原護欄的第四道：mutate.py 自己比對 sha256，這裡再讓 CI 說一次話。
       # 前面那步就算因為某種想不到的理由沒還原乾淨，這裡會紅，而且看得到 diff。
       - name: 工作區必須乾淨（還原失敗的最後一道欄杆）
