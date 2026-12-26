@@ -17,7 +17,7 @@ can_satisfy_primary: false
 endpoint: "https://www.technologyreview.com/feed/"
 robots_checked_day: "2026-12-20"
 first_fetch_at: "2026-07-26"
-last_observed_day: "2026-12-25"
+last_observed_day: "2026-12-26"
 items_observed: 390
 events_bound: 1
 events_published: 1

@@ -3,19 +3,19 @@ id: actor-openai
 kind: company
 in_dictionary: true
 aliases: ["Open AI", "OpenAI Inc"]
-generated_day: '2026-12-25'
+generated_day: '2026-12-26'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---
 
 # OpenAI
 
-事件 **330** 則：`published` 316、`review` 14
+事件 **330** 則：`published` 317、`review` 13
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
 | 2026-12-23 | [[Events/evt-2026-12-23-4c4d2b\|Animating worlds]] | published |
-| 2026-12-23 | [[Events/evt-2026-12-23-1060f6\|A Sonnet for Another Machine]] | review |
+| 2026-12-23 | [[Events/evt-2026-12-23-1060f6\|A Sonnet for Another Machine]] | published |
 | 2026-12-22 | [[Events/evt-2026-12-22-dbbda5\|An update on OpenAI’s approach to safety cases]] | published |
 | 2026-12-22 | [[Events/evt-2026-12-22-8ce4ae\|The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra]] | published |
 | 2026-12-22 | [[Events/evt-2026-12-22-4f6858\|Opening an OpenAI Office in Canada]] | published |
