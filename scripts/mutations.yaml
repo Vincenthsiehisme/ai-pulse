@@ -4407,10 +4407,10 @@ mutations:
 
   # ── 第七十七輪（2026-12-26）：GitHub 榜抓取全失敗取自 board、repo 名比對不分大小寫 ──────────
   - id: M532
-    title: "抓取全失敗那班不讀 board、只寫覆蓋率 null（F-3 改回去：desc-prep 讀不到榜，而線上明明有）"
+    title: "抓取全失敗那班不讀 board、寫佔位與覆蓋率 null（F-3 改回去：desc-prep 讀不到榜，而線上明明有）"
     file: pulse-github.py
     find: "        return serve_board(vault, args.out, now, \"抓取全失敗\", \"抓取全失敗\")"
-    replace: "        write_desc_coverage(vault, now, None, None)\n        return 0"
+    replace: "        out, stamp = vault / args.out, clock.display_stamp(now)\n        (out / \"data\").mkdir(parents=True, exist_ok=True)\n        (out / \"github\").mkdir(parents=True, exist_ok=True)\n        if not (out / \"data\" / \"github.json\").exists():\n            (out / \"data\" / \"github.json\").write_text(json.dumps(\n                {\"generated\": stamp, \"count\": 0, \"repos\": [], \"measured\": False}), encoding=\"utf-8\")\n        (out / \"github\" / \"index.html\").write_text(gh_page(stamp, cfg[\"categories\"]), encoding=\"utf-8\")\n        write_desc_coverage(vault, now, None, None)\n        return 0"
     survives: false
     why: ""
 
