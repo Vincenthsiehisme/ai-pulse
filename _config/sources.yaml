@@ -144,6 +144,9 @@ coverage_watch:
     # probing、feed 本體沒在本機驗過。拿掉 pending 之後，它們若真的一直不產出，
     # 30 天後 reason 會從 no_source 變成 silent 並且照樣觸警——那正是要的：
     # 「加了來源就當補完了」是這套系統最想防的那種假完成。
+    # 2026-12-26 更正上一句：看見它的產品線也算看見這家公司，所以官方來源一直不產出、
+    # 但別人還在寫它的模型時，這裡不會觸警。那種情況看健康頁的「本窗口零產出」與
+    # 「來源已死但每班照樣有貨」（references/health-alarms.md〈看見它的產品線，就是看見這家公司〉）。
   - {entity_id: xai, label: xAI, max_silent_days: 30}
   - {entity_id: mistral, label: Mistral AI, max_silent_days: 30}
   - {entity_id: alibaba, label: Alibaba, max_silent_days: 30}

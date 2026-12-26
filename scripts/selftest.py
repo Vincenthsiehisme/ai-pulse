@@ -1129,7 +1129,8 @@ acase("觀察期：沉默過久但時鐘還沒到門檻的，報表要標記出�
       _c3["must_watch"][0]["silent_pending_clock"], True)
 
 _c3b = _cov(_watch_oa(), _SRC_OK,
-            {"2026-07-25": [{"title": "OpenAI ships thing", "summary": ""}]},
+            {"2026-07-25": [{"title": "OpenAI ships thing", "summary": "",
+                             "first_observed_at": "2026-07-25T01:00:00+00:00"}]},
             first_fetch={"s-oa": "2026-07-25T01:00:00+00:00"})
 acase("觀察期：今天才看見過的根本不算沉默，就不該掛「只差時鐘」的記號"
       "（這個記號說的是「只差時鐘」，不是「時鐘還年輕」——名字要跟判準一樣窄）",
@@ -1255,6 +1256,12 @@ acase("覆蓋率：直接提到公司與只提到產品分開記，同列兩種�
        (_cl, _cov_lines(["openai", "gpt"], ["openai", "gpt"], ["openai"]))],
       [[2, 1, {"gpt": 2}], [3, 0, {"gpt": 2}]])
 _cl_old = _cov_lines(["gpt"], first="2026-07-01T01:00:00+00:00")
+_cl_old_d = _cov_lines(["openai"], first="2026-07-01T01:00:00+00:00")
+acase("覆蓋率：今天又抓到的舊文，直接提到公司的也停在第一次抓到那天"
+      "（只修產品線那一半的話，提到公司名的舊文照樣每天續命"
+      "——2026-12-26 #120 的目標驗收抓到）",
+      [_cl_old_d["direct_hits"], _cl_old_d["last_seen"], _cl_old_d["reason"]],
+      [1, "2026-07-01", "silent"])
 acase("覆蓋率：今天又抓到的舊文，只靠產品線看見的要停在第一次抓到那天"
       "（用語料目錄的日期，一篇舊文每天重抓就讓沉默天數每天歸零，警報永遠不響"
       "——2026-12-26 Codex 審 #120 抓到）",
@@ -4153,8 +4160,10 @@ def _mvault(corpus=(0,), rows=None, watch=(), sources=(), events=(),
     for n in corpus:
         d = v / "_corpus" / _mday(n)
         d.mkdir(parents=True)
+        # 真語料每一列都有 first_observed_at，沒寫的當成那天第一次抓到。
         (d / "src-x.jsonl").write_text(
-            "".join(_json.dumps(r, ensure_ascii=False) + "\n"
+            "".join(_json.dumps({"first_observed_at": f"{_mday(n)}T00:00:00+00:00", **r},
+                                ensure_ascii=False) + "\n"
                     for r in (rows if rows is not None else _MUNSEEN)), "utf-8")
         for sid, srows in (per_source or {}).items():
             (d / f"{sid}.jsonl").write_text(

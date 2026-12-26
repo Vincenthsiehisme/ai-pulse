@@ -4559,9 +4559,9 @@ mutations:
     why: ""
 
   - id: M551
-    title: "只靠產品線看見的也用語料目錄日期（舊文每天重抓就續命，警報永遠不響）"
+    title: "「最後看見」用語料目錄日期（舊文每天重抓就續命，警報永遠不響）"
     file: pulse-monitor.py
-    find: "seen_on = d if direct else (min(first, d) if first else None)"
+    find: "seen_on = min(first, d) if first else None"
     replace: "seen_on = d"
     survives: false
     why: ""
@@ -4569,16 +4569,16 @@ mutations:
   - id: M552
     title: "首次觀測日讀不出來就當今天（量不到被當成剛看見）"
     file: pulse-monitor.py
-    find: "(min(first, d) if first else None)"
-    replace: "(min(first, d) if first else d)"
+    find: "seen_on = min(first, d) if first else None"
+    replace: "seen_on = min(first, d) if first else d"
     survives: false
     why: ""
 
   - id: M553
     title: "首次觀測日不夾在語料日以內（時鐘壞掉時「最後看見」跑到未來）"
     file: pulse-monitor.py
-    find: "(min(first, d) if first else None)"
-    replace: "first"
+    find: "seen_on = min(first, d) if first else None"
+    replace: "seen_on = first"
     survives: false
     why: ""
 
@@ -4587,5 +4587,13 @@ mutations:
     file: pulse-monitor.py
     find: "w[\"direct_hits\" if direct else \"line_only_hits\"] += 1"
     replace: "w[\"direct_hits\"] += 1"
+    survives: false
+    why: ""
+
+  - id: M555
+    title: "直接提到公司的又回到語料目錄日期（只修一半：舊文提到公司名就續命，10 家 47 天沒新文章也不響）"
+    file: pulse-monitor.py
+    find: "seen_on = min(first, d) if first else None"
+    replace: "seen_on = d if direct else (min(first, d) if first else None)"
     survives: false
     why: ""

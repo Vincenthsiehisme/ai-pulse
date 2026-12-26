@@ -320,7 +320,7 @@ def coverage(vault, today, sources_cfg, entities_cfg, stale_source_days=None):
                 # 兩把尺量出不同數字的話，該信的是聚類那把。
                 hits = row.get("entity_hits")
                 blob = _norm(f"{row.get('title', '')} {row.get('summary', '')}")
-                # 語料每天重抓同一篇舊文。只靠產品線看見的，時鐘停在第一次抓到那天。
+                # 語料每天重抓同一篇舊文，所以時鐘停在第一次抓到那天，不是語料目錄那天。
                 # 量不到首次觀測日就不更新時鐘（那一筆照樣計數）。
                 first = _as_date(row.get("first_observed_at"))
                 for w in watched:
@@ -336,7 +336,7 @@ def coverage(vault, today, sources_cfg, entities_cfg, stale_source_days=None):
                         continue
                     w["corpus_hits"] += 1
                     w["direct_hits" if direct else "line_only_hits"] += 1
-                    seen_on = d if direct else (min(first, d) if first else None)
+                    seen_on = min(first, d) if first else None
                     if seen_on and (w["last_seen"] is None or seen_on > w["last_seen"]):
                         w["last_seen"] = seen_on
                     for line in lines:
