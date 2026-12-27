@@ -1,11 +1,11 @@
 ---
-generated_day: '2026-12-26'
+generated_day: '2026-12-27'
 generator: scripts/pulse-dictionary-gaps.py
 ---
 
 # 字典補漏候選（跨天累積）
 
-語料範圍：**148 天**（2026-07-24 … 2026-12-26），去重後 **9721** 列。
+語料範圍：**149 天**（2026-07-24 … 2026-12-27），去重後 **9760** 列。
 晉升門檻：跨 ≥2 來源、≥3 次（`gate.yaml` 的 `clustering.unknown_entity`，與 `_probe/<日>/report.md`
 的當班區塊讀同一份）。
 
@@ -22,13 +22,13 @@ generator: scripts/pulse-dictionary-gaps.py
 | Amazon | 168 | 7 |
 | Jensen Huang | 100 | 7 |
 | Here | 94 | 9 |
-| There | 91 | 10 |
+| There | 92 | 10 |
 | LLMs | 82 | 14 |
 | CEO | 82 | 7 |
 | LLM | 81 | 13 |
 | They | 79 | 9 |
-| China | 75 | 9 |
-| After | 75 | 6 |
+| China | 77 | 9 |
+| After | 76 | 6 |
 | September | 74 | 8 |
 | U.S | 74 | 8 |
 | One | 74 | 11 |
@@ -36,22 +36,22 @@ generator: scripts/pulse-dictionary-gaps.py
 | Trump | 69 | 5 |
 | November | 68 | 8 |
 | October | 64 | 8 |
-| Linux | 62 | 6 |
+| Linux | 63 | 6 |
 | Huang | 61 | 6 |
 | With | 59 | 10 |
 | Pro | 58 | 9 |
 | When | 57 | 13 |
 | Python | 56 | 5 |
 | Rust | 53 | 3 |
+| Windows | 53 | 6 |
 | Android | 53 | 4 |
 | Chinese | 52 | 8 |
-| Windows | 51 | 6 |
 | San Francisco | 50 | 10 |
 | AI-generated | 49 | 9 |
 | AI-powered | 48 | 10 |
+| Ask HN | 47 | 2 |
 | July | 46 | 10 |
 | These | 46 | 8 |
-| Ask HN | 46 | 2 |
 | Astra | 45 | 7 |
 | SpaceX | 44 | 9 |
 | Last | 44 | 7 |
@@ -70,10 +70,10 @@ generator: scripts/pulse-dictionary-gaps.py
 | While | 37 | 4 |
 | Europe | 36 | 9 |
 | Research | 36 | 8 |
+| Mac | 36 | 5 |
 | June | 35 | 7 |
 | Some | 35 | 9 |
 | December | 35 | 7 |
-| Mac | 35 | 5 |
 | Samsung | 35 | 5 |
 | Friday | 35 | 4 |
 | Xbox | 34 | 2 |

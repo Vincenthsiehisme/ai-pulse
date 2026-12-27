@@ -15,11 +15,11 @@ robots_ok: true
 license_note: "titles + links only"
 can_satisfy_primary: false
 endpoint: "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=30"
-robots_checked_day: "2026-12-20"
+robots_checked_day: "2026-12-27"
 first_fetch_at: "2026-07-25"
-last_observed_day: "2026-12-26"
-items_observed: 4168
-events_bound: 68
+last_observed_day: "2026-12-27"
+items_observed: 4198
+events_bound: 69
 events_published: 56
 health_score: 100
 consecutive_failures: 0
@@ -35,8 +35,8 @@ last_status: 200
 | 層 | 數字 | 這一格是 0 代表什麼 |
 |---|---|---|
 | 收錄 | `probing` | 會被抓 |
-| 已觀測 | 4168 筆 | 抓到了，但站方那陣子沒發東西 |
-| 有效產出 | 68 則事件 | 抓到了但聚類沒把它綁成證據 |
+| 已觀測 | 4198 筆 | 抓到了，但站方那陣子沒發東西 |
+| 有效產出 | 69 則事件 | 抓到了但聚類沒把它綁成證據 |
 | 已發布 | 56 則 | 綁上了但門禁擋著——那是設計，不是故障 |
 
 > 這條來源不能單獨作為一手證據（`can_satisfy_primary: false`）。它的角色是佐證與獨立性，不是「事情發生了」的來源。
