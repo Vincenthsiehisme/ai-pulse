@@ -52,8 +52,8 @@ hook，所有 worktree 的 commit 都不掃。確認有沒有作用：`git hook 
 commit 當下擋不到的路：`git commit --no-verify`、`git rebase --continue`（解衝突時新貼進去的內容）、
 無衝突的 cherry-pick、預設 backend 的 rebase 重放與 `rebase -i` 的 squash／fixup、無衝突的 `git revert`。這些的密鑰由 `pre-push` 在推送前補掃，
 標題格式與個資沒有補。推送被擋時，用 `git rebase -i` 把密鑰從那個 commit 拿掉再推，另外加一個 commit 刪掉沒有用。兩道都擋不到的：`git push --no-verify`、GitHub 網頁 merge、betterleaks 預設跳過的路徑（lock 檔、
-`node_modules`、圖片與字型）。標成 binary 的檔（`.gitattributes` 的 `-diff`／`binary`）密鑰照掃，個資檢查看不到，不要把文字檔標成 binary。
-密鑰誤報只有一種放行方式：把 `printf '%s' '<值>' | betterleaks fingerprint` 的輸出自成一行寫進 repo 根目錄的 `.betterleaksignore`（沒有就新建），理由用 `#` 寫在上一行，
+`node_modules`、圖片與字型）、它認不出的寫法（中文「密碼：」、指令列的 `-p密碼`、Telegram 網址裡的 token、只有值沒有名稱的一行）。標成 binary 的檔（`.gitattributes` 的 `-diff`／`binary`）密鑰照掃，個資檢查看不到，不要把文字檔標成 binary。
+密鑰誤報只有一種放行方式：把擋下訊息裡的指紋自成一行寫進 repo 根目錄的 `.betterleaksignore`（沒有就新建），理由用 `#` 寫在上一行，
 並在 PR 說明寫出加了哪一條。它照值放行，這個值在哪個檔都不再擋，所以真的密鑰不准寫進去。行內的 `betterleaks:allow` 三支 hook 都不認。
 測試檔裡故意造的假手機、假身分證格式在那一行寫 `pii:allow` 加理由；真資料不准這樣放行，email 一律改用 `example.com` 這類保留網域。
 PR 說明照 `.github/pull_request_template.md` 寫。

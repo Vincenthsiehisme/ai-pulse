@@ -3,9 +3,13 @@
 # 啟用方式只寫在 AGENTS.md〈commit 前的檢查〉，這裡不留第二份指令。
 set -e
 set +x    # 待掃的內容會存進變數；從外面繼承到 xtrace 時，shell 會在遮罩之前就把密鑰原值印出來
+export GIT_NO_REPLACE_OBJECTS=1    # git replace 只改本機看到的樣子，進歷史的是原本的物件
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 trap 'exit 1' HUP INT TERM
+# 檔名先掃，沒過就停：下面掃內容時會印出路徑，檔名本身是密鑰的話就跟著印出來了。
+git -c core.quotePath=false diff --cached --name-only --no-renames --diff-filter=d > "$tmp/names"
+"$(dirname "$0")/scan-secrets" "$tmp/names" "檔名（第幾行就是 git diff --cached --name-only 的第幾個）"
 # staged 的 diff。前後綴、rename 偵測與外部 diff 工具都明確指定，不讓使用者的 git 設定改掉輸出格式。
 staged_diff() {
   git -c core.quotePath=false diff --cached -U0 --no-textconv --no-color --no-ext-diff --no-renames \
@@ -14,7 +18,7 @@ staged_diff() {
 # 先寫成檔再交給後面：寫成管線的話 git 失敗會被下一段的 0 蓋掉，等於沒掃就放行。
 # 密鑰這段加 --text，標成 binary 的檔也照原文掃。個資那段不加：圖片的亂數位元組會湊巧像 email 或手機。
 staged_diff --text > "$tmp/patch"
-"$(dirname "$0")/scan-secrets" "$tmp/patch" --git-diff
+"$(dirname "$0")/scan-secrets" "$tmp/patch" "這次的改動" --git-diff
 staged=$(staged_diff)
 
 # 測試檔的個資格式。測試檔＝路徑上有 tests/、test/、fixtures/、fixture/、__tests__/、testdata/ 這層目錄，
@@ -58,10 +62,10 @@ function scan(s,   rest, m) {
   if (match(" " s " ", /[^0-9]09[0-9][0-9][- ]?[0-9][0-9][0-9][- ]?[0-9][0-9][0-9][^0-9]/)) hit("台灣手機號碼")
   if (match(" " s " ", /[^A-Za-z0-9][A-Z][1289][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][^0-9]/)) hit("身分證／居留證號")
 }
-# 檔名有空白時 git 會在 +++ 那行尾巴補一個 Tab，要拿掉才認得副檔名。
+# 檔名有空白時 git 會在 +++ 那行尾巴補一個 Tab，有引號時會整個用引號包起來，都要拿掉才認得副檔名。
 # 檔頭只認 diff --git 之後、第一個 @@ 之前的 +++ 行；內容是「++ 」開頭的新增行也長成 +++，不能當檔頭
 /^diff --git / { hdr = 1; in_test = 0; next }
-hdr && /^\+\+\+ / { file = substr($0, 7); sub(/\t$/, "", file); in_test = is_test(file); next }
+hdr && /^\+\+\+ / { file = substr($0, 7); sub(/\t$/, "", file); gsub(/"/, "", file); in_test = is_test(file); next }
 /^@@ / { hdr = 0; split($3, plus, ","); ln = substr(plus[1], 2) + 0; next }
 hdr { next }
 /^\+/ { if (in_test) scan(substr($0, 2)); ln++; next }

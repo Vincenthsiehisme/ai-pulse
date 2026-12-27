@@ -36,8 +36,8 @@ else
   fi
 fi
 printf '%s\n' "$message" > "$tmp/message"
-if ! "$(dirname "$0")/scan-secrets" "$tmp/message"; then
-  echo "commit-msg：commit message 沒通過密鑰掃描，commit 已擋下。改掉 message 再 commit。" >&2
+if ! "$(dirname "$0")/scan-secrets" "$tmp/message" "commit message "; then
+  echo "commit-msg：commit 已擋下。改掉 message 再 commit。" >&2
   exit 1
 fi
 
