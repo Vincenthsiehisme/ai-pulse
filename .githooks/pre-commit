@@ -3,20 +3,23 @@
 # 啟用方式只寫在 AGENTS.md〈commit 前的檢查〉，這裡不留第二份指令。
 set -e
 set +x    # 待掃的內容會存進變數；從外面繼承到 xtrace 時，shell 會在遮罩之前就把密鑰原值印出來
-if ! command -v betterleaks >/dev/null 2>&1; then
-  echo "pre-commit：找不到 betterleaks（macOS：brew install betterleaks）。不裝就不能 commit，不是略過。" >&2
-  exit 1
-fi
-# staged 的 diff，密鑰與個資兩段檢查共用這一份。
-# 前後綴、rename 偵測與外部 diff 工具都明確指定，不讓使用者的 git 設定改掉輸出格式。
-# 先存進變數再交給後面：寫成管線的話 git 失敗會被下一段的 0 蓋掉，等於沒掃就放行。
-staged=$(git -c core.quotePath=false diff --cached -U0 --no-color --no-ext-diff --no-renames \
-    --src-prefix=a/ --dst-prefix=b/ --diff-filter=d)
-# 不要加 -v：betterleaks 的 -v 是把掃到的密鑰送去供應商驗證，不是印細節。兩個 =false 擋掉環境變數把驗證打開。
-# .betterleaksignore 不會自動載入，有才帶（指到不存在的檔會報錯）。
-set -- --redact --no-banner --log-level warn --validate=false --analyze=false
-if [ -f .betterleaksignore ]; then set -- "$@" --ignore-file .betterleaksignore; fi
-printf '%s\n' "$staged" | betterleaks stdin --git-diff "$@"
+export GIT_NO_REPLACE_OBJECTS=1    # git replace 只改本機看到的樣子，進歷史的是原本的物件
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+trap 'exit 1' HUP INT TERM
+# 檔名先掃，沒過就停：下面掃內容時會印出路徑，檔名本身是密鑰的話就跟著印出來了。
+git -c core.quotePath=false diff --cached --name-only --no-renames --diff-filter=d > "$tmp/names"
+"$(dirname "$0")/scan-secrets" "$tmp/names" "檔名（第幾行就是 git diff --cached --name-only 的第幾個）"
+# staged 的 diff。前後綴、rename 偵測與外部 diff 工具都明確指定，不讓使用者的 git 設定改掉輸出格式。
+staged_diff() {
+  git -c core.quotePath=false diff --cached -U0 --no-textconv --no-color --no-ext-diff --no-renames \
+      --src-prefix=a/ --dst-prefix=b/ --diff-filter=d "$@"
+}
+# 先寫成檔再交給後面：寫成管線的話 git 失敗會被下一段的 0 蓋掉，等於沒掃就放行。
+# 密鑰這段加 --text，標成 binary 的檔也照原文掃。個資那段不加：圖片的亂數位元組會湊巧像 email 或手機。
+staged_diff --text > "$tmp/patch"
+"$(dirname "$0")/scan-secrets" "$tmp/patch" "這次的改動" --git-diff
+staged=$(staged_diff)
 
 # 測試檔的個資格式。測試檔＝路徑上有 tests/、test/、fixtures/、fixture/、__tests__/、testdata/ 這層目錄，
 # 或檔名以 test、selftest 開頭再接 - _ .，或結尾是 _test.*、-test.*、.test.*、.spec.* 這類。
@@ -25,7 +28,8 @@ printf '%s\n' "$staged" | betterleaks stdin --git-diff "$@"
 #   本機部分是 noreply／no-reply 的服務位址、不帶 + 的 *@users.noreply.github.com（bot 帳號）；
 #   台灣手機號碼（09 開頭十碼）與身分證／居留證格式（一個大寫字母接 1、2、8、9 再接八碼）一律擋。
 # 要測格式而故意造的假手機、假身分證，在同一行寫 pii:allow 並寫理由；真資料不准這樣放行。
-printf '%s\n' "$staged" | awk '
+# 固定用 C 語系：macOS 的 awk 在 UTF-8 語系碰到不合 UTF-8 的行會報錯，還把整行原文印出來。
+printf '%s\n' "$staged" | LC_ALL=C awk '
 function is_test(p,   n, parts, i, base) {
   n = split(p, parts, "/")
   for (i = 1; i < n; i++)
@@ -58,9 +62,10 @@ function scan(s,   rest, m) {
   if (match(" " s " ", /[^0-9]09[0-9][0-9][- ]?[0-9][0-9][0-9][- ]?[0-9][0-9][0-9][^0-9]/)) hit("台灣手機號碼")
   if (match(" " s " ", /[^A-Za-z0-9][A-Z][1289][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][^0-9]/)) hit("身分證／居留證號")
 }
+# 檔名有空白時 git 會在 +++ 那行尾巴補一個 Tab，有引號時會整個用引號包起來，都要拿掉才認得副檔名。
 # 檔頭只認 diff --git 之後、第一個 @@ 之前的 +++ 行；內容是「++ 」開頭的新增行也長成 +++，不能當檔頭
 /^diff --git / { hdr = 1; in_test = 0; next }
-hdr && /^\+\+\+ / { file = substr($0, 7); in_test = is_test(file); next }
+hdr && /^\+\+\+ / { file = substr($0, 7); sub(/\t$/, "", file); gsub(/"/, "", file); in_test = is_test(file); next }
 /^@@ / { hdr = 0; split($3, plus, ","); ln = substr(plus[1], 2) + 0; next }
 hdr { next }
 /^\+/ { if (in_test) scan(substr($0, 2)); ln++; next }

@@ -1,0 +1,93 @@
+#!/bin/sh
+# 推送前掃這次會送出去、遠端還沒有的 commit：改動、檔名、commit message、tag 訊息與分支名裡的密鑰（betterleaks）。
+# 補 commit 當下沒掃到的路：--no-verify、cherry-pick、rebase、revert、沒啟用 hook 時做的 commit。
+# 這是密鑰離開這台電腦之前的最後一道，推上去之後只能換掉那把密鑰。
+set -e
+remote=$1
+url=$2
+export GIT_NO_REPLACE_OBJECTS=1    # git replace 只改本機看到的樣子，送出去的是原本的物件
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+trap 'exit 1' HUP INT TERM
+: > "$tmp/revs"
+: > "$tmp/message"
+while read -r ref oid remote_ref _; do
+  case "$oid" in *[!0]*) ;; *) continue ;; esac    # 全 0 是刪遠端的分支或 tag，沒有東西要送
+  echo "$oid" >> "$tmp/revs"
+  echo "$remote_ref" >> "$tmp/refs"
+  # tag 可以指到另一個 tag，一層一層讀到不是 tag 為止。查不到型別就擋，不當成「不是 tag」。
+  while kind=$(git cat-file -t "$oid") || exit 1; [ "$kind" = tag ]; do
+    git cat-file tag "$oid" > "$tmp/tag"
+    { echo "#@ $ref 的 tag 訊息"; cat "$tmp/tag"; } >> "$tmp/message"
+    oid=$(sed -n '1s/^object //p' "$tmp/tag")
+  done
+  if [ "$kind" != commit ]; then
+    echo "pre-push：$ref 指到的不是 commit（$kind），這裡掃不到內容，推送已擋下。" >&2
+    exit 1
+  fi
+done
+[ -s "$tmp/revs" ] || exit 0
+scan="$(dirname "$0")/scan-secrets"
+if ! "$scan" "$tmp/refs" "要推的分支或 tag 名稱"; then
+  echo "pre-push：推送已擋下。名稱也會送到遠端，改名再推。" >&2
+  exit 1
+fi
+
+# 遠端已有的不掃。問遠端現在有哪些分支，不信本機的遠端追蹤分支：遠端換了網址、分支被刪或改寫時，本機那份是過期的，
+# 會把遠端沒有的 commit 當成有。
+if ! git ls-remote --heads "$url" < /dev/null > "$tmp/heads"; then
+  echo "pre-push：讀不到遠端現在有哪些分支，判不出哪些 commit 還沒推過，推送已擋下。" >&2
+  exit 1
+fi
+: > "$tmp/newer"
+behind=
+while read -r oid ref; do
+  if git cat-file -e "$oid^{commit}" 2>/dev/null; then
+    echo "^$oid" >> "$tmp/revs"
+  elif git rev-parse -q --verify "refs/remotes/$remote/${ref#refs/heads/}" > /dev/null; then
+    echo "$oid" >> "$tmp/newer"
+    behind="$behind $ref"
+  fi
+done < "$tmp/heads"
+# 遠端比本機新的分支，把它的 commit 抓下來才比得準；只抓物件，不動任何分支與追蹤紀錄。抓不到就多掃，不會少掃。
+if [ -n "$behind" ]; then
+  # shellcheck disable=SC2086  # 分支名不會有空白，要拆開
+  git -c maintenance.auto=false fetch -q --no-tags --no-write-fetch-head --no-recurse-submodules "$url" $behind < /dev/null \
+    || echo "pre-push：抓不到遠端較新的 commit，改成多掃一些。" >&2
+  while read -r oid; do
+    if git cat-file -e "$oid^{commit}" 2>/dev/null; then echo "^$oid" >> "$tmp/revs"; fi
+  done < "$tmp/newer"
+fi
+
+# 輸出格式都明確指定，不讓使用者的 git 設定改掉；--text、--no-textconv 讓標成 binary 或有轉換程式的檔也照原文掃。
+# 檔頭不放 commit message：掃到東西時 betterleaks 會把 message 原樣印出來，裡面有另一把密鑰就外洩了。message 在下面另外掃。
+patches() {
+  git -c core.quotePath=false -c log.showRoot=true -c log.showSignature=false log -p --stdin -U0 "$@" \
+    --format='commit %H%nAuthor: %an <%ae>%nDate:   %ad%n' --date=default --no-notes --no-color --no-ext-diff \
+    --text --no-textconv --no-renames --submodule=short --src-prefix=a/ --dst-prefix=b/ < "$tmp/revs"
+}
+# merge 用 remerge：只看解衝突時改的內容。用 first-parent 的話，把 main 併進分支會把 main 已經推過的東西整包再掃一次。
+# remerge 不處理三個以上 parent 的 merge，那種另外用 first-parent 掃。
+patches --diff-merges=remerge > "$tmp/patch"
+patches --min-parents=3 --diff-merges=first-parent >> "$tmp/patch"
+git -c log.showSignature=false log --stdin --no-color --format='#@ commit %h 的 message%n%B' < "$tmp/revs" >> "$tmp/message"
+names() {
+  git -c core.quotePath=false -c log.showRoot=true -c log.showSignature=false log --stdin --name-only --diff-filter=d "$@" \
+    --no-renames --no-color --format='#@ commit %h 的檔名' < "$tmp/revs"
+}
+names --diff-merges=remerge > "$tmp/names"
+names --min-parents=3 --diff-merges=first-parent >> "$tmp/names"
+
+failed=
+"$scan" "$tmp/message" "還沒推出去的 message " || failed=1
+# 檔名先掃，沒過就不掃內容：掃內容時會印出路徑，檔名本身是密鑰的話就跟著印出來了。
+if ! "$scan" "$tmp/names" "還沒推出去的檔名"; then
+  failed=1
+elif ! "$scan" "$tmp/patch" "還沒推出去的改動" --git-diff; then
+  failed=1
+fi
+if [ -n "$failed" ]; then
+  echo "pre-push：推送已擋下，密鑰目前還在這台電腦裡。在 commit 裡的用 git rebase -i 從那個 commit 拿掉再推（有 merge 的加" >&2
+  echo "--rebase-merges），另外加一個 commit 刪掉沒有用，歷史裡還在；在 tag 訊息裡的刪掉 tag 重打。" >&2
+  exit 1
+fi
