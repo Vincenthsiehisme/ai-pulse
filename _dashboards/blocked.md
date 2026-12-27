@@ -1,8 +1,7 @@
-# 被門禁擋下（111）
+# 被門禁擋下（110）
 
 > status: review，未通過 readiness gate。多為行銷 PR 或非 AI 政策噪音。
 
-- **[[Events/evt-2026-12-27-2c8608|Dedicated cryptanalysis safeguards for Gemini]]** — Google DeepMind — blockers: placeholder_content, thin_by_policy, missing_category, missing_track
 - **[[Events/evt-2026-12-17-2e33b6|SmolSwarm: learning to collaborate through self-distillation]]** — Hugging Face — blockers: thin_research_analysis
 - **[[Events/evt-2026-12-15-9b6e76|Building Robust and Domain-Adapted Tabular Foundation Models]]** — IBM Research — blockers: thin_research_analysis
 - **[[Events/evt-2026-12-14-ed8118|Programmatic Inference: Compiling Requests into Self-Verifying Program]]** — IBM Research — blockers: thin_research_analysis

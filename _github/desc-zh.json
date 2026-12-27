@@ -59,6 +59,11 @@
     "src_hash": "930b0cfbe68b",
     "zh": "Rust 寫的開源居家設計與平面圖編輯器（Sweet Home 3D 替代品），內建 MCP server"
   },
+  "78/xiaozhi-esp32": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "ce11a2a8dac4",
+    "zh": "小智 AI：智慧硬體的即時語音與多模態互動系統，開源 ESP32 實作與協定"
+  },
   "AFangTeam/TriBody-Agents": {
     "at": "2026-12-23T21:03:22+00:00",
     "src_hash": "a9d2c8c2e644",
@@ -68,6 +73,11 @@
     "at": "2026-12-08T04:47:07+00:00",
     "src_hash": "11592e4f7ba8",
     "zh": "Agent Skill：一句話需求變成可逐步操作的視覺解說，含經執行模型驗證的圖、語音講解，讀者先預測再練習"
+  },
+  "AbhishekLabs6585/supabase-vector": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "715d91fe47d7",
+    "zh": "Supabase Vector：embedding 儲存與相似度搜尋的向量資料庫工具包，用 pgvector"
   },
   "Aenvo/MuseLink": {
     "at": "2026-12-17T20:11:47+00:00",
@@ -93,6 +103,11 @@
     "at": "2026-10-21T19:47:16+00:00",
     "src_hash": "afa5ca52189f",
     "zh": "給 OpenOPC 代理 DAG 執行環境用的免改碼人在迴圈轉接器"
+  },
+  "AlbertoJiang/semantic-kernel": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "4de55c9dac39",
+    "zh": "Microsoft 開源 SDK，建 AI agent 並把 LLM 整合進應用，含 plugin 編排與記憶"
   },
   "AlephAITech/WorkBuddyGuide": {
     "at": "2026-10-18T18:23:02+00:00",
@@ -204,6 +219,11 @@
     "src_hash": "0a03fcd08984",
     "zh": "把 agent 當函式、把想法寫成程式的 agent 原生函式語言，附 CLI、Web IDE 與即時 UI"
   },
+  "Celiknaledi1987/phidata": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "bfa9a012abf5",
+    "zh": "Python 框架，建有記憶與知識的 AI agent，串工具與模型並跑 agent 團隊"
+  },
   "CherryHQ/cherry-studio": {
     "at": "2026-12-20T19:45:21+00:00",
     "src_hash": "966528d57fca",
@@ -213,6 +233,11 @@
     "at": "2026-10-03T18:55:46+00:00",
     "src_hash": "b9464618b539",
     "zh": "給 coding agent 用的 Chrome DevTools"
+  },
+  "Cli-red/autogen": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "7cdafaa3f8f2",
+    "zh": "Windows 上給多 agent LLM 工作流用的程式碼生成工具，含 agent 對話框架"
   },
   "ClickHouse/loom": {
     "at": "2026-12-22T21:14:49+00:00",
@@ -238,6 +263,16 @@
     "at": "2026-10-07T20:56:20+00:00",
     "src_hash": "cced6598b05d",
     "zh": "刻意留漏洞的 OWASP LLM Top 10 訓練平台，練提示注入、RAG、agent 安全"
+  },
+  "Datalogic5/anylogic": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "f7f6ce366884",
+    "zh": "AnyLogic：Windows 多方法模擬建模，含 agent-based、離散事件、系統動力學"
+  },
+  "DavidWalker940/skyvern": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "5eac04901000",
+    "zh": "用自然語言描述任務，由 agent 在任何網站完成的瀏覽器自動化"
   },
   "DenisSergeevitch/ex-ussr-kinship-research": {
     "at": "2026-10-29T20:47:36+00:00",
@@ -299,10 +334,20 @@
     "src_hash": "072b98a13453",
     "zh": "免費開源的桌面 app，用 AI 處理工作，儲存任何記憶之前會先讓你看到內容"
   },
+  "Eduartang/hyperbrowser": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "4bd3e94b8b19",
+    "zh": "給 web agent 的雲端瀏覽器自動化平台：無頭 session、CAPTCHA 處理、proxy 輪替"
+  },
   "Egonex-AI/Understand-Anything": {
     "at": "2026-10-31T19:40:39+00:00",
     "src_hash": "85b83fc23d68",
     "zh": "把任何程式碼轉成可互動探索、搜尋與提問的知識圖譜，支援 Claude Code、Codex、Cursor 等"
+  },
+  "Ekaterina-nikitin/agentgpt": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "735557596b2d",
+    "zh": "agent 框架，把自然語言目標變成自主的網頁操作，用於自動化瀏覽器任務"
   },
   "Evil0ctal/Douyin_TikTok_Download_API": {
     "at": "2026-12-05T22:36:28+00:00",
@@ -353,6 +398,11 @@
     "at": "2026-12-04T22:56:45+00:00",
     "src_hash": "12f2608eeea9",
     "zh": "AI API 中轉站評測與排行榜，比較可用率、穩定性、延遲與成本，另有 Folkbench Switch"
+  },
+  "Foxsnowstudio/ag2-agents": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "8d933e1fd518",
+    "zh": "Windows 框架，把多 agent 對話與工具呼叫編排成可執行工作流"
   },
   "FrigadeHQ/hob": {
     "at": "2026-10-29T20:47:36+00:00",
@@ -409,6 +459,11 @@
     "src_hash": "8e48530c1c58",
     "zh": "把程式庫連同文件、SQL schema、設定與 PDF 變成可查詢的知識圖；本地 AST 解析、不用向量庫"
   },
+  "Gunesmonica86/milvus": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "5f834c95e28f",
+    "zh": "開源資料庫，儲存並索引 embedding，供 ML 工程師做相似度查詢"
+  },
   "HBAI-Ltd/Toonflow-app": {
     "at": "2026-10-10T19:38:45+00:00",
     "src_hash": "f0ad8c9ee729",
@@ -453,6 +508,11 @@
     "at": "2026-10-24T18:28:06+00:00",
     "src_hash": "d4f73412271d",
     "zh": "在標準 llama.cpp 上跑超過記憶體大小的 MoE 模型，手機、筆電與邊緣裝置都能跑，無損"
+  },
+  "Hemantdong9179/weaviate": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "7bc393b0ae3d",
+    "zh": "開源向量資料庫，做語意與混合搜尋，支援 BM25 與 Windows 自架"
   },
   "HexRaysSA/ida-mcp": {
     "at": "2026-10-06T20:41:13+00:00",
@@ -534,6 +594,16 @@
     "src_hash": "8e9c120a9ca0",
     "zh": "iPad 優先的開源 iOS AI Agent，裝置端跑 Linux、Python、Git，自帶 API key"
   },
+  "Jing-semenov1994/netlogo": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "62b0fb2196b8",
+    "zh": "可程式化的多 agent 建模環境，模擬複雜系統與個體行為產生的整體模式"
+  },
+  "Johngoel2000/ragas": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "fa405b994aaa",
+    "zh": "LLM 應用評估框架，用測試資料集替檢索與生成品質打分"
+  },
   "Johnson-Durui/Companion-Space": {
     "at": "2026-12-17T20:11:47+00:00",
     "src_hash": "673d4078db39",
@@ -548,6 +618,11 @@
     "at": "2026-11-19T22:52:21+00:00",
     "src_hash": "e18c2fb0c4d9",
     "zh": "iPhone 上的開源 agent app，讀取畫面並在真實 app 中點擊、輸入、滑動，用自己的模型帳號"
+  },
+  "Jtarasov78/baml-boundary": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "76062cb96442",
+    "zh": "Windows 桌面的數位權利與政策邊界工具：授權對應、使用權檢查、稽核報告"
   },
   "JuliusBrussee/caveman": {
     "at": "2026-09-17T19:14:47+00:00",
@@ -644,6 +719,11 @@
     "src_hash": "33456789b642",
     "zh": "住在 Mac 瀏海與 iPhone 上的小工具，監看 Claude Code、Codex 等 agent，可直接核准"
   },
+  "LukmanDelgado/promptfoo": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "ed8f29568f73",
+    "zh": "LLM 評估與 red-teaming CLI：測試套件、斷言評分、模型並排比較、漏洞掃描"
+  },
   "LumaryLabsLLC/muxin": {
     "at": "2026-10-20T19:46:47+00:00",
     "src_hash": "12304ba34572",
@@ -663,6 +743,11 @@
     "at": "2026-11-19T22:52:21+00:00",
     "src_hash": "0a978634acfe",
     "zh": "個人圖書館員 agent：在你的電腦上問任何事、整理檔案、記住重要資訊與檔案"
+  },
+  "Martha-dev-2745/griptape": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "f9fb1ad9e6b2",
+    "zh": "Python 框架，模組化架構建 AI agent 與工作流，支援 Windows 本機模型"
   },
   "MaryCache/imozuru": {
     "at": "2026-12-05T22:36:28+00:00",
@@ -724,6 +809,11 @@
     "src_hash": "60deb5b817e6",
     "zh": "Python 框架，在資料上建語意圖譜推理層，讓 LLM 與 agent 的查詢生成更確定、更可解釋"
   },
+  "Nairgalih2000/langfuse": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "9eba42d7d5fb",
+    "zh": "開源 LLM 可觀測性平台，追蹤 prompt、評估輸出，可自架或用雲端"
+  },
   "Nasiko-Labs/nasiko": {
     "at": "2026-11-02T23:19:22+00:00",
     "src_hash": "3a5b4ec2bd4d",
@@ -748,6 +838,11 @@
     "at": "2026-10-28T20:42:53+00:00",
     "src_hash": "f0a2c9e42558",
     "zh": "給 Claude Code、Cursor、Codex 用的設計 skill，專門對付 AI 味的粗糙設計"
+  },
+  "OldDat4Bird05/langsmith": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "136dd3b19b8f",
+    "zh": "在 Langsmith 追蹤 LLM 呼叫，用資料集與 feedback 評估 agent 執行"
   },
   "Oldcircle/geo-sleuth": {
     "at": "2026-10-08T20:58:31+00:00",
@@ -879,6 +974,11 @@
     "src_hash": "c96115a1a7ac",
     "zh": "高效 RSI（遞迴自我改進）研究的統一框架"
   },
+  "Rain-patch-385/atomic-agents": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "ac8e6078d659",
+    "zh": "Python 框架，組可組合的 AI agent pipeline，每個 agent 只做一件事"
+  },
   "RayVelez27/instalanding.ai": {
     "at": "2026-12-20T19:45:21+00:00",
     "src_hash": "28e81f744248",
@@ -975,9 +1075,9 @@
     "zh": "0.8B 到 27B 的開放決策模型，一次輸出各選項的校準機率，沒把握才補一段短思考"
   },
   "TargetZero1/paperbat": {
-    "at": "2026-12-26T19:52:24+00:00",
-    "src_hash": "fa5e7d429368",
-    "zh": "純 Rust 離線 Acrobat 替代品：PDF Studio 桌面版、30 指令 CLI、MCP server"
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "29d54609f6d5",
+    "zh": "純 Rust 免費離線 PDF 編輯器，含桌面版、36 指令 CLI、沙箱 MCP server"
   },
   "TauricResearch/TradingAgents": {
     "at": "2026-12-05T22:36:28+00:00",
@@ -1374,6 +1474,11 @@
     "src_hash": "31c7704758ff",
     "zh": "Node.js 網頁爬取與瀏覽器自動化函式庫，支援 Puppeteer、Playwright，可抓資料給 LLM、RAG"
   },
+  "apisanddebug09/vllm": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "f9f92e5ee2c0",
+    "zh": "vLLM 開源 LLM 推論引擎，PagedAttention 與 continuous batching 高吞吐服務"
+  },
   "ardeyouxipianyi/workbuddy2api-hub": {
     "at": "2026-10-14T19:51:47+00:00",
     "src_hash": "8a1148492287",
@@ -1408,6 +1513,11 @@
     "at": "2026-11-02T23:19:22+00:00",
     "src_hash": "8710ce036bd6",
     "zh": "給前沿 LLM 用的生產級高效 Agentic RL 框架，附經驗證的訓練配方"
+  },
+  "banerjee-xin623/playwright-mcp": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "74cd94e30abb",
+    "zh": "給 AI agent 的瀏覽器自動化 server，經 MCP 開放 Playwright 控制"
   },
   "beenuar/AiSOC": {
     "at": "2026-12-04T22:56:45+00:00",
@@ -1464,10 +1574,20 @@
     "src_hash": "3e3e8c86d43d",
     "zh": "會自己整理的 Obsidian vault，讓 AI coding agent 有持久記憶"
   },
+  "brooks-fedor61/letta-memgpt": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "3d1959a88b5b",
+    "zh": "開源 agent 框架，建有持久記憶的有狀態 LLM agent，含分層記憶管理"
+  },
   "browser-use/browser-use": {
     "at": "2026-12-10T06:06:51+00:00",
     "src_hash": "fe3f1bf1ea32",
     "zh": "給 AI agent 用的隱匿瀏覽器基礎設施，在 Stealth Bench V2 通過率 90.5%，7 家中第 1"
+  },
+  "bumorales/text-generation-webui": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "14cc40c88286",
+    "zh": "Windows 本機 LLM 推論與聊天介面，載入 GGUF、GPTQ、EXL2，提供 OpenAI 相容 API"
   },
   "bytechefhq/bytechef": {
     "at": "2026-10-20T19:46:47+00:00",
@@ -1744,6 +1864,21 @@
     "src_hash": "e90cf88e0620",
     "zh": "開源 AI 編排框架，建構 LLM 應用，可明確控制檢索、路由、記憶與生成"
   },
+  "deployteampixel93/scrapybara": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "889b18461360",
+    "zh": "瀏覽器自動化平台，讓 AI agent 操控雲端虛擬桌面完成網頁任務"
+  },
+  "deshmukhsheng74/koboldcpp": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "9a0e63d3bf73",
+    "zh": "單一檔案 GGUF LLM 推論引擎，Windows 與 Linux，CPU/GPU 移除、OpenAI 相容 API"
+  },
+  "diasartem381/pipedream-mcp": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "f3720003ef68",
+    "zh": "Windows 上把 AI 助理連到 Pipedream 工作流的 server，可觸發工作流與自訂 HTTP"
+  },
   "didilili/mianstack": {
     "at": "2026-12-17T20:11:47+00:00",
     "src_hash": "6e55373a9ecb",
@@ -1803,6 +1938,11 @@
     "at": "2026-10-18T18:23:02+00:00",
     "src_hash": "204cad531a74",
     "zh": "集中管理 ChatGPT、Codex CLI、Claude Code 帳號與額度，支援多模型路由與自動容錯切換"
+  },
+  "eko-reddy/vectara": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "33fae79adfda",
+    "zh": "給 RAG 開發者的 API 平台，替文件建索引並回傳附引用的答案"
   },
   "ekzhang/resin": {
     "at": "2026-11-01T19:59:42+00:00",
@@ -1959,10 +2099,20 @@
     "src_hash": "17feca8d1c29",
     "zh": "全球破甲記憶 muse 版：免信用卡部署加密節點的方法論（無金鑰）"
   },
+  "free-short74/claude-agent-sdk": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "637fa57282fa",
+    "zh": "Claude Agent SDK：建自主編碼助理的框架，含工具編排與串流回應"
+  },
   "future-agi/omega": {
     "at": "2026-12-17T20:11:47+00:00",
     "src_hash": "d2b40e6088a4",
     "zh": "開源框架，給長時間運作、可自我改進的自主 AI agent 與團隊（Apache-2.0）"
+  },
+  "galihteixeira/langchain": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "8110f4810580",
+    "zh": "用 LangChain 的 chain、agent、檢索與記憶元件，建具上下文感知的 LLM 應用"
   },
   "ganeshmshetty/openclip": {
     "at": "2026-10-22T19:40:44+00:00",
@@ -2058,6 +2208,11 @@
     "at": "2026-10-29T20:47:36+00:00",
     "src_hash": "ee32be658691",
     "zh": "MCP 閘道與 OAuth MCP 伺服器，附 LangGraph agent：記憶、評測、PII 防護"
+  },
+  "harishdigital/lavague": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "07334001d994",
+    "zh": "開源框架，讓開發者建 web agent，用自然語言在瀏覽器完成任務"
   },
   "harry0703/MoneyPrinterTurbo": {
     "at": "2026-07-29T19:13:52+00:00",
@@ -2209,6 +2364,11 @@
     "src_hash": "5f8d95b810dc",
     "zh": "把任何網站變成 CLI，並讓 AI agent 操作已登入的 Chrome，內建 170 多個網站 adapter"
   },
+  "jagdishjia/oobabooga": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "149d618d0282",
+    "zh": "給 LLM 玩家的網頁介面，在本機跑語言模型並用瀏覽器對話"
+  },
   "jaikydota/BullFlow": {
     "at": "2026-11-04T21:40:11+00:00",
     "src_hash": "bc8d891caa9d",
@@ -2279,6 +2439,11 @@
     "src_hash": "cc9d1e1f1737",
     "zh": "277 個即插即用的 AI 專家角色，支援 20 種工具，含 64 個中國市場原創智慧體與編排器"
   },
+  "jok0navarro9/browser-use": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "5992d8afaff1",
+    "zh": "開源 Python 函式庫，用 LLM agent 驅動瀏覽器，含元素擷取與多步驟任務"
+  },
   "jonaslsaa/pi-optchat": {
     "at": "2026-10-21T19:47:16+00:00",
     "src_hash": "15d7e97f84d3",
@@ -2319,6 +2484,11 @@
     "src_hash": "1ddca3debc8a",
     "zh": "可自架的開源庫存工具，記錄所有物品與位置，內建 AI 助理與 MCP server"
   },
+  "kesemenov/openlit": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "0985da9a1ddd",
+    "zh": "Windows 本機 LLM 桌面應用，可載入 GGUF，內建 OpenAI 相容 server"
+  },
   "kharmanskyi/open-steps": {
     "at": "2026-10-15T19:35:35+00:00",
     "src_hash": "73a118a62c72",
@@ -2334,6 +2504,11 @@
     "src_hash": "8a4094916299",
     "zh": "開源即時全球情報儀表板、REST API 與 MCP server，涵蓋地緣政治、衝突、航運要道、市場與國家風險"
   },
+  "kofingo6701/trulens": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "919a27be7b84",
+    "zh": "Python 的 LLM 可觀測性與評估函式庫：追蹤 LLM 呼叫、feedback 評分、儀表板"
+  },
   "konlu/story-studio": {
     "at": "2026-11-13T21:46:45+00:00",
     "src_hash": "cbe9ecf25244",
@@ -2348,6 +2523,11 @@
     "at": "2026-10-27T20:22:03+00:00",
     "src_hash": "2a4028146c09",
     "zh": "CLI 原生的 AI agent 編排器，用 YAML 跑 Claude Code、Codex、Gemini CLI"
+  },
+  "krishnaghosh502/refact-ai": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "440383a78b64",
+    "zh": "AI 寫程式助理，跨 repo 審查並重構程式碼，含自動 PR 審查與行內建議"
   },
   "kuafuai/andee": {
     "at": "2026-11-10T21:34:44+00:00",
@@ -2373,6 +2553,11 @@
     "at": "2026-10-03T18:55:46+00:00",
     "src_hash": "618f4bc28bb0",
     "zh": "僅供研究的多 agent 交易平台，重證據研究、可稽核主控台、Shadow 模擬，實際下單需明確授權"
+  },
+  "l0ud-fox03/mastra-ai": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "b38219dd94c5",
+    "zh": "開源 TypeScript 框架，建 AI agent、工作流與 RAG pipeline，內建評估與追蹤"
   },
   "langchain-ai/langchain": {
     "at": "2026-10-01T20:41:09+00:00",
@@ -2474,6 +2659,11 @@
     "src_hash": "78a5f83aa1fc",
     "zh": "Agent skill，讓模型在取名、點子、Logo、海報、UI 等創作上避開第一個最平均的答案"
   },
+  "masonzhou848/agno-agents": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "79005e14ed4e",
+    "zh": "多 agent 框架，建立並執行 AI agent 團隊，含工具與記憶管理、開發者 CLI"
+  },
   "mastra-ai/mastra": {
     "at": "2026-10-01T20:41:09+00:00",
     "src_hash": "51ea8b68e90c",
@@ -2513,6 +2703,11 @@
     "at": "2026-10-03T18:55:46+00:00",
     "src_hash": "6f9c671048a4",
     "zh": "AI agent 的記憶層，可直接套用的記憶基礎設施，讓上下文持續保留，為正式環境設計"
+  },
+  "mergedataold/synapse-audio-dune-4": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "8a024cd1874e",
+    "zh": "Windows 合成器 Synapse Audio Dune 4，雙層振盪器與調變矩陣合成音色"
   },
   "microsoft/FreeHand": {
     "at": "2026-12-10T06:06:51+00:00",
@@ -2749,6 +2944,11 @@
     "src_hash": "89acba19899d",
     "zh": "X/Twitter 自動化工具包：爬取、MCP server、CLI、瀏覽器腳本，不需 API"
   },
+  "nugroho-jose/mcp-hub": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "735e1924c6b0",
+    "zh": "本機桌面應用，把 AI 用戶端連到 MCP server，一個視窗管理工具"
+  },
   "nykooi1/vibe-wise": {
     "at": "2026-10-06T20:41:13+00:00",
     "src_hash": "cbf424f5deef",
@@ -2879,6 +3079,11 @@
     "src_hash": "645f094272ca",
     "zh": "開源 BYOK 多模型聊天客戶端，支援 iOS、Android 與網頁，可自架，不用註冊帳號"
   },
+  "orlovbeatriz211/arize-phoenix": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "4d1c5d63f36b",
+    "zh": "開源 LLM 可觀測性與評估平台：trace 收集、span 除錯、資料集、離線評估"
+  },
   "orneryd/NornicDB": {
     "at": "2026-07-31T19:20:39+00:00",
     "src_hash": "3bd04ccdeb4b",
@@ -2979,6 +3184,11 @@
     "src_hash": "4b3bf9b56047",
     "zh": "快速產生安全的全端應用與 AI agent"
   },
+  "preciousd37/opendevin": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "f7ef20cea30d",
+    "zh": "終端機用開源軟體工程 agent：沙箱執行程式碼、多步驟任務、不綁特定 LLM"
+  },
   "priyankavergadia/fde-cookbook": {
     "at": "2026-12-17T20:11:47+00:00",
     "src_hash": "2efc6c5b0409",
@@ -3034,6 +3244,11 @@
     "src_hash": "92e124b0f584",
     "zh": "先想再做的 coding agent：小而快的裁判處理例行判斷，大模型負責實作"
   },
+  "rainworks1989/llama-cpp": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "0aa73c22e594",
+    "zh": "C/C++ 推論引擎，在 CPU 與 GPU 本機跑 LLM，支援量化 GGUF 與 llama-server"
+  },
   "rasbt/LLMs-from-scratch": {
     "at": "2026-08-10T00:35:39+00:00",
     "src_hash": "e970d5b0569c",
@@ -3064,6 +3279,11 @@
     "src_hash": "4b54176b4cc7",
     "zh": "快取、資料結構伺服器，也是文件與向量查詢引擎，給即時資料應用使用"
   },
+  "redstardeploy137/turbopuffer": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "4eea9d54c976",
+    "zh": "向量與全文搜尋引擎，索引直接存在物件儲存，做 serverless 檢索"
+  },
   "rehan-remade/universal-modder": {
     "at": "2026-10-02T20:16:53+00:00",
     "src_hash": "b49c140fb240",
@@ -3073,6 +3293,11 @@
     "at": "2026-12-11T07:57:25+00:00",
     "src_hash": "debf2934d4b0",
     "zh": "Rust 寫的嵌入式本機圖形資料庫，為 agent 設計，支援 Cypher 25，Neo4j 出品"
+  },
+  "repodebughub84/pydantic-ai": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "bd6251c4a1e1",
+    "zh": "Python agent 框架，以型別安全、經驗證的結構化輸出建 LLM 應用"
   },
   "respanai/respan-gateway": {
     "at": "2026-11-01T19:59:42+00:00",
@@ -3213,6 +3438,11 @@
     "at": "2026-11-09T23:57:52+00:00",
     "src_hash": "d59687dabe4c",
     "zh": "一次性 Windows 測試環境：自動化 Windows Sandbox 的 MCP server 與 CLI"
+  },
+  "shell-media478/steinberg-groove-agent-6": {
+    "at": "2026-12-27T20:20:08+00:00",
+    "src_hash": "33fbc1f3d8cc",
+    "zh": "Windows 鼓機工作站與節拍製作外掛，支援原音與電子鼓組"
   },
   "sherwinvishesh/Intelligent-Model-Router": {
     "at": "2026-12-14T06:02:29+00:00",

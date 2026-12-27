@@ -1,6 +1,10 @@
-# 已發布事件（835）
+# 已發布事件（836）
 
 > 由 pulse-dashboard.py 自動產生，只列 status: published。
+
+## 2026-12-27
+- **[[Events/evt-2026-12-27-2c8608|Dedicated cryptanalysis safeguards for Gemini]]** — Google DeepMind · policy · conf 73 · heat 未量測
+  DeepMind 發表一篇談 Gemini 密碼分析（cryptanalysis）專屬防護的文章，本站只有標題與連結。
 
 ## 2026-12-25
 - **[[Events/evt-2026-12-25-c80414|v0.36.0]]** — vLLM · infra · conf 73 · heat 未量測
