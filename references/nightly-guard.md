@@ -36,7 +36,7 @@ commit 裡〉），所以每晚收尾都會被它攔。被攔之後 agent 怎麼
 3. 這一次的工具呼叫本來就會被擋（見下）。會被放行的呼叫連 transcript 都不讀。
 
 **為什麼用 prompt 的身分句當標記，不用環境變數。** 三個 ai-pulse routine（半夜潤稿、抓取頻率禮貌檢查、
-情報庫雙週體檢）可能共用同一個雲端環境，環境變數分不出是哪一個；只看 `CLAUDE_CODE_REMOTE`
+情報庫雙週體檢；後兩支 2026-12-27 退役）可能共用同一個雲端環境，環境變數分不出是哪一個；只看 `CLAUDE_CODE_REMOTE`
 又會連人在 claude.ai/code 開這個 repo 做開發時一起擋。身分句是 routine prompt 的第一行，
 **改 routine prompt 時這一行不能動**，動了守門就安靜失效；這一點 selftest 驗不到（routine 設定不在 repo 裡）。
 
