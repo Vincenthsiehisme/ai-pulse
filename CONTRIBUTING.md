@@ -42,8 +42,9 @@ _config/narratives.yaml  ← 每夜 enrich 的主線敘事（now / next），見
 留著直推，**不是漏掉，是設計**。
 
 > **班次上限由 `selftest.py` 守，不要手動調高。** `data-refresh.yml` 的 cron 一天超過一班、
-> 兩處 `--stale-days` 不同值或任一處小於 7，selftest 就紅。它只報紅，**不會自己改回來**。
-> 只改 workflow 檔的 PR 不會觸發跑 selftest 的 CI，要等當晚那班跑到最後才紅，所以送 PR 前
+> 兩處 `--stale-days` 不同值或任一處小於 7，selftest 就紅（認不出的 cron 寫法列在
+> `references/crawl-politeness.md`〈這一版明確不管什麼〉）。它只報紅，**不會自己改回來**。
+> 只改 workflow 檔的 PR 不會觸發跑 selftest 的 CI，併進 `main` 之後的下一班才紅，所以送 PR 前
 > 自己跑一次。要改上限，先改 `references/crawl-politeness.md` 與 `scripts/lib/politeness.py`。
 
 同理，人也不要手改這些檔案再送 PR ——下一班就被覆蓋掉了。要改資料，改的是產生

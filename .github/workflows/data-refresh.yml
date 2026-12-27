@@ -9,7 +9,7 @@
 # 也可在 Actions 頁手動 Run（預設不跑夜班，要勾 fire_nightly；只驗夜班勾 nightly_only）。
 #
 # 班次上限（cron 一天最多一班、兩處 --stale-days 同值且 ≥ 7）由 selftest 守：refresh job 每班最後一步會跑，
-# 改壞了當晚就紅。它只報紅，不會自己改回來。規格 references/crawl-politeness.md。
+# 改壞了併進 main 後的下一班就紅。它只報紅，不會自己改回來。規格 references/crawl-politeness.md。
 name: AI Pulse nightly refresh
 
 on:
