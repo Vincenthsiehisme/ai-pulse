@@ -41,11 +41,11 @@ _config/narratives.yaml  ← 每夜 enrich 的主線敘事（now / next），見
 命的**——就算一天只有一班，只要有一班沒被合併，下一班就接不上去。所以這條路刻意
 留著直推，**不是漏掉，是設計**。
 
-> **班次上限是每週自癒的，不要手動調高。** `data-refresh.yml` 另排了一個每週禮貌
-> 檢查（`0 16 * * 0` UTC ＝台北每週一 00:00），它不看收班任務跑了沒，只讀那個檔案
-> 的事實：**cron 一天超過一班、或任一處 `--stale-days` 小於 7，它就當場改回來並推
-> `main`**。所以把 cron 改密不會報錯，只會在下週一被安靜地改回去——改之前先改那個
-> 守衛，不然你會以為自己改成功了。
+> **班次上限由 `selftest.py` 守，不要手動調高。** `data-refresh.yml` 的 cron 一天超過一班、
+> 兩處 `--stale-days` 不同值或任一處小於 7，selftest 就紅（認不出的 cron 寫法列在
+> `references/crawl-politeness.md`〈這一版明確不管什麼〉）。它只報紅，**不會自己改回來**。
+> 只改 workflow 檔的 PR 不會觸發跑 selftest 的 CI，併進 `main` 之後的下一班才紅，所以送 PR 前
+> 自己跑一次。要改上限，先改 `references/crawl-politeness.md` 與 `scripts/lib/politeness.py`。
 
 同理，人也不要手改這些檔案再送 PR ——下一班就被覆蓋掉了。要改資料，改的是產生
 資料的規則（那就落到第二條）。

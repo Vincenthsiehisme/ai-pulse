@@ -8,15 +8,8 @@
 # 最後的 finish job 觸發部署、跑死人開關。
 # 也可在 Actions 頁手動 Run（預設不跑夜班，要勾 fire_nightly；只驗夜班勾 nightly_only）。
 #
-# 而「那個任務沒跑到」這件事，本身沒有任何東西會讓它變紅——一個只靠單次觸發的
-# 收班安排，就是這個 repo 一直在修的那種「警報自己把自己關掉」。所以另外排了一個
-# **每週的禮貌檢查**（`0 16 * * 0` UTC ＝**台北每週一 00:00**），它不看收班任務
-# 跑了沒，只讀這個檔案的事實：cron 一天超過一班、或任一處 --stale-days 小於 7，
-# 它就當場改回來並推 main。所以這個上限是每週自癒的，不是靠人記得。
-#
-# （它原本排在 `0 16 * * 1`，名字寫「每週一」——但 cron 的 day-of-week 也是 UTC，
-# 那其實是**台北週二** 00:00。2026-07-27 改成 `* * 0` 才對得上名字。同一個坑：
-# 換算了「時」卻忘了換算「星期」。見 references/timezones.md〈排程〉。）
+# 班次上限（cron 一天最多一班、兩處 --stale-days 同值且 ≥ 7）由 selftest 守：refresh job 每班最後一步會跑，
+# 改壞了併進 main 後的下一班就紅。它只報紅，不會自己改回來。規格 references/crawl-politeness.md。
 name: AI Pulse nightly refresh
 
 on:
