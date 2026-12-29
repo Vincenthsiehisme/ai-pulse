@@ -6,10 +6,10 @@ M1 產出。來源數與條目數不是驗收標準，下面兩個比率才是�
 
 | track | 條目 | 5a author 有值 | 5b 可解析自然人 | 實體命中率 |
 |---|---|---|---|---|
-| aggregator | 30 | 30/30 = 100% | 0/30 = 0% | 7/30 = 23% |
-| kol | 90 | 60/90 = 67% | 60/90 = 67% | 35/90 = 39% |
-| media | 80 | 80/80 = 100% | 78/80 = 98% | 22/80 = 28% |
-| official | 215 | 48/215 = 22% | 22/215 = 10% | 156/215 = 73% |
+| aggregator | 30 | 30/30 = 100% | 0/30 = 0% | 4/30 = 13% |
+| kol | 110 | 60/110 = 55% | 60/110 = 55% | 39/110 = 35% |
+| media | 80 | 80/80 = 100% | 78/80 = 98% | 21/80 = 26% |
+| official | 195 | 28/195 = 14% | 22/195 = 11% | 138/195 = 71% |
 
 - **5a（author 有值）只用來偵測 adapter 解析失敗**，不作任何人物層判斷。M1 實測 120/120 有值卻幾乎不可用，這個數字單獨看會騙人。
 - **5b（可解析自然人）才決定人物層與獨立性升級有沒有用。**官方線若過低，people.yaml 只在 KOL 線生效。
@@ -19,9 +19,9 @@ M1 產出。來源數與條目數不是驗收標準，下面兩個比率才是�
 
 | kind | 筆數 | 計入 5b |
 |---|---|---|
-| none | 197 |  |
+| none | 217 |  |
 | person | 152 | ✓ |
-| handle | 51 |  |
+| handle | 31 |  |
 | multi_person | 8 | ✓ |
 | org | 7 |  |
 
@@ -33,17 +33,16 @@ M1 產出。來源數與條目數不是驗收標準，下面兩個比率才是�
 
 | author 原值 | 判定 | 來源 |
 |---|---|---|
-| khluu | handle | src-gh-vllm-releases |
 | NVIDIA Writers | org | src-nvidia-blog |
 | Joey Conway | person | src-nvidia-blog |
 | Mark Russinovich | person | src-msr-blog |
 | Microsoft Research Team | org | src-msr-blog |
 | Ayush Gupta, Hima Varshini Surisetty, Sreevidya Bollineni, V | multi_person | src-msr-blog |
-| Connie Loizos | person | src-media-techcrunch |
-| Dina Genkina | person | src-media-ieee-spectrum |
+| Kate Park | person | src-media-techcrunch |
+| Eliza Strickland | person | src-media-ieee-spectrum |
 | TARSBOT | org | src-media-ieee-spectrum |
+| Michael Marshall | person | src-media-mit-techreview |
 | Niba | handle | src-media-mit-techreview |
-| Jenna Ahart | person | src-media-mit-techreview |
 | Lillian Perlmutter, James O'Donnell | multi_person | src-media-mit-techreview |
 | Dan Goodin | person | src-media-arstechnica |
 | Emily Mullin, Wired.com | multi_person | src-media-arstechnica |
@@ -51,16 +50,16 @@ M1 產出。來源數與條目數不是驗收標準，下面兩個比率才是�
 | Nathan Lambert | person | src-kol-interconnects |
 | Ethan Mollick | person | src-kol-oneusefulthing |
 | Sebastian Raschka, PhD | person | src-kol-raschka |
-| stefan_ | handle | src-hn-frontpage |
+| acossta | handle | src-hn-frontpage |
 
 ## 命中的實體型別分佈
 
-- company: 115
-- product_line: 98
-- product: 31
-- technology: 16
-- framework: 15
-- infrastructure: 7
+- company: 106
+- product_line: 90
+- product: 30
+- technology: 14
+- framework: 5
+- infrastructure: 3
 
 ## 字典補漏候選（未命中且跨來源出現）
 
@@ -70,30 +69,33 @@ M1 產出。來源數與條目數不是驗收標準，下面兩個比率才是�
 
 | 候選 | 次數 | 來源數 |
 |---|---|---|
-| Learn | 9 | 3 |
+| Learn | 8 | 2 |
+| LLMs | 7 | 4 |
 | From | 5 | 4 |
 | Fast | 5 | 2 |
-| China | 5 | 4 |
-| LLMs | 5 | 3 |
+| Here | 5 | 4 |
+| LLM | 5 | 3 |
 | See | 4 | 2 |
-| Trump | 4 | 3 |
+| Building | 4 | 4 |
+| Earth | 4 | 2 |
+| Learning | 4 | 2 |
+| Models | 4 | 3 |
 | Opus | 4 | 2 |
-| Some | 3 | 3 |
 | One | 3 | 3 |
+| Its | 3 | 3 |
 | Research | 3 | 3 |
 | Russia | 3 | 3 |
-| DGX Spark | 3 | 2 |
-| Pro | 3 | 2 |
-| Building | 3 | 3 |
-| Developers | 3 | 3 |
-| Earth | 3 | 2 |
 | AI-generated | 3 | 2 |
+| Trump | 3 | 2 |
+| China | 3 | 3 |
+| December | 3 | 2 |
 | October | 3 | 2 |
 | Last | 3 | 2 |
-| With | 3 | 3 |
+| When | 3 | 2 |
+| They | 3 | 3 |
+| Congress | 3 | 3 |
+| Pro | 3 | 2 |
 | Christmas | 3 | 2 |
-| Amazon | 3 | 2 |
-| LLM | 3 | 2 |
 
 ### 單來源高頻（觀察用，不列入晉升）
 
@@ -102,18 +104,18 @@ M1 產出。來源數與條目數不是驗收標準，下面兩個比率才是�
 
 | 候選 | 次數 | 唯一來源 |
 |---|---|---|
-| Highlights | 18 | src-gh-vllm-releases |
 | D.C | 6 | src-nvidia-blog |
 | Datasette | 6 | src-kol-simonwillison |
 | Datasette Advent Day | 6 | src-kol-simonwillison |
-| Release Notes | 5 | src-gh-vllm-releases |
 | Explore | 3 | src-openai-blog |
 | Astra | 3 | src-openai-blog |
 | Daybreak | 3 | src-openai-blog |
 | Tuesday | 3 | src-nvidia-blog |
 | GTC Washington | 3 | src-nvidia-blog |
+| Alex Garcia | 3 | src-kol-simonwillison |
 | Tags | 3 | src-kol-simonwillison |
-| Cuba | 3 | src-hn-frontpage |
+| Updated | 3 | src-kol-lilianweng |
+| Enough Data Part | 3 | src-kol-lilianweng |
 
 ## 來源狀態
 
@@ -125,8 +127,8 @@ M1 產出。來源數與條目數不是驗收標準，下面兩個比率才是�
 | src-ep-itre | official | skipped_lifecycle | 0 | 0 |  | None | dormant |
 | src-openai-blog | official | 200 | 50 | 0 |  | True |  |
 | src-anthropic-news | official | 200 | 40 | 0 |  | True |  |
-| src-gh-vllm-releases | official | 200 | 20 | 0 |  | None |  |
-| src-gh-openai-codex | official | error | 0 | 0 |  | None | ValueError: upstream: body too large |
+| src-gh-vllm-releases | official | error | 0 | 0 |  | None | ValueError: security: private ip 127.0.0.2 |
+| src-gh-openai-codex | official | error | 0 | 0 |  | None | ValueError: security: private ip 127.0.0.2 |
 | src-deepmind-blog | official | 200 | 30 | 0 |  | True |  |
 | src-hf-blog | official | 304 | 0 | 0 |  | True |  |
 | src-nvidia-blog | official | 200 | 18 | 0 |  | True |  |
@@ -137,21 +139,21 @@ M1 產出。來源數與條目數不是驗收標準，下面兩個比率才是�
 | src-qwen-blog | official | 304 | 0 | 0 |  | True |  |
 | src-amd-ir | official | robots_unknown | 0 | 0 |  | None | robots.txt 取不到，保守跳過 |
 | src-media-venturebeat | media | 429 | 0 | 0 |  | True |  |
-| src-media-techcrunch | media | 200 | 20 | 4 |  | True |  |
+| src-media-techcrunch | media | 200 | 20 | 3 |  | True |  |
 | src-media-ieee-spectrum | media | 200 | 20 | 1 |  | True |  |
 | src-media-mit-techreview | media | 200 | 10 | 2 |  | True |  |
 | src-media-theregister | media | robots_disallow | 0 | 0 |  | False |  |
-| src-media-arstechnica | media | 200 | 20 | 1 |  | True |  |
-| src-media-theverge | media | 200 | 10 | 8 |  | True |  |
+| src-media-arstechnica | media | 200 | 20 | 0 |  | True |  |
+| src-media-theverge | media | 200 | 10 | 9 |  | True |  |
 | src-kol-karpathy | kol | 200 | 10 | 0 |  | True |  |
-| src-kol-simonwillison | kol | 200 | 20 | 0 |  | True |  |
-| src-kol-interconnects | kol | 200 | 20 | 0 |  | True |  |
+| src-kol-simonwillison | kol | 200 | 20 | 1 |  | True |  |
+| src-kol-interconnects | kol | 200 | 20 | 1 |  | True |  |
 | src-kol-thezvi | kol | robots_unknown | 0 | 0 |  | False | robots.txt 回 401/403，取不到內容，保守跳過（非站方拒絕） |
 | src-kol-oneusefulthing | kol | 200 | 20 | 0 |  | True |  |
-| src-kol-lilianweng | kol | 304 | 0 | 0 |  | True |  |
+| src-kol-lilianweng | kol | 200 | 20 | 0 |  | True |  |
 | src-kol-importai | kol | robots_unknown | 0 | 0 |  | False | robots.txt 回 401/403，取不到內容，保守跳過（非站方拒絕） |
 | src-kol-raschka | kol | 200 | 20 | 0 |  | True |  |
-| src-hn-frontpage | aggregator | 200 | 30 | 29 |  | True |  |
+| src-hn-frontpage | aggregator | 200 | 30 | 30 |  | True |  |
 
 `skipped_lifecycle` = 未被請求，error 欄顯示其 lifecycle 值。
 `robots_unknown` = robots.txt 取不到而保守跳過，不是對方拒絕（含 401/403：拿不到檔案，多半是 WAF 擋雲端 IP）。
