@@ -1,322 +1,292 @@
 [
   {
-    "full_name": "KrisWuli006/k-graph-saas",
-    "desc": "GraphRAG 企业知识库与知识图谱｜从 PDF、Word 和网页抽取实体与关系，支持 RAG 问答、知识图谱可视化、跨文档溯源和 Docker 私有化部署。Self-hosted, multi-tenant knowledge graph SaaS. Combine Neo4j and Milvus for hybrid search and document Q&A with source citations. Includes an MCP server.",
+    "full_name": "thom-heinrich/piratecontextprotocol",
+    "desc": "New Release: Freebotter - give your free Chatbot features other pay for: Terminal, Screenshare, inf. Uploads, Memory and much more. Based on PCP: A link is all you need to connect your LLM to anything you control. That's the premise behind PCP (Pirate Context Protocol). Created by Thom Heinrich.",
     "language": "Python",
     "topics": [
-      "document-qa",
-      "entity-extraction",
-      "graph-visualization",
-      "graphrag",
-      "hybrid-search",
-      "knowledge-base"
+      "agent-to-agent",
+      "ai-agents",
+      "capability-urls",
+      "hypermedia",
+      "llm",
+      "mcp"
     ],
-    "stars": 1929,
-    "url": "https://github.com/KrisWuli006/k-graph-saas",
+    "stars": 1938,
+    "url": "https://github.com/thom-heinrich/piratecontextprotocol",
+    "stale_zh": "PCP (Pirate Context Protocol)：一條連結就讓 LLM 連上你控制的任何東西"
+  },
+  {
+    "full_name": "alesha-pro/Tundra",
+    "desc": "Ampere-first LLM inference engine.",
+    "language": "C++",
+    "topics": [
+      "ampere",
+      "cuda",
+      "gguf",
+      "inference",
+      "llm",
+      "local-ai"
+    ],
+    "stars": 384,
+    "url": "https://github.com/alesha-pro/Tundra",
     "stale_zh": null
   },
   {
-    "full_name": "oldfast1998/superagi",
-    "desc": "Superagi is an AI agent platform that lets teams build and run autonomous assistants to automate workflows across tools.",
+    "full_name": "LiteLoaderCC/LiteloaderCC",
+    "desc": "轻量简洁的Claude Code桌面端插件框架，内置反检测插件。Fuck Claude! (╬▔皿▔)╯",
+    "language": "JavaScript",
+    "topics": [
+      "anthropic",
+      "anthropic-claude",
+      "claude",
+      "claude-code",
+      "network",
+      "network-analysis"
+    ],
+    "stars": 3083,
+    "url": "https://github.com/LiteLoaderCC/LiteloaderCC",
+    "stale_zh": null
+  },
+  {
+    "full_name": "arkady7173/google-genkit",
+    "desc": "Google Genkit is an open source AI framework for building generative app flows. Supports TypeScript and Go SDKs, plugin model providers and local dev UI on Windows.",
     "language": "Rust",
     "topics": [
       "agents",
-      "agi",
-      "artificial-general-intelligence",
-      "automation",
-      "autonomous-agents",
-      "awesome"
+      "alternative-to-google-genkit",
+      "beginner-google-genkit",
+      "embedders",
+      "genkit",
+      "genkit-plugin"
     ],
-    "stars": 474,
-    "url": "https://github.com/oldfast1998/superagi",
+    "stars": 507,
+    "url": "https://github.com/arkady7173/google-genkit",
     "stale_zh": null
   },
   {
-    "full_name": "crngo/mcp-cli",
-    "desc": "Mcp Cli provides a command-line client for interacting with Model Context Protocol servers on Windows, featuring a built-in server inspector and JSON config editing.",
-    "language": "Rust",
+    "full_name": "realMatthewhsu/folkbench-mcp",
+    "desc": "Folkbench MCP 服务器（MCP Server）｜在 Claude Code、Codex、Cursor 和 VS Code 中查 AI API 中转站推荐与测评。GPT、Claude、Gemini 中转站哪个好？用中转测评工具按模型查中转站排名、可用率、首字延迟和降智检测记录。想找便宜中转站？按 Token 用量做中转站价格对比，查看 API 价格和预估费用。支持中转站比价、稳定性排行榜和成本排行榜。",
+    "language": "TypeScript",
     "topics": [
       "agent-skills",
-      "claude-desktop",
+      "ai-api",
+      "api-pricing",
+      "api-relay",
+      "claude-api",
+      "claude-code"
+    ],
+    "stars": 773,
+    "url": "https://github.com/realMatthewhsu/folkbench-mcp",
+    "stale_zh": null
+  },
+  {
+    "full_name": "naled1d07/metagpt",
+    "desc": "MetaGPT builds a multi-agent framework for software development teams, where role-based agents turn a one-line requirement into design docs and code, with a Windows workflow guide included.",
+    "language": "Rust",
+    "topics": [
+      "a2a-protocol",
+      "agilecoder",
+      "autogen",
+      "coze",
+      "crewai",
+      "dify"
+    ],
+    "stars": 502,
+    "url": "https://github.com/naled1d07/metagpt",
+    "stale_zh": null
+  },
+  {
+    "full_name": "oy-ai/konyok",
+    "desc": "Local LLM inference engine in Rust for Macs with Apple silicon. More than 2x llama.cpp at 64 parallel requests. OpenAI-compatible server, GGUF, continuous batching, MTP.",
+    "language": "Rust",
+    "topics": [
+      "ai",
+      "apple-silicon",
+      "continuous-batching",
+      "cubecl",
+      "gguf",
+      "gpu"
+    ],
+    "stars": 804,
+    "url": "https://github.com/oy-ai/konyok",
+    "stale_zh": null
+  },
+  {
+    "full_name": "sherwinvishesh/clara",
+    "desc": "Project management for software teams that work with coding agents. The board is Markdown in your repo; people use a CLI and a web board, agents use MCP.",
+    "language": "TypeScript",
+    "topics": [
+      "agile",
+      "ai-agents",
+      "claude-code",
       "cli",
       "codex",
-      "cursor",
-      "developer-tools"
+      "coding-agents"
     ],
-    "stars": 488,
-    "url": "https://github.com/crngo/mcp-cli",
+    "stars": 1730,
+    "url": "https://github.com/sherwinvishesh/clara",
     "stale_zh": null
   },
   {
-    "full_name": "CacheTrueRain02/pinecone-cli",
-    "desc": "Pinecone Cli is a command line tool that lets you manage Pinecone vector database indexes and records from your terminal.",
+    "full_name": "pixeldev52/redis-vector",
+    "desc": "Indexes and queries vector embeddings alongside JSON and hash data directly in Redis Vector.",
     "language": "Rust",
     "topics": [
-      "alternative-to-pinecone-cli",
-      "chroma",
-      "cli",
+      "beginner-redis-vector",
+      "cache",
       "embeddings",
-      "langchain",
-      "pinecone"
+      "go",
+      "in-memory",
+      "key-value"
     ],
-    "stars": 477,
-    "url": "https://github.com/CacheTrueRain02/pinecone-cli",
+    "stars": 505,
+    "url": "https://github.com/pixeldev52/redis-vector",
     "stale_zh": null
   },
   {
-    "full_name": "flufy3d/MemKernel",
-    "desc": "128 KB of memory cut DeepSeek's input tokens by 98.6%, same score on 100 long-memory questions. Fixed-size memory for AI agents in C++: no database, no PyTorch. 给 AI 的 128 KB 记忆库：输入 Token 少 98.6%，分数一样。",
-    "language": "C++",
-    "topics": [
-      "agent-memory",
-      "ai-agents",
-      "continual-learning",
-      "cpp",
-      "cuda",
-      "dsh-plugin"
-    ],
-    "stars": 345,
-    "url": "https://github.com/flufy3d/MemKernel",
-    "stale_zh": null
-  },
-  {
-    "full_name": "Forgta/guidance-ai",
-    "desc": "For operations teams writing internal procedures, Guidance AI is the Windows app that turns drafts into step-by-step guides and keeps them current as processes change.",
+    "full_name": "Querycomm1tdeploy/weave-wandb",
+    "desc": "For ML teams running many training runs, Weave Wandb is the tool that logs metrics, traces and artifacts and compares experiments in one dashboard.",
     "language": "Rust",
     "topics": [
-      "agent-skills",
+      "agent",
+      "alternative-to-weave-wandb",
+      "beginner-weave-wandb",
       "copilot",
-      "fintech",
-      "gemini-cli",
-      "guidance",
-      "guidance-ai"
+      "cursor",
+      "gin"
     ],
-    "stars": 479,
-    "url": "https://github.com/Forgta/guidance-ai",
+    "stars": 504,
+    "url": "https://github.com/Querycomm1tdeploy/weave-wandb",
     "stale_zh": null
   },
   {
-    "full_name": "ayse1847/cherry-audio-six-voice-poly",
-    "desc": "Cherry Audio Six Voice Poly packages the company's analog polysynth emulation for Windows musicians, with six-voice polyphony and per-voice modulation routing.",
+    "full_name": "opencacheslow1987/anythingllm",
+    "desc": "For teams deploying private AI assistants, AnythingLLM is the local app that turns documents into chat-ready workspaces and exposes them through a single API.",
+    "language": "Rust",
+    "topics": [
+      "agentic-workflow",
+      "anythingllm",
+      "anythingllm-alternative",
+      "anythingllm-comparison",
+      "anythingllm-desktop",
+      "anythingllm-portable"
+    ],
+    "stars": 505,
+    "url": "https://github.com/opencacheslow1987/anythingllm",
+    "stale_zh": null
+  },
+  {
+    "full_name": "eversinc33/Karyo",
+    "desc": "Agent-first binary lifter and deobfuscation/devirtualization framework.",
+    "language": "C++",
+    "topics": [],
+    "stars": 343,
+    "url": "https://github.com/eversinc33/Karyo",
+    "stale_zh": null
+  },
+  {
+    "full_name": "Ilhamyildiz62/make-mcp",
+    "desc": "Make Mcp; MCP server toolkit for the Windows desktop; tool schema generation, stdio transport and resource routing. Developers building Model Context Protocol integrations.",
+    "language": "Rust",
+    "topics": [
+      "agents",
+      "codex",
+      "cursor",
+      "developer-tools",
+      "gemini",
+      "make"
+    ],
+    "stars": 494,
+    "url": "https://github.com/Ilhamyildiz62/make-mcp",
+    "stale_zh": null
+  },
+  {
+    "full_name": "chroy66/pgvector",
+    "desc": "Open-source vector similarity search for Postgres, from the pgvector project, adding vector columns and indexes for embeddings on Windows and Linux.",
+    "language": "Rust",
+    "topics": [
+      "embeddings",
+      "fastapi",
+      "gpt-3",
+      "gpt-35-turbo",
+      "langchain",
+      "ollama"
+    ],
+    "stars": 496,
+    "url": "https://github.com/chroy66/pgvector",
+    "stale_zh": null
+  },
+  {
+    "full_name": "joungminsung/OpenPhoneUse",
+    "desc": "Open-source AI phone agent for Android: it reads the screen, taps, types and switches apps for you. Works with ChatGPT, Claude, Gemini, Grok and OpenAI-compatible servers. No PC, root or ADB.",
+    "language": "Kotlin",
+    "topics": [
+      "accessibility-service",
+      "agentic-ai",
+      "ai-agent",
+      "android",
+      "android-agent",
+      "android-automation"
+    ],
+    "stars": 321,
+    "url": "https://github.com/joungminsung/OpenPhoneUse",
+    "stale_zh": null
+  },
+  {
+    "full_name": "DeployNet552/privategpt",
+    "desc": "PrivateGPT is a local question-answering tool that lets you chat with your own documents without sending data to the cloud.",
+    "language": "Rust",
+    "topics": [
+      "embeddings",
+      "gpt",
+      "gpt-3",
+      "langchain",
+      "llama-2",
+      "localai"
+    ],
+    "stars": 506,
+    "url": "https://github.com/DeployNet552/privategpt",
+    "stale_zh": null
+  },
+  {
+    "full_name": "labsdigital95/cherry-audio-voltage-modular-ignite",
+    "desc": "For modular synth newcomers, Cherry Audio Voltage Modular Ignite is the Windows app that gives you a rack of virtual modules for patching and playing sounds.",
     "language": "Rust",
     "topics": [
       "android",
       "cdc",
       "cherry",
-      "cherry-audio-six-voice",
-      "cherry-audio-six-voice-desktop",
-      "cherry-audio-six-voice-pc"
+      "cherry-audio-voltage",
+      "cherry-audio-voltage-modular",
+      "cherry-audio-voltage-modular-desktop"
     ],
-    "stars": 476,
-    "url": "https://github.com/ayse1847/cherry-audio-six-voice-poly",
+    "stars": 499,
+    "url": "https://github.com/labsdigital95/cherry-audio-voltage-modular-ignite",
     "stale_zh": null
   },
   {
-    "full_name": "Mehmet-team16/llm-cli-simonw",
-    "desc": "For developers who script against LLM APIs, Llm Cli Simonw is the command line tool that sends prompts, streams replies, and prints token usage.",
+    "full_name": "ihou/DiffCode",
+    "desc": "An IDE-grade Git diff, without the IDE. A lightweight native app for Mac, Windows and Linux (5–6 MB to download, 30–50 MB of memory) for reviewing changes — yours, your teammates' or your coding agent's — and committing exactly what you mean.",
     "language": "Rust",
     "topics": [
-      "agents",
-      "beginner-cli-simonw",
-      "cli",
-      "cli-simonw",
-      "cli-simonw-basics",
-      "developer-tools"
+      "appkit",
+      "claude-code",
+      "code-review",
+      "developer-tools",
+      "diff",
+      "diff-viewer"
     ],
-    "stars": 478,
-    "url": "https://github.com/Mehmet-team16/llm-cli-simonw",
-    "stale_zh": null
+    "stars": 500,
+    "url": "https://github.com/ihou/DiffCode",
+    "stale_zh": "不需要 IDE 的 IDE 級 Git diff，輕量原生 App，跨 Mac、Windows、Linux"
   },
   {
-    "full_name": "kozlov-monica-10/vespa-ai",
-    "desc": "Analyzes resumes and job descriptions to rank candidates against role requirements with Vespa AI.",
+    "full_name": "ldjx7/multi-agent-account-manager",
+    "desc": "",
     "language": "Rust",
-    "topics": [
-      "admin",
-      "application-security",
-      "big-data",
-      "elasticsearch",
-      "rag",
-      "search-engine"
-    ],
-    "stars": 472,
-    "url": "https://github.com/kozlov-monica-10/vespa-ai",
-    "stale_zh": null
-  },
-  {
-    "full_name": "ramonw18/llama-stack",
-    "desc": "Llama Stack is a unified API layer for running open model inference and agents. Includes provider abstraction, tool calling support and eval workflows, with Windows setup scripts.",
-    "language": "Rust",
-    "topics": [
-      "agent",
-      "alternative-to-llama-stack",
-      "beginner-llama-stack",
-      "guide-setup-llama-stack",
-      "large-language-models",
-      "llama"
-    ],
-    "stars": 476,
-    "url": "https://github.com/ramonw18/llama-stack",
-    "stale_zh": null
-  },
-  {
-    "full_name": "Mervew2003/langgraph",
-    "desc": "Langgraph; stateful multi-agent orchestration framework for Python; cyclic graph workflows, checkpointed persistence and human-in-the-loop interrupts. Developers building LLM agent pipelines.",
-    "language": "Rust",
-    "topics": [
-      "deepagents",
-      "fastapi",
-      "gemini",
-      "harness",
-      "langchain",
-      "langgraph"
-    ],
-    "stars": 475,
-    "url": "https://github.com/Mervew2003/langgraph",
-    "stale_zh": null
-  },
-  {
-    "full_name": "pallavih1987/enchanted-llm",
-    "desc": "For developers running local LLMs on Windows, Enchanted Llm is the desktop app that connects to Ollama and manages chat models in one window.",
-    "language": "Rust",
-    "topics": [
-      "azerothcore-module",
-      "dom",
-      "enchanted-llm",
-      "enchanted-llm-desktop",
-      "enchanted-llm-pc",
-      "enchanted-llm-plugin"
-    ],
-    "stars": 477,
-    "url": "https://github.com/pallavih1987/enchanted-llm",
-    "stale_zh": null
-  },
-  {
-    "full_name": "georgesimsek23/synapse-audio-dune-3",
-    "desc": "Synapse Audio Dune 3; wavetable and subtractive synthesizer plugin for Windows desktop; dual filters, unison voicing and MPE modulation. Sound designers and electronic producers.",
-    "language": "Rust",
-    "topics": [
-      "alternative-to-synapse-audio-dune",
-      "apache-spark",
-      "audio",
-      "audio-dune",
-      "dune-3",
-      "matrix-org"
-    ],
-    "stars": 471,
-    "url": "https://github.com/georgesimsek23/synapse-audio-dune-3",
-    "stale_zh": null
-  },
-  {
-    "full_name": "slow-app07/presonus-notion-7",
-    "desc": "PreSonus Notion 7; music notation and scoring software for Windows desktop; score editing, MIDI playback, live ensemble notation. Composers, arrangers and notation users.",
-    "language": "Rust",
-    "topics": [
-      "presonus-notion-7",
-      "presonus-notion-7-desktop",
-      "presonus-notion-7-review",
-      "presonus-notion-7-tutorial",
-      "daw",
-      "linux-audio"
-    ],
-    "stars": 430,
-    "url": "https://github.com/slow-app07/presonus-notion-7",
-    "stale_zh": null
-  },
-  {
-    "full_name": "micha3l8/agent-os",
-    "desc": "Agent Os is an operating-system-style workspace for developers and tinkerers on Windows, combining a local file index with a plugin-based task runner for scripted automation.",
-    "language": "Rust",
-    "topics": [
-      "agent",
-      "agent-os",
-      "agent-os-advanced-tutorial",
-      "agent-os-basics",
-      "agent-os-desktop",
-      "agent-os-setup-guide"
-    ],
-    "stars": 475,
-    "url": "https://github.com/micha3l8/agent-os",
-    "stale_zh": null
-  },
-  {
-    "full_name": "malhotradarya/chatdev",
-    "desc": "Chatdev; multi-agent software development framework in Python; role-based agent teams, chat-chain workflows and task decomposition for building apps. Developers and AI researchers.",
-    "language": "Rust",
-    "topics": [
-      "agile-methodologies",
-      "agilecoder",
-      "bot",
-      "chatdev",
-      "chatdev-complete",
-      "chatdev-desktop"
-    ],
-    "stars": 472,
-    "url": "https://github.com/malhotradarya/chatdev",
-    "stale_zh": null
-  },
-  {
-    "full_name": "allenkhaled659/multi-on",
-    "desc": "Multi On is a browser automation tool that lets AI agents perform web tasks like form filling and data extraction across sites.",
-    "language": "Rust",
-    "topics": [
-      "devious-machines-multiplier-tutorial",
-      "gamedev",
-      "ik-multimedia-syntronik-tutorial",
-      "linux",
-      "macos",
-      "mfa"
-    ],
-    "stars": 473,
-    "url": "https://github.com/allenkhaled659/multi-on",
-    "stale_zh": null
-  },
-  {
-    "full_name": "gilangpereira07/cherry-audio-mg-1-plus",
-    "desc": "Cherry Audio Mg 1 Plus is a software recreation of the Minimoog synthesizer that lets producers build and save classic analog bass and lead patches.",
-    "language": "Rust",
-    "topics": [
-      "android",
-      "cherry",
-      "cherry-audio-mg-1",
-      "cherry-audio-mg-1-desktop",
-      "cherry-audio-mg-1-pc",
-      "cherry-audio-mg-1-review"
-    ],
-    "stars": 476,
-    "url": "https://github.com/gilangpereira07/cherry-audio-mg-1-plus",
-    "stale_zh": null
-  },
-  {
-    "full_name": "Andrea-ellis1991/llamaindex",
-    "desc": "Llamaindex; data framework for LLM applications; document indexing, retrieval pipelines and query engines, agent workflows. Developers building RAG systems.",
-    "language": "Rust",
-    "topics": [
-      "chatbot",
-      "course",
-      "gpt-3",
-      "langchain",
-      "llamaindex",
-      "llamaindex-comparison"
-    ],
-    "stars": 475,
-    "url": "https://github.com/Andrea-ellis1991/llamaindex",
-    "stale_zh": null
-  },
-  {
-    "full_name": "Harish-harrison06/huggingface-tgi",
-    "desc": "Text Generation Inference is an LLM serving toolkit for deploying models at scale. Supports continuous batching, token streaming and tensor parallelism on Windows.",
-    "language": "Rust",
-    "topics": [
-      "alternative-to-huggingface-tgi",
-      "api-client",
-      "bert",
-      "gpt-2",
-      "huggingface",
-      "huggingface-hub"
-    ],
-    "stars": 482,
-    "url": "https://github.com/Harish-harrison06/huggingface-tgi",
+    "topics": [],
+    "stars": 2449,
+    "url": "https://github.com/ldjx7/multi-agent-account-manager",
     "stale_zh": null
   }
 ]
