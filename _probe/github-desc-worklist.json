@@ -1,754 +1,322 @@
 [
   {
-    "full_name": "TargetZero1/paperbat",
-    "desc": "Free, offline PDF editor built in pure Rust. 6.3 MB desktop app (Tauri + Leptos WASM), 36-command CLI, and 23-tool sandboxed MCP server.",
-    "language": "Rust",
+    "full_name": "KrisWuli006/k-graph-saas",
+    "desc": "GraphRAG 企业知识库与知识图谱｜从 PDF、Word 和网页抽取实体与关系，支持 RAG 问答、知识图谱可视化、跨文档溯源和 Docker 私有化部署。Self-hosted, multi-tenant knowledge graph SaaS. Combine Neo4j and Milvus for hybrid search and document Q&A with source citations. Includes an MCP server.",
+    "language": "Python",
     "topics": [
-      "adobe-acrobat",
-      "adobe-acrobat-alternative",
-      "cli",
-      "desktop-app",
-      "hayro",
-      "leptos"
-    ],
-    "stars": 1065,
-    "url": "https://github.com/TargetZero1/paperbat",
-    "stale_zh": "純 Rust 離線 Acrobat 替代品：PDF Studio 桌面版、30 指令 CLI、MCP server"
-  },
-  {
-    "full_name": "deployteampixel93/scrapybara",
-    "desc": "Scrapybara is a browser automation platform that lets AI agents control cloud-hosted virtual desktops to complete web tasks.",
-    "language": "Rust",
-    "topics": [
-      "autonomous-agents",
-      "code-execution",
-      "computer-use",
-      "computer-use-agent",
-      "scrapybara",
-      "scrapybara-comparison"
-    ],
-    "stars": 432,
-    "url": "https://github.com/deployteampixel93/scrapybara",
-    "stale_zh": null
-  },
-  {
-    "full_name": "AbhishekLabs6585/supabase-vector",
-    "desc": "Supabase Vector; vector database toolkit for embedding storage and similarity search; pgvector indexing, metadata filtering and hybrid queries. AI application developers.",
-    "language": "Rust",
-    "topics": [
-      "auth",
-      "beginner-supabase-vector",
-      "community",
-      "embeddings",
-      "langchain",
-      "pgvector"
-    ],
-    "stars": 437,
-    "url": "https://github.com/AbhishekLabs6585/supabase-vector",
-    "stale_zh": null
-  },
-  {
-    "full_name": "shell-media478/steinberg-groove-agent-6",
-    "desc": "Steinberg Groove Agent 6 is a drum workstation and beat production plugin for Windows. Supports acoustic and electronic kits, pattern sequencing and multi-output mixing.",
-    "language": "Rust",
-    "topics": [
-      "agent",
-      "agent-6",
-      "agent-based",
-      "agent-memory",
-      "agent-ops",
-      "audio-plugin"
-    ],
-    "stars": 619,
-    "url": "https://github.com/shell-media478/steinberg-groove-agent-6",
-    "stale_zh": null
-  },
-  {
-    "full_name": "Jing-semenov1994/netlogo",
-    "desc": "NetLogo is a multi-agent programmable modeling environment used to simulate complex systems and explore how individual behaviors produce emergent patterns.",
-    "language": "Rust",
-    "topics": [
-      "agent-based-modeling",
-      "cad",
-      "netlogo",
-      "netlogo-cad",
-      "netlogo-cfd",
-      "netlogo-complete"
-    ],
-    "stars": 629,
-    "url": "https://github.com/Jing-semenov1994/netlogo",
-    "stale_zh": null
-  },
-  {
-    "full_name": "jagdishjia/oobabooga",
-    "desc": "For LLM tinkerers, Oobabooga is the web interface that runs local language models and lets you chat with them from a browser.",
-    "language": "Rust",
-    "topics": [
-      "android",
-      "api",
-      "desktop",
-      "gpt",
-      "koboldcpp",
-      "llama"
-    ],
-    "stars": 434,
-    "url": "https://github.com/jagdishjia/oobabooga",
-    "stale_zh": null
-  },
-  {
-    "full_name": "banerjee-xin623/playwright-mcp",
-    "desc": "Playwright MCP; browser automation server for AI agents; exposes Playwright controls via Model Context Protocol for web navigation, form filling and screenshot capture. Developers building agent workflows.",
-    "language": "Rust",
-    "topics": [
-      "chromium",
-      "cli",
-      "cursor",
-      "data-extraction",
-      "end-to-end-testing",
-      "firefox"
-    ],
-    "stars": 434,
-    "url": "https://github.com/banerjee-xin623/playwright-mcp",
-    "stale_zh": null
-  },
-  {
-    "full_name": "kesemenov/openlit",
-    "desc": "Openlit is a local LLM desktop application for Windows. Includes GGUF model loading, a built-in OpenAI-compatible server and a chat interface.",
-    "language": "Rust",
-    "topics": [
-      "apache-alternative",
-      "codex",
-      "cursor",
-      "genai",
-      "llmops",
-      "mistral-7b"
-    ],
-    "stars": 434,
-    "url": "https://github.com/kesemenov/openlit",
-    "stale_zh": null
-  },
-  {
-    "full_name": "Nairgalih2000/langfuse",
-    "desc": "Langfuse gives engineering teams an open source LLM observability platform for tracing prompts and evaluating model output, with self-hosted and cloud deployments plus a Windows SDK.",
-    "language": "Rust",
-    "topics": [
-      "evaluation",
-      "fastapi",
-      "langchain",
-      "langfuse",
-      "langfuse-alternative",
-      "langfuse-comparison"
-    ],
-    "stars": 437,
-    "url": "https://github.com/Nairgalih2000/langfuse",
-    "stale_zh": null
-  },
-  {
-    "full_name": "rainworks1989/llama-cpp",
-    "desc": "Llama.cpp is a C/C++ inference engine for running LLMs locally on CPUs and GPUs. Supports quantized GGUF models, Windows builds, and a llama-server HTTP API for chat and completions.",
-    "language": "Rust",
-    "topics": [
-      "android",
-      "gguf",
-      "gpt",
-      "llama",
-      "llama-cpp",
-      "llama-cpp-12-windows"
-    ],
-    "stars": 438,
-    "url": "https://github.com/rainworks1989/llama-cpp",
-    "stale_zh": null
-  },
-  {
-    "full_name": "DavidWalker940/skyvern",
-    "desc": "Skyvern builds browser automation from natural language prompts, letting developers describe tasks and have agents complete them on any site, with screenshot logging and support for running locally or on a Windows machine.",
-    "language": "Rust",
-    "topics": [
-      "api",
-      "computer",
-      "debugging",
-      "gpt",
-      "playwright",
-      "puppeteer"
-    ],
-    "stars": 430,
-    "url": "https://github.com/DavidWalker940/skyvern",
-    "stale_zh": null
-  },
-  {
-    "full_name": "free-short74/claude-agent-sdk",
-    "desc": "Claude Agent SDK; agentic AI development framework for building autonomous coding assistants; tool orchestration, session management and streaming responses. Developers building AI agents.",
-    "language": "Rust",
-    "topics": [
-      "agent-sdk",
-      "agent-sdk-basics",
-      "agent-sdk-course",
-      "agent-sdk-guide",
-      "beginner-agent-sdk",
-      "beginner-claude-agent"
-    ],
-    "stars": 434,
-    "url": "https://github.com/free-short74/claude-agent-sdk",
-    "stale_zh": null
-  },
-  {
-    "full_name": "repodebughub84/pydantic-ai",
-    "desc": "Pydantic AI is a Python agent framework that builds LLM-powered applications with type-safe, validated structured outputs.",
-    "language": "Rust",
-    "topics": [
-      "agent-framework",
-      "fastapi",
-      "gemini",
-      "harness-engineering",
-      "json-schema",
-      "langchain"
-    ],
-    "stars": 438,
-    "url": "https://github.com/repodebughub84/pydantic-ai",
-    "stale_zh": null
-  },
-  {
-    "full_name": "harishdigital/lavague",
-    "desc": "Lavague is an open source framework that lets developers build web agents capable of navigating and completing tasks in a browser using natural language.",
-    "language": "Rust",
-    "topics": [
-      "agents",
-      "autogpt",
-      "foundation-model",
-      "lam",
-      "large-action-model",
-      "lavague"
-    ],
-    "stars": 434,
-    "url": "https://github.com/harishdigital/lavague",
-    "stale_zh": null
-  },
-  {
-    "full_name": "Datalogic5/anylogic",
-    "desc": "AnyLogic; multi-method simulation modelling for Windows desktop; agent-based, discrete event and system dynamics modelling, custom Java extensibility, GIS and road traffic libraries. Operations research and simulation analysts.",
-    "language": "Rust",
-    "topics": [
-      "anylogic",
-      "anylogic-alternatives",
-      "anylogic-beginners",
-      "anylogic-comparison",
-      "anylogic-desktop",
-      "anylogic-ehancements"
-    ],
-    "stars": 622,
-    "url": "https://github.com/Datalogic5/anylogic",
-    "stale_zh": null
-  },
-  {
-    "full_name": "Foxsnowstudio/ag2-agents",
-    "desc": "For developers building multi-agent systems, Ag2 Agents is the Windows framework that orchestrates agent conversations and tool calls into runnable workflows.",
-    "language": "Rust",
-    "topics": [
-      "adk",
-      "ag2",
-      "ag2-agents",
-      "ag2-agents-advanced-tutorial",
-      "ag2-agents-basics",
-      "ag2-agents-initial-setup"
-    ],
-    "stars": 431,
-    "url": "https://github.com/Foxsnowstudio/ag2-agents",
-    "stale_zh": null
-  },
-  {
-    "full_name": "nugroho-jose/mcp-hub",
-    "desc": "Mcp Hub is a local desktop app that connects AI clients to Model Context Protocol servers and manages their tools from one window.",
-    "language": "Rust",
-    "topics": [
-      "agents",
-      "codex",
-      "cursor",
-      "desktop-app",
-      "developer-tools",
-      "mcp-client"
-    ],
-    "stars": 440,
-    "url": "https://github.com/nugroho-jose/mcp-hub",
-    "stale_zh": null
-  },
-  {
-    "full_name": "Martha-dev-2745/griptape",
-    "desc": "Griptape gives developers a Python framework for building AI agents and workflows, with a modular architecture and support for running local models on Windows.",
-    "language": "Rust",
-    "topics": [
-      "cohere",
-      "gpt",
-      "griptape",
-      "griptape-comparison",
-      "griptape-desktop",
-      "griptape-features"
-    ],
-    "stars": 434,
-    "url": "https://github.com/Martha-dev-2745/griptape",
-    "stale_zh": null
-  },
-  {
-    "full_name": "78/xiaozhi-esp32",
-    "desc": "XiaoZhi AI · Real-time voice & multimodal AI interaction system for smart hardware — open-source ESP32 implementation & open protocols (companions, AI toys, smart devices, MCP) | 小智 AI · 面向智能硬件的实时语音与多模态 AI 交互系统（开源 ESP32 硬件端实现与通信协议，支持陪伴机器人、AI 玩具等智能设备及 MCP 控制）",
-    "language": "C++",
-    "topics": [
-      "aec",
-      "ai-companion",
-      "ai-toys",
-      "chatbot",
-      "esp-idf",
-      "esp32"
-    ],
-    "stars": 35197,
-    "url": "https://github.com/78/xiaozhi-esp32",
-    "stale_zh": null
-  },
-  {
-    "full_name": "Jtarasov78/baml-boundary",
-    "desc": "Baml Boundary; digital rights and policy boundary tool for the Windows desktop; license boundary mapping, entitlement checks and audit reporting. Compliance and platform teams.",
-    "language": "Rust",
-    "topics": [
-      "12-factor",
-      "12-factor-agents",
-      "alternative-to-baml-boundary",
-      "baml",
-      "baml-boundary",
-      "baml-boundary-advanced-tutorial"
-    ],
-    "stars": 440,
-    "url": "https://github.com/Jtarasov78/baml-boundary",
-    "stale_zh": null
-  },
-  {
-    "full_name": "apisanddebug09/vllm",
-    "desc": "vLLM is the open-source LLM inference engine from the vLLM project, built for high-throughput serving with PagedAttention and continuous batching, running on Linux and Windows setups.",
-    "language": "Rust",
-    "topics": [
-      "cuda",
-      "deepseek-v3",
-      "macos",
-      "mlx",
-      "model-serving",
-      "pytorch"
-    ],
-    "stars": 430,
-    "url": "https://github.com/apisanddebug09/vllm",
-    "stale_zh": null
-  },
-  {
-    "full_name": "diasartem381/pipedream-mcp",
-    "desc": "Pipedream Mcp is a server that connects AI assistants to Pipedream workflows on Windows. Supports workflow triggering, app integrations and event sources, plus custom HTTP requests.",
-    "language": "Rust",
-    "topics": [
-      "api",
-      "automation",
-      "cli",
-      "data-flow",
-      "developer-tools",
-      "event-sourcing"
-    ],
-    "stars": 434,
-    "url": "https://github.com/diasartem381/pipedream-mcp",
-    "stale_zh": null
-  },
-  {
-    "full_name": "brooks-fedor61/letta-memgpt",
-    "desc": "Letta MemGPT is an open-source agent framework for building stateful LLM agents with persistent memory. Supports tiered memory management, self-editing memory blocks and tool calling, with local deployment on Windows.",
-    "language": "Rust",
-    "topics": [
-      "beginner-letta-memgpt",
-      "codex",
-      "continual-learning",
-      "fastapi",
-      "langchain",
-      "letta"
-    ],
-    "stars": 438,
-    "url": "https://github.com/brooks-fedor61/letta-memgpt",
-    "stale_zh": null
-  },
-  {
-    "full_name": "l0ud-fox03/mastra-ai",
-    "desc": "Mastra AI is an open source TypeScript framework developers use to build AI agents, workflows, and RAG pipelines with built-in evaluation and tracing.",
-    "language": "Rust",
-    "topics": [
-      "ag-ui",
-      "agents",
-      "cdp",
-      "desktop-app",
-      "e2b-alternative",
-      "evals"
-    ],
-    "stars": 434,
-    "url": "https://github.com/l0ud-fox03/mastra-ai",
-    "stale_zh": null
-  },
-  {
-    "full_name": "kofingo6701/trulens",
-    "desc": "Trulens is an LLM observability and evaluation library for Python applications. Supports tracing LLM calls, feedback function scoring and dashboard monitoring across local and Windows environments.",
-    "language": "Rust",
-    "topics": [
-      "agentops",
-      "evals",
-      "gemini-api",
-      "gemini-pro",
-      "gemini-pro-vision",
-      "llms"
-    ],
-    "stars": 436,
-    "url": "https://github.com/kofingo6701/trulens",
-    "stale_zh": null
-  },
-  {
-    "full_name": "Rain-patch-385/atomic-agents",
-    "desc": "Atomic Agents is a Python framework for building composable AI agent pipelines where each agent handles a single focused task.",
-    "language": "Rust",
-    "topics": [
-      "agents",
-      "alternative-to-atomic-agents",
-      "atomic-agents",
-      "atomic-agents-advanced-tutorial",
-      "atomic-agents-basics",
-      "atomic-agents-desktop"
-    ],
-    "stars": 436,
-    "url": "https://github.com/Rain-patch-385/atomic-agents",
-    "stale_zh": null
-  },
-  {
-    "full_name": "jok0navarro9/browser-use",
-    "desc": "Browser Use is an open-source Python library from the Browser Use team for driving web browsers with LLM agents, with element extraction and multi-step task execution on Windows.",
-    "language": "Rust",
-    "topics": [
-      "agent",
-      "android",
-      "browser-use",
-      "browser-use-desktop",
-      "browser-use-pc",
-      "browser-use-plugin"
-    ],
-    "stars": 434,
-    "url": "https://github.com/jok0navarro9/browser-use",
-    "stale_zh": null
-  },
-  {
-    "full_name": "orlovbeatriz211/arize-phoenix",
-    "desc": "Arize Phoenix; open-source LLM observability and evaluation platform; trace collection, span-level debugging, dataset curation and offline evals. ML and AI engineering teams.",
-    "language": "Rust",
-    "topics": [
-      "agent",
-      "alternative-to-arize-phoenix",
-      "arize",
-      "arize-phoenix",
-      "arize-phoenix-advanced-tutorial",
-      "arize-phoenix-basics"
-    ],
-    "stars": 440,
-    "url": "https://github.com/orlovbeatriz211/arize-phoenix",
-    "stale_zh": null
-  },
-  {
-    "full_name": "Celiknaledi1987/phidata",
-    "desc": "Phidata is a Python framework for building AI agents with memory and knowledge, used by developers to wire tools and models together and run agent teams locally, including on Windows.",
-    "language": "Rust",
-    "topics": [
-      "agents",
-      "agno",
-      "autogen",
-      "chromadb",
-      "crewai",
-      "finance"
-    ],
-    "stars": 437,
-    "url": "https://github.com/Celiknaledi1987/phidata",
-    "stale_zh": null
-  },
-  {
-    "full_name": "Johngoel2000/ragas",
-    "desc": "Ragas is an evaluation framework for LLM applications that scores retrieval and generation quality against test datasets.",
-    "language": "Rust",
-    "topics": [
-      "agent",
-      "docling",
-      "evals",
-      "evaluation",
-      "fastapi",
-      "genai"
-    ],
-    "stars": 434,
-    "url": "https://github.com/Johngoel2000/ragas",
-    "stale_zh": null
-  },
-  {
-    "full_name": "bumorales/text-generation-webui",
-    "desc": "Text Generation Webui; local LLM inference and chat interface for Windows; load GGUF, GPTQ and EXL2 models, run characters and LoRA fine-tunes, expose an OpenAI-compatible API.",
-    "language": "Rust",
-    "topics": [
-      "generation-webui",
-      "generation-webui-comparison",
-      "gpt",
-      "llama",
-      "music-generation",
-      "nlp"
-    ],
-    "stars": 437,
-    "url": "https://github.com/bumorales/text-generation-webui",
-    "stale_zh": null
-  },
-  {
-    "full_name": "OldDat4Bird05/langsmith",
-    "desc": "Traces LLM calls and evaluates agent runs with datasets and feedback collection in Langsmith.",
-    "language": "Rust",
-    "topics": [
-      "documentation",
-      "fastapi",
-      "groq",
-      "langchain",
-      "langgraph",
-      "langsmith"
-    ],
-    "stars": 438,
-    "url": "https://github.com/OldDat4Bird05/langsmith",
-    "stale_zh": null
-  },
-  {
-    "full_name": "Cli-red/autogen",
-    "desc": "Autogen is a code generation tool for multi-agent LLM workflows on Windows. Supports agent conversation frameworks, customizable workflow graphs, and automated code execution.",
-    "language": "Rust",
-    "topics": [
-      "a2a",
-      "agents",
-      "autogen",
-      "autogen-alternative",
-      "autogen-complete",
-      "autogen-desktop"
-    ],
-    "stars": 438,
-    "url": "https://github.com/Cli-red/autogen",
-    "stale_zh": null
-  },
-  {
-    "full_name": "krishnaghosh502/refact-ai",
-    "desc": "Refract AI is an AI coding assistant that reviews and refactors code across your repositories. Supports automated pull request review, multi-file refactoring, and inline code suggestions in editors on Windows.",
-    "language": "Rust",
-    "topics": [
-      "agents",
-      "animation",
-      "developer-tools",
-      "maven",
-      "on-prem",
-      "plugin"
-    ],
-    "stars": 441,
-    "url": "https://github.com/krishnaghosh502/refact-ai",
-    "stale_zh": null
-  },
-  {
-    "full_name": "deshmukhsheng74/koboldcpp",
-    "desc": "Koboldcpp; single-file GGUF LLM inference engine for Windows and Linux; quantized model loading, CPU and GPU offload, OpenAI-compatible API server. Local AI hobbyists and developers.",
-    "language": "Rust",
-    "topics": [
-      "android",
-      "desktop-app",
-      "koboldcpp",
-      "koboldcpp-android",
-      "koboldcpp-comparison",
-      "koboldcpp-features"
-    ],
-    "stars": 438,
-    "url": "https://github.com/deshmukhsheng74/koboldcpp",
-    "stale_zh": null
-  },
-  {
-    "full_name": "redstardeploy137/turbopuffer",
-    "desc": "Turbopuffer is a vector and full-text search engine that stores its index directly in object storage for serverless retrieval.",
-    "language": "Rust",
-    "topics": [
-      "agentic-workflow",
-      "data-backup",
-      "data-exploration-and-preprocessing",
-      "data-export",
-      "data-import",
-      "desktop"
-    ],
-    "stars": 439,
-    "url": "https://github.com/redstardeploy137/turbopuffer",
-    "stale_zh": null
-  },
-  {
-    "full_name": "Gunesmonica86/milvus",
-    "desc": "For ML engineers building vector search, Milvus is the open-source database that stores and indexes embeddings for similarity queries.",
-    "language": "Rust",
-    "topics": [
-      "agent",
-      "anns",
-      "chatbot",
-      "faiss",
-      "image-search",
+      "document-qa",
+      "entity-extraction",
+      "graph-visualization",
+      "graphrag",
+      "hybrid-search",
       "knowledge-base"
     ],
-    "stars": 432,
-    "url": "https://github.com/Gunesmonica86/milvus",
+    "stars": 1929,
+    "url": "https://github.com/KrisWuli006/k-graph-saas",
     "stale_zh": null
   },
   {
-    "full_name": "AlbertoJiang/semantic-kernel",
-    "desc": "Microsoft's Semantic Kernel is an open-source SDK for building AI agents and integrating large language models into applications, with plugin orchestration and memory support for Windows and cross-platform developers.",
+    "full_name": "oldfast1998/superagi",
+    "desc": "Superagi is an AI agent platform that lets teams build and run autonomous assistants to automate workflows across tools.",
     "language": "Rust",
     "topics": [
       "agents",
-      "beginner-semantic-kernel",
-      "dotnet",
-      "kernel",
-      "knowledge-graph",
-      "metadata"
+      "agi",
+      "artificial-general-intelligence",
+      "automation",
+      "autonomous-agents",
+      "awesome"
     ],
-    "stars": 437,
-    "url": "https://github.com/AlbertoJiang/semantic-kernel",
+    "stars": 474,
+    "url": "https://github.com/oldfast1998/superagi",
     "stale_zh": null
   },
   {
-    "full_name": "masonzhou848/agno-agents",
-    "desc": "Agno Agents is a multi-agent framework for building and running AI agent teams. Includes agent orchestration, tool and memory management, and a Windows-ready developer CLI.",
+    "full_name": "crngo/mcp-cli",
+    "desc": "Mcp Cli provides a command-line client for interacting with Model Context Protocol servers on Windows, featuring a built-in server inspector and JSON config editing.",
     "language": "Rust",
     "topics": [
-      "a2a",
-      "agents-sdk",
-      "agno",
-      "agno-agents",
-      "agno-agents-advanced-tutorial",
-      "agno-agents-basics"
+      "agent-skills",
+      "claude-desktop",
+      "cli",
+      "codex",
+      "cursor",
+      "developer-tools"
     ],
-    "stars": 440,
-    "url": "https://github.com/masonzhou848/agno-agents",
+    "stars": 488,
+    "url": "https://github.com/crngo/mcp-cli",
     "stale_zh": null
   },
   {
-    "full_name": "Eduartang/hyperbrowser",
-    "desc": "Hyperbrowser; cloud browser automation platform for web agents; headless browser sessions, CAPTCHA handling, proxy rotation. Developers and AI agent builders.",
+    "full_name": "CacheTrueRain02/pinecone-cli",
+    "desc": "Pinecone Cli is a command line tool that lets you manage Pinecone vector database indexes and records from your terminal.",
     "language": "Rust",
     "topics": [
-      "browserbase-alternative",
-      "cdp",
-      "hyperbrowser",
-      "hyperbrowser-alternatives",
-      "hyperbrowser-comparison",
-      "hyperbrowser-desktop"
-    ],
-    "stars": 438,
-    "url": "https://github.com/Eduartang/hyperbrowser",
-    "stale_zh": null
-  },
-  {
-    "full_name": "Ekaterina-nikitin/agentgpt",
-    "desc": "For developers automating browser tasks, AgentGPT is the agent framework that turns natural language goals into autonomous web actions.",
-    "language": "Rust",
-    "topics": [
-      "agent",
-      "agentgpt",
-      "agentgpt-comparison",
-      "agentgpt-desktop",
-      "agentgpt-features",
-      "agentgpt-pc"
-    ],
-    "stars": 435,
-    "url": "https://github.com/Ekaterina-nikitin/agentgpt",
-    "stale_zh": null
-  },
-  {
-    "full_name": "LukmanDelgado/promptfoo",
-    "desc": "Promptfoo; LLM evaluation and red-teaming CLI; test suites, assertion scoring, side-by-side model comparison, vulnerability scans. Developers and AI safety teams.",
-    "language": "Rust",
-    "topics": [
-      "agent",
-      "benchmark",
-      "ci-cd",
-      "evals",
-      "evaluation-framework",
-      "llmops"
-    ],
-    "stars": 435,
-    "url": "https://github.com/LukmanDelgado/promptfoo",
-    "stale_zh": null
-  },
-  {
-    "full_name": "galihteixeira/langchain",
-    "desc": "Builds context-aware LLM applications with chains, agents, retrieval and memory primitives in LangChain.",
-    "language": "Rust",
-    "topics": [
-      "agentic-workflow",
-      "chatbot",
-      "gemini",
+      "alternative-to-pinecone-cli",
+      "chroma",
+      "cli",
+      "embeddings",
       "langchain",
-      "langchain-alternative",
-      "langchain-comparison"
+      "pinecone"
     ],
-    "stars": 434,
-    "url": "https://github.com/galihteixeira/langchain",
+    "stars": 477,
+    "url": "https://github.com/CacheTrueRain02/pinecone-cli",
     "stale_zh": null
   },
   {
-    "full_name": "mergedataold/synapse-audio-dune-4",
-    "desc": "Synthesizes wavetable and virtual analog tones with dual-layer oscillators and modulation matrices in the Windows synthesizer Synapse Audio Dune 4.",
+    "full_name": "flufy3d/MemKernel",
+    "desc": "128 KB of memory cut DeepSeek's input tokens by 98.6%, same score on 100 long-memory questions. Fixed-size memory for AI agents in C++: no database, no PyTorch. 给 AI 的 128 KB 记忆库：输入 Token 少 98.6%，分数一样。",
+    "language": "C++",
+    "topics": [
+      "agent-memory",
+      "ai-agents",
+      "continual-learning",
+      "cpp",
+      "cuda",
+      "dsh-plugin"
+    ],
+    "stars": 345,
+    "url": "https://github.com/flufy3d/MemKernel",
+    "stale_zh": null
+  },
+  {
+    "full_name": "Forgta/guidance-ai",
+    "desc": "For operations teams writing internal procedures, Guidance AI is the Windows app that turns drafts into step-by-step guides and keeps them current as processes change.",
+    "language": "Rust",
+    "topics": [
+      "agent-skills",
+      "copilot",
+      "fintech",
+      "gemini-cli",
+      "guidance",
+      "guidance-ai"
+    ],
+    "stars": 479,
+    "url": "https://github.com/Forgta/guidance-ai",
+    "stale_zh": null
+  },
+  {
+    "full_name": "ayse1847/cherry-audio-six-voice-poly",
+    "desc": "Cherry Audio Six Voice Poly packages the company's analog polysynth emulation for Windows musicians, with six-voice polyphony and per-voice modulation routing.",
+    "language": "Rust",
+    "topics": [
+      "android",
+      "cdc",
+      "cherry",
+      "cherry-audio-six-voice",
+      "cherry-audio-six-voice-desktop",
+      "cherry-audio-six-voice-pc"
+    ],
+    "stars": 476,
+    "url": "https://github.com/ayse1847/cherry-audio-six-voice-poly",
+    "stale_zh": null
+  },
+  {
+    "full_name": "Mehmet-team16/llm-cli-simonw",
+    "desc": "For developers who script against LLM APIs, Llm Cli Simonw is the command line tool that sends prompts, streams replies, and prints token usage.",
+    "language": "Rust",
+    "topics": [
+      "agents",
+      "beginner-cli-simonw",
+      "cli",
+      "cli-simonw",
+      "cli-simonw-basics",
+      "developer-tools"
+    ],
+    "stars": 478,
+    "url": "https://github.com/Mehmet-team16/llm-cli-simonw",
+    "stale_zh": null
+  },
+  {
+    "full_name": "kozlov-monica-10/vespa-ai",
+    "desc": "Analyzes resumes and job descriptions to rank candidates against role requirements with Vespa AI.",
+    "language": "Rust",
+    "topics": [
+      "admin",
+      "application-security",
+      "big-data",
+      "elasticsearch",
+      "rag",
+      "search-engine"
+    ],
+    "stars": 472,
+    "url": "https://github.com/kozlov-monica-10/vespa-ai",
+    "stale_zh": null
+  },
+  {
+    "full_name": "ramonw18/llama-stack",
+    "desc": "Llama Stack is a unified API layer for running open model inference and agents. Includes provider abstraction, tool calling support and eval workflows, with Windows setup scripts.",
+    "language": "Rust",
+    "topics": [
+      "agent",
+      "alternative-to-llama-stack",
+      "beginner-llama-stack",
+      "guide-setup-llama-stack",
+      "large-language-models",
+      "llama"
+    ],
+    "stars": 476,
+    "url": "https://github.com/ramonw18/llama-stack",
+    "stale_zh": null
+  },
+  {
+    "full_name": "Mervew2003/langgraph",
+    "desc": "Langgraph; stateful multi-agent orchestration framework for Python; cyclic graph workflows, checkpointed persistence and human-in-the-loop interrupts. Developers building LLM agent pipelines.",
+    "language": "Rust",
+    "topics": [
+      "deepagents",
+      "fastapi",
+      "gemini",
+      "harness",
+      "langchain",
+      "langgraph"
+    ],
+    "stars": 475,
+    "url": "https://github.com/Mervew2003/langgraph",
+    "stale_zh": null
+  },
+  {
+    "full_name": "pallavih1987/enchanted-llm",
+    "desc": "For developers running local LLMs on Windows, Enchanted Llm is the desktop app that connects to Ollama and manages chat models in one window.",
+    "language": "Rust",
+    "topics": [
+      "azerothcore-module",
+      "dom",
+      "enchanted-llm",
+      "enchanted-llm-desktop",
+      "enchanted-llm-pc",
+      "enchanted-llm-plugin"
+    ],
+    "stars": 477,
+    "url": "https://github.com/pallavih1987/enchanted-llm",
+    "stale_zh": null
+  },
+  {
+    "full_name": "georgesimsek23/synapse-audio-dune-3",
+    "desc": "Synapse Audio Dune 3; wavetable and subtractive synthesizer plugin for Windows desktop; dual filters, unison voicing and MPE modulation. Sound designers and electronic producers.",
     "language": "Rust",
     "topics": [
       "alternative-to-synapse-audio-dune",
       "apache-spark",
       "audio",
       "audio-dune",
-      "dune-4",
+      "dune-3",
       "matrix-org"
     ],
-    "stars": 440,
-    "url": "https://github.com/mergedataold/synapse-audio-dune-4",
+    "stars": 471,
+    "url": "https://github.com/georgesimsek23/synapse-audio-dune-3",
     "stale_zh": null
   },
   {
-    "full_name": "Hemantdong9179/weaviate",
-    "desc": "Weaviate is an open-source vector database for semantic and hybrid search. Supports vector embeddings, hybrid BM25 search and self-hosted deployment on Windows.",
+    "full_name": "slow-app07/presonus-notion-7",
+    "desc": "PreSonus Notion 7; music notation and scoring software for Windows desktop; score editing, MIDI playback, live ensemble notation. Composers, arrangers and notation users.",
     "language": "Rust",
     "topics": [
-      "chromadb",
-      "embeddings",
-      "grpc",
-      "image-search",
-      "langchain",
-      "qdrant"
+      "presonus-notion-7",
+      "presonus-notion-7-desktop",
+      "presonus-notion-7-review",
+      "presonus-notion-7-tutorial",
+      "daw",
+      "linux-audio"
     ],
     "stars": 430,
-    "url": "https://github.com/Hemantdong9179/weaviate",
+    "url": "https://github.com/slow-app07/presonus-notion-7",
     "stale_zh": null
   },
   {
-    "full_name": "eko-reddy/vectara",
-    "desc": "For developers building RAG applications, Vectara is the API platform that indexes documents and returns grounded answers with citations.",
+    "full_name": "micha3l8/agent-os",
+    "desc": "Agent Os is an operating-system-style workspace for developers and tinkerers on Windows, combining a local file index with a plugin-based task runner for scripted automation.",
     "language": "Rust",
     "topics": [
-      "agents",
-      "algolia",
-      "apachesolr",
-      "built-with-fern",
-      "elixir",
-      "evaluation-metrics"
+      "agent",
+      "agent-os",
+      "agent-os-advanced-tutorial",
+      "agent-os-basics",
+      "agent-os-desktop",
+      "agent-os-setup-guide"
     ],
-    "stars": 439,
-    "url": "https://github.com/eko-reddy/vectara",
+    "stars": 475,
+    "url": "https://github.com/micha3l8/agent-os",
     "stale_zh": null
   },
   {
-    "full_name": "preciousd37/opendevin",
-    "desc": "Opendevin; open source software engineering agent for the terminal; sandboxed code execution, multi-step task solving and model-agnostic LLM support. Developers and research teams.",
+    "full_name": "malhotradarya/chatdev",
+    "desc": "Chatdev; multi-agent software development framework in Python; role-based agent teams, chat-chain workflows and task decomposition for building apps. Developers and AI researchers.",
     "language": "Rust",
     "topics": [
-      "how-to",
-      "install",
-      "opendevin",
-      "opendevin-comparison",
-      "opendevin-complete",
-      "opendevin-desktop"
+      "agile-methodologies",
+      "agilecoder",
+      "bot",
+      "chatdev",
+      "chatdev-complete",
+      "chatdev-desktop"
     ],
-    "stars": 437,
-    "url": "https://github.com/preciousd37/opendevin",
+    "stars": 472,
+    "url": "https://github.com/malhotradarya/chatdev",
+    "stale_zh": null
+  },
+  {
+    "full_name": "allenkhaled659/multi-on",
+    "desc": "Multi On is a browser automation tool that lets AI agents perform web tasks like form filling and data extraction across sites.",
+    "language": "Rust",
+    "topics": [
+      "devious-machines-multiplier-tutorial",
+      "gamedev",
+      "ik-multimedia-syntronik-tutorial",
+      "linux",
+      "macos",
+      "mfa"
+    ],
+    "stars": 473,
+    "url": "https://github.com/allenkhaled659/multi-on",
+    "stale_zh": null
+  },
+  {
+    "full_name": "gilangpereira07/cherry-audio-mg-1-plus",
+    "desc": "Cherry Audio Mg 1 Plus is a software recreation of the Minimoog synthesizer that lets producers build and save classic analog bass and lead patches.",
+    "language": "Rust",
+    "topics": [
+      "android",
+      "cherry",
+      "cherry-audio-mg-1",
+      "cherry-audio-mg-1-desktop",
+      "cherry-audio-mg-1-pc",
+      "cherry-audio-mg-1-review"
+    ],
+    "stars": 476,
+    "url": "https://github.com/gilangpereira07/cherry-audio-mg-1-plus",
+    "stale_zh": null
+  },
+  {
+    "full_name": "Andrea-ellis1991/llamaindex",
+    "desc": "Llamaindex; data framework for LLM applications; document indexing, retrieval pipelines and query engines, agent workflows. Developers building RAG systems.",
+    "language": "Rust",
+    "topics": [
+      "chatbot",
+      "course",
+      "gpt-3",
+      "langchain",
+      "llamaindex",
+      "llamaindex-comparison"
+    ],
+    "stars": 475,
+    "url": "https://github.com/Andrea-ellis1991/llamaindex",
+    "stale_zh": null
+  },
+  {
+    "full_name": "Harish-harrison06/huggingface-tgi",
+    "desc": "Text Generation Inference is an LLM serving toolkit for deploying models at scale. Supports continuous batching, token streaming and tensor parallelism on Windows.",
+    "language": "Rust",
+    "topics": [
+      "alternative-to-huggingface-tgi",
+      "api-client",
+      "bert",
+      "gpt-2",
+      "huggingface",
+      "huggingface-hub"
+    ],
+    "stars": 482,
+    "url": "https://github.com/Harish-harrison06/huggingface-tgi",
     "stale_zh": null
   }
 ]

@@ -3,18 +3,18 @@ id: actor-google-deepmind
 kind: company
 in_dictionary: true
 aliases: ["DeepMind", "GDM", "Google Brain"]
-generated_day: '2026-12-27'
+generated_day: '2026-12-29'
 generator: scripts/pulse-entity-notes.py
 tags: [actor, company]
 ---
 
 # Google DeepMind
 
-事件 **48** 則：`published` 39、`review` 9
+事件 **48** 則：`published` 40、`review` 8
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
-| 2026-12-27 | [[Events/evt-2026-12-27-2c8608\|Dedicated cryptanalysis safeguards for Gemini]] | review |
+| 2026-12-27 | [[Events/evt-2026-12-27-2c8608\|Dedicated cryptanalysis safeguards for Gemini]] | published |
 | 2026-12-22 | [[Events/evt-2026-12-22-272177\|Bringing real-time security oversight to AI agents]] | published |
 | 2026-12-16 | [[Events/evt-2026-12-16-fafec7\|Advancing frontier cyber defense with Gemini Titanium]] | published |
 | 2026-12-16 | [[Events/evt-2026-12-16-253015\|Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1]] | published |

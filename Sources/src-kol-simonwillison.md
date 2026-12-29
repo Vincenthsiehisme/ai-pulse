@@ -18,7 +18,7 @@ can_satisfy_primary: false
 endpoint: "https://simonwillison.net/atom/everything/"
 robots_checked_day: "2026-12-27"
 first_fetch_at: "2026-07-25"
-last_observed_day: "2026-12-27"
+last_observed_day: "2026-12-29"
 items_observed: 468
 events_bound: 16
 events_published: 14

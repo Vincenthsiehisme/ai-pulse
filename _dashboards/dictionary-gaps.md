@@ -1,11 +1,11 @@
 ---
-generated_day: '2026-12-27'
+generated_day: '2026-12-29'
 generator: scripts/pulse-dictionary-gaps.py
 ---
 
 # 字典補漏候選（跨天累積）
 
-語料範圍：**149 天**（2026-07-24 … 2026-12-27），去重後 **9760** 列。
+語料範圍：**150 天**（2026-07-24 … 2026-12-29），去重後 **9805** 列。
 晉升門檻：跨 ≥2 來源、≥3 次（`gate.yaml` 的 `clustering.unknown_entity`，與 `_probe/<日>/report.md`
 的當班區塊讀同一份）。
 
@@ -17,34 +17,34 @@ generator: scripts/pulse-dictionary-gaps.py
 
 | 候選 | 次數 | 來源數 |
 |---|---|---|
-| Show HN | 304 | 2 |
-| Apple | 198 | 7 |
-| Amazon | 168 | 7 |
+| Show HN | 306 | 2 |
+| Apple | 199 | 7 |
+| Amazon | 170 | 7 |
 | Jensen Huang | 100 | 7 |
 | Here | 94 | 9 |
-| There | 92 | 10 |
+| There | 93 | 10 |
 | LLMs | 82 | 14 |
 | CEO | 82 | 7 |
 | LLM | 81 | 13 |
 | They | 79 | 9 |
-| China | 77 | 9 |
+| China | 78 | 9 |
 | After | 76 | 6 |
 | September | 74 | 8 |
 | U.S | 74 | 8 |
 | One | 74 | 11 |
 | Muse | 73 | 6 |
-| Trump | 69 | 5 |
+| Trump | 71 | 5 |
 | November | 68 | 8 |
-| October | 64 | 8 |
-| Linux | 63 | 6 |
+| October | 65 | 8 |
+| Linux | 64 | 6 |
 | Huang | 61 | 6 |
-| With | 59 | 10 |
+| With | 60 | 10 |
 | Pro | 58 | 9 |
 | When | 57 | 13 |
 | Python | 56 | 5 |
+| Android | 54 | 4 |
 | Rust | 53 | 3 |
 | Windows | 53 | 6 |
-| Android | 53 | 4 |
 | Chinese | 52 | 8 |
 | San Francisco | 50 | 10 |
 | AI-generated | 49 | 9 |
@@ -55,10 +55,10 @@ generator: scripts/pulse-dictionary-gaps.py
 | Astra | 45 | 7 |
 | SpaceX | 44 | 9 |
 | Last | 44 | 7 |
+| Best Buy | 42 | 2 |
 | IPO | 42 | 9 |
-| Best Buy | 41 | 2 |
+| Learn | 41 | 6 |
 | Tuesday | 40 | 7 |
-| Learn | 40 | 6 |
 | Opus | 40 | 7 |
 | API | 40 | 6 |
 | Wednesday | 39 | 5 |
@@ -70,12 +70,12 @@ generator: scripts/pulse-dictionary-gaps.py
 | While | 37 | 4 |
 | Europe | 36 | 9 |
 | Research | 36 | 8 |
+| Some | 36 | 9 |
+| December | 36 | 7 |
 | Mac | 36 | 5 |
+| Friday | 36 | 4 |
 | June | 35 | 7 |
-| Some | 35 | 9 |
-| December | 35 | 7 |
 | Samsung | 35 | 5 |
-| Friday | 35 | 4 |
 | Xbox | 34 | 2 |
 
 ## 單來源高頻（觀察用，不列入晉升）
@@ -120,11 +120,11 @@ generator: scripts/pulse-dictionary-gaps.py
 | Victoria Song | 12 | src-media-theverge |
 | Disrupt | 12 | src-media-techcrunch |
 | TechCrunch Founder Summit | 12 | src-media-techcrunch |
+| Tell HN | 12 | src-hn-frontpage |
 | YC S26 | 11 | src-hn-frontpage |
 | Apple TV | 11 | src-media-theverge |
 | Series A | 11 | src-media-techcrunch |
 | Optimizer | 11 | src-media-theverge |
-| Tell HN | 11 | src-hn-frontpage |
 | Zelda | 10 | src-media-theverge |
 | RCE | 10 | src-hn-frontpage |
 | Thankfully | 10 | src-media-theverge |
@@ -145,8 +145,8 @@ generator: scripts/pulse-dictionary-gaps.py
 | RAMageddon | 7 | src-media-theverge |
 | CES | 7 | src-media-theverge |
 | Galaxy Z Fold | 7 | src-media-theverge |
+| Target | 7 | src-media-theverge |
 | Spider-Man | 7 | src-media-theverge |
-| Archive | 7 | src-hn-frontpage |
 
 ## 這一頁不保證什麼
 
