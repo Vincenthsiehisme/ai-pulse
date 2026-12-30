@@ -10313,6 +10313,7 @@ def _col_err(text, name="2026-01-02-a-b.md"):
 
 _col = _colm.parse_column(_COL_OK, "2026-01-02-a-b.md")
 _COL_PAGE = _rmod.build_column_page(_col, "now")
+_col_with = lambda s: _col_err(_COL_OK.replace("第二段。", s))
 _PAGES += [_rmod.build_column_index([_col], "now"), _COL_PAGE]
 acase("專欄：段落與連結解得開，其餘文字照原樣",
       _col["paras"], [[("第一段 <b>，看", None), ("說明頁", "https://example.com/a"), ("。", None)],
@@ -10335,6 +10336,22 @@ acase("專欄：段落與連結以外的寫法、社群連結、帳號、壞日�
           ("檔名", [_COL_OK, "2026-01-03-a-b.md"]),
           ("內文是空的", [_COL_OK.split("第一段")[0]]))],
       [True] * 9)
+acase("專欄：段內第二行起的記號、成對的行內記號、裸網址都擋（放行的話記號會原樣印在頁面上）",
+      [s for s in ("前文\n- 清單", "前文\n# 標題", "前文\n1. 編號", "前文\n> 引用", "前*斜體*後", "_斜體_",
+                   "__粗__", "~~刪~~", "`碼`", "看 https://example.com/b", "看 www.example.com/b",
+                   "![圖](https://example.com/a.png)", "[**粗**](https://example.com)", "前文\n---", "***")
+       if "第 2 段" not in _col_with(s)], [])
+acase("專欄：沒有 https 的社群網址、中文帳號、緊接中文字的帳號都擋",
+      [s for s in ("見threads.com/t/abc", "www.instagram.com/p/1", "@王小明 說", "是@someone 說的", "＠王小明 說")
+       if "社群網站" not in _col_with(s)], [])
+acase("專欄：不成對的星號底線、套件名、email、別家網域、只提到站名不誤擋（誤擋一篇，整個站部署失敗）",
+      [(s, _col_with(s)) for s in (
+          "2 ** 3 等於 8", "2*3*4", "參數 speech_eagerness 與 _probe", "@scope/name 套件", "寄到 a@example.com",
+          "netflix.com/tw", "在 Threads 與 x.com 上", "前文 - 後文", "第 #1 名")
+       if _col_with(s) != "沒擋"], [])
+acase("專欄：網址裡有一層括號也解得開",
+      _colm.parse_column(_COL_OK.replace("https://example.com/a", "https://example.com/a_(b)"),
+                         "2026-01-02-a-b.md")["links"], [("說明頁", "https://example.com/a_(b)")])
 with tempfile.TemporaryDirectory() as _cd:
     _cv = Path(_cd)
     _col_none = _colm.load_columns(_cv)
