@@ -1526,10 +1526,9 @@ def thread_block(t):
 def _trend_top(d):
     """→ (頁首那一句, 聲量那一段)。語料不夠時照實說，不拿短的窗口畫圖。"""
     if not d or not d["ready"]:
-        weeks = d["weeks"] if d else 22
-        return ("話題走勢還畫不出來",
-                f'<div class="shell"><p class="tv-note">要有連續 {weeks} 週的標題才算得出變多或變少，'
-                f'目前還不夠。</p></div>')
+        why = ("最近四週有整週沒抓到標題，這幾天不判斷變多或變少。" if d and d.get("gap")
+               else f'要有連續 {d["weeks"] if d else 22} 週的標題才算得出變多或變少，目前還不夠。')
+        return "話題走勢還畫不出來", f'<div class="shell"><p class="tv-note">{why}</p></div>'
     order = sorted(d["topics"], key=lambda t: (-abs(t["z"]), t["name"]))
     moved = [t for t in order if t["state"] in (trends_lib.UP, trends_lib.DOWN)]
     big = moved[:2]
@@ -2055,7 +2054,7 @@ def main():
     (out / "assets" / "app.css").write_text(CSS, encoding="utf-8")
     (out / "assets" / "app.js").write_text(JS, encoding="utf-8")
     (out / "index.html").write_text(build_home(events, narratives, generated), encoding="utf-8")
-    trend = trends_lib.build(vault, clock.utc_today())
+    trend = trends_lib.build(vault)
     threads, skipped = trends_lib.load_threads(vault, events)
     for why in skipped:
         print(f"[warn] 領域趨勢少畫一件：{why}", file=sys.stderr)

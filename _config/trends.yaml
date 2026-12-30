@@ -17,7 +17,8 @@ sources:
   - src-media-ieee-spectrum
   - src-kol-simonwillison
 # needs_ai 的話題，標題還要另外符合這一條才算。不分大小寫的只有話題，這一條分。
-ai_pattern: '\bAI\b|\bA\.I\.|\bLLMs?\b|ChatGPT|Claude|Gemini|OpenAI|Anthropic|\bGPT|Copilot|\b[Aa]gents?\b|\b[Aa]gentic\b|Grok|\bxAI\b|DeepSeek|Qwen|Kimi|Codex|Mistral|Llama|DeepMind|language model|Hugging Face|open.weight|chatbot|\bGLM'
+# 單獨一個 agent 不算 AI 的線索：border agents、travel agent 都是一般新聞。
+ai_pattern: '\bAI\b|\bA\.I\.|\bLLMs?\b|ChatGPT|Claude|Gemini|OpenAI|Anthropic|\bGPT|Copilot|\b[Aa]gentic\b|\b[Cc]oding agents?\b|Grok|\bxAI\b|DeepSeek|Qwen|Kimi|Codex|Mistral|Llama|DeepMind|language model|Hugging Face|open.weight|chatbot|\bGLM'
 topics:
   - name: OpenAI
     pattern: 'OpenAI|ChatGPT|\bGPT-|Altman|Codex'

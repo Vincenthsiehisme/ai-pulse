@@ -18,6 +18,7 @@ import re
 from collections import Counter
 from datetime import date, timedelta
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import yaml
 
@@ -32,6 +33,23 @@ _WORD = re.compile(r"[A-Za-z][A-Za-z0-9.\-]{3,}")
 SETTLED_WEEKS = 2       # 「已經回落」看最近幾週
 
 
+def _day(text):
+    """YYYY-MM-DD → date，認不得就 None。"""
+    try:
+        return date.fromisoformat(str(text or ""))
+    except ValueError:
+        return None
+
+
+def is_web_url(url) -> bool:
+    """有主機名的 http(s) 才能變成頁面上的連結。網址來自外部 feed。"""
+    try:
+        u = urlsplit(str(url or ""))
+    except ValueError:
+        return False
+    return u.scheme in ("http", "https") and bool(u.netloc)
+
+
 def load_config(vault: Path) -> dict:
     """讀設定。缺鍵就丟錯：塞預設值會讓頁面照常產生、數字卻不是設定檔說的那一套。"""
     path = Path(vault) / "_config" / "trends.yaml"
@@ -42,6 +60,11 @@ def load_config(vault: Path) -> dict:
     if cfg["baseline_weeks"] + cfg["recent_weeks"] > cfg["window_weeks"]:
         raise ValueError(f"{path} 基準 {cfg['baseline_weeks']} 週加最近 {cfg['recent_weeks']} 週"
                          f"超過窗口 {cfg['window_weeks']} 週，兩段會重疊")
+    for t in cfg["topics"]:
+        n = t.get("note") or {}
+        for d in ([n.get("written")] if n else []) + [m.get("date") for m in n.get("marks") or []]:
+            if not isinstance(d, str) or _day(d) is None:
+                raise ValueError(f"{path} 的 {t['name']}：註記日期 {d!r} 要寫成加引號的 'YYYY-MM-DD'")
     names = [t["name"] for t in cfg["topics"]]
     if len(set(names)) != len(names):
         raise ValueError(f"{path} 話題名稱重複")
@@ -77,8 +100,8 @@ def load_titles(vault: Path, sources) -> list[dict]:
         if d is None or r.get("backfill"):
             continue
         url = r.get("url") or key
-        if not url.startswith(("https://", "http://")):
-            continue                    # 網址來自外部 feed，會直接變成頁面上的連結
+        if not is_web_url(url):
+            continue
         rows.append({"day": d, "title": html.unescape(r.get("title") or ""), "url": url,
                      "source": r["source_id"]})
     return sorted(rows, key=lambda x: (x["day"], x["url"]))
@@ -135,7 +158,7 @@ def headlines(rows, limit=2) -> list[dict]:
 def _note(topic, days, today, cfg):
     """人寫的註記只在寫下後 note_days 天內、而且標的日期都還在圖上時才用。
 
-    `written` 是台北日、`today` 是 UTC 日，台北早上寫的當下 UTC 還在前一天，所以容許早一天。
+    `written` 是台北日、`today` 是語料最後一天的隔天（UTC），台北早上寫的當下可能還差一天，所以容許早一天。
     """
     n = topic.get("note")
     if not n:
@@ -147,23 +170,29 @@ def _note(topic, days, today, cfg):
     return dict(n, marks=marks)
 
 
-def build(vault: Path, today: date, cfg=None, rows=None) -> dict:
-    """→ 整頁要畫的東西。`today` 由呼叫端給，同一天同一份資料一定同一個結果。
+def build(vault: Path) -> dict:
+    """→ 整頁要畫的東西。**不看時鐘**：算到最後一個有語料的日子，同一份資料哪天重跑都一樣。
 
-    最後一個完整的週是 today 之前最近的那個週日結束的。語料不夠 window_weeks 週時
-    回 {"ready": False}，不拿短的窗口充數：基準變短，每個話題都會看起來在變。
+    兩種情況回 {"ready": False}，不硬判：
+    - 語料不夠 window_weeks 週。拿短的窗口充數，基準變短，每個話題都會看起來在變。
+    - 最近 recent_weeks 週裡有整週一則都沒抓到。那一週的聲量不是 0，是不知道。
     """
-    cfg = cfg or load_config(vault)
-    rows = load_titles(vault, cfg["sources"]) if rows is None else rows
-    n = cfg["window_weeks"]
-    end = today - timedelta(days=today.weekday())           # 這週一，不含
+    cfg = load_config(vault)
+    n, days = cfg["window_weeks"], corpus.corpus_days(Path(vault))
+    rows = load_titles(vault, cfg["sources"])
+    if not days or not rows:
+        return {"ready": False, "weeks": n}
+    today = date.fromisoformat(days[-1]) + timedelta(days=1)
+    end = today - timedelta(days=today.weekday())           # 還沒過完的那一週的週一，不含
     start = end - timedelta(weeks=n)
-    if not rows or rows[0]["day"] > start:
-        return {"ready": False, "weeks": n, "first_day": rows[0]["day"] if rows else None}
+    if rows[0]["day"] > start:
+        return {"ready": False, "weeks": n}
     rows = [dict(r, week=(r["day"] - start).days // 7) for r in rows if start <= r["day"] < end]
     totals = [0] * n
     for r in rows:
         totals[r["week"]] += 1
+    if not all(totals[-cfg["recent_weeks"]:]):
+        return {"ready": False, "weeks": n, "gap": True}
     median = sorted(totals)[n // 2]
     ai = re.compile(cfg["ai_pattern"])
     topics = []
@@ -231,6 +260,12 @@ CHARTS = ("lanes", "bars", "stages")
 _THREAD_KEYS = ("id", "title", "chart", "written", "nodes", "why", "now", "unknown", "asking", "source")
 
 
+def _usable(event) -> bool:
+    """節點要有認得出的日期與能點的原文。壞一格就略過那一件，不丟例外：渲染一停，整晚的 commit 跟著停。"""
+    ev = (event or {}).get("evidence") or [{}]
+    return bool(event) and _day(event.get("date_display")) is not None and is_web_url(ev[0].get("url"))
+
+
 def load_threads(vault: Path, events) -> tuple[list[dict], list[str]]:
     """→ (可以畫的, 不能畫的理由)。節點的日期與原文連結從已發布事件取。
 
@@ -246,7 +281,7 @@ def load_threads(vault: Path, events) -> tuple[list[dict], list[str]]:
         if missing or t["chart"] not in CHARTS:
             raise ValueError(f"{path} 的 {t.get('id')}：缺 {missing}、chart={t.get('chart')!r}")
         gone = [n["event"] for n in t["nodes"]
-                if not all((by_id.get(n["event"]) or {}).get(k) for k in ("evidence", "date_display"))]
+                if not _usable(by_id.get(n["event"]))]
         if gone:
             skipped.append(f"{t['id']}：{'、'.join(gone)} 不在已發布事件裡，或沒有日期、原文")
             continue
