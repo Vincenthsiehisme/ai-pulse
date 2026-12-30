@@ -1,0 +1,56 @@
+# 領域趨勢頁下半的「三件正在推進的事」。規格 references/trends.md〈三件正在推進的事〉。
+# 節點只寫事件 id：日期、原文連結都從那則已發布事件取，這裡不重打一份。
+# 換一件、改文字、改圖上的節點都走 PR。文字寫的是 written 那天看到的樣子。
+threads:
+  - id: cyber-models
+    title: OpenAI 的資安模型，改版間隔從 87 天縮到 46 天
+    chart: lanes
+    written: '2026-12-31'
+    lanes:
+      - {name: Gemini Cyber}
+      - {name: GPT Cyber, gaps: true}
+    filled: 寫明限定對象
+    hollow: 沒寫開放條件
+    nodes:
+      - {event: evt-2026-07-17-484ed7, label: Gemini 3.5, lane: Gemini Cyber, mark: '3.5'}
+      - {event: evt-2026-08-10-f81fd9, label: GPT‑5.6, lane: GPT Cyber, mark: '5.6', filled: true}
+      - {event: evt-2026-09-02-d8edec, label: Gemini 3.8, lane: Gemini Cyber, mark: '3.8'}
+      - {event: evt-2026-11-04-513b63, label: 上架 AWS 政府雲}
+      - {event: evt-2026-11-05-390f13, label: GPT‑6, lane: GPT Cyber, mark: '6'}
+      - {event: evt-2026-12-21-f6899e, label: GPT‑6.2, lane: GPT Cyber, mark: '6.2', filled: true}
+    why: 能找漏洞的模型也能拿來攻擊。OpenAI 的做法是先決定誰能用。
+    now: OpenAI 五個月內出了三版。8 月與 12 月兩版只給部分對象，11 月那版沒寫開放條件。
+    unknown: 命中率與誤報率都還沒有看到數字。Google 兩版的開放對象也沒寫。
+    asking: 第三方測試結果、誰能申請、怎麼審核。
+    source: Google 與 OpenAI 的官方文章
+  - id: chatgpt-ads
+    title: ChatGPT 廣告十週內擴到 60 多國，再加 26 國
+    chart: bars
+    written: '2026-12-31'
+    caption: 可以投放廣告的國家數。虛線是 10 月再加的 26 國，官方沒給新的總數。
+    nodes:
+      - {event: evt-2026-08-11-5bb657, label: 開始測試}
+      - {event: evt-2026-08-18-481e91, label: 歐洲 31 個市場, mark: 歐洲 31, value: 31}
+      - {event: evt-2026-09-23-e55722, label: 東南亞與台灣, mark: 60 多國, value: 60}
+      - {event: evt-2026-10-21-dacc08, label: 再加 26 國, mark: 再加 26 國, value: 60, extra: 26}
+      - {event: evt-2026-11-12-578333, label: 經銷商}
+    why: OpenAI 說廣告用來支撐免費版。企業多了一個投放管道，台灣在 9 月開放。
+    now: 除了自己開放國家，也開始找經銷商在當地開票與服務。
+    unknown: 廣告會不會影響回答，還沒有看到獨立分析。
+    asking: 廣告營收多少。
+    source: 只有 OpenAI 的說法
+  - id: ai-code-review
+    title: AI 審程式碼，12 月出現第一家讓它放行
+    chart: stages
+    written: '2026-12-31'
+    caption: 越後面，AI 做的決定越多。四家是不同的公司，不是同一家一步步走過來。
+    nodes:
+      - {event: evt-2026-09-11-d17d90, label: Cognition, mark: 測試自己寫的}
+      - {event: evt-2026-11-02-54a2cc, label: Qodo, mark: 送審前抓錯}
+      - {event: evt-2026-11-09-2d53d5, label: CodeRabbit, mark: 審查}
+      - {event: evt-2026-12-15-0593f5, label: Meesho, mark: 放行低風險的, filled: true}
+    why: 四家做的事不同，還不能當成產業趨勢，先列為值得追的新案例。
+    now: 收錄的案例裡，只有 Meesho 讓 AI 直接放行。
+    unknown: 「低風險」怎麼判定，以及出錯由誰負責。
+    asking: 漏判率、有沒有第二家跟進。
+    source: 都出自 OpenAI 的客戶案例

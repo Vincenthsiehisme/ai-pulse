@@ -1,0 +1,79 @@
+# 領域趨勢頁的話題聲量。規格 references/trends.md，計算 scripts/lib/trends.py。
+# 這一份歸人、走 PR：改一個關鍵字就會改掉過去每一週的數字。
+window_weeks: 22        # 圖上畫幾個完整的週（週一到週日）
+baseline_weeks: 11      # 前幾週當基準
+recent_weeks: 4         # 最近幾週當「現在」
+change_z: 2.5           # 現在對基準的兩比例 z 值，絕對值到這裡才算有變化
+settled_ratio: 0.15     # 最近兩週高出基準的量，不到最高那週的這個比例，就是已經回落
+low_week_ratio: 0.75    # 一週抓到的標題不到中位數的這個比例，長條畫成空心
+note_days: 14           # 人寫的註記過幾天就不再顯示，改用規則產生的句子
+# 只收標題量穩定、不是廠商自己的來源；廠商發幾篇是他們的節奏，不是討論熱度。
+sources:
+  - src-hn-frontpage
+  - src-media-theverge
+  - src-media-techcrunch
+  - src-media-arstechnica
+  - src-media-mit-techreview
+  - src-media-ieee-spectrum
+  - src-kol-simonwillison
+# needs_ai 的話題，標題還要另外符合這一條才算。不分大小寫的只有話題，這一條分。
+ai_pattern: '\bAI\b|\bA\.I\.|\bLLMs?\b|ChatGPT|Claude|Gemini|OpenAI|Anthropic|\bGPT|Copilot|\b[Aa]gents?\b|\b[Aa]gentic\b|Grok|\bxAI\b|DeepSeek|Qwen|Kimi|Codex|Mistral|Llama|DeepMind|language model|Hugging Face|open.weight|chatbot|\bGLM'
+topics:
+  - name: OpenAI
+    pattern: 'OpenAI|ChatGPT|\bGPT-|Altman|Codex'
+    note:
+      written: '2026-12-31'
+      tag: 10 月中降了一階
+      text: 9 月兩次高峰是 9/3 推出 GPT‑6 Astra 和 9/29 的 DevDay。10 月中降下來之後，一直在低檔。
+      marks: [{date: '2026-09-03', label: Astra}, {date: '2026-09-29', label: DevDay}]
+      links:
+        - {label: 9/3 GPT‑6 Astra, url: 'https://www.cnbc.com/2026/09/03/open-ai-astra-gpt-6-cyber.html'}
+        - {label: 9/29 DevDay, url: 'https://www.theverge.com/ai-artificial-intelligence/1001681/openai-devday-2026-biggest-news-announcements'}
+  - name: 開放權重模型
+    pattern: 'open.?weights?|(?:open.?source).*(?:model|AI|LLM)|(?:model|AI|LLM).*open.?source|local (?:AI|LLM|model)|local(?:ly)?.*LLM'
+    note:
+      written: '2026-12-31'
+      tag: 12 月抬頭
+      text: 只有最近四週明顯變多，還要再看。12 月 Amazon 推出第一個開放權重模型，美國也出現可能限制公開權重的法案草案。
+      marks: []
+      links:
+        - {label: 12/2 Amazon Ergo, url: 'https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/'}
+        - {label: 12/10 法案草案, url: 'https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf'}
+  - name: NVIDIA
+    pattern: 'nvidia|jensen huang'
+    note:
+      written: '2026-12-31'
+      tag: 一件事衝高，已回落
+      text: 11/9 以後的 NVIDIA 標題，四分之三在講執行長離任又復職，以及晶片出口調查。最近兩週接近原本水準。
+      marks: [{date: '2026-11-12', label: 執行長離任}]
+      links:
+        - {label: 11/12 離任, url: 'https://apnews.com/article/nvidia-megaspeed-china-singapore-huang-5403f152a601cf82ce939f1d24fffa0f'}
+        - {label: 11/24 復職, url: 'https://arstechnica.com/ai/2026/11/jensen-huang-reinstated-as-nvidia-ceo-board-chair/'}
+  - name: 中國模型
+    pattern: 'DeepSeek|Qwen|Kimi|Moonshot|\bGLM|Alibaba|MiniMax|Chinese AI'
+    note:
+      written: '2026-12-31'
+      tag: 新品潮過後回落
+      text: 7 月底到 8 月中，Kimi K3、DeepSeek V4 Pro、Qwen3.8 接連推出。之後一直在低檔。
+      marks: [{date: '2026-08-12', label: 三家接連推出}]
+      links:
+        - {label: 7/27 Kimi K3, url: 'https://huggingface.co/moonshotai/Kimi-K3'}
+        - {label: 8/14 Qwen3.8, url: 'https://huggingface.co/Qwen/Qwen3.8-27B-FP8'}
+  - name: AI agent
+    pattern: '\bagents?\b|\bagentic\b'
+    needs_ai: true
+  - name: Anthropic
+    pattern: 'Anthropic|Claude|\bFable\b'
+  - name: Google AI
+    pattern: 'Gemini|DeepMind|Google.*\bAI\b|\bAI\b.*Google'
+  - name: AI 資安
+    pattern: 'hack|breach|vulnerab|malware|exploit|zero.?day|\bsecurity\b|cyber|jailbreak|prompt injection'
+    needs_ai: true
+  - name: 資料中心與電力
+    pattern: 'data ?cent(?:er|re)s?|power grid|electricity|gigawatt'
+  - name: 法規與訴訟
+    pattern: 'regulat|\bbill\b|\blaws?\b|Congress|Senat|\bban(?:s|ned)?\b|\bFTC\b|\bEU\b|antitrust|lawsuit|\bsue[sd]?\b|\bsuing|copyright|court|judge|Trump|White House|Washington'
+    needs_ai: true
+  - name: AI 寫程式
+    pattern: '\bcoding\b|vibe.?cod|Claude Code|Codex|Cursor|\bcode\b|programm|developer|software engineer'
+    needs_ai: true
