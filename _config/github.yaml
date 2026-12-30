@@ -17,6 +17,11 @@ top_n: 25
 tier_split: 20000
 # 每個分類頁在自己的池子內各排兩榜幾名。分類榜不算名次變動（state.json 只存全部榜的名次）。
 category_top_n: 10
+# 疑似冒名專案（references/github-board.md〈冒名專案〉）：星數到了 min_stars，fork 卻不超過
+# impostor_max_forks 個，而且擁有者的帳號開了不到 impostor_owner_age_days 天就建這個 repo，
+# 就不進候選池。
+impostor_max_forks: 1
+impostor_owner_age_days: 30
 exclude:              # 標題含這些字樣直接排除（教材/清單類非產品動能）
   - awesome
   - roadmap

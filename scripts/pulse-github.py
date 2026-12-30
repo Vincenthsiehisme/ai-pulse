@@ -78,7 +78,9 @@ GRAPHQL_REQUIRED = ("nameWithOwner", "pushedAt", "isArchived")
 # GraphQL 補量要的欄位。topics 取 first: 20（GitHub 一個 repo 的上限），分類要完整清單。
 GRAPHQL_FIELDS = ("nameWithOwner stargazerCount description url primaryLanguage { name } "
                   "repositoryTopics(first: 20) { nodes { topic { name } } } "
-                  "createdAt pushedAt isArchived")
+                  "createdAt pushedAt isArchived forkCount")
+# 判冒名專案要的欄位，只問幾乎沒有 fork 的那幾個（見 drop_impostors）。
+OWNER_FIELDS = ("createdAt owner { ... on User { createdAt } ... on Organization { createdAt } }")
 
 
 def search_repos(q, token):
@@ -121,13 +123,13 @@ def search_repos(q, token):
     return items
 
 
-def graphql_query(names):
+def graphql_query(names, fields=GRAPHQL_FIELDS):
     """純函式：一批 owner/repo → 一份 GraphQL 查詢，每個 repo 一個別名 r0、r1……"""
     parts = []
     for i, full in enumerate(names):
         owner, _, repo = full.partition("/")
         parts.append(f"r{i}: repository(owner: {json.dumps(owner)}, name: {json.dumps(repo)}) "
-                     f"{{ {GRAPHQL_FIELDS} }}")
+                     f"{{ {fields} }}")
     return "query { " + " ".join(parts) + " }"
 
 
@@ -169,14 +171,14 @@ def parse_graphql(names, body):
     return out
 
 
-def graphql_repos(names, token):
+def graphql_repos(names, token, fields=GRAPHQL_FIELDS):
     """打一次 GraphQL 補量（一批最多 GRAPHQL_BATCH 個）。回 parse_graphql 的結果；整批失敗回 None。"""
     if not token:
         print("  [warn] GraphQL 補量需要 token，這一批跳過（不剪任何 state）", file=sys.stderr)
         return None
     import requests
     try:
-        r = requests.post(GRAPHQL_URL, json={"query": graphql_query(names)},
+        r = requests.post(GRAPHQL_URL, json={"query": graphql_query(names, fields)},
                           headers={"Authorization": f"Bearer {token}"}, timeout=30)
         if r.status_code != 200:
             print(f"  [warn] GraphQL HTTP {r.status_code}（{len(names)} 個，不剪任何 state）",
@@ -237,11 +239,12 @@ def excluded(full, desc, cfg):
 
 
 def collect(cfg, token, now, state):
-    """候選池：每類每個 query 打兩次 Search，再用 GraphQL 補量 state 裡這次沒搜到的 repo。
+    """候選池：每類每個 query 打兩次 Search，再用 GraphQL 補量 state 裡這次沒搜到的 repo，最後剔掉冒名專案。
 
     回 (池子 {full_name: row}, info)。info 是 stdout 那一行與剪枝要的量：
     search_calls（實際呼叫次數，含失敗）、search_failed、elapsed_s、graphql_filled、
-    drop（GraphQL 確定不活躍、封存或查不到的 state repo，快照寫回時剪掉）。
+    drop（GraphQL 確定不活躍、封存或查不到的，加上疑似冒名的 state repo，快照寫回時剪掉）、
+    impostors（疑似冒名、這次剔掉的名字）、impostor_unknown（查不到帳號時間、這次先不上榜的個數）。
     規格見 references/github-board.md〈候選池〉。
     """
     from datetime import timedelta
@@ -281,8 +284,9 @@ def collect(cfg, token, now, state):
                         full, it.get("name"), it.get("html_url"), it.get("description"),
                         it["stargazers_count"], it.get("language"), it.get("topics"),
                         it.get("created_at"), it.get("pushed_at"), cats)
+                    seen[full]["forks"] = it.get("forks_count")
     info = {"search_calls": calls, "search_failed": failed, "graphql_filled": 0,
-            "graphql_unknown": 0, "drop": []}
+            "graphql_unknown": 0, "drop": [], "impostors": [], "impostor_unknown": 0}
     if calls and failed == calls:
         # 一次都沒問到：只剩追蹤名單的池子不是這一晚的榜（新 repo 一個都不在），
         # 當成抓取全失敗，保留上一份 board.json。
@@ -293,9 +297,60 @@ def collect(cfg, token, now, state):
     seen.update(filled)
     info["graphql_filled"] = len(filled)
     info["graphql_unknown"] = unknown
-    info["drop"] = drop
+    impostors, info["impostor_unknown"] = drop_impostors(seen, cfg, token)
+    # state 記的寫法可能只差大小寫，剪的時候要用它的寫法。
+    gone = {ghdesc.repo_key(k) for k in impostors}
+    info["impostors"] = impostors
+    info["drop"] = sorted(drop + [k for k in state if ghdesc.repo_key(k) in gone])
     info["elapsed_s"] = time.monotonic() - t0
     return seen, info
+
+
+def is_impostor(node, max_age_days):
+    """純函式：幾乎沒有 fork 的 repo，擁有者是不是剛開帳號就建它。回 True／False；時間缺了回 None（不知道）。
+
+    比的是「帳號開了多久才建這個 repo」，不是帳號現在幾歲：後者過幾天就會自己變成夠老，
+    同一批冒名專案下週就回到榜上。帳號比 repo 還晚開的是轉移過擁有者的專案，不算。
+    """
+    try:
+        made = datetime.fromisoformat(node["createdAt"].replace("Z", "+00:00"))
+        owner = datetime.fromisoformat(node["owner"]["createdAt"].replace("Z", "+00:00"))
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return None
+    return 0 <= (made - owner).total_seconds() < max_age_days * 86400
+
+
+def drop_impostors(seen, cfg, token):
+    """就地從池子剔掉疑似冒名的專案。回 (剔掉的名字 sorted list, 查不到帳號時間而先拿掉的個數)。
+
+    規格見 references/github-board.md〈冒名專案〉。先用已經在手上的 fork 數篩，只有星數過門檻又
+    幾乎沒有 fork 的才多問一次帳號時間，平常一晚沒幾個。`forks` 是判準用的暫存欄，判完就拿掉，
+    不進 board.json。
+    """
+    suspects = []
+    for full, row in seen.items():
+        forks = row.pop("forks", None)
+        if not isinstance(forks, int):
+            print(f"  [warn] {full} 的 fork 數是 {forks!r}，這次不判冒名", file=sys.stderr)
+        elif forks <= cfg["impostor_max_forks"] and row["stars"] >= cfg["min_stars"]:
+            suspects.append(full)
+    suspects.sort()
+    out, unknown = [], 0
+    for i in range(0, len(suspects), GRAPHQL_BATCH):
+        batch = suspects[i:i + GRAPHQL_BATCH]
+        got = graphql_repos(batch, token, OWNER_FIELDS) or {}
+        for full in batch:
+            verdict = is_impostor(got.get(full), cfg["impostor_owner_age_days"])
+            if verdict is False:
+                continue
+            del seen[full]
+            if verdict:
+                out.append(full)
+            else:
+                # 不放行：抓取不順的那一晚，整批冒名專案會回到榜上，而沒有東西會變紅。
+                print(f"  [warn] {full} 幾乎沒有 fork，查不到帳號時間，這次先不上榜（不剪）", file=sys.stderr)
+                unknown += 1
+    return out, unknown
 
 
 def track_known(state, seen, cfg, token, cutoff):
@@ -351,6 +406,7 @@ def track_known(state, seen, cfg, token, cutoff):
                 node["stargazerCount"], (node.get("primaryLanguage") or {}).get("name"),
                 [t for t in topics if t], node.get("createdAt"), node.get("pushedAt"),
                 cfg["categories"])
+            filled[shown]["forks"] = node.get("forkCount")
     return filled, sorted(drop), unknown
 
 
@@ -1003,6 +1059,7 @@ def main():
     # attach 是就地改 dict，晚一步序列化會把 desc_zh 一起存進去。
     doc = {"generated": generated, "count": len(ranked), "repos": ranked,
            "surging": surging, "surge_floor": SURGE_FLOOR, "tier_split": tier_split,
+           "impostors": len(info["impostors"]),
            "categories": categories, "measured": True}
     board_text = json.dumps(doc, ensure_ascii=False, indent=2)
     # 掛上潤稿端翻好的中文描述。抓取鏈不等它、也不產生它——沒有就是英文原文，
@@ -1054,8 +1111,11 @@ def main():
           f"（含分類榜去重 {len(listed)}）  首次觀測={n_new}  "
           f"中文描述={n_zh}/{len(listed)}{snap}  {cost}"
           f"（Search 失敗 {info['search_failed']} 次、GraphQL 沒有明確結果 {info['graphql_unknown']} 個、"
-          f"剪枝 {len(info['drop'])} 個）"
+          f"剪枝 {len(info['drop'])} 個、疑似冒名 {len(info['impostors'])} 個、"
+          f"查不到帳號先不上榜 {info['impostor_unknown']} 個）"
           "  → data/github.json + github/")
+    if info["impostors"]:
+        print(f"  [impostor] {'、'.join(info['impostors'])}")
     return 0
 
 
