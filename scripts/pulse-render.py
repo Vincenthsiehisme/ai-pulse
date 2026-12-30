@@ -8,6 +8,7 @@
   dist/lines/index.html        領域趨勢（lines）
   dist/timeline/index.html     事件時間軸（timeline）
   dist/signals/index.html      來源更新（signals）
+  dist/column/index.html       專欄（column），底下 <slug>/ 一篇一頁
   dist/events/<slug>/index.html 每則事件詳情頁（dossier：發展歷程 + 六層 + 評分理由 + 相關）
   dist/assets/app.css / app.js 共用樣式與輕量增強
   dist/data/timeline.json      事件索引
@@ -35,6 +36,7 @@ from lib import tracks as tracks_lib  # noqa: E402  主線對照表單一真相�
 from lib import zhtext  # noqa: E402  譯文驗章單一真相源，見 lib/zhtext.py
 from lib.sources import SECTIONS  # noqa: E402  分節清單單一真相源
 from lib.quality import parse_dt  # noqa: E402
+from lib import columns as columns_lib  # noqa: E402  專欄判準，見 references/column.md
 from lib import clock  # noqa: E402  取日期的唯一入口，見 references/timezones.md
 
 import yaml  # noqa: E402
@@ -60,11 +62,12 @@ RUBRIC = {
     "timeline": "最新在前 · 標著「回填」的是我們開始追之前就已經發生的事",
     "signals": "剛抓到、還沒驗過的線索 · 附原文連結是要你自己去看，驗過的才會進事件時間軸",
     "github": "AI 主題 repo 的星速 · 注意力的領先指標，不等於採用",
+    "column": "署名的意見 · 不進事件、評分與趨勢",
 }
 
 NAV = [("home", "關鍵變化", ""), ("lines", "領域趨勢", "lines/"),
        ("timeline", "事件時間軸", "timeline/"), ("signals", "來源更新", "signals/"),
-       ("github", "GitHub 動能", "github/")]
+       ("github", "GitHub 動能", "github/"), ("column", "專欄", "column/")]
 
 # 發展歷程分型（純規則）：type -> (中文標籤, css class)
 DEV_LABEL = {"origin": ("起點", "fact"), "official": ("官方", "accent"),
@@ -590,6 +593,8 @@ p.lead{color:var(--muted);font-size:var(--fs-md);margin:0}
 .lf-body .layer .lbl{display:block;padding-bottom:6px;margin-bottom:11px;
   border-bottom:1px solid var(--border);letter-spacing:.18em;text-transform:uppercase}
 .lf-body .layer p{margin:0;font-size:var(--fs-lg);line-height:1.9}
+.lf-body .prose p{margin:0 0 1.35em;font-size:var(--fs-lg);line-height:1.9}
+.lf-body .prose a{color:var(--accent);text-decoration:underline;text-underline-offset:.2em}
 .lf-note{margin-bottom:26px;padding-bottom:18px;border-bottom:1px solid var(--border-soft)}
 .lf-note:last-child{border-bottom:0}
 .lf-note h3{margin:0 0 11px;color:var(--quiet);font:500 var(--fs-micro) var(--mono);
@@ -639,6 +644,9 @@ p.lead{color:var(--muted);font-size:var(--fs-md);margin:0}
 .idx .co{display:block;margin-bottom:2px;color:var(--blue);font:600 var(--fs-micro) var(--mono);letter-spacing:.08em}
 .idx .t{font-family:var(--serif);font-size:var(--fs-base);line-height:1.5}
 .idx a:hover{color:var(--accent)}
+.col-list{max-width:760px}
+.col-list li{padding:18px 0}.col-list .t{font-size:var(--fs-xl);font-weight:700}
+.col-list p{margin:6px 0 0;color:var(--muted)}
 /* 頭條退回窗口外那一則時才出現。用 --forecast（站上「還不是已量到的事實」那個
    琥珀）＋左邊一條細線，不做色塊——跟 .warnbox 同一套語彙。 */
 .lead-stale{margin:8px 0 12px;padding:0 0 0 11px;border-left:3px solid color-mix(in srgb,var(--forecast) 55%,var(--border));color:var(--forecast);font:var(--fs-micro) var(--mono);line-height:1.7}
@@ -714,7 +722,7 @@ p.lead{color:var(--muted);font-size:var(--fs-md);margin:0}
 .footer-links a{color:var(--muted);font-size:var(--fs-base)}.footer-links a:hover{color:var(--text)}
 .footer-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:16px 0 40px;border-top:1px solid var(--border-soft);color:var(--quiet);font:var(--fs-micro) var(--mono);letter-spacing:.04em}
 .mobile-nav{position:fixed;z-index:80;bottom:0;left:0;right:0;display:none;justify-content:space-around;background:color-mix(in srgb,var(--canvas) 92%,transparent);backdrop-filter:blur(20px);border-top:1px solid var(--border-soft)}
-.mobile-nav a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0;color:var(--quiet);font:var(--fs-micro) var(--mono);letter-spacing:.05em;flex:1}
+.mobile-nav a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0;color:var(--quiet);font:var(--fs-micro) var(--mono);letter-spacing:.05em;flex:1 1 auto;white-space:nowrap}
 .mobile-nav a[aria-current=page]{color:var(--accent)}
 @media(max-width:720px){.desktop-nav{display:none}.mobile-nav{display:flex}body{padding-bottom:58px}.row{grid-template-columns:1fr;gap:4px}.row .rm{white-space:normal}}
 """
@@ -824,7 +832,7 @@ def page_layout(active, title, desc, body, depth, generated):
   (k, l) for k, l, _r in NAV).get(active, ""))}</b><span>{esc(RUBRIC.get(active, ""))}</span></div></div>
 <main id="main">{body}</main>
 <footer class="site-footer"><div class="shell footer-grid">
-<div class="footer-brand"><strong>AI PULSE</strong><p>哪則消息進得來由規則決定，沒有模型參與；敘述那一層才有潤稿。同一份資料重跑，會得到同一個網站。</p></div>
+<div class="footer-brand"><strong>AI PULSE</strong><p>哪則消息進得來由規則決定，沒有模型參與；敘述那一層才有潤稿，專欄是署名的意見。同一份資料重跑，會得到同一個網站。</p></div>
 <div class="footer-links"><nav><span>探索</span>{foot_links}</nav></div>
 </div><div class="shell footer-meta">
 <span>規則決定去留 · 潤稿只碰文字 · 重跑結果一樣</span><span>全站日期為{esc(TZ_LABEL)} · 更新於 {esc(generated)}</span>
@@ -1653,6 +1661,47 @@ def build_event_page(ev, all_events, corpus_idx, sources, generated):
                        ev["summary"] or ev["title"], body, 2, generated)
 
 
+# ─────────────────────── column ───────────────────────
+def build_column_index(cols, generated):
+    rows = "".join(
+        f'<li><span class="co">{esc(c["date"])} · {esc(c["author"])}</span>'
+        f'<a class="t" href="{esc(c["slug"])}/">{esc(c["title"])}</a><p>{esc(c["deck"])}</p></li>'
+        for c in cols)
+    body = (hero("", "專欄", "", cls="compact")
+            + f'<section class="shell"><div class="idx col-list">'
+              f'{f"<ol>{rows}</ol>" if rows else "<p>還沒有專欄。</p>"}</div></section>')
+    return page_layout("column", "專欄 — AI Pulse", "署名的意見，不進事件、評分與趨勢。", body, 1, generated)
+
+
+def build_column_page(c, generated):
+    prose = "".join(
+        "<p>" + "".join(f'<a href="{esc(u)}" rel="noopener" target="_blank">{esc(s)}</a>' if u else esc(s)
+                        for s, u in para) + "</p>" for para in c["paras"])
+    links = "".join(f'<a href="{esc(u)}" rel="noopener" target="_blank">{esc(s)} {EXT}</a>'
+                    for s, u in c["links"])
+    links = f'<div class="lf-note"><h3>文中連結</h3><ul class="ev">{links}</ul></div>' if links else ""
+    body = f"""<div class="shell">
+<article class="longform">
+<div class="lf-head">
+<h1>{esc(c["title"])}</h1>
+<p class="lf-deck">{esc(c["deck"])}</p>
+<div class="lf-dateline"><span>{esc(c["date"])}</span>\
+<span>撰文 <b>{esc(c["author"])}</b></span>\
+<span>查證 <b>{esc(c["checked_by"])}</b></span>\
+<span><a href="../">回專欄</a></span></div>
+</div>
+<div class="lf-grid">
+<div class="lf-body"><div class="prose">{prose}</div></div>
+<aside class="lf-notes">
+<div class="lf-note"><h3>利益關係</h3><p>{esc(c["disclosure"])}</p></div>
+<div class="lf-note"><h3>材料</h3><p>{esc(c["basis"])}</p></div>
+{links}
+</aside>
+</div>
+</article></div>"""
+    return page_layout("column", f'{c["title"]} — AI Pulse', c["deck"], body, 2, generated)
+
+
 # ─────────────────────── data loading ───────────────────────
 def load_events(vault):
     events = []
@@ -1779,7 +1828,7 @@ def main():
     args = ap.parse_args()
     vault = Path(os.environ["VAULT_DIR"])
     out = vault / args.out
-    for sub in ("assets", "data", "lines", "timeline", "signals", "events"):
+    for sub in ("assets", "data", "lines", "timeline", "signals", "events", "column"):
         (out / sub).mkdir(parents=True, exist_ok=True)
 
     events = load_events(vault)
@@ -1787,6 +1836,7 @@ def main():
     corpus_idx = load_corpus_index(vault)
     sources = load_sources(vault)
     narratives = load_narratives(vault)
+    columns = columns_lib.load_columns(vault)
     # 頁尾「更新於」是給讀者看的 → 台北並標時區。data/timeline.json 的
     # `generated` 是給機器讀的 → 另外用 utc_stamp()，兩者刻意不同。
     generated = clock.display_stamp()
@@ -1797,6 +1847,11 @@ def main():
     (out / "lines" / "index.html").write_text(build_lines(events, narratives, generated), encoding="utf-8")
     (out / "timeline" / "index.html").write_text(build_timeline(events, generated), encoding="utf-8")
     (out / "signals" / "index.html").write_text(build_signals(signals, sources, generated), encoding="utf-8")
+    (out / "column" / "index.html").write_text(build_column_index(columns, generated), encoding="utf-8")
+    for c in columns:
+        d = out / "column" / c["slug"]
+        d.mkdir(parents=True, exist_ok=True)
+        d.joinpath("index.html").write_text(build_column_page(c, generated), encoding="utf-8")
     for ev in events:
         d = out / "events" / ev["slug"]
         d.mkdir(parents=True, exist_ok=True)
@@ -1807,7 +1862,7 @@ def main():
                     "events": [{k: e[k] for k in ("id", "slug", "title", "date", "company", "category",
                                                   "summary", "confidence")} for e in events]},
                    ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"pulse-render  published={len(events)}  signals={len(signals)}  events_pages={len(events)}  corpus_idx={len(corpus_idx)}")
+    print(f"pulse-render  published={len(events)}  signals={len(signals)}  columns={len(columns)}  events_pages={len(events)}  corpus_idx={len(corpus_idx)}")
     print(f"  → {out}/index.html + lines/ + timeline/ + signals/ + events/<slug>/ + assets/")
     return 0
 

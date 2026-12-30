@@ -10281,6 +10281,80 @@ _EV1 = {"id": "e1", "date": "2026-07-20", "date_display": "2026-07-20",
         "category": "research", "keywords": [], "layers": {}}
 _PAGES = [_rmod.build_home([_EV1], {}, "now"), _rmod.build_lines([_EV1], {}, "now"),
           _rmod.build_timeline([_EV1], "now"), _rmod.build_signals([], {}, "now")]
+# ── 專欄（references/column.md）─────────────────────────────────
+import lib.columns as _colm  # noqa: E402
+
+_COL_OK = """---
+title: 標題
+deck: 導言
+slug: a-b
+date: "2026-01-02"
+author: 作者甲
+disclosure: 利益乙
+checked_by: 查證丙
+basis: 材料丁
+status: published
+---
+
+第一段 <b>，看[說明頁](https://example.com/a)。
+
+第二段。
+"""
+
+
+def _col_err(text, name="2026-01-02-a-b.md"):
+    """回錯誤訊息；沒丟錯回「沒擋」。"""
+    try:
+        _colm.parse_column(text, name)
+    except ValueError as e:
+        return str(e)
+    return "沒擋"
+
+
+_col = _colm.parse_column(_COL_OK, "2026-01-02-a-b.md")
+_COL_PAGE = _rmod.build_column_page(_col, "now")
+_PAGES += [_rmod.build_column_index([_col], "now"), _COL_PAGE]
+acase("專欄：段落與連結解得開，其餘文字照原樣",
+      _col["paras"], [[("第一段 <b>，看", None), ("說明頁", "https://example.com/a"), ("。", None)],
+                      [("第二段。", None)]])
+acase("專欄：署名、利益關係、材料、查證都印在頁面上，內文的 HTML 有跳脫",
+      [s in _COL_PAGE for s in ("作者甲", "利益乙", "材料丁", "查證丙", "第一段 &lt;b&gt;", "第一段 <b>")],
+      [True, True, True, True, True, False])
+acase("專欄：frontmatter 每一格拿掉都會擋，而且說得出缺哪一格",
+      [k for k in _colm.REQUIRED
+       if f"缺 {k}" not in _col_err(_re.sub(rf"(?m)^{k}:.*\n", "", _COL_OK))], [])
+acase("專欄：段落與連結以外的寫法、社群連結、帳號、壞日期、壞 status、檔名對不上、空內文都擋",
+      [want in _col_err(*a) for want, a in (
+          ("第 2 段", [_COL_OK.replace("第二段。", "## 小標")]),
+          ("第 2 段", [_COL_OK.replace("第二段。", "**粗體**")]),
+          ("第 2 段", [_COL_OK.replace("第二段。", "[壞連結](http://example.com)")]),
+          ("社群網站", [_COL_OK.replace("https://example.com/a", "https://www.threads.com/p/1")]),
+          ("社群網站", [_COL_OK.replace("第二段。", "是 @someone 說的")]),
+          ("YYYY-MM-DD", [_COL_OK.replace("2026-01-02", "2026-13-02")]),
+          ("status", [_COL_OK.replace("published", "publish")]),
+          ("檔名", [_COL_OK, "2026-01-03-a-b.md"]),
+          ("內文是空的", [_COL_OK.split("第一段")[0]]))],
+      [True] * 9)
+with tempfile.TemporaryDirectory() as _cd:
+    _cv = Path(_cd)
+    _col_none = _colm.load_columns(_cv)
+    (_cv / "Columns").mkdir()
+    for _cn, _ct in (("2026-01-02-a-b.md", _COL_OK),
+                     ("2026-01-05-c.md", _COL_OK.replace("2026-01-02", "2026-01-05").replace("a-b", "c")),
+                     ("2026-01-09-d.md", _COL_OK.replace("2026-01-02", "2026-01-09").replace("a-b", "d")
+                      .replace("published", "draft"))):
+        (_cv / "Columns" / _cn).write_text(_ct, "utf-8")
+    acase("專欄：沒有資料夾是空的；草稿不出；新的在前",
+          [_col_none, [c["slug"] for c in _colm.load_columns(_cv)]], [[], ["c", "a-b"]])
+    (_cv / "Columns" / "2026-01-06-a-b.md").write_text(_COL_OK.replace("2026-01-02", "2026-01-06"), "utf-8")
+    try:
+        _colm.load_columns(_cv)
+        _col_dup = "沒擋"
+    except ValueError as _ce:
+        _col_dup = str(_ce)
+acase("專欄：兩篇同一個 slug 會互相蓋掉，擋", "重複" in _col_dup, True)
+acase("專欄：repo 裡現有的每一篇都讀得過，而且每篇都有材料說明",
+      all(c["basis"] for c in _colm.load_columns(Path(_HERE).parent)), True)
 acase("版型：.shell 的置中不得被同框的規則蓋掉"
       "（`lead` 一個名字兩個用途，裸的 .lead{margin:0} 把首頁 hero 推到左邊界）",
       _shell_conflicts(_R_CSS, _PAGES), [])
@@ -10298,7 +10372,7 @@ acase("版型：五頁各恰好一個 h1；首頁的 h1 在頭條裡，其他四
        bool(_re.search(r'class="lead-story"[\s\S]{0,600}?<h1', _PAGES[0])),
        _PAGES[0].count('class="hero'),
        _rmod.build_home([], {}, "now").count("<h1")],
-      [[1, 1, 1, 1], True, 0, 1])
+      [[1] * 6, True, 0, 1])
 # kicker 是等寬、字距 .18em 的小標。中文在那個字距下會被拆開，
 # 而且它跟旁邊的 h1 同語言、資訊重複。
 # 點了導覽上的「關鍵變化」，落地那一頁的 h1 完全不含那四個字——讀者沒有辦法
@@ -10365,7 +10439,7 @@ def _deck_dupes(page):
 
 
 acase("版型：版面鑑別線那一句不得在頁首再印一次",
-      [_deck_dupes(_p) for _p in _PAGES], [False, False, False, False])
+      [_deck_dupes(_p) for _p in _PAGES], [False] * 6)
 
 # ── 朗讀順序＝頭條優先 ────────────────────────────────────────
 # DOM 順序就是螢幕報讀器與「關掉 CSS」時的閱讀順序。索引排在頭條前面的話，
@@ -10388,7 +10462,7 @@ acase("報頭：五頁共用同一份實作，舊的那一套整組退場"
        [_c for _c in ("mh-title", "mh-eyebrow", "mh-sub", "mh-meta",
                       "topbar", "brand-mark", "icon-btn")
         if _c in _R_CSS or _c in _HEAD_SRC.split('"""')[-1]]],
-      [[True, True, True, True], 1, []])
+      [[True] * 6, 1, []])
 
 # GitHub 動能那一頁原本是一整份手抄的 HTML：自己的 topbar、自己的 <style>、
 # 自己的 hero。抄出來的東西會漂，而且已經漂了——手機上它完全沒有導覽。
