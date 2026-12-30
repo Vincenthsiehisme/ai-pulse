@@ -1,11 +1,11 @@
 ---
-generated_day: '2026-12-29'
+generated_day: '2026-12-30'
 generator: scripts/pulse-dictionary-gaps.py
 ---
 
 # 字典補漏候選（跨天累積）
 
-語料範圍：**150 天**（2026-07-24 … 2026-12-29），去重後 **9816** 列。
+語料範圍：**151 天**（2026-07-24 … 2026-12-30），去重後 **9866** 列。
 晉升門檻：跨 ≥2 來源、≥3 次（`gate.yaml` 的 `clustering.unknown_entity`，與 `_probe/<日>/report.md`
 的當班區塊讀同一份）。
 
@@ -17,23 +17,23 @@ generator: scripts/pulse-dictionary-gaps.py
 
 | 候選 | 次數 | 來源數 |
 |---|---|---|
-| Show HN | 306 | 2 |
+| Show HN | 307 | 2 |
 | Apple | 198 | 7 |
 | Amazon | 169 | 7 |
 | Jensen Huang | 100 | 7 |
-| Here | 96 | 9 |
+| Here | 98 | 9 |
 | There | 92 | 10 |
 | LLMs | 82 | 14 |
 | CEO | 82 | 7 |
 | LLM | 81 | 13 |
 | They | 79 | 9 |
 | China | 77 | 9 |
-| After | 76 | 6 |
+| After | 77 | 6 |
 | September | 75 | 8 |
-| U.S | 74 | 8 |
-| One | 74 | 11 |
+| U.S | 75 | 8 |
+| One | 75 | 11 |
 | Muse | 73 | 6 |
-| Trump | 70 | 5 |
+| Trump | 72 | 5 |
 | November | 69 | 8 |
 | October | 65 | 8 |
 | Linux | 64 | 6 |
@@ -42,36 +42,36 @@ generator: scripts/pulse-dictionary-gaps.py
 | Pro | 59 | 9 |
 | When | 57 | 13 |
 | Python | 56 | 5 |
+| Windows | 55 | 6 |
 | Chinese | 53 | 8 |
 | Rust | 53 | 3 |
-| Windows | 53 | 6 |
 | Android | 53 | 4 |
 | San Francisco | 50 | 10 |
 | AI-generated | 49 | 9 |
+| Ask HN | 49 | 2 |
 | AI-powered | 48 | 10 |
-| Ask HN | 48 | 2 |
 | July | 46 | 10 |
 | These | 46 | 8 |
+| SpaceX | 45 | 9 |
 | Astra | 45 | 7 |
-| SpaceX | 44 | 9 |
 | Last | 44 | 7 |
 | Best Buy | 43 | 2 |
 | IPO | 42 | 9 |
-| Tuesday | 40 | 7 |
+| Tuesday | 41 | 7 |
+| Wednesday | 40 | 5 |
 | Learn | 40 | 6 |
 | Opus | 40 | 7 |
 | API | 40 | 6 |
-| Wednesday | 39 | 5 |
 | Building | 39 | 14 |
 | Monday | 38 | 7 |
+| While | 38 | 5 |
 | YouTube | 38 | 7 |
 | August | 38 | 8 |
 | Europe | 37 | 9 |
 | December | 37 | 7 |
+| Mac | 37 | 5 |
 | Elon Musk | 37 | 5 |
-| While | 37 | 4 |
 | Research | 36 | 8 |
-| Mac | 36 | 5 |
 | June | 35 | 7 |
 | Some | 35 | 9 |
 | Samsung | 35 | 5 |
@@ -90,11 +90,11 @@ generator: scripts/pulse-dictionary-gaps.py
 | The Download | 111 | src-media-mit-techreview |
 | TechCrunch Disrupt | 77 | src-media-techcrunch |
 | Datasette | 57 | src-kol-simonwillison |
-| Tags | 55 | src-kol-simonwillison |
+| Tags | 56 | src-kol-simonwillison |
 | A Blog | 48 | src-hf-blog |
 | Hi HN | 38 | src-hn-frontpage |
 | The Verge | 34 | src-media-theverge |
-| MIT Technology Review | 33 | src-media-mit-techreview |
+| MIT Technology Review | 34 | src-media-mit-techreview |
 | Register | 32 | src-media-techcrunch |
 | Opt | 31 | src-media-theverge |
 | Launch HN | 31 | src-hn-frontpage |
@@ -110,9 +110,9 @@ generator: scripts/pulse-dictionary-gaps.py
 | Verge-iest | 18 | src-media-theverge |
 | Installer | 18 | src-media-theverge |
 | The Algorithm | 17 | src-media-mit-techreview |
+| Roundtables | 17 | src-media-mit-techreview |
 | Verge | 17 | src-media-theverge |
 | PlayStation | 16 | src-media-theverge |
-| Roundtables | 16 | src-media-mit-techreview |
 | FCC | 14 | src-media-theverge |
 | VCs | 13 | src-media-techcrunch |
 | Nintendo Switch | 13 | src-media-theverge |

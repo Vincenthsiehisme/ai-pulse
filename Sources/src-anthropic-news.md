@@ -16,7 +16,7 @@ license_note: "titles + links only"
 endpoint: "https://www.anthropic.com/sitemap.xml"
 robots_checked_day: "2026-12-27"
 first_fetch_at: "2026-07-25"
-last_observed_day: "2026-12-29"
+last_observed_day: "2026-12-30"
 items_observed: 205
 events_bound: 165
 events_published: 155
