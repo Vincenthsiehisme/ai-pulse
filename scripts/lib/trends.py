@@ -156,7 +156,9 @@ def headlines(rows, limit=2) -> list[dict]:
 
 
 def _note(topic, days, today, cfg):
-    """人寫的註記只在寫下後 note_days 天內、而且標的日期都還在圖上時才用。
+    """人寫的那句話只在寫下後 note_days 天內、而且標的日期都還在圖上時才用（`fresh`）。
+
+    過期後只收掉那句話：高峰標註講的是已經發生的事，還在圖上的連同原文留著。
 
     `written` 是台北日、`today` 是語料最後一天的隔天（UTC），台北早上寫的當下可能還差一天，所以容許早一天。
     """
@@ -165,9 +167,11 @@ def _note(topic, days, today, cfg):
         return None
     age = (today - date.fromisoformat(n["written"])).days
     marks = [dict(m, day=date.fromisoformat(m["date"])) for m in n.get("marks") or []]
-    if not -1 <= age <= cfg["note_days"] or any(not days[0] <= m["day"] <= days[1] for m in marks):
+    shown = [m for m in marks if days[0] <= m["day"] <= days[1]]
+    fresh = -1 <= age <= cfg["note_days"] and shown == marks
+    if age < -1 or not (fresh or shown):
         return None
-    return dict(n, marks=marks)
+    return dict(n, marks=shown, fresh=fresh)
 
 
 def build(vault: Path) -> dict:

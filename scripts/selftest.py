@@ -10547,9 +10547,16 @@ acase("領域趨勢：最近四週有整週沒抓到就不判（沒抓到不是 
 acase("領域趨勢：沒抓到的那幾天，頁面照實說不判斷，不說沒有變化",
       ["有整週沒抓到標題" in _rmod.build_lines([], {}, "now", {"ready": False, "weeks": 22, "gap": True}),
        "沒有話題明顯" in _rmod.build_lines([], {}, "now", {"ready": False, "weeks": 22, "gap": True})], [True, False])
-acase("領域趨勢：人寫的註記有期限——台北早上寫的當下語料還差一天要算數，過了 14 天就不顯示",
-      [bool(_tr._note(_tr_small["topics"][0], (_tr_d0, _dt_m.date(2026, 6, 7)), _dt_m.date(2026, 6, n), _tr_cfg))
-       for n in (7, 8, 23, 24)], [False, True, True, False])
+_tr_nt = lambda n, d0=_tr_d0: _tr._note(_tr_small["topics"][0], (d0, _dt_m.date(2026, 6, 7)), _dt_m.date(2026, 6, n), _tr_cfg)
+acase("領域趨勢：人寫的那句話有期限——台北早上寫的當下語料還差一天要算數，過了 14 天就換回規則寫的",
+      [(_tr_nt(n) or {}).get("fresh") for n in (7, 8, 23, 24)], [None, True, True, False])
+acase("領域趨勢：那句話過期後高峰標註留著，標的日期滑出窗口才拿掉",
+      [[m["label"] for m in (_tr_nt(24) or {}).get("marks", [])], _tr_nt(24, _dt_m.date(2026, 2, 2))], [["m"], None])
+_tr_old = dict(_tr_out["topics"][0], note=dict(_tr_nt(24) or {"marks": [], "fresh": False}, links=[{"label": "原文甲", "url": "https://o.test/a"}]))
+_tr_old_h = _rmod.trend_figure(_tr_old, _tr_out, "mid")
+acase("領域趨勢：過期的註記畫出來是規則的句子，加高峰標註與原文",
+      [x in _tr_old_h for x in ("人寫的", "最近四週每千則標題有", 'class="tv-mk', "https://o.test/a")],
+      [False, True, True, True])
 acase("領域趨勢：語料不到 22 週就不畫，不拿短的窗口充數（基準變短，每個話題都會看起來在變）",
       [_tr_build(22 * 7 - 1)["ready"],
        "話題走勢還畫不出來" in _rmod.build_lines([_EV1], {}, "now", {"ready": False, "weeks": 22})], [False, True])

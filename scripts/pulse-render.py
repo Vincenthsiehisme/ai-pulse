@@ -1455,17 +1455,18 @@ def _src_links(pairs, label="原文"):
 
 
 def trend_figure(t, d, size):
-    """圖加一句話。有還算數的註記用註記，沒有就用規則寫的句子加那一週的代表標題。"""
+    """圖加一句話。有還算數的註記用註記，沒有就用規則寫的句子；原文先給註記的，沒有註記才給那一週的代表標題。"""
     note = t["note"]
-    if note:
+    links = _src_links([(x["label"], x["url"]) for x in (note or {}).get("links") or []])
+    if note and note["fresh"]:
         tag, text = note["tag"], note["text"]
-        src = _src_links([(x["label"], x["url"]) for x in note.get("links") or []])
+        src = links
     else:
         tag = trends_lib.STATE_LABEL[t["state"]]
         text = (f'最近四週每千則標題有 {t["recent"]:.0f} 則提到，'
                 f'{_md(d["baseline_end"])} 以前是 {t["base"]:.0f} 則。')
         week = d["start"] + _timedelta(weeks=t["peak"])
-        src = _src_links([(h["title"], h["url"]) for h in t["headlines"]], f"{_md(week)} 那週最多")
+        src = links or _src_links([(h["title"], h["url"]) for h in t["headlines"]], f"{_md(week)} 那週最多")
     return (f'<figure class="tv-fig {size}"><figcaption><h2>{esc(t["name"])}</h2><span>{esc(tag)}</span>'
             f'</figcaption>{trend_chart(t, d, size)}<p>{esc(text)}</p>{src}</figure>')
 

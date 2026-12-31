@@ -4635,16 +4635,16 @@ mutations:
   - id: M571
     title: "人寫的註記沒有期限（「最近四週明顯變多」在它不成立之後繼續掛著）"
     file: lib/trends.py
-    find: "if not -1 <= age <= cfg[\"note_days\"]"
-    replace: "if not -1 <= age"
+    find: "fresh = -1 <= age <= cfg[\"note_days\"]"
+    replace: "fresh = -1 <= age"
     survives: false
     why: ""
 
   - id: M572
     title: "註記的日期沒容許台北比 UTC 早一天（台北早上寫的註記整天不顯示）"
     file: lib/trends.py
-    find: "if not -1 <= age <="
-    replace: "if not 0 <= age <="
+    find: "fresh = -1 <= age <="
+    replace: "fresh = 0 <= age <="
     survives: false
     why: ""
 
@@ -4741,5 +4741,21 @@ mutations:
     file: lib/trends.py
     find: "n.get(\"date\") or e[\"date_display\"]"
     replace: "e[\"date_display\"]"
+    survives: false
+    why: ""
+
+  - id: M585
+    title: "那句話過期時連高峰標註一起拿掉（圖上剩一根沒有解釋的高柱）"
+    file: lib/trends.py
+    find: "if age < -1 or not (fresh or shown):"
+    replace: "if not fresh:"
+    survives: false
+    why: ""
+
+  - id: M586
+    title: "過期的那句話照樣畫出來"
+    file: pulse-render.py
+    find: "if note and note[\"fresh\"]:"
+    replace: "if note:"
     survives: false
     why: ""
