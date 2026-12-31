@@ -1,172 +1,160 @@
 {
-  "date": "2026-12-30",
-  "started_at": "2026-12-30 21:46Z",
-  "finished": true,
+  "date": "2026-12-31",
+  "started_at": "2026-12-31 21:41Z",
+  "finished": false,
   "cost_prev": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "rows": 3,
-    "usd_equiv": 0.39722,
+    "usd_equiv": 0.461671,
     "note": null,
-    "latest": "2026-12-29"
+    "latest": "2026-12-30"
   },
   "stages": [
     {
       "id": "align-main",
       "status": "ok",
       "note": "已在 `main`，根目錄沒有殘留的敘述產物",
-      "at": "2026-12-30 21:46Z"
+      "at": "2026-12-31 21:41Z"
     },
     {
       "id": "precheck",
       "status": "ok",
-      "note": "今日 probe 已就緒（_probe/2026-12-30/report.md）",
-      "at": "2026-12-30 21:46Z"
+      "note": "今日 probe 已就緒（_probe/2026-12-31/report.md）",
+      "at": "2026-12-31 21:41Z"
     },
     {
       "id": "enrich-prep",
       "status": "ok",
-      "note": "pulse-enrich-prep  待 enrich=0  已 enrich 跳過=110",
-      "at": "2026-12-30 21:46Z"
+      "note": "pulse-enrich-prep  待 enrich=1  已 enrich 跳過=110",
+      "at": "2026-12-31 21:41Z"
     },
     {
       "id": "enrich-write",
-      "status": "skipped",
-      "note": "清單是空的（今晚沒有東西要做）",
-      "at": "2026-12-30 21:46Z",
+      "status": "ok",
+      "note": "收到 enrich-result.json（1 筆，清單 1 筆）",
+      "at": "2026-12-31 21:41Z",
       "worklist": {
         "path": "_probe/enrich-worklist.json",
-        "count": 0,
-        "mtime": 1798667200
-      }
+        "count": 1,
+        "mtime": 1798753269
+      },
+      "cost_usd": 0.07399
     },
     {
       "id": "enrich-apply",
-      "status": "skipped",
-      "note": "前置 enrich-write 沒有產出（skipped）",
-      "at": "2026-12-30 21:46Z"
+      "status": "ok",
+      "note": "rc=0",
+      "at": "2026-12-31 21:41Z"
     },
     {
       "id": "gate",
       "status": "ok",
       "note": "rc=0",
-      "at": "2026-12-30 21:46Z"
+      "at": "2026-12-31 21:41Z"
     },
     {
       "id": "dashboard",
       "status": "ok",
       "note": "rc=0",
-      "at": "2026-12-30 21:46Z"
+      "at": "2026-12-31 21:41Z"
     },
     {
       "id": "digest-prep",
       "status": "ok",
-      "note": "pulse-digest-prep  2026-12-30  mode=retrospective（pending_signal）  素材=1 則  配對=0 組",
-      "at": "2026-12-30 21:46Z"
+      "note": "pulse-digest-prep  2026-12-31  mode=retrospective（pending_signal）  素材=1 則  配對=0 組",
+      "at": "2026-12-31 21:41Z"
     },
     {
       "id": "digest-write",
       "status": "ok",
       "note": "收到 digest.json（素材 1 則）",
-      "at": "2026-12-30 21:47Z",
+      "at": "2026-12-31 21:42Z",
       "worklist": {
         "path": "_probe/digest-worklist.json",
         "count": 1,
-        "mtime": 1798667212
+        "mtime": 1798753297
       },
-      "cost_usd": 0.190827
+      "cost_usd": 0.183607
     },
     {
       "id": "digest-apply",
       "status": "ok",
       "note": "rc=0",
-      "at": "2026-12-30 21:47Z"
+      "at": "2026-12-31 21:42Z"
     },
     {
       "id": "digest-gate",
       "status": "ok",
-      "note": "pulse-digest-gate  draft=123  reviewed=0  rejected=0  共 123 份  → _dashboards/digests.md",
-      "at": "2026-12-30 21:47Z"
+      "note": "pulse-digest-gate  draft=124  reviewed=0  rejected=0  共 124 份  → _dashboards/digests.md",
+      "at": "2026-12-31 21:42Z"
     },
     {
       "id": "narrative-prep",
       "status": "ok",
       "note": "pulse-narrative-prep  有事件主線=6  待重寫(dirty)=0",
-      "at": "2026-12-30 21:47Z"
+      "at": "2026-12-31 21:42Z"
     },
     {
       "id": "narrative-write",
       "status": "skipped",
       "note": "清單是空的（今晚沒有東西要做）",
-      "at": "2026-12-30 21:47Z",
+      "at": "2026-12-31 21:42Z",
       "worklist": {
         "path": "_probe/narrative-worklist.json",
         "count": 0,
-        "mtime": 1798667251
+        "mtime": 1798753342
       }
     },
     {
       "id": "narrative-apply",
       "status": "skipped",
       "note": "前置 narrative-write 沒有產出（skipped）",
-      "at": "2026-12-30 21:47Z"
+      "at": "2026-12-31 21:42Z"
     },
     {
       "id": "github-desc-write",
       "status": "ok",
-      "note": "收到 github-desc-result.json（27 筆，清單 27 筆）｜dry-run 退件（rc=1）後退回重寫過 1 次",
-      "at": "2026-12-30 21:49Z",
+      "note": "收到 github-desc-result.json（10 筆，清單 10 筆）｜dry-run 退件（rc=1）後退回重寫過 1 次",
+      "at": "2026-12-31 21:43Z",
       "worklist": {
         "path": "_probe/github-desc-worklist.json",
-        "count": 27,
-        "mtime": 1798667188
+        "count": 10,
+        "mtime": 1798753252
       },
-      "cost_usd": 0.270844,
+      "cost_usd": 0.174441,
       "bounces": 1,
       "bounce_rc": 1
     },
     {
       "id": "github-desc-apply",
-      "status": "noted",
-      "note": "過關 26／退件 1；榜讀不到，這一班算不出覆蓋率（下一班 Actions 會算）",
-      "at": "2026-12-30 21:49Z",
-      "full_output": "pulse-github-desc-apply  收到 27 條譯文\n\n  [新增] LeoBernazzoli/co-op\n         「在 coding agent 製造 merge conflict 前先攔下的外掛，附團隊自架的 relay」\n  [新增] wellmade-play/deepseek-jailbreak-proxy\n         「DeepSeek V4.1 Flash 1214 的 jailbreak proxy，含拒答偵測、重試」\n  [新增] sherwinvishesh/bungee\n         「可以倒帶的開源桌面 agent。說出要做的事，看它在你的 app 裡做完，不滿意就還原」\n  [新增] realMatthewhsu/folkbench-mcp\n         「Folkbench MCP Server，在 Claude Code 查 AI API 中轉站的評測、排名與價格」\n  [新增] future-agi/trajectdb\n         「Rust 寫的 PB 級資料庫，存 AI agent 軌跡、telemetry 與記憶，支援 MCP」\n  [新增] alesha-pro/Tundra\n         「以 Ampere 為優先的 LLM 推論引擎」\n  [新增] fournarin/claymation\n         「隨手畫個東西，它就變成黏土動畫。three.js 的定格黏土工具包，附給 coding agent 用的 skill」\n  [新增] naled1d07/metagpt\n         「MetaGPT 是軟體開發用的多 agent 框架，由各角色 agent 把一句需求變成設計文件和程式碼」\n  [新增] chroy66/pgvector\n         「Postgres 的開源向量相似度搜尋，為 embeddings 加上向量欄位與索引」\n  [退件] dongsheikh27/google-adk\n         超過 60 字（榜是一行字的版面）\n         「Google Adk 是 Google 的開源 agent 開發套件，含 tool calling 與多 agent 編排」\n  [新增] rawilliams486/langfuse-evals\n         「用 Langfuse Evals 跑 LLM 評測、評分，並比較不同 prompt 與資料集的實驗結果」\n  [新增] labsdigital95/cherry-audio-voltage-modular-ignite\n         「Cherry Audio Voltage Modular Ignite，給新手的 Windows 虛擬模組櫃」\n  [新增] Ilhamyildiz62/make-mcp\n         「Windows 桌面的 MCP server 工具包，含 tool schema 產生與 resource 路由」\n  [新增] joungminsung/OpenPhoneUse\n         「開源的 Android AI 手機 agent：讀螢幕、點擊、輸入，不需要 PC、root 或 ADB」\n  [新增] LiteLoaderCC/LiteloaderCC\n         「輕量簡潔的 Claude Code 桌面端外掛框架，內建反檢測外掛」\n  [重譯] TargetZero1/paperbat\n         「純 Rust 寫的免費離線 PDF 編輯器，附桌面版、CLI 與沙箱 MCP server」\n  [新增] jacquelineflores1998/cherry-audio-synth-stack-4\n         「在 Cherry Audio Synth Stack 4 中疊加、分層模組合成器模擬，可瀏覽預設音色並做 MIDI 對應」\n  [新增] DeployNet552/privategpt\n         「PrivateGPT 是本機問答工具，可以和自己的文件對話，資料不用送到雲端」\n  [新增] pixeldev52/redis-vector\n         「在 Redis Vector 中對 vector embeddings 與 JSON、hash 資料建索引、查詢」\n  [新增] Mukicheung/SymHost\n         「個人 AI 作業系統：AI 小鎮多機與隨身總控、三欄並發工作台，以及跨模型長期記憶庫（本機 SQLite FTS5）」\n  [新增] malhotrawesley/smolagents\n         「Smolagents 是輕量 Python 函式庫，用來建構會寫程式碼的 AI agent，支援沙箱執行」\n  [新增] arkady7173/google-genkit\n         「Google Genkit 是開源 AI 框架，建構生成式應用流程，支援 TypeScript 與 Go」\n  [新增] sherwinvishesh/clara\n         「給 coding agent 的專案管理：看板是 repo 裡的 Markdown，agent 用 MCP」\n  [新增] waw666waw666/RegisterHub\n         「萬能註冊機模板，什麼都能註冊。帶 AI agent 的通用帳號註冊自動化框架」\n  [新增] blotato/contentskills\n         「給 AI agent 的內容 Skills：做影片、剪片、寫腳本、發社群貼文、建 DM 自動化」\n  [新增] jyotisidorov/haystack-ai\n         「Haystack AI 是桌面搜尋工具，替本機文件和電子郵件建索引，用日常語句就能找到內容」\n  [新增] am0reno/lepton-ai\n         「在 Lepton AI 中部署並擴充開源 LLM 模型，內建微調、工具與雲端部署」\n\n  過關 26／退件 1；榜讀不到，這一班算不出覆蓋率（下一班 Actions 會算）\n  退件的不會靜靜消失——下次 prep 會原樣排回待譯清單。\n  已寫入 _github/desc-zh.json。榜讀不到，不生一份假的 dist/data/github.json——真正生效是下一班 Actions 從 desc-zh.json 掛回去。\n[note] 讀不到 dist/data/github.json（它不進版控），改用 _probe/github-desc-worklist.json 的原文比對。這是潤稿端的正常路徑，不是錯誤。\n"
+      "status": "ok",
+      "note": "過關 10／退件 0；榜讀不到，這一班算不出覆蓋率（下一班 Actions 會算）",
+      "at": "2026-12-31 21:43Z"
     },
     {
       "id": "title-write",
-      "status": "skipped",
-      "note": "清單是空的（今晚沒有東西要做）",
-      "at": "2026-12-30 21:49Z",
+      "status": "ok",
+      "note": "收到 title-zh-result.json（1 筆，清單 1 筆）",
+      "at": "2026-12-31 21:43Z",
       "worklist": {
         "path": "_probe/title-zh-worklist.json",
-        "count": 0,
-        "mtime": 1798667188
-      }
+        "count": 1,
+        "mtime": 1798753252
+      },
+      "cost_usd": 0.041459
     },
     {
       "id": "title-apply",
-      "status": "skipped",
-      "note": "前置 title-write 沒有產出（skipped）",
-      "at": "2026-12-30 21:49Z"
+      "status": "ok",
+      "note": "寫入 1 則，退件 0 則",
+      "at": "2026-12-31 21:43Z"
     },
     {
       "id": "render",
       "status": "ok",
       "note": "rc=0",
-      "at": "2026-12-30 21:49Z"
-    },
-    {
-      "id": "commit",
-      "status": "ok",
-      "note": "commit 5ba8cc5c 已推上 origin",
-      "at": "2026-12-30 21:49Z"
-    },
-    {
-      "id": "monitor",
-      "status": "ok",
-      "note": "rc=0",
-      "at": "2026-12-30 21:49Z",
-      "full_output": "pulse-monitor  2026-12-30\n  最後一次 probe: 2026-12-30（0 天前）\n  已上線=836  review=110（待處理=95／設計上擋著=15）  未 enrich=0  待處理最久=153 天（進庫天數）\n  人工判定不追=2（理由見 _dashboards/dropped.md）\n  沒收的修碼分支：0 支\n  每日精選：最後一篇 2026-12-30（0 天前）\n  潤稿鏈缺日：窗內 1 天沒有缺口\n  每日精選缺日：窗內 1 天沒有缺口\n  夜班成本（API 等價，帳本從 2026-10-01 起）\n    近 7 天 USD 2.6097｜有金額 5 天、量不到 0 天（null 0 行）、沒有帳本行 2 天\n    近 30 天 USD 17.2490｜有金額 26 天、量不到 0 天（null 0 行）、沒有帳本行 4 天\n  ── blocker 分佈 ──\n     80  thin_research_analysis\n     18  generic_entity\n     11  stale_backfill\n      4  thin_by_policy\n      1  thin_fact\n  ── 待處理卡最久的 5 則 ──\n    [153d/已enrich] Gemini Robotics 2 brings whole body intelligence to robots\n           thin_research_analysis\n    [153d/已enrich] GPU Management: Why Idle GPUs Are the New Grounded Aircraft\n           generic_entity\n    [152d/已enrich] Investigating Incidents Cybersecurity Evals\n           thin_research_analysis\n    [151d/已enrich] Ten advances in mathematics and theoretical computer science\n           thin_fact,thin_research_analysis\n    [141d/已enrich] Thinking of ACE? We Can Do It with Fewer Tokens\n           thin_research_analysis\n  ── 覆蓋範圍（近 30 天，實有語料 30 天）──\n     必盯實體                 來源   看見   事件   上線  最後看見\n     OpenAI                2 1534   56   54  0d 前\n     Anthropic             1 1152   11   11  0d 前\n     Google DeepMind       1  540   11   10  0d 前\n     Google                1  336   13   11  0d 前\n     Meta                  1  285    0    0  0d 前\n     Microsoft             1  342    0    0  7d 前\n     NVIDIA                1  697   27   23  0d 前\n     Hugging Face          1  102   11    6  9d 前\n     xAI                   1  728    0    0  0d 前\n     Mistral AI            1   36    0    0  1d 前\n     Alibaba               1   30    1    1  15d 前\n     DeepSeek              0  269    0    0  7d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Safe Superintelligence    0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Thinking Machines Lab    0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Cohere                0   22    0    0  13d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Perplexity            0   71    2    2  1d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Anysphere (Cursor)    0    8    0    0  9d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Cognition             0    9    0    0  8d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Scale AI              0  173    0    0  7d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Z.ai                  0   24    0    0  36d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Moonshot AI           0  126    0    0  7d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     MiniMax               0   74    0    0  26d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     ByteDance             0   19    0    0  19d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Baidu                 0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Tencent               0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     AMD                   1   57    0    0  5d 前\n     TSMC                  0    5    0    0  25d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Broadcom              0    1    0    0  25d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Groq                  0    5    0    0  28d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     Cerebras              0    0    0    0  從未  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     CoreWeave             0    1    0    0  0d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     AWS                   0   91    0    0  17d 前  ○ 已知未覆蓋（設定檔標 pending，不觸警）\n     可跑來源 29 條，其中 6 條本窗口零產出：src-amd-ir, src-gh-openai-codex, src-media-theregister, src-media-venturebeat, src-mistral-news, src-qwen-blog\n     ⚠ 來源已死但每班照樣有貨 5 條：src-kol-karpathy（最新 2026-10-31，落後 60 天，門檻 60）、src-kol-lilianweng（最新 2026-07-04，落後 179 天，門檻 120）、src-meta-research（最新 2023-05-17，落後 1323 天，門檻 30）、src-msr-blog（最新 2026-12-14，落後 16 天，門檻 14）、src-xai-news（最新 2026-10-22，落後 69 天，門檻 14）\n     最新一筆 published 量不到：無\n"
+      "at": "2026-12-31 21:43Z"
     }
   ],
-  "updated_at": "2026-12-30 21:49Z"
+  "updated_at": "2026-12-31 21:43Z"
 }

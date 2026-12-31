@@ -94,7 +94,7 @@
 - **[[Events/evt-2026-05-21-814d64|We’re launching the Google DeepMind Accelerator program in Asia Pacifi]]** — Google DeepMind — blockers: stale_backfill
 - **[[Events/evt-2026-05-17-c9a5ce|Introducing Google Antigravity 2.0]]** — Google — blockers: stale_backfill
 - **[[Events/evt-2026-05-17-feeb57|Introducing Gemini Omni]]** — Google — blockers: stale_backfill
-- **[[Events/evt-2026-12-30-3b9fd9|Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the Wo]]** — industry — blockers: placeholder_content, thin_fact, generic_entity, missing_category, missing_track
+- **[[Events/evt-2026-12-30-3b9fd9|Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the Wo]]** — industry — blockers: generic_entity
 - **[[Events/evt-2026-12-18-6da63d|The finest Qwen4 harness adapters: a single LoRA adapter for efficient]]** — industry — blockers: generic_entity
 - **[[Events/evt-2026-12-17-827472|Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness]]** — industry — blockers: thin_research_analysis, generic_entity
 - **[[Events/evt-2026-12-14-eb5f54|Is insurance the answer?]]** — industry — blockers: generic_entity

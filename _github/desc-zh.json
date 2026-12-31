@@ -80,9 +80,9 @@
     "zh": "Supabase Vector：embedding 儲存與相似度搜尋的向量資料庫工具包，用 pgvector"
   },
   "Aenvo/MuseLink": {
-    "at": "2026-12-17T20:11:47+00:00",
-    "src_hash": "d729315c5601",
-    "zh": "擴充 Muse：派任務給本機 coding agent 並審查 Git 證據，跑沙箱指令、管多裝置"
+    "at": "2026-12-31T21:43:22+00:00",
+    "src_hash": "ad0b55ef55ad",
+    "zh": "擴充 Muse：派任務給本機 coding agent、手機核可、Git 證據驗收，跑沙箱指令、管多裝置"
   },
   "Agent-Field/CodeAF": {
     "at": "2026-10-08T20:58:31+00:00",
@@ -180,9 +180,9 @@
     "zh": "AI Agent 助理與開發框架，整合多個 IM 平台、LLM、外掛與 AI 功能，定位為 openclaw 的替代品"
   },
   "AtomicBot-ai/Atomic-Chat": {
-    "at": "2026-12-20T19:45:21+00:00",
-    "src_hash": "bce0b07d0655",
-    "zh": "給 agent 用的本機 AI 應用與推論引擎，100% 離線執行開放權重 LLM"
+    "at": "2026-12-31T21:43:22+00:00",
+    "src_hash": "e6288173958a",
+    "zh": "給 agent 用的本機 AI 應用與推論引擎，在你電腦上 100% 離線跑開放權重 LLM"
   },
   "AtomicBot-ai/atomic-agent": {
     "at": "2026-10-04T18:54:49+00:00",
@@ -283,6 +283,11 @@
     "at": "2026-12-27T20:20:08+00:00",
     "src_hash": "5eac04901000",
     "zh": "用自然語言描述任務，由 agent 在任何網站完成的瀏覽器自動化"
+  },
+  "DeadInternetStudios/wet-pixels": {
+    "at": "2026-12-31T21:43:22+00:00",
+    "src_hash": "9742e2a84f8a",
+    "zh": "像素美術的解法，含動態光照。AI agent skill 與 Python 工具包，Godot 有即時 3D 光照與天氣"
   },
   "DenisSergeevitch/ex-ussr-kinship-research": {
     "at": "2026-10-29T20:47:36+00:00",
@@ -1674,6 +1679,11 @@
     "src_hash": "fe3f1bf1ea32",
     "zh": "給 AI agent 用的隱匿瀏覽器基礎設施，在 Stealth Bench V2 通過率 90.5%，7 家中第 1"
   },
+  "bubugx/lumo": {
+    "at": "2026-12-31T21:43:22+00:00",
+    "src_hash": "93b6a9aa0aec",
+    "zh": "Lumo：本地優先的 AI 工作台，支援 Agent 協作、外掛擴充與私有部署"
+  },
   "bumorales/text-generation-webui": {
     "at": "2026-12-27T20:20:08+00:00",
     "src_hash": "14cc40c88286",
@@ -2138,6 +2148,11 @@
     "at": "2026-11-28T22:20:25+00:00",
     "src_hash": "2a4918ce94d1",
     "zh": "Claude Code skills：用 three.js 與 Remotion 做 3D 卡通短影片與綠幕字幕"
+  },
+  "fahniazz/shorts-studio-skills": {
+    "at": "2026-12-31T21:43:22+00:00",
+    "src_hash": "1d3b5e9e7468",
+    "zh": "給 Claude Code、Codex 的 skills，用 Remotion 與 three.js 做動畫直式短片"
   },
   "failsafe-security/artex": {
     "at": "2026-12-04T22:56:45+00:00",
@@ -2709,6 +2724,11 @@
     "src_hash": "701637375773",
     "zh": "Cherry Audio Voltage Modular Ignite，給新手的 Windows 虛擬模組櫃"
   },
+  "langbot-app/LangBot": {
+    "at": "2026-12-31T21:43:22+00:00",
+    "src_hash": "b37e3034dc17",
+    "zh": "讓 AI agent 在聊天裡做事，可接 Discord、Slack、微信，有 Workflow 與 Plugins"
+  },
   "langchain-ai/langchain": {
     "at": "2026-10-01T20:41:09+00:00",
     "src_hash": "e3b42894c831",
@@ -2788,6 +2808,11 @@
     "at": "2026-10-21T19:47:16+00:00",
     "src_hash": "407654f3df82",
     "zh": "以範例為主的 Claude Code 圖解指南，從基礎到進階 agent，附可複製的範本"
+  },
+  "lymvista/DeskDive": {
+    "at": "2026-12-31T21:43:22+00:00",
+    "src_hash": "4d426db84ac2",
+    "zh": "Rust 寫的 OpenAI Skydive 替代品（≤25 MiB），擷取 <6 ms，支援 MCP"
   },
   "lyogavin/airllm": {
     "at": "2026-10-12T22:42:13+00:00",
@@ -3183,6 +3208,11 @@
     "at": "2026-10-05T22:18:12+00:00",
     "src_hash": "74d2150402c3",
     "zh": "桌面版 coding agent，可免費使用前沿模型"
+  },
+  "onehumanbeing/esp32-iphone-agent": {
+    "at": "2026-12-31T21:43:22+00:00",
+    "src_hash": "89aff50f5a4d",
+    "zh": "讓 Claude Code 等 AI agent 控制真的 iPhone 或 Android，免 Mac、免越獄"
   },
   "onyx-dot-app/onyx": {
     "at": "2026-10-15T19:35:35+00:00",
@@ -3805,9 +3835,9 @@
     "zh": "看得到訓練、飲食與睡眠資料的開源 AI 健身教練，有鏡頭動作檢查，變更前先問你"
   },
   "thom-heinrich/piratecontextprotocol": {
-    "at": "2026-12-25T21:04:30+00:00",
-    "src_hash": "99999122ac0a",
-    "zh": "PCP (Pirate Context Protocol)：一條連結就讓 LLM 連上你控制的任何東西"
+    "at": "2026-12-31T21:43:22+00:00",
+    "src_hash": "da009e925afa",
+    "zh": "新版 Freebotter：讓免費聊天機器人有終端機、螢幕分享等功能。基於 PCP：一條連結讓 LLM 連上任何東西"
   },
   "thomasunise/casecite": {
     "at": "2026-11-22T21:25:06+00:00",
@@ -3980,9 +4010,9 @@
     "zh": "Weaviate 向量資料庫的範例"
   },
   "weavon/weavon": {
-    "at": "2026-12-08T04:47:07+00:00",
-    "src_hash": "464e0c0ae398",
-    "zh": "用 safe Rust 寫的 Pandoc 3.14 替代品，支援 56 種輸入、83 種輸出格式"
+    "at": "2026-12-31T21:43:22+00:00",
+    "src_hash": "c88eafa339a8",
+    "zh": "用 safe Rust 寫的 Pandoc 3.15 替代品，支援 67 種輸入、86 種輸出格式與 Lua 5.4"
   },
   "wellmade-play/deepseek-jailbreak-proxy": {
     "at": "2026-12-30T21:49:06+00:00",
