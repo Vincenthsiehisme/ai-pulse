@@ -1301,8 +1301,8 @@ mutations:
   - id: M150
     title: "頁首把版面鑑別線那一句再印一次（四頁各印兩份同樣的話，改一邊另一邊就分岔）"
     file: pulse-render.py
-    find: "    h = hero(\"\", \"領域趨勢\", \"\","
-    replace: "    h = hero(\"\", \"領域趨勢\", RUBRIC[\"lines\"],"
+    find: "    h = hero(\"\", title, \"\", cls=\"compact tv-hero\")"
+    replace: "    h = hero(\"\", title, RUBRIC[\"lines\"], cls=\"compact tv-hero\")"
     survives: false
     why: ""
 
@@ -4683,5 +4683,175 @@ mutations:
     file: pulse-github.py
     find: "forks <= cfg[\"impostor_max_forks\"]"
     replace: "forks < cfg[\"impostor_max_forks\"]"
+
+  # ── 領域趨勢的話題聲量（references/trends.md）──────────────────
+    survives: false
+    why: ""
+
+  - id: M567
+    title: "新接來源一次撈回來的舊貨算進那一週（那一週每個話題一起衝高）"
+    file: lib/trends.py
+    find: "if d is None or r.get(\"backfill\"):"
+    replace: "if d is None:"
+    survives: false
+    why: ""
+
+  - id: M568
+    title: "聲量改回只數則數（抓取鏈漏兩天，每個話題都會看起來在退燒）"
+    file: lib/trends.py
+    find: "return 1000 * n / total if total else 0.0"
+    replace: "return n"
+    survives: false
+    why: ""
+
+  - id: M569
+    title: "needs_ai 沒接上（一般資安、一般法律新聞全算成 AI 話題）"
+    file: lib/trends.py
+    find: "and (not t.get(\"needs_ai\") or ai.search(r[\"title\"]))]"
+    replace: "]"
+    survives: false
+    why: ""
+
+  - id: M570
+    title: "衝高後回落標成變多（一家公司的執行長風波被寫成趨勢）"
+    file: lib/trends.py
+    find: "            state = SPIKE\n"
+    replace: "            state = UP\n"
+    survives: false
+    why: ""
+
+  - id: M571
+    title: "人寫的註記沒有期限（「最近四週明顯變多」在它不成立之後繼續掛著）"
+    file: lib/trends.py
+    find: "fresh = -1 <= age <= cfg[\"note_days\"]"
+    replace: "fresh = -1 <= age"
+    survives: false
+    why: ""
+
+  - id: M572
+    title: "註記的日期沒容許台北比 UTC 早一天（台北早上寫的註記整天不顯示）"
+    file: lib/trends.py
+    find: "fresh = -1 <= age <="
+    replace: "fresh = 0 <= age <="
+    survives: false
+    why: ""
+
+  - id: M573
+    title: "語料不到 22 週照樣畫（基準變短，每個話題都會看起來在變）"
+    file: lib/trends.py
+    find: "    if rows[0][\"day\"] > start:\n"
+    replace: "    if False:\n"
+    survives: false
+    why: ""
+
+  - id: M574
+    title: "進行中的那一週也算進來（週三看，每個話題的最近一週都少一半）"
+    file: lib/trends.py
+    find: "end = today - timedelta(days=today.weekday()) "
+    replace: "end = today "
+    survives: false
+    why: ""
+
+  - id: M575
+    title: "話題設定缺鍵不丟錯"
+    file: lib/trends.py
+    find: "    if missing:\n        raise ValueError(f\"{path} 缺 {missing}\")\n"
+    replace: ""
+    survives: false
+    why: ""
+
+  - id: M576
+    title: "標題的 HTML 實體沒還原（連結文字印出 &amp;amp;）"
+    file: lib/trends.py
+    find: "\"title\": html.unescape(r.get(\"title\") or \"\")"
+    replace: "\"title\": r.get(\"title\") or \"\""
+    survives: false
+    why: ""
+
+  - id: M577
+    title: "漏抓較多的週跟正常的週畫得一樣（4 則撐起來的高柱看起來像真的高峰）"
+    file: pulse-render.py
+    find: "\" class=lo\" if d[\"low\"][i] else \"\""
+    replace: "\"\""
+    survives: false
+    why: ""
+
+  - id: M578
+    title: "衝高後回落的話題進了頁首那一句"
+    file: lib/trends.py
+    find: "(t for t in topics if t[\"state\"] == state)"
+    replace: "(t for t in topics if t[\"state\"] in (state, SPIKE))"
+    survives: false
+    why: ""
+
+  - id: M579
+    title: "外部 feed 給的網址不限 http(s)（javascript: 會變成站上點得到的連結）"
+    file: lib/trends.py
+    find: "        if not is_web_url(url):\n"
+    replace: "        if False:\n"
+    survives: false
+    why: ""
+
+  - id: M580
+    title: "最近四週有整週沒抓到照樣判（抓取鏈停兩週，正在升溫的話題被寫成衝高後回落）"
+    file: lib/trends.py
+    find: "    if not all(totals[-cfg[\"recent_weeks\"]:]):\n"
+    replace: "    if False:\n"
+    survives: false
+    why: ""
+
+  - id: M581
+    title: "節點的原文不是 http(s) 網址照樣上站"
+    file: lib/trends.py
+    find: " and is_web_url(ev[0].get(\"url\"))"
+    replace: ""
+    survives: false
+    why: ""
+
+  - id: M582
+    title: "註記日期沒加引號不在 PR 就紅（YAML 讀成日期物件，夜裡渲染才丟 TypeError）"
+    file: lib/trends.py
+    find: "if not isinstance(d, str) or _day(d) is None:"
+    replace: "if False:"
+    survives: false
+    why: ""
+
+  - id: M583
+    title: "圖上的基準虛線與數字不見（剩一條紅線，看不出跟什麼比）"
+    file: pulse-render.py
+    find: "f'<b class=\"bs\" style=\"bottom:{t[\"base\"] / top * 100:.1f}%\"><em>{t[\"base\"]:.0f}</em></b>'"
+    replace: "f''"
+    survives: false
+    why: ""
+
+  - id: M584
+    title: "節點寫了官網日期卻沒用上（頁上印出 RSS 給錯的那天）"
+    file: lib/trends.py
+    find: "n.get(\"date\") or e[\"date_display\"]"
+    replace: "e[\"date_display\"]"
+    survives: false
+    why: ""
+
+  - id: M585
+    title: "那句話過期時連高峰標註一起拿掉（圖上剩一根沒有解釋的高柱）"
+    file: lib/trends.py
+    find: "if age < -1 or not (fresh or shown):"
+    replace: "if not fresh:"
+    survives: false
+    why: ""
+
+  - id: M586
+    title: "過期的那句話照樣畫出來"
+    file: pulse-render.py
+    find: "if note and note[\"fresh\"]:"
+    replace: "if note:"
+    survives: false
+    why: ""
+
+  - id: M587
+    title: "沒有明顯變化的小圖照畫高峰標註（標註沒有原文可以點）"
+    file: pulse-render.py
+    find: "if size != \"sm\" else []:"
+    replace: "if True else []:"
     survives: false
     why: ""

@@ -5,7 +5,7 @@
 移植 agent-pulse-main/web/public 的多頁結構與設計語言，全部 server-side 靜態產生：
 
   dist/index.html              關鍵變化（home）
-  dist/lines/index.html        領域趨勢（lines）
+  dist/lines/index.html        領域趨勢（話題聲量、正在推進的事），底下 <領域>/ 一個領域一頁
   dist/timeline/index.html     事件時間軸（timeline）
   dist/signals/index.html      來源更新（signals）
   dist/column/index.html       專欄（column），底下 <slug>/ 一篇一頁
@@ -37,6 +37,7 @@ from lib import zhtext  # noqa: E402  譯文驗章單一真相源，見 lib/zhte
 from lib.sources import SECTIONS  # noqa: E402  分節清單單一真相源
 from lib.quality import parse_dt  # noqa: E402
 from lib import columns as columns_lib  # noqa: E402  專欄判準，見 references/column.md
+from lib import trends as trends_lib  # noqa: E402  話題聲量，見 references/trends.md
 from lib import clock  # noqa: E402  取日期的唯一入口，見 references/timezones.md
 
 import yaml  # noqa: E402
@@ -58,7 +59,7 @@ TRACK_ALIASES = dict(tracks_lib.ALIAS)
 # 每一版的分區說明。報紙的版名底下那一行，講的是「這一版收什麼」。
 RUBRIC = {
     "home": "頭版 · 誰先說的、有幾個獨立來源、我們什麼時候才看到",
-    "lines": "每條主線底下是同一件事的連續進展：有哪些事件、最近一次是什麼時候、有幾個獨立來源說過",
+    "lines": "哪些話題被談得多了、哪些少了 · 被談得多不等於重要",
     "timeline": "最新在前 · 標著「回填」的是我們開始追之前就已經發生的事",
     "signals": "剛抓到、還沒驗過的線索 · 附原文連結是要你自己去看，驗過的才會進事件時間軸",
     "github": "AI 主題 repo 的星速 · 注意力的領先指標，不等於採用",
@@ -380,6 +381,64 @@ p.lead{color:var(--muted);font-size:var(--fs-md);margin:0}
   .sig-row .sm{grid-column:1;grid-row:2}
   .sig-row .sg{grid-column:2;grid-row:2}
 }
+
+/* ── 領域趨勢：話題聲量與正在推進的事（references/trends.md）────────────
+   長條與線用 HTML 定位不用一整張 SVG：手機上字級才不會跟著圖一起縮小。 */
+.hero.tv-hero h1{font-size:var(--fs-2xl);line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}
+.tv-how{margin:18px 0 22px;color:var(--muted);font-size:var(--fs-sm)}
+.tv-note,.tv-src{margin:8px 0 0;color:var(--quiet);font-size:var(--fs-sm)}
+.tv-src a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.tv-big,.tv-mid{display:grid;gap:44px;border-top:2px solid var(--text);padding-top:14px}
+.tv-big{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tv-mid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px;border-top-width:1px;margin-top:30px}
+.tv-fig{margin:0}.tv-fig>p{margin:8px 0 0;font-size:var(--fs-base)}.tv-fig>.tv-src{font-size:var(--fs-sm)}
+.tv-fig figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-bottom:8px}
+.tv-fig h2{margin:0;font-family:var(--serif);font-size:var(--fs-lg);line-height:1.3}
+.tv-fig.big h2{font-size:var(--fs-2xl)}.tv-fig figcaption span{font-weight:600}
+.tv-ch{padding-right:32px}.tv-ch.big{padding-right:42px}
+.tv-pl{position:relative;border-bottom:1px solid var(--text);height:120px}
+.big .tv-pl{height:210px}.sm .tv-pl{height:64px}
+.tv-pl i{position:absolute;bottom:0;width:calc(100%/var(--wk) - 3px);background:color-mix(in srgb,var(--border) 88%,var(--text))}
+.tv-pl i.lo{background:none;border:1px solid var(--quiet);border-bottom:0}.tv-pl i:hover{background:var(--quiet)}
+.tv-pl svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tv-pl polyline{fill:none;stroke:var(--accent);stroke-width:3px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.sm polyline{stroke-width:2px}
+.tv-pl b{position:absolute;left:0;right:0;height:0}.tv-pl .bs{border-top:1.5px dashed var(--muted)}
+.tv-pl em{position:absolute;bottom:3px;font-style:normal;font-weight:600;font-size:var(--fs-md);line-height:1;
+  text-shadow:0 0 3px var(--canvas),0 0 3px var(--canvas),0 0 3px var(--canvas),0 0 3px var(--canvas)}
+.big .tv-pl em{font-size:var(--fs-xl)}.sm .tv-pl em{font-size:var(--fs-sm)}
+.tv-pl .bs em{left:0;color:var(--muted)}.tv-pl .nw em{left:calc(100% + 6px);bottom:-8px}
+.tv-mk{position:absolute;color:var(--muted);font-size:var(--fs-sm);line-height:1.2;white-space:nowrap;transform:translateX(-50%)}
+.tv-mk.r{transform:translateX(calc(-100% + 8px))}.tv-mk.l{transform:translateX(-8px)}
+.tv-ax{position:relative;height:22px;color:var(--quiet);font-size:var(--fs-sm)}.tv-ax span{position:absolute;top:2px;white-space:nowrap}
+.tv-flat{border-top:1px solid var(--text);margin-top:30px;padding-top:14px}
+.tv-flat h2,.tv-trk h2{margin:0;font-family:var(--serif);font-size:var(--fs-lg)}
+.tv-flat>.tv-note{margin:0 0 12px}.tv-flat>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:20px 24px}
+.tv-flat h3{margin:0 0 4px;font-size:var(--fs-sm)}.tv-flat .tv-ax{display:none}
+.tv-tb{margin:18px 0 0;font-size:var(--fs-sm)}.tv-tb summary{color:var(--accent);cursor:pointer}
+.tv-tb table{border-collapse:collapse;margin-top:8px}.tv-tb th,.tv-tb td{padding:5px 20px 5px 0;border-bottom:1px solid var(--border);text-align:left;font-variant-numeric:tabular-nums}
+.tv-dv{margin:52px 0 14px;font-family:var(--serif);font-size:var(--fs-2xl)}
+.tv-th{border-top:2px solid var(--text);padding:14px 0 34px}.tv-th h3{margin:0 0 14px;font-family:var(--serif);font-size:var(--fs-xl);line-height:1.35}
+.tv-sp{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:start}.tv-sp>div{min-width:0}
+.tv-sp dl,.tv-sp dd{margin:0}.tv-sp dt{margin-top:10px;color:var(--quiet);font-size:var(--fs-sm);font-weight:600}.tv-sp dt:first-child{margin-top:0}
+.tv-lane{display:grid;grid-template-columns:112px 1fr;align-items:center}.tv-lane>span{font-size:var(--fs-sm);font-weight:600}
+.tv-lane>div{position:relative;height:62px;border-bottom:1px solid var(--border)}.tv-lane.ax>div{height:24px;border:0}
+.tv-pt{position:absolute;top:20px;display:grid;justify-items:center;transform:translateX(-50%);line-height:1.5}
+.tv-pt i{width:14px;height:14px;border-radius:50%;background:var(--text)}.tv-pt em,.tv-gap em{font-style:normal;font-size:var(--fs-sm)}
+.tv-gap{position:absolute;top:26px;border-top:2px solid var(--text);text-align:center}
+.tv-gap em{position:absolute;left:0;right:0;bottom:3px;font-weight:600;line-height:1.2}
+.tv-bars{position:relative;height:166px;border-bottom:1px solid var(--text)}
+.tv-bar{position:absolute;bottom:0;display:flex;flex-direction:column;width:44px}.tv-bar i{background:var(--text)}
+.tv-bar em{margin-bottom:3px;font-style:normal;font-size:var(--fs-sm);white-space:nowrap;line-height:1.3}
+.tv-stg{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin:0;padding:0;list-style:none}
+.tv-stg li{display:grid;align-content:space-between;min-height:112px;padding:10px 12px;border:2px solid var(--text);line-height:1.4}
+.tv-stg li.on{background:var(--text);color:var(--canvas)}.tv-stg small{font-size:var(--fs-sm)}
+.tv-trk{border-top:2px solid var(--text);margin-bottom:56px;padding-top:14px}
+.tv-trk ul{display:grid;grid-template-columns:1fr 1fr;column-gap:44px;margin:0;padding:0;list-style:none}
+.tv-trk li{padding:10px 0;border-bottom:1px solid var(--border)}.tv-trk li a{font-weight:600;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:4px}
+.tv-trk li b{margin-left:10px;color:var(--quiet);font-size:var(--fs-sm);font-weight:400}.tv-trk li span{display:block;color:var(--muted);font-size:var(--fs-sm)}
+@media(max-width:720px){.tv-big,.tv-sp,.tv-trk ul{grid-template-columns:minmax(0,1fr);gap:26px}.tv-trk ul{gap:0}
+  .big .tv-pl{height:170px}.tv-lane{grid-template-columns:92px 1fr}.tv-stg{grid-template-columns:1fr 1fr}}
 
 /* page-status strip + signal toolbar */
 .page-status{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;margin-top:26px;border:1px solid var(--border-soft);border-radius:var(--radius-md);overflow:hidden;background:var(--border-soft)}
@@ -1342,39 +1401,188 @@ def build_home(events, narratives, generated):
                        body, 0, generated)
 
 
-def build_lines(events, narratives, generated):
-    by_track = defaultdict(list)
-    for e in events:
-        tr = track_of(e)
-        if tr:
-            by_track[tr[0]].append(e)
-    active_tracks = sum(1 for slug, _, _ in TRACKS if by_track.get(slug))
-    latest = events[0]["date_display"] if events else "—"
-    stat = page_status([("主線", f"{active_tracks} / 6"), ("已收事件", len(events)), ("最新", latest)])
-    h = hero("", "領域趨勢", "",
-             extra=stat, cls="compact")
-    secs = []
-    empties = []
-    # 有事件的主線在前、依事件數多寡排序；沒事件的收成底部一條 compact strip
-    for slug, name, color in sorted(TRACKS, key=lambda t: -len(by_track.get(t[0], []))):
-        evs = by_track.get(slug, [])
-        if not evs:
-            empties.append((slug, name, color))
-            continue
-        narr = narratives.get(slug) or {}
-        cards = "".join(event_card(e, "../", full=False) for e in evs)
-        meta = f"{len(evs)} 則事件 · 最新 {evs[0]['date']}"
-        secs.append(f"""<section class="section shell line-section" style="--tc:{color}">
-<h2>{esc(name)}</h2><p class="line-meta">{esc(meta)}</p>
-{narrative_block(narr)}{lens_grid(narr.get("lenses"))}<p class="line-sub">相關事件</p>{cards}</section>""")
-    empty_strip = ""
-    if empties:
-        chips = "".join(f'<span class="empty-line" style="--tc:{c}">{esc(nm)}</span>' for _, nm, c in empties)
-        empty_strip = (f'<section class="section shell"><p class="line-sub">尚無已發布事件的主線</p>'
-                       f'<div class="empty-lines">{chips}</div></section>')
-    body = h + "".join(secs) + empty_strip
+def _md(d):
+    return f"{d.month}/{d.day}"
+
+
+def _month_axis(start, end):
+    """月份標籤掛在每月 1 日的位置。太靠右的那個不印，字會超出圖外。"""
+    span = (end - start).days + 1
+    out, y, m = "", start.year, start.month
+    while (y, m) <= (end.year, end.month):
+        x = (_date(y, m, 1) - start).days / span * 100
+        if 0 <= x < 95:
+            out += f'<span style="left:{x:.1f}%">{m}月</span>'
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    return f'<div class="tv-ax" aria-hidden="true">{out}</div>'
+
+
+def trend_chart(t, d, size):
+    """一個話題的圖：長條是每週，實線是近四週平均，虛線是基準。
+
+    長條與線都在同一個 0 起算的刻度上；各圖的上限不同，頁首有寫。
+    """
+    n, top = d["weeks"], (max(t["rates"]) * 1.2 or 1)
+    bars = ""
+    for i, rate in enumerate(t["rates"]):
+        day = d["start"] + _timedelta(weeks=i)
+        low = "，這週漏抓較多" if d["low"][i] else ""
+        bars += (f'<i{" class=lo" if d["low"][i] else ""} style="left:{i / n * 100:.2f}%;'
+                 f'height:{rate / top * 100:.1f}%" title="{_md(day)} 起那週：{t["counts"][i]} 則，'
+                 f'每千則 {rate:.0f} 則{low}"></i>')
+    pts = " ".join(f"{(i + 3.5) / n * 100:.2f},{100 - v / top * 100:.2f}" for i, v in enumerate(t["line"]))
+    marks = ""
+    for m in ((t["note"] or {}).get("marks") or []) if size != "sm" else []:   # 小圖沒有地方放原文，不畫
+        i = (m["day"] - d["start"]).days // 7
+        side = " l" if i < n * .2 else " r" if i > n * .65 else ""
+        marks += (f'<span class="tv-mk{side}" style="left:{(i + .5) / n * 100:.1f}%;'
+                  f'bottom:calc({t["rates"][i] / top * 100:.1f}% + 3px)">{esc(m["label"])}</span>')
+    label = (f'{t["name"]}，每千則標題裡提到的則數：{_md(d["baseline_end"])} 以前平均 '
+             f'{t["base"]:.0f}，最近四週 {t["recent"]:.0f}')
+    return (f'<div class="tv-ch {size}" style="--wk:{n}"><div class="tv-pl" role="img" aria-label="{esc(label)}">{bars}'
+            f'<b class="bs" style="bottom:{t["base"] / top * 100:.1f}%"><em>{t["base"]:.0f}</em></b>'
+            f'<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'
+            f'<polyline points="{pts}"/></svg>'
+            f'<b class="nw" style="bottom:{t["recent"] / top * 100:.1f}%"><em>{t["recent"]:.0f}</em></b>'
+            f'{marks}</div>{_month_axis(d["start"], d["end"])}</div>')
+
+
+def _src_links(pairs, label="原文"):
+    if not pairs:
+        return ""
+    return f'<p class="tv-src">{label}：' + "、".join(
+        f'<a href="{esc(u)}" rel="noopener" target="_blank">{esc(s)}</a>' for s, u in pairs) + "</p>"
+
+
+def trend_figure(t, d, size):
+    """圖加一句話。有還算數的註記用註記，沒有就用規則寫的句子；原文先給註記的，沒有註記才給那一週的代表標題。"""
+    note = t["note"]
+    links = _src_links([(x["label"], x["url"]) for x in (note or {}).get("links") or []])
+    if note and note["fresh"]:
+        tag, text = note["tag"], note["text"]
+        src = links
+    else:
+        tag = trends_lib.STATE_LABEL[t["state"]]
+        text = (f'最近四週每千則標題有 {t["recent"]:.0f} 則提到，'
+                f'{_md(d["baseline_end"])} 以前是 {t["base"]:.0f} 則。')
+        week = d["start"] + _timedelta(weeks=t["peak"])
+        src = links or _src_links([(h["title"], h["url"]) for h in t["headlines"]], f"{_md(week)} 那週最多")
+    return (f'<figure class="tv-fig {size}"><figcaption><h2>{esc(t["name"])}</h2><span>{esc(tag)}</span>'
+            f'</figcaption>{trend_chart(t, d, size)}<p>{esc(text)}</p>{src}</figure>')
+
+
+def _thread_axis(nodes):
+    """三件事各自的時間軸：從第一個節點那個月 1 日，到最後一個節點那個月底。"""
+    a, b = nodes[0]["day"], nodes[-1]["day"]
+    end = (_date(b.year + b.month // 12, b.month % 12 + 1, 1) - _timedelta(days=1))
+    return a.replace(day=1), end
+
+
+def thread_chart(t):
+    nodes = t["nodes"]
+    start, end = _thread_axis(nodes)
+    span = (end - start).days + 1
+
+    def x(day):
+        return (day - start).days / span * 100
+    if t["chart"] == "stages":
+        cells = "".join(f'<li{" class=on" if n.get("filled") else ""}><b>{esc(n["mark"])}</b>'
+                        f'<span>{esc(n["label"])}</span><small>{_md(n["day"])}</small></li>' for n in nodes)
+        return f'<ol class="tv-stg">{cells}</ol><p class="tv-note">{esc(t["caption"])}</p>'
+    axis = _month_axis(start, end)
+    if t["chart"] == "bars":
+        top = max(n["value"] for n in nodes if n.get("value"))
+        bars = "".join(
+            f'<div class="tv-bar" style="left:{x(n["day"]):.1f}%"><em>{esc(n["mark"])}</em>'
+            + f'<i style="height:{n["value"] / top * 130:.0f}px"></i></div>' for n in nodes if n.get("value"))
+        return f'<p class="tv-note">{esc(t["caption"])}</p><div class="tv-bars">{bars}</div>{axis}'
+    lanes = ""
+    for lane in t["lanes"]:
+        pts = [n for n in nodes if n.get("lane") == lane["name"]]
+        gaps = ""
+        if lane.get("gaps"):
+            gaps = "".join(
+                f'<span class="tv-gap" style="left:{x(a["day"]):.1f}%;width:{x(b["day"]) - x(a["day"]):.1f}%">'
+                f'<em>{g} 天</em></span>'
+                for a, b, g in zip(pts, pts[1:], trends_lib.lane_gaps(t, lane["name"])))
+        dots = "".join(f'<span class="tv-pt" style="left:{x(n["day"]):.1f}%">'
+                       f'<i></i><em>{esc(n["mark"])}</em></span>' for n in pts)
+        lanes += f'<div class="tv-lane"><span>{esc(lane["name"])}</span><div>{gaps}{dots}</div></div>'
+    return (f'{lanes}<div class="tv-lane ax"><span></span>{axis}</div>'
+            f'<p class="tv-note">{esc(t["caption"])}</p>')
+
+
+def thread_block(t):
+    links = _src_links([(f'{_md(n["day"])} {n["label"]}', n["url"]) for n in t["nodes"]])
+    rows = "".join(f"<dt>{k}</dt><dd>{esc(t[f])}</dd>" for k, f in
+                   (("為什麼值得看", "why"), ("目前走到哪", "now"), ("還不確定", "unknown"), ("我們在追", "asking")))
+    return (f'<section class="tv-th"><h3>{esc(t["title"])}</h3><div class="tv-sp"><div>{thread_chart(t)}{links}</div>'
+            f'<div><dl>{rows}</dl><p class="tv-note">來源：{esc(t["source"])}。寫於 '
+            f'{_md(_date.fromisoformat(t["written"]))}。</p></div></div></section>')
+
+
+def _trend_top(d):
+    """→ (頁首那一句, 聲量那一段)。語料不夠時照實說，不拿短的窗口畫圖。"""
+    if not d or not d["ready"]:
+        why = ("最近四週有整週沒抓到標題，這幾天不判斷變多或變少。" if d and d.get("gap")
+               else f'要有連續 {d["weeks"] if d else 22} 週的標題才算得出變多或變少，目前還不夠。')
+        return "話題走勢還畫不出來", f'<div class="shell"><p class="tv-note">{why}</p></div>'
+    order = sorted(d["topics"], key=lambda t: (-abs(t["z"]), t["name"]))
+    moved = [t for t in order if t["state"] in (trends_lib.UP, trends_lib.DOWN)]
+    big = moved[:2]
+    mid = [t for t in order if t["state"] != trends_lib.FLAT and t not in big]
+    flat = [t for t in d["topics"] if t["state"] == trends_lib.FLAT]
+    html_ = (f'<p class="tv-how">數字是科技媒體與 Hacker News 每千則標題裡，有幾則提到。長條是每週，'
+             f'空心是漏抓較多的週。實線是近四週平均，虛線是 {_md(d["baseline_end"])} 以前的平均。各圖刻度不同。</p>')
+    if big:
+        html_ += f'<div class="tv-big">{"".join(trend_figure(t, d, "big") for t in big)}</div>'
+    if mid:
+        html_ += f'<div class="tv-mid">{"".join(trend_figure(t, d, "mid") for t in mid)}</div>'
+    if flat:
+        cells = "".join(f'<div><h3>{esc(t["name"])}</h3>{trend_chart(t, d, "sm")}</div>' for t in flat)
+        html_ += (f'<section class="tv-flat"><h2>{"其他話題" if big or mid else "這些話題都"}沒有明顯變化</h2>'
+                  f'<p class="tv-note">前後差距都在每週起伏的範圍內。</p><div>{cells}</div></section>')
+    rows = "".join(f'<tr><th>{esc(t["name"])}</th><td>{t["base"]:.0f}</td><td>{t["recent"]:.0f}</td>'
+                   f'<td>{trends_lib.STATE_LABEL[t["state"]]}</td></tr>' for t in d["topics"])
+    html_ += (f'<details class="tv-tb"><summary>看全部話題的數字</summary><table><thead><tr><th>話題</th>'
+              f'<th>{_md(d["baseline_end"])} 以前</th><th>最近四週</th><th>變化</th></tr></thead>'
+              f'<tbody>{rows}</tbody></table></details>'
+              f'<p class="tv-note">{d["titles"]:,} 則標題，取自 Hacker News 首頁、TechCrunch、The Verge、'
+              f'Ars Technica、MIT Technology Review、IEEE Spectrum 與 Simon Willison 部落格，{_md(d["start"])} 到 '
+              f'{_md(d["end"])}。有 {d["missing_days"]} 天沒抓到，占比照實際抓到的算。</p>')
+    return trends_lib.headline(d["topics"]), f'<div class="shell">{html_}</div>'
+
+
+def build_lines(events, narratives, generated, trend=None, threads=()):
+    title, top = _trend_top(trend)
+    h = hero("", title, "", cls="compact tv-hero")
+    th = ""
+    if threads:
+        th = (f'<div class="shell"><h2 class="tv-dv">{trends_lib._NUM[len(threads)]}件正在推進的事</h2>'
+              f'{"".join(thread_block(t) for t in threads)}</div>')
+    rows = ""
+    for slug, name, _color in TRACKS:
+        evs = [e for e in events if (track_of(e) or ("",))[0] == slug]
+        last = (f'<span>最近一則 {esc(evs[0]["date_display"])}：{esc(evs[0].get("title_zh") or evs[0]["title"])}</span>'
+                if evs else "<span>還沒有事件</span>")
+        rows += f'<li><a href="{slug}/">{esc(name)}</a><b>{len(evs)} 則</b>{last}</li>'
+    tracks_html = (f'<div class="shell"><section class="tv-trk"><h2>依領域看事件</h2><ul>{rows}</ul></section></div>')
     return page_layout("lines", "領域趨勢 — AI Pulse",
-                       "六條可以一路追下去的故事：模型能力、Agent、產品、基礎設施、資本、全球版圖。", body, 1, generated)
+                       "AI 話題在科技媒體與社群變多還是變少，以及幾件正在推進的事。",
+                       h + top + th + tracks_html, 1, generated)
+
+
+def build_line_page(slug, events, narratives, generated):
+    """一個領域一頁：敘述與全部事件。六條原本排在同一頁，整頁高到 16 萬像素。"""
+    _slug, name, color = next(t for t in TRACKS if t[0] == slug)
+    evs = [e for e in events if (track_of(e) or ("",))[0] == slug]
+    narr = narratives.get(slug) or {}
+    cards = "".join(event_card(e, "../../", full=False) for e in evs) or '<p class="line-meta">還沒有事件</p>'
+    body = (hero("", name, "", cls="compact")
+            + f'<section class="section shell line-section" style="--tc:{color}">'
+              f'<p class="line-meta"><a href="../">回領域趨勢</a>　{len(evs)} 則事件</p>'
+              f'{narrative_block(narr)}{lens_grid(narr.get("lenses"))}{cards}</section>')
+    return page_layout("lines", f"{name} — AI Pulse", f"{name}這個領域的全部事件。", body, 2, generated)
 
 
 LANE_DOT_MAX = 3
@@ -1844,7 +2052,16 @@ def main():
     (out / "assets" / "app.css").write_text(CSS, encoding="utf-8")
     (out / "assets" / "app.js").write_text(JS, encoding="utf-8")
     (out / "index.html").write_text(build_home(events, narratives, generated), encoding="utf-8")
-    (out / "lines" / "index.html").write_text(build_lines(events, narratives, generated), encoding="utf-8")
+    trend = trends_lib.build(vault)
+    threads, skipped = trends_lib.load_threads(vault, events)
+    for why in skipped:
+        print(f"[warn] 領域趨勢少畫一件：{why}", file=sys.stderr)
+    (out / "lines" / "index.html").write_text(
+        build_lines(events, narratives, generated, trend, threads), encoding="utf-8")
+    for slug, _name, _color in TRACKS:
+        d = out / "lines" / slug
+        d.mkdir(parents=True, exist_ok=True)
+        d.joinpath("index.html").write_text(build_line_page(slug, events, narratives, generated), encoding="utf-8")
     (out / "timeline" / "index.html").write_text(build_timeline(events, generated), encoding="utf-8")
     (out / "signals" / "index.html").write_text(build_signals(signals, sources, generated), encoding="utf-8")
     (out / "column" / "index.html").write_text(build_column_index(columns, generated), encoding="utf-8")

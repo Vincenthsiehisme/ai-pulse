@@ -10446,6 +10446,172 @@ acase("事件頁：證據層級沒標時印「未標」不印問號"
       "（問號讀起來像壞掉了，未標讀起來才是實話）",
       ["未標" in _ev_no_tier, "Tier ?" in _ev_no_tier], [True, False])
 
+# ── 領域趨勢：話題聲量（references/trends.md）──────────────────────
+# 判定用造的數字釘，不用真語料：語料每晚長大，釘在上面的期望值會自己過期。
+import tempfile as _tr_tmp  # noqa: E402
+from lib import trends as _tr  # noqa: E402
+
+_tr_cfg = _tr.load_config(Path(_HERE).parent)
+_tr_tot = [400] * 22
+
+
+def _tr_state(counts, totals=_tr_tot):
+    return _tr.classify(counts, totals, _tr_cfg)["state"]
+
+
+acase("領域趨勢：四種判定各認得出來（變少、變多、一件事衝高後回落、只是每週起伏）",
+      [_tr_state([25] * 11 + [14] * 11), _tr_state([3] * 18 + [6, 10, 7, 5]),
+       _tr_state([5] * 15 + [38, 28, 25, 20, 16, 6, 5]), _tr_state([16, 12, 20, 14] * 5 + [15, 17])],
+      ["down", "up", "spike", "flat"])
+acase("領域趨勢：分母是同一週抓到的標題——抓取鏈漏一半，占比沒變就不算變少",
+      _tr_state([20] * 18 + [10] * 4, [400] * 18 + [200] * 4), "flat")
+acase("領域趨勢：頁首那句的說法（近／多／剛好、一倍、三倍以上；基準是 0 沒有倍數可講）",
+      [_tr.drop_text(.37), _tr.drop_text(.42), _tr.drop_text(.40),
+       _tr.change_text({"name": "甲", "state": "up", "base": 8, "recent": 17.5}),
+       _tr.change_text({"name": "GPU", "state": "up", "base": 5, "recent": 16}),
+       _tr.change_text({"name": "甲", "state": "up", "base": 0, "recent": 5})],
+      ["近四成", "四成多", "四成", "甲的討論多了一倍多", "GPU 的討論是原本的 3 倍", "甲的討論從沒有變成有"])
+_tr_fake = [{"name": "A", "state": "down", "z": -3, "base": 60, "recent": 36},
+            {"name": "B", "state": "spike", "z": 9, "base": 10, "recent": 40},
+            {"name": "C", "state": "up", "z": 3, "base": 10, "recent": 20}]
+acase("領域趨勢：衝高後回落的不進頁首；沒有話題在變就照寫沒有，不湊",
+      [_tr.headline(_tr_fake), _tr.headline([_tr_fake[1]])],
+      ["A 的討論少了四成，C 多了一倍", "這幾個月沒有話題明顯變多或變少"])
+
+# 走真的 build()：造一份 23 週的語料寫進暫存 vault。
+_tr_root = Path(_tr_tmp.mkdtemp())
+(_tr_root / "_config").mkdir()
+_tr_small = dict(_tr_cfg, sources=["src-a"], topics=[
+    {"name": "OpenAI", "pattern": "openai",
+     "note": {"written": "2026-06-09", "tag": "人寫的", "text": "人寫的那句話",
+              "marks": [{"date": "2026-01-20", "label": "m"}]}},
+    {"name": "寫程式", "pattern": r"\bcode\b", "needs_ai": True}])
+(_tr_root / "_config" / "trends.yaml").write_text(_yaml.safe_dump(_tr_small, allow_unicode=True), encoding="utf-8")
+
+
+def _tr_write(first, days, extra=()):
+    for i in range(days):
+        d = first + _dt_m.timedelta(days=i)
+        rows = [{"source_id": "src-a", "title": t, "url": f"https://x.test/{d}/{k}",
+                 "url_canonical": f"https://x.test/{d}/{k}", "first_observed_at": f"{d}T16:30:00+00:00",
+                 "backfill": False}
+                for k, t in enumerate(["OpenAI &amp; co", "AI writes code", "code of law", "weather"])]
+        rows += [dict(r, source_id="src-a") for dd, r in extra if dd == d]
+        p = _tr_root / "_corpus" / str(d)
+        p.mkdir(parents=True, exist_ok=True)
+        (p / "src-a.jsonl").write_text("".join(_json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+
+
+_tr_d0 = _dt_m.date(2026, 1, 5)        # 週一
+_tr_again = {"title": "OpenAI &amp; co", "url": "https://x.test/2026-01-05/0",
+             "url_canonical": "https://x.test/2026-01-05/0", "first_observed_at": "2026-01-05T16:30:00+00:00"}
+_tr_back = {"title": "OpenAI old", "url": "https://x.test/old", "url_canonical": "https://x.test/old",
+            "first_observed_at": "2026-01-14T16:30:00+00:00", "backfill": True}
+_tr_js = {"title": "OpenAI x", "url": "javascript:alert(1)", "first_observed_at": "2026-01-14T16:30:00+00:00"}
+_tr_extra = [(_dt_m.date(2026, 1, 6), _tr_again), (_dt_m.date(2026, 1, 14), _tr_back),
+             (_dt_m.date(2026, 1, 14), _tr_js)]
+
+
+def _tr_build(days, drop=()):
+    """重寫一份 days 天的語料再算。drop 是整天沒抓到的日子。"""
+    shutil.rmtree(_tr_root / "_corpus", ignore_errors=True)
+    _tr_write(_tr_d0, days, _tr_extra)
+    for d in drop:
+        shutil.rmtree(_tr_root / "_corpus" / str(d))
+    return _tr.build(_tr_root)
+
+
+_tr_out = _tr_build(22 * 7 + 3)        # 多 3 天：進行中的那一週不能算進來
+acase("領域趨勢：只取完整的 22 週；同一則隔天再出現、新來源一次撈回來的舊貨、不是 http 的網址都不算",
+      [str(_tr_out["start"]), str(_tr_out["end"]), str(_tr_out["baseline_end"]),
+       set(_tr_out["totals"]), set(_tr_out["topics"][0]["counts"]), _tr_out["missing_days"]],
+      ["2026-01-05", "2026-06-07", "2026-03-22", {28}, {7}, 0])
+acase("領域趨勢：算到最後一個有語料的日子，不看時鐘（同一份資料哪天重跑都一樣）",
+      "today" in _inspect.getsource(_tr.build) and "utc_now" not in _inspect.getsource(_tr)
+      and "utc_today" not in _inspect.getsource(_tr), True)
+acase("領域趨勢：needs_ai 的話題要另外提到 AI 才算（「code of law」不算寫程式）；標題的 HTML 實體有還原",
+      [set(_tr_out["topics"][1]["counts"]), _tr_out["topics"][0]["headlines"][0]["title"]], [{7}, "OpenAI & co"])
+_tr_ai, _tr_ag = _re.compile(_tr_cfg["ai_pattern"]), next(t for t in _tr_cfg["topics"] if t["name"] == "AI agent")
+acase("領域趨勢：agent 自己不能當 AI 的線索（邊境 agents、旅行社 agent 都是真的抓到過的標題）",
+      [bool(_tr_ag["needs_ai"] and _tr_ai.search(x) and _re.search(_tr_ag["pattern"], x, _re.I)) for x in
+       ("Border agents can search cellphones without a warrant or reasonable suspicion",
+        "Job titles of the future: Space travel agent", "Who’s liable when AI agents go rogue?",
+        "A Faster Coding Agent")],
+      [False, False, True, True])
+acase("領域趨勢：最近四週有整週沒抓到就不判（沒抓到不是 0，會被當成退燒）；早先的空週照畫",
+      [_tr_build(22 * 7, [_dt_m.date(2026, 6, 1) + _dt_m.timedelta(days=k) for k in range(6)]
+                 + []).get("ready"),
+       _tr_build(22 * 7 + 1, [_dt_m.date(2026, 6, 1) + _dt_m.timedelta(days=k) for k in range(7)]).get("gap"),
+       _tr_build(22 * 7, [_dt_m.date(2026, 2, 2) + _dt_m.timedelta(days=k) for k in range(7)])["low"].count(True)],
+      [True, True, 1])
+acase("領域趨勢：沒抓到的那幾天，頁面照實說不判斷，不說沒有變化",
+      ["有整週沒抓到標題" in _rmod.build_lines([], {}, "now", {"ready": False, "weeks": 22, "gap": True}),
+       "沒有話題明顯" in _rmod.build_lines([], {}, "now", {"ready": False, "weeks": 22, "gap": True})], [True, False])
+_tr_nt = lambda n, d0=_tr_d0: _tr._note(_tr_small["topics"][0], (d0, _dt_m.date(2026, 6, 7)), _dt_m.date(2026, 6, n), _tr_cfg)
+acase("領域趨勢：人寫的那句話有期限——台北早上寫的當下語料還差一天要算數，過了 14 天就換回規則寫的",
+      [(_tr_nt(n) or {}).get("fresh") for n in (7, 8, 23, 24)], [None, True, True, False])
+acase("領域趨勢：那句話過期後高峰標註留著，標的日期滑出窗口才拿掉",
+      [[m["label"] for m in (_tr_nt(24) or {}).get("marks", [])], _tr_nt(24, _dt_m.date(2026, 2, 2))], [["m"], None])
+_tr_old = dict(_tr_out["topics"][0], note=dict(_tr_nt(24) or {"marks": [], "fresh": False}, links=[{"label": "原文甲", "url": "https://o.test/a"}]))
+_tr_old_h = _rmod.trend_figure(_tr_old, _tr_out, "mid")
+acase("領域趨勢：過期的註記畫出來是規則的句子，加高峰標註與原文",
+      [x in _tr_old_h for x in ("人寫的", "最近四週每千則標題有", 'class="tv-mk', "https://o.test/a")],
+      [False, True, True, True])
+acase("領域趨勢：沒有明顯變化的小圖不畫高峰標註（那裡沒有原文連結，標註不能沒有出處）",
+      ['class="tv-mk' in _rmod.trend_chart(_tr_old, _tr_out, z) for z in ("sm", "mid")], [False, True])
+acase("領域趨勢：語料不到 22 週就不畫，不拿短的窗口充數（基準變短，每個話題都會看起來在變）",
+      [_tr_build(22 * 7 - 1)["ready"],
+       "話題走勢還畫不出來" in _rmod.build_lines([_EV1], {}, "now", {"ready": False, "weeks": 22})], [False, True])
+_tr_bad = [(k, {x: v for x, v in _tr_small.items() if x != k}) for k in ("change_z", "sources")]
+_tr_bad.append(("註記日期", dict(_tr_small, topics=[dict(_tr_small["topics"][0], note=dict(
+    _tr_small["topics"][0]["note"], written=_dt_m.date(2026, 6, 9)))])))
+for _k, _v in _tr_bad:
+    (_tr_root / "_config" / "trends.yaml").write_text(
+        _yaml.safe_dump(_v, allow_unicode=True), encoding="utf-8")
+    try:
+        _tr.load_config(_tr_root)
+        _tr_err = "沒有丟錯"
+    except ValueError as _e:
+        _tr_err = _k in str(_e)
+    acase(f"領域趨勢：設定的 {_k} 缺了或寫錯要丟錯並點名，不塞預設值", _tr_err, True)
+shutil.rmtree(_tr_root)
+
+# 畫面：基準與現在用不同的數字，圖上的兩個數字、兩條線的位置都要對得上計算。
+_tr_n = [30] * 18 + [12, 12, 12, 12]
+_tr_t = dict(name="甲", counts=_tr_n, rates=[c * 2.5 for c in _tr_n], peak=0, headlines=[], note=None,
+             line=[sum(_tr_n[k - 3:k + 1]) * 2.5 / 4 for k in range(3, 22)],
+             **_tr.classify(_tr_n, _tr_tot, _tr_cfg))
+_tr_pg = _rmod.build_lines([_EV1], {}, "now", dict(_tr_out, topics=[_tr_t], low=[True] + [False] * 21))
+_tr_top = 75 * 1.2
+acase("領域趨勢：畫面接上計算——兩個數字、基準虛線與走勢線的高度、22 根長條、漏抓的週空心",
+      [_tr_pg.count("<h1"), _tr_pg.count('height:') >= 22, _tr_pg.count("class=lo"),
+       f'<b class="bs" style="bottom:{75 / _tr_top * 100:.1f}%"><em>75</em>' in _tr_pg,
+       f'<b class="nw" style="bottom:{30 / _tr_top * 100:.1f}%"><em>30</em>' in _tr_pg,
+       f"{21.5 / 22 * 100:.2f},{100 - 30 / _tr_top * 100:.2f}" in _tr_pg,
+       "最近四週每千則標題有 30 則提到，3/22 以前是 75 則" in _tr_pg, "甲的討論少了六成" in _tr_pg],
+      [1, True, 1, True, True, True, True, True])
+
+# 三件正在推進的事：讀 repo 裡真的那一份，事件用造的補齊。
+_th_raw = _yaml.safe_load((Path(_HERE).parent / "_config" / "trend-threads.yaml").read_text("utf-8"))["threads"]
+_th_ev = [{"id": n["event"], "slug": "s", "date_display": n["event"][4:14],
+           "evidence": [{"url": "https://o.test/" + n["event"]}]} for t in _th_raw for n in t["nodes"]]
+_th_ok, _th_skip = _tr.load_threads(Path(_HERE).parent, _th_ev)
+acase("正在推進的事：每個節點都有日期與原文連結，都畫得出來",
+      [len(_th_ok), _th_skip, all(n["url"] and n["day"] for t in _th_ok for n in t["nodes"]),
+       [bool(_rmod.thread_block(t)) for t in _th_ok]], [3, [], True, [True] * 3])
+_th_lane = [(t, ln["name"]) for t in _th_ok if t["chart"] == "lanes" for ln in t["lanes"] if ln.get("gaps")]
+acase("正在推進的事：標題寫的天數就是圖上算出來的天數（節點改了、標題沒改，要紅）",
+      [[f"{g} 天" in t["title"] for g in _tr.lane_gaps(t, name)] for t, name in _th_lane], [[True, True]])
+acase("正在推進的事：官網印的日期跟 RSS 不同時用節點寫的那個，其餘照事件的日期",
+      [str(n["day"]) for n in _th_ok[0]["nodes"]][:2], ["2026-07-21", "2026-08-10"])
+_th_ok2, _th_skip2 = _tr.load_threads(Path(_HERE).parent, _th_ev[1:])
+acase("正在推進的事：有一個節點的事件被撤下，那一件整件不畫並說出是哪一則",
+      [len(_th_ok2), _th_ev[0]["id"] in "".join(_th_skip2)], [2, True])
+acase("正在推進的事：事件的日期或原文網址壞掉時那一件不畫，不丟例外把整晚的渲染卡住",
+      [len(_tr.load_threads(Path(_HERE).parent, [dict(_th_ev[0], **bad), *_th_ev[1:]])[0]) for bad in
+       ({"date_display": ""}, {"date_display": "昨天"}, {"evidence": [{"url": ""}]},
+        {"evidence": [{"url": "javascript:alert(1)"}]})], [2, 2, 2, 2])
+
 # ── 鑑別線與頁首不得講同一句話 ────────────────────────────────
 # 版面鑑別線接手了「這一版收什麼」之後，hero 的副標就是同一句話的第二份。
 # 四頁各印兩份，改一邊另一邊分岔——這個 repo 抓過很多次的形狀，換到文案上。
