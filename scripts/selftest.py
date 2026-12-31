@@ -10483,7 +10483,7 @@ _tr_root = Path(_tr_tmp.mkdtemp())
 (_tr_root / "_config").mkdir()
 _tr_small = dict(_tr_cfg, sources=["src-a"], topics=[
     {"name": "OpenAI", "pattern": "openai",
-     "note": {"written": "2026-06-09", "tag": "人寫的", "text": "t",
+     "note": {"written": "2026-06-09", "tag": "人寫的", "text": "人寫的那句話",
               "marks": [{"date": "2026-01-20", "label": "m"}]}},
     {"name": "寫程式", "pattern": r"\bcode\b", "needs_ai": True}])
 (_tr_root / "_config" / "trends.yaml").write_text(_yaml.safe_dump(_tr_small, allow_unicode=True), encoding="utf-8")
@@ -10557,6 +10557,8 @@ _tr_old_h = _rmod.trend_figure(_tr_old, _tr_out, "mid")
 acase("領域趨勢：過期的註記畫出來是規則的句子，加高峰標註與原文",
       [x in _tr_old_h for x in ("人寫的", "最近四週每千則標題有", 'class="tv-mk', "https://o.test/a")],
       [False, True, True, True])
+acase("領域趨勢：沒有明顯變化的小圖不畫高峰標註（那裡沒有原文連結，標註不能沒有出處）",
+      ['class="tv-mk' in _rmod.trend_chart(_tr_old, _tr_out, z) for z in ("sm", "mid")], [False, True])
 acase("領域趨勢：語料不到 22 週就不畫，不拿短的窗口充數（基準變短，每個話題都會看起來在變）",
       [_tr_build(22 * 7 - 1)["ready"],
        "話題走勢還畫不出來" in _rmod.build_lines([_EV1], {}, "now", {"ready": False, "weeks": 22})], [False, True])

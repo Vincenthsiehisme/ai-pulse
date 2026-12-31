@@ -20,7 +20,7 @@ threads:
       - {event: evt-2026-11-05-390f13, label: GPT‑6, lane: GPT Cyber, mark: '6'}
       - {event: evt-2026-12-21-f6899e, label: GPT‑6.2, lane: GPT Cyber, mark: '6.2'}
     why: 能找漏洞的模型也能拿來攻擊，所以兩家都先決定誰能用。
-    now: OpenAI 8 月到 12 月出了三版，都要先通過審核才能用。Google 兩版公布的對象，也限於政府與它認可的防守方。
+    now: OpenAI 8 月到 12 月出了三版，都要先通過審核才能用。Google 兩版也限定資格，對象是政府與它認可的防守方。
     unknown: 官方給了不少成效數字，有自己測的，也有外部測的。這五版的公告都沒有給誤報率。
     asking: 誤報率、更多第三方測試、審核實際看什麼。
     source: Google 與 OpenAI 的官方文章

@@ -4759,3 +4759,11 @@ mutations:
     replace: "if note:"
     survives: false
     why: ""
+
+  - id: M587
+    title: "沒有明顯變化的小圖照畫高峰標註（標註沒有原文可以點）"
+    file: pulse-render.py
+    find: "if size != \"sm\" else []:"
+    replace: "if True else []:"
+    survives: false
+    why: ""

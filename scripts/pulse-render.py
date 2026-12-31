@@ -1432,7 +1432,7 @@ def trend_chart(t, d, size):
                  f'每千則 {rate:.0f} 則{low}"></i>')
     pts = " ".join(f"{(i + 3.5) / n * 100:.2f},{100 - v / top * 100:.2f}" for i, v in enumerate(t["line"]))
     marks = ""
-    for m in (t["note"] or {}).get("marks") or []:
+    for m in ((t["note"] or {}).get("marks") or []) if size != "sm" else []:   # 小圖沒有地方放原文，不畫
         i = (m["day"] - d["start"]).days // 7
         side = " l" if i < n * .2 else " r" if i > n * .65 else ""
         marks += (f'<span class="tv-mk{side}" style="left:{(i + .5) / n * 100:.1f}%;'
