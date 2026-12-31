@@ -1,56 +1,57 @@
 # 領域趨勢頁下半的「三件正在推進的事」。規格 references/trends.md〈三件正在推進的事〉。
 # 節點只寫事件 id：日期、原文連結都從那則已發布事件取，這裡不重打一份。
+# 只有官網印的日期跟 RSS 給的不同時才寫 date，以官網為準。
 # 換一件、改文字、改圖上的節點都走 PR。文字寫的是 written 那天看到的樣子。
+# 「沒寫」「第一家」這種話，要讀過每一篇原文全文才准寫；RSS 摘要沒提不等於原文沒寫。
 threads:
   - id: cyber-models
     title: OpenAI 的資安模型，改版間隔從 87 天縮到 46 天
     chart: lanes
     written: '2026-12-31'
+    caption: 圓點是推出的日子。每一版都限定對象。
     lanes:
       - {name: Gemini Cyber}
       - {name: GPT Cyber, gaps: true}
-    filled: 寫明限定對象
-    hollow: 沒寫開放條件
     nodes:
-      - {event: evt-2026-07-17-484ed7, label: Gemini 3.5, lane: Gemini Cyber, mark: '3.5'}
-      - {event: evt-2026-08-10-f81fd9, label: GPT‑5.6, lane: GPT Cyber, mark: '5.6', filled: true}
+      - {event: evt-2026-07-17-484ed7, label: Gemini 3.5, lane: Gemini Cyber, mark: '3.5', date: '2026-07-21'}
+      - {event: evt-2026-08-10-f81fd9, label: GPT‑5.6, lane: GPT Cyber, mark: '5.6'}
       - {event: evt-2026-09-02-d8edec, label: Gemini 3.8, lane: Gemini Cyber, mark: '3.8'}
       - {event: evt-2026-11-04-513b63, label: 上架 AWS 政府雲}
       - {event: evt-2026-11-05-390f13, label: GPT‑6, lane: GPT Cyber, mark: '6'}
-      - {event: evt-2026-12-21-f6899e, label: GPT‑6.2, lane: GPT Cyber, mark: '6.2', filled: true}
-    why: 能找漏洞的模型也能拿來攻擊。OpenAI 的做法是先決定誰能用。
-    now: OpenAI 五個月內出了三版。8 月與 12 月兩版只給部分對象，11 月那版沒寫開放條件。
-    unknown: 命中率與誤報率都還沒有看到數字。Google 兩版的開放對象也沒寫。
-    asking: 第三方測試結果、誰能申請、怎麼審核。
+      - {event: evt-2026-12-21-f6899e, label: GPT‑6.2, lane: GPT Cyber, mark: '6.2'}
+    why: 能找漏洞的模型也能拿來攻擊，所以兩家都先決定誰能用。
+    now: OpenAI 8 月到 12 月出了三版，都要先通過審核才能用。Google 兩版只給政府與它認可的防守方。
+    unknown: 官方給了不少成效數字，多半是自己測的。這五版的公告都沒有給誤報率。
+    asking: 誤報率、更多第三方測試、審核實際看什麼。
     source: Google 與 OpenAI 的官方文章
   - id: chatgpt-ads
-    title: ChatGPT 廣告十週內擴到 60 多國，再加 26 國
+    title: ChatGPT 廣告 10 月擴到 89 國，台灣在 9 月開放
     chart: bars
     written: '2026-12-31'
-    caption: 可以投放廣告的國家數。虛線是 10 月再加的 26 國，官方沒給新的總數。
+    caption: 每次公告新增的市場數。只列收錄到的公告，加起來不到 89。
     nodes:
-      - {event: evt-2026-08-11-5bb657, label: 開始測試}
+      - {event: evt-2026-08-11-5bb657, label: 英國等五國推出}
       - {event: evt-2026-08-18-481e91, label: 歐洲 31 個市場, mark: 歐洲 31, value: 31}
-      - {event: evt-2026-09-23-e55722, label: 東南亞與台灣, mark: 60 多國, value: 60}
-      - {event: evt-2026-10-21-dacc08, label: 再加 26 國, mark: 再加 26 國, value: 60, extra: 26}
+      - {event: evt-2026-09-23-e55722, label: 東南亞與台灣, mark: 亞洲 7, value: 7}
+      - {event: evt-2026-10-21-dacc08, label: 再加 26 國, mark: 再加 26, value: 26}
       - {event: evt-2026-11-12-578333, label: 經銷商}
-    why: OpenAI 說廣告用來支撐免費版。企業多了一個投放管道，台灣在 9 月開放。
-    now: 除了自己開放國家，也開始找經銷商在當地開票與服務。
-    unknown: 廣告會不會影響回答，還沒有看到獨立分析。
-    asking: 廣告營收多少。
+    why: OpenAI 說廣告用來支撐免費版。企業多了一個投放管道。
+    now: 2 月先在美國測試，9 月下旬超過 60 國，10 月到 89 國。11 月找了經銷商，在 44 國提供當地開票與服務。
+    unknown: OpenAI 說廣告不影響回答，我們還沒有看到獨立分析。
+    asking: 廣告營收。OpenAI 只說 8 月底時，換算一年約 10 億美元。
     source: 只有 OpenAI 的說法
   - id: ai-code-review
-    title: AI 審程式碼，12 月出現第一家讓它放行
+    title: AI 審程式碼，已有兩家讓低風險的改動直接過關
     chart: stages
     written: '2026-12-31'
-    caption: 越後面，AI 做的決定越多。四家是不同的公司，不是同一家一步步走過來。
+    caption: 黑底是 AI 可以放行。四家是不同的公司，不是同一家一步步走過來。
     nodes:
       - {event: evt-2026-09-11-d17d90, label: Cognition, mark: 測試自己寫的}
       - {event: evt-2026-11-02-54a2cc, label: Qodo, mark: 送審前抓錯}
-      - {event: evt-2026-11-09-2d53d5, label: CodeRabbit, mark: 審查}
-      - {event: evt-2026-12-15-0593f5, label: Meesho, mark: 放行低風險的, filled: true}
-    why: 四家做的事不同，還不能當成產業趨勢，先列為值得追的新案例。
-    now: 收錄的案例裡，只有 Meesho 讓 AI 直接放行。
-    unknown: 「低風險」怎麼判定，以及出錯由誰負責。
-    asking: 漏判率、有沒有第二家跟進。
+      - {event: evt-2026-11-09-2d53d5, label: CodeRabbit, mark: 自家低風險的自動出貨, filled: true}
+      - {event: evt-2026-12-15-0593f5, label: Meesho, mark: 低風險的自動核准, filled: true}
+    why: 四家做的事不同，還不能當成產業趨勢，先列為值得追的案例。
+    now: CodeRabbit 讓自己公司低風險的改動自動出貨。Meesho 自動核准低風險、而且留言都已解決的改動。
+    unknown: 「低風險」怎麼判定，出錯由誰負責，兩篇都沒寫。
+    asking: 漏判率，以及放行後出過什麼錯。
     source: 都出自 OpenAI 的客戶案例

@@ -267,7 +267,8 @@ def _usable(event) -> bool:
 
 
 def load_threads(vault: Path, events) -> tuple[list[dict], list[str]]:
-    """→ (可以畫的, 不能畫的理由)。節點的日期與原文連結從已發布事件取。
+    """→ (可以畫的, 不能畫的理由)。節點的日期與原文連結從已發布事件取；
+    節點自己寫了 `date` 的用它（官網印的日期跟 RSS 不同）。
 
     有一個節點的事件不在已發布清單裡（被撤下、改了 id），那一件整件不畫、把理由
     回給呼叫端印出來。少一個點照畫的話，「間隔從 87 天縮到 46 天」這種標題會對不上圖。
@@ -288,7 +289,7 @@ def load_threads(vault: Path, events) -> tuple[list[dict], list[str]]:
         nodes = []
         for n in t["nodes"]:
             e = by_id[n["event"]]
-            nodes.append(dict(n, day=date.fromisoformat(e["date_display"]), slug=e["slug"],
+            nodes.append(dict(n, day=date.fromisoformat(n.get("date") or e["date_display"]), slug=e["slug"],
                               url=e["evidence"][0]["url"]))
         ok.append(dict(t, nodes=sorted(nodes, key=lambda n: n["day"])))
     return ok, skipped

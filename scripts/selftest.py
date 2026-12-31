@@ -10592,6 +10592,8 @@ acase("正在推進的事：每個節點都有日期與原文連結，都畫得�
 _th_lane = [(t, ln["name"]) for t in _th_ok if t["chart"] == "lanes" for ln in t["lanes"] if ln.get("gaps")]
 acase("正在推進的事：標題寫的天數就是圖上算出來的天數（節點改了、標題沒改，要紅）",
       [[f"{g} 天" in t["title"] for g in _tr.lane_gaps(t, name)] for t, name in _th_lane], [[True, True]])
+acase("正在推進的事：官網印的日期跟 RSS 不同時用節點寫的那個，其餘照事件的日期",
+      [str(n["day"]) for n in _th_ok[0]["nodes"]][:2], ["2026-07-21", "2026-08-10"])
 _th_ok2, _th_skip2 = _tr.load_threads(Path(_HERE).parent, _th_ev[1:])
 acase("正在推進的事：有一個節點的事件被撤下，那一件整件不畫並說出是哪一則",
       [len(_th_ok2), _th_ev[0]["id"] in "".join(_th_skip2)], [2, True])

@@ -424,14 +424,12 @@ p.lead{color:var(--muted);font-size:var(--fs-md);margin:0}
 .tv-lane{display:grid;grid-template-columns:112px 1fr;align-items:center}.tv-lane>span{font-size:var(--fs-sm);font-weight:600}
 .tv-lane>div{position:relative;height:62px;border-bottom:1px solid var(--border)}.tv-lane.ax>div{height:24px;border:0}
 .tv-pt{position:absolute;top:20px;display:grid;justify-items:center;transform:translateX(-50%);line-height:1.5}
-.tv-pt i,.tv-key i{width:14px;height:14px;flex:none;border:2px solid var(--text);border-radius:50%;background:var(--canvas)}
-.tv-pt.on i,.tv-key i.on{background:var(--text)}.tv-pt em,.tv-gap em{font-style:normal;font-size:var(--fs-sm)}
+.tv-pt i{width:14px;height:14px;border-radius:50%;background:var(--text)}.tv-pt em,.tv-gap em{font-style:normal;font-size:var(--fs-sm)}
 .tv-gap{position:absolute;top:26px;border-top:2px solid var(--text);text-align:center}
 .tv-gap em{position:absolute;left:0;right:0;bottom:3px;font-weight:600;line-height:1.2}
-.tv-key{display:flex;align-items:center;gap:6px;margin:6px 0 0;color:var(--muted);font-size:var(--fs-sm)}.tv-key i+i,.tv-key i:nth-of-type(2){margin-left:12px}
 .tv-bars{position:relative;height:166px;border-bottom:1px solid var(--text)}
 .tv-bar{position:absolute;bottom:0;display:flex;flex-direction:column;width:44px}.tv-bar i{background:var(--text)}
-.tv-bar u{border:2px dashed var(--text);margin-bottom:2px}.tv-bar em{margin-bottom:3px;font-style:normal;font-size:var(--fs-sm);white-space:nowrap;line-height:1.3}
+.tv-bar em{margin-bottom:3px;font-style:normal;font-size:var(--fs-sm);white-space:nowrap;line-height:1.3}
 .tv-stg{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin:0;padding:0;list-style:none}
 .tv-stg li{display:grid;align-content:space-between;min-height:112px;padding:10px 12px;border:2px solid var(--text);line-height:1.4}
 .tv-stg li.on{background:var(--text);color:var(--canvas)}.tv-stg small{font-size:var(--fs-sm)}
@@ -1492,10 +1490,9 @@ def thread_chart(t):
         return f'<ol class="tv-stg">{cells}</ol><p class="tv-note">{esc(t["caption"])}</p>'
     axis = _month_axis(start, end)
     if t["chart"] == "bars":
-        top = max(n["value"] + n.get("extra", 0) for n in nodes if n.get("value"))
+        top = max(n["value"] for n in nodes if n.get("value"))
         bars = "".join(
             f'<div class="tv-bar" style="left:{x(n["day"]):.1f}%"><em>{esc(n["mark"])}</em>'
-            + (f'<u style="height:{n["extra"] / top * 130:.0f}px"></u>' if n.get("extra") else "")
             + f'<i style="height:{n["value"] / top * 130:.0f}px"></i></div>' for n in nodes if n.get("value"))
         return f'<p class="tv-note">{esc(t["caption"])}</p><div class="tv-bars">{bars}</div>{axis}'
     lanes = ""
@@ -1507,11 +1504,11 @@ def thread_chart(t):
                 f'<span class="tv-gap" style="left:{x(a["day"]):.1f}%;width:{x(b["day"]) - x(a["day"]):.1f}%">'
                 f'<em>{g} 天</em></span>'
                 for a, b, g in zip(pts, pts[1:], trends_lib.lane_gaps(t, lane["name"])))
-        dots = "".join(f'<span class="tv-pt{" on" if n.get("filled") else ""}" style="left:{x(n["day"]):.1f}%">'
+        dots = "".join(f'<span class="tv-pt" style="left:{x(n["day"]):.1f}%">'
                        f'<i></i><em>{esc(n["mark"])}</em></span>' for n in pts)
         lanes += f'<div class="tv-lane"><span>{esc(lane["name"])}</span><div>{gaps}{dots}</div></div>'
     return (f'{lanes}<div class="tv-lane ax"><span></span>{axis}</div>'
-            f'<p class="tv-key"><i class="on"></i>{esc(t["filled"])}<i></i>{esc(t["hollow"])}</p>')
+            f'<p class="tv-note">{esc(t["caption"])}</p>')
 
 
 def thread_block(t):

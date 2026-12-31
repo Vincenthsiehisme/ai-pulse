@@ -4735,3 +4735,11 @@ mutations:
     replace: "f''"
     survives: false
     why: ""
+
+  - id: M584
+    title: "節點寫了官網日期卻沒用上（頁上印出 RSS 給錯的那天）"
+    file: lib/trends.py
+    find: "n.get(\"date\") or e[\"date_display\"]"
+    replace: "e[\"date_display\"]"
+    survives: false
+    why: ""

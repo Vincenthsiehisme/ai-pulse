@@ -25,10 +25,10 @@ topics:
     note:
       written: '2026-12-31'
       tag: 10 月中降了一階
-      text: 9 月兩次高峰是 9/3 推出 GPT‑6 Astra 和 9/29 的 DevDay。10 月中降下來之後，一直在低檔。
-      marks: [{date: '2026-09-03', label: Astra}, {date: '2026-09-29', label: DevDay}]
+      text: 9 月兩次高峰是 9/4 推出 GPT‑6 Astra 和 9/29 的 DevDay。10 月中降下來之後，一直在低檔。
+      marks: [{date: '2026-09-04', label: Astra}, {date: '2026-09-29', label: DevDay}]
       links:
-        - {label: 9/3 GPT‑6 Astra, url: 'https://www.cnbc.com/2026/09/03/open-ai-astra-gpt-6-cyber.html'}
+        - {label: 9/4 GPT‑6 Astra, url: 'https://www.cnbc.com/2026/09/03/open-ai-astra-gpt-6-cyber.html'}
         - {label: 9/29 DevDay, url: 'https://www.theverge.com/ai-artificial-intelligence/1001681/openai-devday-2026-biggest-news-announcements'}
   - name: 開放權重模型
     pattern: 'open.?weights?|(?:open.?source).*(?:model|AI|LLM)|(?:model|AI|LLM).*open.?source|local (?:AI|LLM|model)|local(?:ly)?.*LLM'
@@ -49,7 +49,7 @@ topics:
       marks: [{date: '2026-11-12', label: 執行長離任}]
       links:
         - {label: 11/12 離任, url: 'https://apnews.com/article/nvidia-megaspeed-china-singapore-huang-5403f152a601cf82ce939f1d24fffa0f'}
-        - {label: 11/24 復職, url: 'https://arstechnica.com/ai/2026/11/jensen-huang-reinstated-as-nvidia-ceo-board-chair/'}
+        - {label: 11/23 復職, url: 'https://arstechnica.com/ai/2026/11/jensen-huang-reinstated-as-nvidia-ceo-board-chair/'}
   - name: 中國模型
     pattern: 'DeepSeek|Qwen|Kimi|Moonshot|\bGLM|Alibaba|MiniMax|Chinese AI'
     note:
