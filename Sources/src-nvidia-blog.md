@@ -16,7 +16,7 @@ license_note: "titles + links only"
 endpoint: "https://blogs.nvidia.com/feed/"
 robots_checked_day: "2026-12-27"
 first_fetch_at: "2026-07-23"
-last_observed_day: "2026-12-30"
+last_observed_day: "2026-12-31"
 items_observed: 176
 events_bound: 170
 events_published: 163

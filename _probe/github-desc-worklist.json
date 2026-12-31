@@ -1,434 +1,162 @@
 [
   {
-    "full_name": "LeoBernazzoli/co-op",
-    "desc": "Catch the merge conflict before your coding agent writes it. Plugin for teams on Claude Code, Codex and other coding agents, with a small relay your team runs.",
-    "language": "JavaScript",
-    "topics": [
-      "agent-coordination",
-      "agentic-coding",
-      "ai-agents",
-      "ai-coding-agents",
-      "claude-code",
-      "claude-code-hooks"
-    ],
-    "stars": 845,
-    "url": "https://github.com/LeoBernazzoli/co-op",
-    "stale_zh": null
-  },
-  {
-    "full_name": "wellmade-play/deepseek-jailbreak-proxy",
-    "desc": "Jailbreak proxy for DeepSeek V4.1 Flash 1214 — OpenAI-compatible local proxy with refusal detection, retry pipeline, and opencode support.",
+    "full_name": "DeadInternetStudios/wet-pixels",
+    "desc": "Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-time 3D lighting and weather in Godot.",
     "language": "Python",
     "topics": [
-      "deepseek",
-      "jailbreak",
-      "llm",
-      "openai-compatible",
-      "opencode",
-      "proxy"
-    ],
-    "stars": 491,
-    "url": "https://github.com/wellmade-play/deepseek-jailbreak-proxy",
-    "stale_zh": null
-  },
-  {
-    "full_name": "sherwinvishesh/bungee",
-    "desc": "The open-source desktop agent you can rewind. Say the job, watch it done in your apps, snap it back.",
-    "language": "TypeScript",
-    "topics": [
-      "accessibility",
-      "ai-agent",
-      "ai-agents",
-      "anthropic",
-      "automation",
-      "claude-code"
-    ],
-    "stars": 856,
-    "url": "https://github.com/sherwinvishesh/bungee",
-    "stale_zh": null
-  },
-  {
-    "full_name": "realMatthewhsu/folkbench-mcp",
-    "desc": "Folkbench MCP 服务器（MCP Server）｜在 Claude Code、Codex、Cursor 和 VS Code 中查 AI API 中转站推荐与测评。GPT、Claude、Gemini 中转站哪个好？用中转测评工具按模型查中转站排名、可用率、首字延迟和降智检测记录。想找便宜中转站？按 Token 用量做中转站价格对比，查看 API 价格和预估费用。支持中转站比价、稳定性排行榜和成本排行榜。",
-    "language": "TypeScript",
-    "topics": [
+      "2d-graphics",
       "agent-skills",
-      "ai-api",
-      "api-pricing",
-      "api-relay",
-      "claude-api",
-      "claude-code"
-    ],
-    "stars": 963,
-    "url": "https://github.com/realMatthewhsu/folkbench-mcp",
-    "stale_zh": null
-  },
-  {
-    "full_name": "future-agi/trajectdb",
-    "desc": "Petabyte-scale Rust database for AI agent trajectories, voice/multimodal telemetry, 2000-attr wide traces, cognitive memory, MCP, and RLVR/evals.",
-    "language": "Rust",
-    "topics": [
       "ai-agents",
-      "clickhouse",
-      "database",
-      "mcp",
-      "multimodal",
-      "observability"
-    ],
-    "stars": 460,
-    "url": "https://github.com/future-agi/trajectdb",
-    "stale_zh": null
-  },
-  {
-    "full_name": "alesha-pro/Tundra",
-    "desc": "Ampere-first LLM inference engine.",
-    "language": "C++",
-    "topics": [
-      "ampere",
-      "cuda",
-      "gguf",
-      "inference",
-      "llm",
-      "local-ai"
-    ],
-    "stars": 449,
-    "url": "https://github.com/alesha-pro/Tundra",
-    "stale_zh": null
-  },
-  {
-    "full_name": "fournarin/claymation",
-    "desc": "Draw something and it comes alive in clay. A stop-motion clay kit for three.js, with a skill for your coding agent.",
-    "language": "JavaScript",
-    "topics": [
-      "agent-skills",
-      "claude-code",
-      "claude-skills",
-      "claymation",
-      "codex",
-      "creative-coding"
-    ],
-    "stars": 2094,
-    "url": "https://github.com/fournarin/claymation",
-    "stale_zh": null
-  },
-  {
-    "full_name": "naled1d07/metagpt",
-    "desc": "MetaGPT builds a multi-agent framework for software development teams, where role-based agents turn a one-line requirement into design docs and code, with a Windows workflow guide included.",
-    "language": "Rust",
-    "topics": [
-      "a2a-protocol",
-      "agilecoder",
-      "autogen",
-      "coze",
-      "crewai",
-      "dify"
-    ],
-    "stars": 577,
-    "url": "https://github.com/naled1d07/metagpt",
-    "stale_zh": null
-  },
-  {
-    "full_name": "chroy66/pgvector",
-    "desc": "Open-source vector similarity search for Postgres, from the pgvector project, adding vector columns and indexes for embeddings on Windows and Linux.",
-    "language": "Rust",
-    "topics": [
-      "embeddings",
-      "fastapi",
-      "gpt-3",
-      "gpt-35-turbo",
-      "langchain",
-      "ollama"
-    ],
-    "stars": 575,
-    "url": "https://github.com/chroy66/pgvector",
-    "stale_zh": null
-  },
-  {
-    "full_name": "dongsheikh27/google-adk",
-    "desc": "Google Adk is Google's open agent development kit for building AI agents across Windows and cloud runtimes, with tool calling and multi-agent orchestration built in.",
-    "language": "Rust",
-    "topics": [
-      "a2a",
-      "adk",
-      "adk-python",
-      "adk-web",
-      "agent-development-kit",
-      "alternative-to-google-adk"
-    ],
-    "stars": 568,
-    "url": "https://github.com/dongsheikh27/google-adk",
-    "stale_zh": null
-  },
-  {
-    "full_name": "rawilliams486/langfuse-evals",
-    "desc": "Runs LLM evaluations, scores and experiment comparisons across prompts and datasets with Langfuse Evals.",
-    "language": "Rust",
-    "topics": [
-      "beginner-langfuse-evals",
-      "developer-tools",
-      "evals",
-      "genai",
-      "langfuse",
-      "langfuse-alternative"
-    ],
-    "stars": 569,
-    "url": "https://github.com/rawilliams486/langfuse-evals",
-    "stale_zh": null
-  },
-  {
-    "full_name": "labsdigital95/cherry-audio-voltage-modular-ignite",
-    "desc": "For modular synth newcomers, Cherry Audio Voltage Modular Ignite is the Windows app that gives you a rack of virtual modules for patching and playing sounds.",
-    "language": "Rust",
-    "topics": [
-      "android",
-      "cdc",
-      "cherry",
-      "cherry-audio-voltage",
-      "cherry-audio-voltage-modular",
-      "cherry-audio-voltage-modular-desktop"
-    ],
-    "stars": 577,
-    "url": "https://github.com/labsdigital95/cherry-audio-voltage-modular-ignite",
-    "stale_zh": null
-  },
-  {
-    "full_name": "Ilhamyildiz62/make-mcp",
-    "desc": "Make Mcp; MCP server toolkit for the Windows desktop; tool schema generation, stdio transport and resource routing. Developers building Model Context Protocol integrations.",
-    "language": "Rust",
-    "topics": [
-      "agents",
-      "codex",
-      "cursor",
-      "developer-tools",
-      "gemini",
-      "make"
-    ],
-    "stars": 569,
-    "url": "https://github.com/Ilhamyildiz62/make-mcp",
-    "stale_zh": null
-  },
-  {
-    "full_name": "joungminsung/OpenPhoneUse",
-    "desc": "Open-source AI phone agent for Android: it reads the screen, taps, types and switches apps for you. Works with ChatGPT, Claude, Gemini, Grok and OpenAI-compatible servers. No PC, root or ADB.",
-    "language": "Kotlin",
-    "topics": [
-      "accessibility-service",
-      "agentic-ai",
-      "ai-agent",
-      "android",
-      "android-agent",
-      "android-automation"
-    ],
-    "stars": 329,
-    "url": "https://github.com/joungminsung/OpenPhoneUse",
-    "stale_zh": null
-  },
-  {
-    "full_name": "LiteLoaderCC/LiteloaderCC",
-    "desc": "轻量简洁的Claude Code桌面端插件框架，内置反检测插件。Fuck Claude! (╬▔皿▔)╯",
-    "language": "JavaScript",
-    "topics": [
-      "anthropic",
-      "anthropic-claude",
-      "claude",
-      "claude-code",
-      "network",
-      "network-analysis"
-    ],
-    "stars": 3347,
-    "url": "https://github.com/LiteLoaderCC/LiteloaderCC",
-    "stale_zh": null
-  },
-  {
-    "full_name": "TargetZero1/paperbat",
-    "desc": "Free, offline PDF editor built in pure Rust. 7.23 MB desktop app (Tauri + Leptos WASM), 46-command CLI, and 44-tool sandboxed MCP server.",
-    "language": "Rust",
-    "topics": [
-      "adobe-acrobat",
-      "adobe-acrobat-alternative",
-      "cli",
-      "cross-platform",
-      "desktop-app",
-      "hayro"
-    ],
-    "stars": 1482,
-    "url": "https://github.com/TargetZero1/paperbat",
-    "stale_zh": "純 Rust 免費離線 PDF 編輯器，含桌面版、36 指令 CLI、沙箱 MCP server"
-  },
-  {
-    "full_name": "jacquelineflores1998/cherry-audio-synth-stack-4",
-    "desc": "Stacks and layers modular synthesizer emulations with preset browsing and MIDI mapping in Cherry Audio Synth Stack 4.",
-    "language": "Rust",
-    "topics": [
-      "alternative-to-cherry-audio-synth-stack",
-      "android",
-      "cherry",
-      "cherry-audio-synth-stack",
-      "cherry-audio-synth-stack-advanced-tutorial",
-      "cherry-audio-synth-stack-basics"
-    ],
-    "stars": 580,
-    "url": "https://github.com/jacquelineflores1998/cherry-audio-synth-stack-4",
-    "stale_zh": null
-  },
-  {
-    "full_name": "DeployNet552/privategpt",
-    "desc": "PrivateGPT is a local question-answering tool that lets you chat with your own documents without sending data to the cloud.",
-    "language": "Rust",
-    "topics": [
-      "embeddings",
-      "gpt",
-      "gpt-3",
-      "langchain",
-      "llama-2",
-      "localai"
-    ],
-    "stars": 576,
-    "url": "https://github.com/DeployNet552/privategpt",
-    "stale_zh": null
-  },
-  {
-    "full_name": "pixeldev52/redis-vector",
-    "desc": "Indexes and queries vector embeddings alongside JSON and hash data directly in Redis Vector.",
-    "language": "Rust",
-    "topics": [
-      "beginner-redis-vector",
-      "cache",
-      "embeddings",
-      "go",
-      "in-memory",
-      "key-value"
-    ],
-    "stars": 570,
-    "url": "https://github.com/pixeldev52/redis-vector",
-    "stale_zh": null
-  },
-  {
-    "full_name": "Mukicheung/SymHost",
-    "desc": "Your Personal AI Operating System: AI Town Desktop & iOS 26 Liquid Glass Cockpit, 3-Pane Concurrent Agent Workbench & Local SQLite FTS5 Memory · 个人 AI 系统：AI 小镇多机与随身总控、三栏并发工作台与跨模型长期记忆库",
-    "language": "Swift",
-    "topics": [
-      "agent-memory",
-      "ai-agent",
-      "ai-tools",
-      "antigravity",
+      "aseprite",
       "claude-code",
       "codex"
     ],
-    "stars": 330,
-    "url": "https://github.com/Mukicheung/SymHost",
+    "stars": 3739,
+    "url": "https://github.com/DeadInternetStudios/wet-pixels",
     "stale_zh": null
   },
   {
-    "full_name": "malhotrawesley/smolagents",
-    "desc": "Smolagents is a lightweight Python library for building code-writing AI agents. Supports sandboxed code execution, multi-step tool calling and model-agnostic LLM backends, with Windows support.",
-    "language": "Rust",
+    "full_name": "thom-heinrich/piratecontextprotocol",
+    "desc": "New Release: Freebotter - give your free Chatbot features other pay for: Terminal, Screenshare, inf. Uploads, Memory and much more. Based on PCP: A link is all you need to connect your LLM to anything you control. That's the premise behind PCP (Pirate Context Protocol). Created by Thom Heinrich.",
+    "language": "Python",
     "topics": [
-      "12-factor-agents",
-      "autogen",
-      "course",
-      "crewai",
-      "deepseek-r1",
-      "evals"
-    ],
-    "stars": 569,
-    "url": "https://github.com/malhotrawesley/smolagents",
-    "stale_zh": null
-  },
-  {
-    "full_name": "arkady7173/google-genkit",
-    "desc": "Google Genkit is an open source AI framework for building generative app flows. Supports TypeScript and Go SDKs, plugin model providers and local dev UI on Windows.",
-    "language": "Rust",
-    "topics": [
-      "agents",
-      "alternative-to-google-genkit",
-      "beginner-google-genkit",
-      "embedders",
-      "genkit",
-      "genkit-plugin"
-    ],
-    "stars": 566,
-    "url": "https://github.com/arkady7173/google-genkit",
-    "stale_zh": null
-  },
-  {
-    "full_name": "sherwinvishesh/clara",
-    "desc": "Project management for software teams that work with coding agents. The board is Markdown in your repo; people use a CLI and a web board, agents use MCP.",
-    "language": "TypeScript",
-    "topics": [
-      "agile",
+      "agent-to-agent",
       "ai-agents",
-      "claude-code",
-      "cli",
-      "codex",
-      "coding-agents"
+      "capability-urls",
+      "hypermedia",
+      "llm",
+      "mcp"
     ],
-    "stars": 1812,
-    "url": "https://github.com/sherwinvishesh/clara",
-    "stale_zh": null
+    "stars": 2163,
+    "url": "https://github.com/thom-heinrich/piratecontextprotocol",
+    "stale_zh": "PCP (Pirate Context Protocol)：一條連結就讓 LLM 連上你控制的任何東西"
   },
   {
-    "full_name": "waw666waw666/RegisterHub",
-    "desc": "万能注册机模板 — 注册一切 | Universal account registration automation framework with an AI agent",
-    "language": "TypeScript",
+    "full_name": "Aenvo/MuseLink",
+    "desc": "MuseLink extends what Muse can do on your own computers: dispatch tasks to local coding agents with pre-review, mobile approval, and Git-evidence verification, run or schedule sandboxed commands, and govern multiple devices — via Muse's official connector, without ever touching your account.",
+    "language": "Rust",
     "topics": [
-      "account-registration",
-      "ai-agent",
-      "anti-bot",
-      "automation",
-      "browser-automation",
-      "captcha"
+      "access-control",
+      "agent-orchestration",
+      "cloudflare-tunnel",
+      "command-execution",
+      "desktop-app",
+      "file-access"
     ],
-    "stars": 1020,
-    "url": "https://github.com/waw666waw666/RegisterHub",
+    "stars": 1036,
+    "url": "https://github.com/Aenvo/MuseLink",
+    "stale_zh": "擴充 Muse：派任務給本機 coding agent 並審查 Git 證據，跑沙箱指令、管多裝置"
+  },
+  {
+    "full_name": "langbot-app/LangBot",
+    "desc": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、Knowledge、Plugins / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT Astra), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
+    "language": "Python",
+    "topics": [
+      "agent",
+      "coze",
+      "deepseek",
+      "dify",
+      "dingtalk",
+      "discord"
+    ],
+    "stars": 28279,
+    "url": "https://github.com/langbot-app/LangBot",
     "stale_zh": null
   },
   {
-    "full_name": "blotato/contentskills",
-    "desc": "Content Skills for AI Agents: create videos, edit videos, full video editor, write scripts, 1000+ effects, post to social media, and create DM automations. Ready-to-deploy whitelabel for your agency & SaaS.",
-    "language": "JavaScript",
+    "full_name": "onehumanbeing/esp32-iphone-agent",
+    "desc": "Let Claude Code, Codex or any AI agent control a real iPhone or Android phone. No Mac, no jailbreak; Manina CLI on Windows or Mac needs no board, or use a $7 ESP32 board (AirPlay eyes, USB/Bluetooth HID hands).",
+    "language": "Swift",
+    "topics": [
+      "ai-agent",
+      "airplay",
+      "claude-code",
+      "claude-code-iphone",
+      "computer-use",
+      "esp32"
+    ],
+    "stars": 6677,
+    "url": "https://github.com/onehumanbeing/esp32-iphone-agent",
+    "stale_zh": null
+  },
+  {
+    "full_name": "lymvista/DeskDive",
+    "desc": "Native Rust alternative to OpenAI Skydive (<= 25 MiB) for Linux, macOS & Windows. <6 ms capture, MCP for coding agents, instant takeover, any model.",
+    "language": "Rust",
+    "topics": [
+      "claude-code",
+      "codex",
+      "computer-use",
+      "computer-use-agent",
+      "deepseek",
+      "desktop-agent"
+    ],
+    "stars": 7457,
+    "url": "https://github.com/lymvista/DeskDive",
+    "stale_zh": null
+  },
+  {
+    "full_name": "fahniazz/shorts-studio-skills",
+    "desc": "Agent skills for Claude Code, Codex and Gemini CLI to create vertical shorts with 3D animation, Minecraft stories and word-synced captions using Remotion and three.js.",
+    "language": "TypeScript",
     "topics": [
       "agent-skills",
-      "ai-video-editing",
+      "animation",
       "claude-code",
       "claude-skills",
       "codex",
-      "video-editor"
+      "gemini-cli"
     ],
-    "stars": 1382,
-    "url": "https://github.com/blotato/contentskills",
+    "stars": 1375,
+    "url": "https://github.com/fahniazz/shorts-studio-skills",
     "stale_zh": null
   },
   {
-    "full_name": "jyotisidorov/haystack-ai",
-    "desc": "Haystack AI is a desktop search tool that indexes your local documents and email so you can find anything with a plain-language query.",
+    "full_name": "weavon/weavon",
+    "desc": "Drop-in Pandoc 3.15 replacement in safe Rust. 67 input and 86 output formats, Lua 5.4, citeproc, built-in PDF engine, RAG chunker, diff, lint, and WebAssembly.",
     "language": "Rust",
     "topics": [
-      "agent-framework",
-      "api",
-      "findmy",
-      "genai",
-      "haystack",
-      "haystack-ai"
+      "better-pandoc",
+      "citeproc",
+      "document-converter",
+      "docx",
+      "drop-in-replacement",
+      "epub"
     ],
-    "stars": 570,
-    "url": "https://github.com/jyotisidorov/haystack-ai",
-    "stale_zh": null
+    "stars": 1450,
+    "url": "https://github.com/weavon/weavon",
+    "stale_zh": "用 safe Rust 寫的 Pandoc 3.14 替代品，支援 56 種輸入、83 種輸出格式"
   },
   {
-    "full_name": "am0reno/lepton-ai",
-    "desc": "Serves and scales open-source LLM models with built-in fine-tuning, tooling and cloud deployment in Lepton AI.",
-    "language": "Rust",
+    "full_name": "AtomicBot-ai/Atomic-Chat",
+    "desc": "Atomic is a Local AI app and inference engine for agents. Run open-weight LLMs locally — private, 100% offline on your computer. QWEN. DeepSeek. Gemma. Muse",
+    "language": "TypeScript",
     "topics": [
-      "arc",
-      "cloud",
-      "cnn",
-      "desktop-client",
-      "flir-lepton",
-      "gists"
+      "chatgpt",
+      "deepseek",
+      "desktop-app",
+      "gguf",
+      "llamacpp",
+      "llm"
     ],
-    "stars": 564,
-    "url": "https://github.com/am0reno/lepton-ai",
+    "stars": 5253,
+    "url": "https://github.com/AtomicBot-ai/Atomic-Chat",
+    "stale_zh": "給 agent 用的本機 AI 應用與推論引擎，100% 離線執行開放權重 LLM"
+  },
+  {
+    "full_name": "bubugx/lumo",
+    "desc": "Lumo · 本地优先的 AI 工作台，支持 Agent 协作、插件扩展与私有部署",
+    "language": "TypeScript",
+    "topics": [
+      "a2a",
+      "agentic-ai",
+      "ai-agents",
+      "ai-workspace",
+      "claude-code",
+      "codex"
+    ],
+    "stars": 1006,
+    "url": "https://github.com/bubugx/lumo",
     "stale_zh": null
   }
 ]

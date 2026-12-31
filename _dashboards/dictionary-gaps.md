@@ -1,11 +1,11 @@
 ---
-generated_day: '2026-12-30'
+generated_day: '2026-12-31'
 generator: scripts/pulse-dictionary-gaps.py
 ---
 
 # 字典補漏候選（跨天累積）
 
-語料範圍：**151 天**（2026-07-24 … 2026-12-30），去重後 **9866** 列。
+語料範圍：**152 天**（2026-07-24 … 2026-12-31），去重後 **9908** 列。
 晉升門檻：跨 ≥2 來源、≥3 次（`gate.yaml` 的 `clustering.unknown_entity`，與 `_probe/<日>/report.md`
 的當班區塊讀同一份）。
 
@@ -17,18 +17,18 @@ generator: scripts/pulse-dictionary-gaps.py
 
 | 候選 | 次數 | 來源數 |
 |---|---|---|
-| Show HN | 307 | 2 |
-| Apple | 198 | 7 |
+| Show HN | 309 | 2 |
+| Apple | 199 | 7 |
 | Amazon | 169 | 7 |
 | Jensen Huang | 100 | 7 |
-| Here | 98 | 9 |
+| Here | 99 | 9 |
 | There | 92 | 10 |
-| LLMs | 82 | 14 |
+| LLMs | 83 | 14 |
 | CEO | 82 | 7 |
 | LLM | 81 | 13 |
 | They | 79 | 9 |
+| After | 79 | 6 |
 | China | 77 | 9 |
-| After | 77 | 6 |
 | September | 75 | 8 |
 | U.S | 75 | 8 |
 | One | 75 | 11 |
@@ -38,7 +38,7 @@ generator: scripts/pulse-dictionary-gaps.py
 | October | 65 | 8 |
 | Linux | 64 | 6 |
 | Huang | 61 | 6 |
-| With | 59 | 10 |
+| With | 60 | 10 |
 | Pro | 59 | 9 |
 | When | 57 | 13 |
 | Python | 56 | 5 |
@@ -50,26 +50,26 @@ generator: scripts/pulse-dictionary-gaps.py
 | AI-generated | 49 | 9 |
 | Ask HN | 49 | 2 |
 | AI-powered | 48 | 10 |
+| These | 47 | 8 |
 | July | 46 | 10 |
-| These | 46 | 8 |
 | SpaceX | 45 | 9 |
 | Astra | 45 | 7 |
 | Last | 44 | 7 |
 | Best Buy | 43 | 2 |
 | IPO | 42 | 9 |
 | Tuesday | 41 | 7 |
+| Opus | 41 | 7 |
 | Wednesday | 40 | 5 |
 | Learn | 40 | 6 |
-| Opus | 40 | 7 |
 | API | 40 | 6 |
 | Building | 39 | 14 |
 | Monday | 38 | 7 |
+| December | 38 | 7 |
+| Mac | 38 | 5 |
 | While | 38 | 5 |
 | YouTube | 38 | 7 |
 | August | 38 | 8 |
 | Europe | 37 | 9 |
-| December | 37 | 7 |
-| Mac | 37 | 5 |
 | Elon Musk | 37 | 5 |
 | Research | 36 | 8 |
 | June | 35 | 7 |
@@ -93,7 +93,7 @@ generator: scripts/pulse-dictionary-gaps.py
 | Tags | 56 | src-kol-simonwillison |
 | A Blog | 48 | src-hf-blog |
 | Hi HN | 38 | src-hn-frontpage |
-| The Verge | 34 | src-media-theverge |
+| The Verge | 35 | src-media-theverge |
 | MIT Technology Review | 34 | src-media-mit-techreview |
 | Register | 32 | src-media-techcrunch |
 | Opt | 31 | src-media-theverge |
@@ -120,11 +120,11 @@ generator: scripts/pulse-dictionary-gaps.py
 | Victoria Song | 12 | src-media-theverge |
 | Disrupt | 12 | src-media-techcrunch |
 | TechCrunch Founder Summit | 12 | src-media-techcrunch |
+| Tell HN | 12 | src-hn-frontpage |
 | YC S26 | 11 | src-hn-frontpage |
 | Apple TV | 11 | src-media-theverge |
 | Series A | 11 | src-media-techcrunch |
 | Optimizer | 11 | src-media-theverge |
-| Tell HN | 11 | src-hn-frontpage |
 | Zelda | 10 | src-media-theverge |
 | RCE | 10 | src-hn-frontpage |
 | Thankfully | 10 | src-media-theverge |

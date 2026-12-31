@@ -20,9 +20,9 @@ last_observed_day: "2026-12-30"
 items_observed: 32
 events_bound: 11
 events_published: 11
-health_score: 93
-consecutive_failures: 0
-last_status: 200
+health_score: 78
+consecutive_failures: 1
+last_status: "error"
 ---
 
 # vllm-project（src-gh-vllm-releases）
