@@ -43,11 +43,11 @@ needs   產出依賴：前面那一段必須真的產出了東西，否則這一
 
 多數夜晚 `enrich-worklist` 是空的（沒有新事件要潤），那一晚 `enrich-write` 與
 `enrich-apply` 都會 `skipped`。若 `gate` 也算成「前置沒產出」而跟著跳過，
-dashboard、digest、narrative、render 會一路連帶跳掉，**整條鏈在最平常的一晚等於
+dashboard、weekly、narrative、render 會一路連帶跳掉，**整條鏈在最平常的一晚等於
 沒跑**，而狀態檔上每一格都寫著 `skipped`，看起來像一切正常。所以 `gate` 對
 `enrich-apply` 是 `after`。
 
-反過來 `digest-prep` 對 `gate` 是 `needs`：它挑的是「今晚通過門禁上線」的事件，
+反過來 `weekly-prep` 對 `gate` 是 `needs`：它挑的是已發布的事件，
 gate 沒真的跑過就挑不到，而且不會報錯（2026-08-16）。每一個 `*-apply` 對它自己那一段
 `*-write` 也是 `needs`：那一段被跳過就沒有 result 檔可以寫回。
 
@@ -60,20 +60,21 @@ gate 沒真的跑過就挑不到，而且不會報錯（2026-08-16）。每一�
 | 4 | `enrich-apply` | run | `--dry-run` 再正式 | **needs** enrich-write |
 | 5 | `gate` | run | `pulse-gate.py` | **after** enrich-apply（整段跳過照跑） |
 | 6 | `dashboard` | run | `pulse-dashboard.py` | needs gate |
-| 7 | `digest-prep` | run | `pulse-digest-prep.py` | **needs gate**（這一格是 2026-08-16 那次事故的本體） |
-| 8 | `digest-write` | narrative | 每日精選（空日寫 retrospective，一樣要寫） | needs digest-prep |
-| 9 | `digest-apply` | run | `--dry-run` 再正式 | **needs** digest-write |
-| 10 | `digest-gate` | run | `pulse-digest-gate.py` | after digest-apply |
-| 11 | `narrative-prep` | run | `pulse-narrative-prep.py` | needs gate |
-| 12 | `narrative-write` | narrative | 主線 `now`／`next` | needs narrative-prep；worklist 非空（多數夜晚是空的） |
-| 13 | `narrative-apply` | run | `--dry-run` 再正式 | **needs** narrative-write |
-| 14 | `github-desc-write` | narrative | 榜單中文描述。**清單由 Actions 那班準備**，driver 只讀 | 無（worklist 存在且非空） |
-| 15 | `github-desc-apply` | run | `--dry-run` 再正式；dry-run 有退件先**退回 github-desc-write 重寫一次**（見下方〈退件退回重寫一次〉） | **needs** github-desc-write |
-| 16 | `title-write` | narrative | Event 中文標題。清單同樣由 Actions 準備 | 無（worklist 存在且非空） |
-| 17 | `title-apply` | run | `--dry-run` 再正式；dry-run 有退件先**退回 title-write 重寫一次** | **needs** title-write |
-| 18 | `render` | run | `pulse-render.py` | 無（前面 stop 會直接終止整輪） |
-| 19 | `commit` | commit | **先確認站在 `main`**，再擋白名單外的改動，然後 `git add -A` ＋ 有變更才 commit ＋ push；main push 失敗改推 `nightly/<日期>-<sha>` 分支（見下方〈push main 失敗時的備援〉），回 `noted` 不是 `stop` | after render |
-| 20 | `monitor` | run | `pulse-monitor.py --top 5`，**不准帶警報旗標** | 無（排在 commit 之後：摘要要帶推上去之後的狀態） |
+| 7 | `weekly-prep` | run | `pulse-weekly.py prep` | **needs gate**（2026-08-16 那次事故的形狀） |
+| 8 | `weekly-write` | narrative | 本週重點 0 到 3 則；交壞了記 noted，不擋整晚 | needs weekly-prep；候選非空 |
+| 9 | `weekly-check` | run | `--dry-run` 再正式；dry-run 有退件先**退回 weekly-write 重寫一次** | **needs** weekly-write |
+| 10 | `weekly-verify` | narrative | 逐句核對，**另一個模型**；兩個模型一樣就不交這一棒，記 noted | needs weekly-check；有句子 |
+| 11 | `weekly-apply` | run | 寫 `_weekly/<日期>.json`，**前面跳過或壞掉也要跑** | needs weekly-prep、after weekly-verify |
+| 12 | `narrative-prep` | run | `pulse-narrative-prep.py` | needs gate |
+| 13 | `narrative-write` | narrative | 主線 `now`／`next` | needs narrative-prep；worklist 非空（多數夜晚是空的） |
+| 14 | `narrative-apply` | run | `--dry-run` 再正式 | **needs** narrative-write |
+| 15 | `github-desc-write` | narrative | 榜單中文描述。**清單由 Actions 那班準備**，driver 只讀 | 無（worklist 存在且非空） |
+| 16 | `github-desc-apply` | run | `--dry-run` 再正式；dry-run 有退件先**退回 github-desc-write 重寫一次**（見下方〈退件退回重寫一次〉） | **needs** github-desc-write |
+| 17 | `title-write` | narrative | Event 中文標題。清單同樣由 Actions 準備 | 無（worklist 存在且非空） |
+| 18 | `title-apply` | run | `--dry-run` 再正式；dry-run 有退件先**退回 title-write 重寫一次** | **needs** title-write |
+| 19 | `render` | run | `pulse-render.py` | 無（前面 stop 會直接終止整輪） |
+| 20 | `commit` | commit | **先確認站在 `main`**，再擋白名單外的改動，然後 `git add -A` ＋ 有變更才 commit ＋ push；main push 失敗改推 `nightly/<日期>-<sha>` 分支（見下方〈push main 失敗時的備援〉），回 `noted` 不是 `stop` | after render |
+| 21 | `monitor` | run | `pulse-monitor.py --top 5`，**不准帶警報旗標** | 無（排在 commit 之後：摘要要帶推上去之後的狀態） |
 
 `monitor` 那一條的禁令不是這裡新增的：判準讀本地 `git log`，在 push 之前它會讀到
 自己剛建、還沒推出去的那顆 commit 然後回一盞綠燈。理由全文在
@@ -87,9 +88,9 @@ gate 沒真的跑過就挑不到，而且不會報錯（2026-08-16）。每一�
 |---|---|---|---|---|
 | `pulse-enrich-prep` | ok | | 壞了 → stop | |
 | `pulse-enrich-apply` | ok | **有拒寫**（已潤過的事件）→ 記進摘要，繼續 | | |
-| `pulse-digest-prep` | ok | | | |
-| `pulse-digest-apply` | ok | 退件／已存在 → 記進摘要，**不擋 push** | 壞了 → 記進摘要，**不擋 push** | |
-| `pulse-digest-gate` | ok | 有 digest 的 status 不屬三桶（檔案壞了）→ 記進摘要，繼續 | | |
+| `pulse-weekly` prep | ok | 記進摘要，繼續 | | |
+| `pulse-weekly` check | ok | 有退件，或寫稿的結果不能用 → 記進摘要，繼續 | | |
+| `pulse-weekly` apply | ok | 有擋下的，或這一天失敗 → 記進摘要，繼續 | | |
 | `pulse-narrative-prep` | ok | | 壞了 → stop | |
 | `pulse-narrative-apply` | ok | 有退件 → 記進摘要，繼續 | 壞了 → stop | |
 | `pulse-github-desc-apply` | ok | **有退件，也有過關的** → 記進摘要，繼續 | 榜與 worklist 都讀不到（**量不到**） | **收到了但一條都沒過關** |
@@ -98,9 +99,8 @@ gate 沒真的跑過就挑不到，而且不會報錯（2026-08-16）。每一�
 | `pulse-dashboard` | ok | 壞了 → stop | | |
 | `pulse-render` | ok | | | |
 
-digest 那兩條的「不擋 push」是 runbook 寫明的過渡期豁免：`Digests/` 目前還沒有下游
-消費者，寫不出來不影響當天的潤稿與發布。**豁免不等於靜音**，結果照樣進摘要與狀態檔。
-等 `/daily/` 那條線接上之後這個豁免要拿掉，那天要同時改本檔與 runbook。
+本週重點那三條都不擋 push：寫不出重點，不該讓當晚的潤稿與發布一起沒了。首頁會留住上一版並標出日期，
+監控連兩天沒有結果就叫（`references/weekly.md`〈壞了會看到什麼〉）。
 
 `github-desc-apply` 的 2 與 3 **一定要分開**。2 是抓取鏈那邊出事，3 是這一段沒有成果。
 2026-07-28 之前這支一律回 0，於是「25 條全退」在摘要上長得跟「今晚沒東西要翻」一樣。
@@ -117,11 +117,14 @@ driver 停在 narrative 階段時，印出的東西要讓接手的一方**不必
 
 ```
 [narrative] enrich-write
+[model] write
   清單：_probe/enrich-worklist.json（7 筆，prep 於 2026-09-15T19:12:03Z 產出）
   規則：scripts/enrich-runbook.md〈流程 步驟 2-3〉與〈speak-human-tw 規則摘要〉
   產出：enrich-result.json（dict keyed by event_id）
   紅線：判斷不由你決定發不發、只依證據不編造、去 AI 口吻
 ```
+
+第二行是這一棒的角色。`check` 只有 weekly-verify 用，外殼看到它就換成 `NIGHTLY_CHECK_MODEL`。
 
 **規則本身不複製到這裡。** runbook 是那一邊的正本，driver 只指過去。同一句規則兩份，
 改一處忘一處，而讀的人不知道哪份是真的。
@@ -132,17 +135,14 @@ driver 停在 narrative 階段時，印出的東西要讓接手的一方**不必
 2. **它對應的是這一輪的 worklist**（狀態檔記著 prep 的時間戳與筆數）
 3. 結果的 key 是 worklist 的子集（多出來的 key 代表寫的人拿錯清單）
 
-第 3 條有兩種模式，因為五段的產物形狀不一樣：
+第 3 條有兩種模式，因為六段的產物形狀不一樣：
 
 ```
 keyed    dict keyed by worklist 的 key 欄位。enrich（id）、narrative（slug）、
-         github-desc（full_name）、title（id）四段都是這種，比對 key 的子集關係
-single   單一物件。digest 那一段交的是一篇文章的 sections[]，沒有 key 可以比對，
-         只驗它是一個非空的物件，內容由 pulse-digest-apply.py 的退件規則管
+         github-desc（full_name）、title（id）、weekly-verify（句子 id）都是這種，比對 key 的子集關係
+single   單一物件。weekly-write 交的是 stories 與 threads，沒有 key 可以比對，
+         只驗它是一個非空的物件，內容由 pulse-weekly.py 的退件規則管
 ```
-
-`digest-write` 另外有一條：**worklist 是空的也要停下來寫**。空日不是「沒東西可寫」，
-是「今天寫的是回頭看」（`references/digest-framework.md` §四）。其餘四段清單空就跳過。
 
 第 2 條是 2026-08-12 那次事故的補丁。那一晚的 worklist 是上一班留在 repo 裡的，
 而它躺在那裡是因為它進版控，不是因為它是今天的。
@@ -169,20 +169,20 @@ github-desc-write ok ─► apply --dry-run rc=1 ─► 已退回過一次 ─�
 | 規則 | 理由 |
 |---|---|
 | **一晚只退回一次**（`MAX_BOUNCES = 1`） | 退回第二次還改不好的，多半是規則跟這一條本身合不來（例如整句是產品名），再退只是燒錢。第二次照樣正式寫入，退件進摘要，隔天 prep 會再排 |
-| **只有宣告了 `bounce` 的 apply 會退回** | 兩段翻譯的退件都是寫的人改得掉的；enrich、digest、narrative 的退件常是證據不足或清單過期，退回去也寫不出來 |
-| **哪些離開碼算「有退件」寫在階段表**（`bounce.codes`） | desc 是 1 與 3，title 是 1。title 的 1 也包含「拒寫」（譯文已經有效，清單是舊的），那種寫的人不用動，交棒訊息明寫只改 `[退件]` |
+| **只有宣告了 `bounce` 的 apply 會退回** | 兩段翻譯與本週重點的退件都是寫的人改得掉的；enrich、narrative 的退件常是證據不足或清單過期，退回去也寫不出來 |
+| **哪些離開碼算「有退件」寫在階段表**（`bounce.codes`） | desc 是 1 與 3，title 與 weekly-check 是 1。title 的 1 也包含「拒寫」（譯文已經有效，清單是舊的），那種寫的人不用動，交棒訊息明寫只改 `[退件]` |
 | **退回過幾次記在 `*-write` 那一格**（`bounces`、`bounce_rc`） | 摘要那一行接一句「dry-run 退件後退回重寫過 1 次」。退回是一個被記錄的事件，不是安靜重試 |
 | **交棒訊息寫明結果檔放在 repo 根目錄**（`result_line()`，一般交棒與退回共用） | 只寫檔名的話，寫作端要自己猜位置，而它剛讀完的清單在 `_probe/`。2026-12-24 那晚退回的 title-write 存成 `_probe/title-zh-result.json`，快照比對照規矩擋下，整晚不 commit，當天已寫好的每日精選一起沒了 |
 | **重新對帳照舊** | 第二次交回來一樣檢查 worklist 沒被換、key 是子集；退回不放寬任何一條 |
 | **兩段 apply 的摘要那一格抓總結行**（`summary_grep`） | `過關 46／退件 33；…`、`寫入 1 則，退件 0 則`，不是只有 `rc=0`。全部過關的晚上也看得到翻了幾條 |
 
-外殼（`nightly-shell.sh`）的 `NIGHTLY_MAX_HANDOFF` 預設 8：五段交棒加兩次退回是 7，
+外殼（`nightly-shell.sh`）的 `NIGHTLY_MAX_HANDOFF` 預設 10：六段交棒加三次退回是 9，
 還在上限內。雲端 routine 沒有這個外殼，迴圈由 prompt 第 2 步的「回 10 就照交棒訊息寫、
 再跑一次」驅動，退回的交棒訊息走同一條路，prompt 不用改。
 
 ## 狀態檔
 
-`_probe/nightly-run.json`，**進版控**，跟 `_probe/digest-apply-last.json` 同一個理由：
+`_probe/nightly-run.json`，**進版控**，理由跟 `_weekly/` 一樣：
 一晚一次 diff 不是噪音，而「今晚沒事做」跟「今晚沒跑到」在 git 裡不能長得一樣。
 
 時間戳一律走 `lib/clock.utc_stamp()`（`2026-09-15 19:08Z`，分鐘精度）。**腳本不自己
@@ -256,7 +256,7 @@ Edit 是 2026-12-04 補的：退件退回重寫那一棒要改已經寫好的交
 少了它，全域 `CLAUDE.md` 的啟動序列會讓寫作端去讀 vault 的 profile 與日誌，
 而那一段工作一個字都用不到。
 
-**交棒次數有上限**（`NIGHTLY_MAX_HANDOFF`，預設 8）。沒有上限的迴圈會在 driver
+**交棒次數有上限**（`NIGHTLY_MAX_HANDOFF`，預設 10）。沒有上限的迴圈會在 driver
 因為某個沒想到的狀態一直回 10 的時候，整晚反覆叫 claude。那是會燒錢的失敗模式，
 而且它不會報錯。
 
@@ -429,7 +429,7 @@ origin/main` 才過的，**不是這支 driver 保證的**；09-20 沒有人做�
 repo 記過最多次的一句話，真的發生時交給人，不是找一種合併策略把它兜過去。
 
 **同一次順手清掉根目錄殘留的敘述產物**（`ROOT_RESULT_FILES`：`enrich-result.json`、
-`digest.json`、`narrative-result.json`、`title-zh-result.json`、
+`weekly-result.json`、`weekly-verdict.json`、`narrative-result.json`、`title-zh-result.json`、
 `github-desc-result.json`）。這五個檔只該在同一輪的兩次 `run` 之間短暫存在——
 2026-09-15 一次手動實跑後忘了收，本機排程往後三晚都拿它們當成「這一輪的結果」
 對帳，一直卡在 `enrich-write`。清理跟分支對齊放進同一個階段，是因為兩者要的

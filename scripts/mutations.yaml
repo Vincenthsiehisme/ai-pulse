@@ -1393,16 +1393,6 @@ mutations:
       bug 就是這樣查出來的（headless Chromium 量到首頁 hero x=0、其他四頁 x=323），
       但那是在本機手動跑的，CI 裡沒有。記在 BACKLOG〈版面沒有人量過真的幾何〉。"
 
-  - id: M161
-    title: "頭條改回「最新那一則」（版面照樣完整，只是頭版從此由時間決定而不是由規則決定——正是改版前那個「這幾則最值得看」底下排時間的形狀）"
-    file: pulse-render.py
-    find: "    lead, lead_stale = pick_lead(events, clock.display_date(clock.utc_now()))"
-    replace: "    lead, lead_stale = (events[0] if events else None), False"
-    survives: false
-    why: ""
-
-  # ── 報紙版型（2026-07-28）──
-
   - id: M162
     title: "報頭不掛在共用的 header 上（五頁的 chrome 從此各長各的，而改一邊另一邊不會紅——.mh-* 那次就是這樣開始的）"
     file: pulse-render.py
@@ -1410,24 +1400,6 @@ mutations:
     replace: "<header class=\"shell\">"
     survives: false
     why: ""
-
-  - id: M163
-    title: "沒有事件的那一天首頁不給 h1（一頁沒有 h1 是結構壞掉，不是「今天比較安靜」）"
-    file: pulse-render.py
-    find: "        lead_html = ('<div class=\"lead-story\"><h1>今天沒有通過檢查的事件</h1>'"
-    replace: "        lead_html = ('<div class=\"lead-story\"><p>今天沒有通過檢查的事件</p>'"
-    survives: false
-    why: ""
-
-  - id: M164
-    title: "首頁 DOM 順序改回索引優先（畫面看起來一模一樣，只有螢幕報讀器與關掉 CSS 的讀者會先聽到目錄再聽到頭條）"
-    file: pulse-render.py
-    find: "<div class=\"front\">\n{lead_html}\n<div class=\"idx\">"
-    replace: "<div class=\"front\">\n<div class=\"idx\">"
-    survives: false
-    why: ""
-
-  # ── 事件頁長文版（2026-07-28，PR2）──
 
   - id: M165
     title: "事件頁的原標題不印（譯文是二手的，讀者無法從一句中文回推它翻自什麼——紅線 2 的延伸）"
@@ -1642,42 +1614,6 @@ mutations:
   # 舊版是全域極值，實測讓一則 c100 停在 h1 八天不動，而 confidence 上限就是 100、
   # 60 則裡只有一則到頂、54 則擠在 73。這四條釘的是新規則的每一個決定。
 
-  - id: M189
-    title: "拿掉時間窗口（回到全域極值——一則滿分事件會壓著頭版直到出現另一則滿分的，實測那是 60 則裡發生過一次的事）"
-    file: pulse-render.py
-    find: "              if (today - _date.fromisoformat(e[\"date\"][:10])).days <= LEAD_WINDOW_DAYS]"
-    replace: "              if (today - _date.fromisoformat(e[\"date\"][:10])).days <= 100000]"
-    survives: false
-    why: ""
-
-  - id: M190
-    title: "同分不帶日期破（加了窗口之後同分是常態，靠 max() 取第一個極大值等於把頭條的決定權交給呼叫端的 sort——那一行改掉頭條會無聲換成同分裡最舊的）"
-    file: pulse-render.py
-    find: "    return max(window, key=lambda e: ((e.get(\"confidence\") or 0), e[\"date\"])), False"
-    replace: "    return max(window, key=lambda e: (e.get(\"confidence\") or 0)), False"
-    survives: false
-    why: ""
-
-  - id: M191
-    title: "窗口空時退回「全體信心最高」而不是「最新那一則」（那正是要修掉的舊行為，而且跟頁面上那句「這則頭條是目前最新的一則」當場對不起來）"
-    file: pulse-render.py
-    find: "        return max(events, key=lambda e: e[\"date\"]), True"
-    replace: "        return max(events, key=lambda e: ((e.get(\"confidence\") or 0), e[\"date\"])), True"
-    survives: false
-    why: ""
-
-  - id: M192
-    title: "左欄改回叫「今日索引」（實測那九則跨六天、屬於今天的 0 則——一個比事實寬的東西掛著事實的名字）"
-    file: pulse-render.py
-    find: "<div class=\"idx\"><div class=\"col-head\">最新索引</div>"
-    replace: "<div class=\"idx\"><div class=\"col-head\">今日索引</div>"
-    survives: false
-    why: ""
-
-  # ── 判斷層的記憶：覆寫之前先留痕（2026-08-03）──
-  # now / next 是整段覆寫的，實測相鄰兩版有過只剩 10% 相同。在這一版之前被改掉的
-  # 那一段只活在 git history 裡，而沒有任何一支腳本或任何一頁在讀它。
-
   - id: M193
     title: "覆寫之前不留痕（帳本從此空著，而空帳本跟「這陣子沒有主線改過主張」在看板上長得一樣——判斷的歷史每天丟掉一天，而那是唯一補不回來的東西）"
     file: pulse-narrative-apply.py
@@ -1758,8 +1694,8 @@ mutations:
   - id: M202
     title: "夜班不開 --alert-enrich-stale（判準寫得再好，沒有人開那個旗標它就只是一段不會執行的碼）"
     file: ../.github/workflows/data-refresh.yml
-    find: "            --alert-enrich-stale --alert-digest-stale \\\n            --alert-unmerged-branches --alert-chain-gap > /dev/null"
-    replace: "            --alert-digest-stale \\\n            --alert-unmerged-branches --alert-chain-gap > /dev/null"
+    find: "            --alert-enrich-stale --alert-weekly-stale \\\n            --alert-unmerged-branches --alert-chain-gap > /dev/null"
+    replace: "            --alert-weekly-stale \\\n            --alert-unmerged-branches --alert-chain-gap > /dev/null"
     survives: false
     why: ""
 
@@ -1898,19 +1834,6 @@ mutations:
     survives: false
     why: ""
 
-  - id: M215
-    title: "首頁頭條的 byline 把「影響」印回去（impact 是 score_event 的預設值，整條鏈沒有任何呼叫端傳過那個參數）"
-    file: pulse-render.py
-    find: "<div class=\"byline\"><span>信心 <b>{lead.get(\"confidence\")}</b></span>\\"
-    replace: "<div class=\"byline\"><span>信心 <b>{lead.get(\"confidence\")}</b></span><span>影響 <b>{lead.get(\"impact\")}</b></span>\\"
-    survives: false
-    why: ""
-
-  # ── 「我上次說要看什麼」的待回答清單（2026-08-11）──
-  # 這一支刻意不判定任何事：86 則的「下一個訊號」約六成以「看…」開頭、指向抓取鏈
-  # 看不到的世界，而 81/86 的事件仍然只有一個獨立來源。瓶頸在觀測範圍不在資料結構。
-  # 見 docs/design/2026-08-11-theme-tracking-revisited.md。
-
   - id: M216
     title: "待答清單收未潤稿的那幾則（待編輯佔位還在的是待潤稿不是待回答——混進來這一頁就變成「未 enrich 清單」的副本，而那個清單已經有了）"
     file: pulse-signal-review.py
@@ -1944,14 +1867,6 @@ mutations:
     file: pulse-render.py
     find: ".lf-head{max-width:calc(var(--measure) + 8em);padding-top:30px;margin-bottom:30px}"
     replace: ".lf-head{max-width:calc(var(--measure) + 8em);margin-bottom:30px}"
-    survives: false
-    why: ""
-
-  - id: M220
-    title: "頭條字級不再依標題長度分級（21 字的標題折成四行，把中欄撐到兩側各空 250px——側欄塞內容只是把空白填滿，不是修法）"
-    file: pulse-render.py
-    find: "        lead_cls = \"lead-story\" + (\" t-long\" if _lt > 20 else \" t-mid\" if _lt > 12 else \"\")"
-    replace: "        lead_cls = \"lead-story\""
     survives: false
     why: ""
 
@@ -2537,78 +2452,6 @@ mutations:
     survives: false
     why: ""
 
-  - id: M288
-    title: "「空」只認 None 不認字串 null（frontmatter 的 null 用正則讀出來是字串——2026-08-13 手算距離時 317 組配對有 229 組是這樣來的假結果）"
-    file: pulse-digest-prep.py
-    find: "    if v is None:\n        return True\n    return str(v).strip() in _EMPTY\n"
-    replace: "    return v is None\n"
-    survives: false
-    why: ""
-
-  - id: M289
-    title: "距離判定不檢查 fingerprint 是不是空的（兩則都沒有 fingerprint 就被判成「同一件事」，而大半事件的 fingerprint 都是空的）"
-    file: pulse-digest-prep.py
-    find: "    if not blank(a.get(\"fingerprint\")) and a.get(\"fingerprint\") == b.get(\"fingerprint\"):\n"
-    replace: "    if a.get(\"fingerprint\") == b.get(\"fingerprint\"):\n"
-    survives: false
-    why: ""
-
-  - id: M290
-    title: "沒有配對時也回「全部落在距離 2 以內」（只有一則的日子每天都會被警告素材太近，警告變成雜訊之後就沒有人看了）"
-    file: pulse-digest-prep.py
-    find: "    if not pairs:\n        return False\n"
-    replace: "    if not pairs:\n        return True\n"
-    survives: false
-    why: ""
-
-  - id: M293
-    title: "空日取材不排除用過的（每個空日都挑到同一則，讀者每隔幾天看到同一篇回顧，而系統以為自己每天都有東西）"
-    file: pulse-digest-prep.py
-    find: "    fresh = [e for e in events if e[\"id\"] not in featured]\n"
-    replace: "    fresh = list(events)\n"
-    survives: false
-    why: ""
-
-  - id: M291
-    title: "「當初說要看什麼」改讀 frontmatter 的 next_signal（那一格 0/107 有值，改過去之後這條關係永遠是空的，而空日規則會安靜地全部退到弱規則）"
-    file: pulse-digest-prep.py
-    find: "    return (e.get(\"layers\") or {}).get(\"\u4e0b\u4e00\u500b\u8a0a\u865f\", \"\")\n"
-    replace: "    return e.get(\"next_signal\") or \"\"\n"
-    survives: false
-    why: ""
-
-  - id: M292
-    title: "待回答訊號不排除已經有第二個獨立來源的（已經被佐證的事件還掛在「還沒兌現」清單上，那份清單就不再是「我們說過的話還沒應驗」）"
-    file: pulse-digest-prep.py
-    find: "        if (e.get(\"independent_sources\") or 0) >= 2:\n"
-    replace: "        if False:\n"
-    survives: false
-    why: ""
-
-  - id: M294
-    title: "期別改看 date 而不是 published_at（3 天前發生、今晚才上線的事件會從每一期消失——發生那天還沒上線、上線那天又不是它的 date）"
-    file: pulse-digest-prep.py
-    find: "    v = e.get(\"published_at\")\n    if blank(v):\n        return None\n"
-    replace: "    v = e.get(\"date\")\n    if blank(v):\n        return None\n"
-    survives: false
-    why: ""
-
-  - id: M295
-    title: "沒有 published_at 的事件不被回報（它們不屬於任何一期、從每一版消失，而清單看起來完全正常）"
-    file: pulse-digest-prep.py
-    find: "    return sorted(e[\"id\"] for e in events if edition_day(e) is None)\n"
-    replace: "    return []\n"
-    survives: false
-    why: ""
-
-  - id: M296
-    title: "選材沒有人接期別判定（判準對，但 main() 還是照舊用 date 挑——釘了判準沒釘消費端，這個 repo 三天內第五次）"
-    file: pulse-digest-prep.py
-    find: "    items = [e for e in events if edition_day(e) == today]\n"
-    replace: "    items = [e for e in events if e[\"date\"] == today]\n"
-    survives: false
-    why: ""
-
   - id: M297
     title: "先看 license 再看手上有沒有東西（一條 license 很嚴、但這次剛好給了摘要的來源會被判成不能用，於是有內容也不寫）"
     file: lib/availability.py
@@ -2721,270 +2564,6 @@ mutations:
     survives: false
     why: ""
 
-  - id: M311
-    title: "退件了照樣寫檔（機檢每一條都對，而不合格的稿一樣進 Digests/——判斷層變成一份沒有人讀的報告）"
-    file: pulse-digest-apply.py
-    find: "    problems = check(result, items, cfg)\n    if problems:\n"
-    replace: "    problems = check(result, items, cfg)\n    if False:\n"
-    survives: false
-    why: ""
-
-  - id: M312
-    title: "C 級的 counter 只檢查有沒有填（填「也可能不是」就過——反例測試退化成一格必填欄位）"
-    file: pulse-digest-apply.py
-    find: "            elif len(counter) < counter_min:\n"
-    replace: "            elif False:\n"
-    survives: false
-    why: ""
-
-  - id: M313
-    title: "so_what 的支撐鏈不要求 A 級（結論可以只靠背景知識與作者推論撐著——手寫那篇正是這樣，而它好看的原因全在那幾句）"
-    file: pulse-digest-apply.py
-    find: "    if not any((by_id.get(x) or {}).get(\"layer\") == \"A\" for x in support):\n"
-    replace: "    if False:\n"
-    survives: false
-    why: ""
-
-  - id: M314
-    title: "政策不取用的來源不再要求 D 級（讀者被告知「證據不足」，而原文連結就在證據列裡沒被寫出來——2026-08-13 的 Grok Bot 就是這樣）"
-    file: pulse-digest-apply.py
-    find: "        if not ok:\n            _reject(out, \"withheld_without_d\", eid,\n"
-    replace: "        if False:\n            _reject(out, \"withheld_without_d\", eid,\n"
-    survives: false
-    why: ""
-
-  - id: M315
-    title: "D 級只檢查有沒有填 source_url，不檢查它在不在證據列裡（一條點到別的地方的連結照樣過，而那比沒有連結更糟）"
-    file: pulse-digest-apply.py
-    find: "            elif url not in urls:\n"
-    replace: "            elif False:\n"
-    survives: false
-    why: ""
-
-  - id: M316
-    title: "worklist 的素材不用交代（既沒引用也沒 dropped 的事件靜靜消失，而稿子看起來完整）"
-    file: pulse-digest-apply.py
-    find: "    missing = sorted(set(items) - referenced - dropped_ids)\n"
-    replace: "    missing = []\n"
-    survives: false
-    why: ""
-
-  - id: M317
-    title: "同一天可以重複寫（審過的稿被隔天的班蓋掉，而沒有人會發現——digest 的生成語意跟 Tracks / Actors 相反）"
-    file: pulse-digest-apply.py
-    find: "    if not path.exists():\n        return None\n"
-    replace: "    if True:\n        return None\n"
-    survives: false
-    why: ""
-
-  - id: M318
-    title: "語言層的設問密度把 question 也算進去（框架自己要求的那一句反而變成扣分項，寫的人會學會不要寫問題）"
-    file: pulse-digest-apply.py
-    find: "    parts.append(str(result.get(\"so_what\") or \"\"))\n"
-    replace: "    parts.append(str(result.get(\"so_what\") or \"\"))\n    parts.append(str(result.get(\"question\") or \"\"))\n"
-    survives: false
-    why: ""
-
-  - id: M319
-    title: "封閉式推論黑名單清空（「只有一種可能」照樣上稿——那正是 digest-framework 記下來的那句沒跑過反例的斷言）"
-    file: pulse-digest-apply.py
-    find: "CLOSED_INFERENCE = (\"只有一種可能\", \"唯一的解釋\", \"唯一可能\", \"無庸置疑\",\n                    \"毫無疑問\", \"不可避免地\", \"必然會\")\n"
-    replace: "CLOSED_INFERENCE = ()\n"
-    survives: false
-    why: ""
-
-  - id: M320
-    title: "根本不洗（voice_clean 沒被呼叫：中國用語與半形標點直接進稿，而事後摘要也不會提——靜靜地不做，比做錯更難發現）"
-    file: pulse-digest-apply.py
-    find: "    cleaned = clean_result(result)\n    problems = check(result, items, cfg)\n"
-    replace: "    cleaned = []\n    problems = check(result, items, cfg)\n"
-    survives: false
-    why: ""
-
-  - id: M321
-    title: "先檢再洗（半形問號繞過設問密度：`?` 不是 `？`，機檢看到一篇沒有問號的文章，洗完寫進檔案的卻有三個）"
-    file: pulse-digest-apply.py
-    find: "    cleaned = clean_result(result)\n    problems = check(result, items, cfg)\n"
-    replace: "    problems = check(result, items, cfg)\n    cleaned = clean_result(result)\n"
-    survives: false
-    why: ""
-
-  - id: M322
-    title: "apply 只在成功時留痕跡（退件那條路不寫紀錄——「今晚沒素材」跟「今晚有素材但沒寫」在 git 裡長得一模一樣，2026-08-16 就是這樣過去的）"
-    file: pulse-digest-apply.py
-    find: "        write_trace(vault, args.dry_run, date=result[\"date\"], outcome=\"rejected\",\n                    material=len(items), mode=work.get(\"mode\"), problems=problems)\n"
-    replace: "        pass\n"
-    survives: false
-    why: ""
-
-  - id: M323
-    title: "apply 不寫 sources（prep 的 load_featured 永遠回空集合，空日規則每天挑到同一則——近 30 天有 47% 是空日）"
-    file: pulse-digest-apply.py
-    find: "        \"sources\": sorted({e for sec in result[\"sections\"]\n                           for e in (sec.get(\"evidence\") or [])}),\n"
-    replace: "        \"sources\": [],\n"
-    survives: false
-    why: ""
-
-  - id: M324
-    title: "digest 監看的當晚層拿掉（有素材而沒有文章不再叫，只剩跨日層——同一晚看不出來，要等隔天）"
-    file: pulse-monitor.py
-    find: "    if wl_day == str(today) and material and str(today) not in digest_days:\n"
-    replace: "    if False:\n"
-    survives: false
-    why: ""
-
-  - id: M325
-    title: "當晚層不看 worklist 的日期（Actions 那一邊每天誤報一次——它跑的時候夜班還沒開始，而一個天天紅的警報兩週內會被關掉）"
-    file: pulse-monitor.py
-    find: "    if wl_day == str(today) and material and str(today) not in digest_days:\n"
-    replace: "    if material and str(today) not in digest_days:\n"
-    survives: false
-    why: ""
-
-  - id: M326
-    title: "「沒跑」跟「退件」印成同一句話（要人做的動作相反：一個去看排程，一個去看退件理由改稿）"
-    file: pulse-monitor.py
-    find: "        if ldate == str(today):\n"
-    replace: "        if False:\n"
-    survives: false
-    why: ""
-
-  - id: M327
-    title: "digest 的跨日門檻改成永遠叫不到（連續好幾晚沒產出也不會有任何東西變紅）"
-    file: pulse-monitor.py
-    find: "    if lag >= stale_after_days:\n        extra = \"\"\n"
-    replace: "    if lag >= 100000:\n        extra = \"\"\n"
-    survives: false
-    why: ""
-
-  - id: M328
-    title: "digest 的未來日期靜靜綠燈（-1 >= 2 為假，而且時間往前走只會更綠——這個洞在這個 repo 出現第三次了）"
-    file: pulse-monitor.py
-    find: "    if lag < 0:\n        # 同 enrich_chain_line 那條：負數的 lag 不是「很新鮮」，而 `>=` 對負數沉默。\n"
-    replace: "    if False:\n        # 同 enrich_chain_line 那條：負數的 lag 不是「很新鮮」，而 `>=` 對負數沉默。\n"
-    survives: false
-    why: ""
-
-  - id: M329
-    title: "digest 那一行不印進人看的報告（夜班摘要裡看不到它——而當晚層只有夜班那一邊觸發得到）"
-    file: pulse-monitor.py
-    find: "        print((\"  ⚠ \" if _db else \"  \") + _dl)\n"
-    replace: "        pass\n"
-    survives: false
-    why: ""
-
-  - id: M330
-    title: "digest_facts 不讀 worklist（當晚層拿不到「今天該不該有文章」，退化成只有跨日層）"
-    file: pulse-monitor.py
-    find: "    return (_read(vault / \"_probe\" / \"digest-worklist.json\"), days,\n"
-    replace: "    return (None, days,\n"
-    survives: false
-    why: ""
-
-  - id: M331
-    title: "digest_facts 不讀 apply 紀錄（「沒跑」跟「退件」又混回同一句話，而那份紀錄正是這一輪加的東西）"
-    file: pulse-monitor.py
-    find: "            _read(vault / \"_probe\" / \"digest-apply-last.json\"))\n"
-    replace: "            None)\n"
-    survives: false
-    why: ""
-
-  - id: M332
-    title: "後兩格只檢查有沒有涵蓋，不檢查有沒有多填（貼一串全部的段落 id 就過了——點名退化成打勾，而打勾正是這個設計要避開的東西）"
-    file: pulse-digest-gate.py
-    find: "        if have != want:\n"
-    replace: "        if not want <= have:\n"
-    survives: false
-    why: ""
-
-  - id: M333
-    title: "空 list 跟還沒填當成同一件事（「看過了，沒有東西要審」跟「還沒審」寫成同一個值——這個 repo 一直在修的那個病）"
-    file: pulse-digest-gate.py
-    find: "        if got is None:\n            out.append((key, f\"還沒填（這篇有 {len(want)} 個 {layer} 級段落）\"))\n            continue\n"
-    replace: "        if not got:\n            continue\n"
-    survives: false
-    why: ""
-
-  - id: M334
-    title: "review_question 只要不是 None 就算填了（YAML 手滑寫成 true 會靜靜通過，而那根本不是這個欄位的值域）"
-    file: pulse-digest-gate.py
-    find: "    if v not in (VERDICT_OK, VERDICT_NO):\n"
-    replace: "    if v is None:\n"
-    survives: false
-    why: ""
-
-  - id: M335
-    title: "內容改過不蓋過「三格齊了」（一份審過之後被改掉的稿維持 reviewed，而「審過」就跟檔案裡的東西脫鉤了——2026-08-12 那次事故的形狀）"
-    file: pulse-digest-gate.py
-    find: "    if stale:\n        return \"draft\", [(\"reviewed_sig\", \"文章改過了，三格作廢，要重審\")], True\n"
-    replace: ""
-    survives: false
-    why: ""
-
-  - id: M336
-    title: "簽章把文末的層次附錄也簽進去（審的人補一句 counter 就讓整份稿作廢，而讀者看到的一個字都沒變——一道每次審完都會自己觸發的守衛，兩週內會被關掉）"
-    file: pulse-digest-gate.py
-    find: "    return body.split(ARTICLE_END, 1)[0].strip()\n"
-    replace: "    return body.strip()\n"
-    survives: false
-    why: ""
-
-  - id: M337
-    title: "簽章不看 body（永遠算得出同一個值，於是內容怎麼改都不會作廢——而那道守衛看起來還在）"
-    file: pulse-digest-gate.py
-    find: "    return hashlib.sha1(article_text(body).encode(\"utf-8\")).hexdigest()[:16]\n"
-    replace: "    return \"fixed\"\n"
-    survives: false
-    why: ""
-
-  - id: M338
-    title: "退回不要求寫理由（沒理由的退回跟資料不見了沒有區別，而寫的人隔天完全不知道該改什麼）"
-    file: pulse-digest-gate.py
-    find: "        if not str(fm.get(\"review_note\") or \"\").strip():\n"
-    replace: "        if False:\n"
-    survives: false
-    why: ""
-
-  - id: M339
-    title: "進 stale 時不清三格（那三個答案是對改之前那一版給的，留著會讓收錄頁把一份對不上內容的答案算成審過）"
-    file: pulse-digest-gate.py
-    find: "        for k in (\"review_question\", \"review_background\", \"review_counter\", \"reviewed_sig\"):\n            fm[k] = None\n"
-    replace: "        pass\n"
-    survives: false
-    why: ""
-
-  - id: M340
-    title: "判定不寫回檔案（純函式全對，而收錄頁永遠停在「等你審」——釘了判準沒釘消費端）"
-    file: pulse-digest-gate.py
-    find: "            if changed and not args.dry_run:\n"
-    replace: "            if False:\n"
-    survives: false
-    why: ""
-
-  - id: M341
-    title: "apply 不寫 section_layers（人審那一關算不出「這篇有哪幾個 B 級要你點名」，於是後兩格永遠是「有 0 個段落」，填 [] 就過）"
-    file: pulse-digest-apply.py
-    find: "        \"section_layers\": {sec[\"id\"]: sec[\"layer\"] for sec in result[\"sections\"]},\n"
-    replace: "        \"section_layers\": {},\n"
-    survives: false
-    why: ""
-
-  - id: M342
-    title: "收錄頁拿掉「現在擋不住東西」那句聲明（一關看起來在守、實際上沒有 render 可以擋，而沒有任何地方說出來）"
-    file: pulse-digest-gate.py
-    find: "    out += [\"---\", \"\",\n            \"**「已審可發」現在不會發到任何地方。** `pulse-render.py` 還沒有 \"\n            \"`/daily/`，所以這一關算得出狀態、擋不住東西。理由與到期日見 \"\n            \"`references/digest-review.md` 開頭那一節。\", \"\"]\n"
-    replace: ""
-    survives: false
-    why: ""
-
-  - id: M343
-    title: "section_layers 缺席當成「沒有 B/C 級段落」（2026-08-17 之前寫的 digest 後兩格填 [] 就過，點名設計被繞開，而收錄頁說它審完了——這個病出現在守這個病的那一支自己身上）"
-    file: pulse-digest-gate.py
-    find: "    if \"section_layers\" not in fm:\n"
-    replace: "    if False:\n"
-    survives: false
-    why: ""
-
   - id: M344
     title: "單分支 clone 算成「0 支沒收」（量不到跟真的都收了長得一模一樣，而夜班那一邊的 clone 正是這種——這條規則會靜靜變成永遠綠燈）"
     file: pulse-monitor.py
@@ -3012,8 +2591,8 @@ mutations:
   - id: M347
     title: "分支看板的未來日期靜靜綠燈（-1 >= 3 為假，而時間往前走只會更綠——同一個洞在這個 repo 出現第四次）"
     file: pulse-monitor.py
-    find: "    if lag < 0:\n        # 同 enrich_chain_line / digest_chain_line 那兩條：負數的 lag 不是「很新鮮」。\n"
-    replace: "    if False:\n        # 同 enrich_chain_line / digest_chain_line 那兩條：負數的 lag 不是「很新鮮」。\n"
+    find: "    if lag < 0:\n        # 同 enrich_chain_line / weekly_line 那兩條：負數的 lag 不是「很新鮮」。\n"
+    replace: "    if False:\n        # 同 enrich_chain_line / weekly_line 那兩條：負數的 lag 不是「很新鮮」。\n"
     survives: false
     why: ""
 
@@ -4320,8 +3899,8 @@ mutations:
   - id: M501
     title: "退回重寫的交棒訊息第一行多帶字（外殼把整串當 stage id，那一棒的成本記不到）"
     file: pulse-nightly.py
-    find: "        f\"[narrative] {spec['id']}\",\n        f\"  退回重寫："
-    replace: "        f\"[narrative] {spec['id']}（退回重寫）\",\n        f\"  退回重寫："
+    find: "        f\"[narrative] {spec['id']}\",\n        f\"[model] {spec.get('role', 'write')}\",\n        *([\"[soft]\"] if spec.get(\"soft\") else []),\n        f\"  退回重寫："
+    replace: "        f\"[narrative] {spec['id']}（退回重寫）\",\n        f\"[model] {spec.get('role', 'write')}\",\n        *([\"[soft]\"] if spec.get(\"soft\") else []),\n        f\"  退回重寫："
     survives: false
     why: ""
 
@@ -4853,5 +4432,189 @@ mutations:
     file: pulse-render.py
     find: "if size != \"sm\" else []:"
     replace: "if True else []:"
+    survives: false
+    why: ""
+
+  - id: M588
+    title: "窗口多算更新日當天（還沒過完的那天每晚都會少幾則）"
+    file: lib/weekly.py
+    find: "return day - timedelta(days=7), day - timedelta(days=1)"
+    replace: "return day - timedelta(days=6), day"
+    survives: false
+    why: ""
+
+  - id: M589
+    title: "來源找不到的數字照樣過"
+    file: lib/weekly.py
+    find: "        if bad:\n            no(\"number_not_in_source\""
+    replace: "        if False:\n            no(\"number_not_in_source\""
+    survives: false
+    why: ""
+
+  - id: M590
+    title: "單位換算拿掉（15 億對不上 $1.5 billion，照來源寫的反而被退）"
+    file: lib/weekly.py
+    find: "\"billion\": 1e9"
+    replace: "\"billion\": 1"
+    survives: false
+    why: ""
+
+  - id: M591
+    title: "把沒看到寫成沒有的話照樣過"
+    file: lib/weekly.py
+    find: "            if w in text:\n                no(\"silence_as_fact\""
+    replace: "            if False:\n                no(\"silence_as_fact\""
+    survives: false
+    why: ""
+
+  - id: M592
+    title: "沒根據的「唯一」「第一家」照樣過"
+    file: lib/weekly.py
+    find: "if m and not need.search(src):"
+    replace: "if False:"
+    survives: false
+    why: ""
+
+  - id: M593
+    title: "同一則事件撐兩則重點"
+    file: lib/weekly.py
+    find: "        elif used & set(ids):"
+    replace: "        elif False:"
+    survives: false
+    why: ""
+
+  - id: M594
+    title: "核對端少答一句當作支持"
+    file: lib/weekly.py
+    find: "        return \"核對端沒有回答這一句\""
+    replace: "        return \"\""
+    survives: false
+    why: ""
+
+  - id: M595
+    title: "核對端附的原句不比對來源"
+    file: lib/weekly.py
+    find: "    if len(\"\".join(parts)) < 8 or not all(q in src for q in parts):"
+    replace: "    if False:"
+    survives: false
+    why: ""
+
+  - id: M596
+    title: "一句不支持，那則照樣上"
+    file: lib/weekly.py
+    find: "good = [s for s in kept if f\"s{s['n']}\" not in bad]"
+    replace: "good = list(kept)"
+    survives: false
+    why: ""
+
+  - id: M597
+    title: "失敗的那天畫成沒有重點"
+    file: lib/weekly.py
+    find: "good = next((r for r in records if r[\"status\"] != FAILED), None)"
+    replace: "good = next(iter(records), None)"
+    survives: false
+    why: ""
+
+  - id: M598
+    title: "撤下的那則在舊版與回顧裡照樣出現"
+    file: lib/weekly.py
+    find: "all(e[\"id\"] in published and e[\"id\"] not in withdrawn for e in s[\"events\"])"
+    replace: "True"
+    survives: false
+    why: ""
+
+  - id: M599
+    title: "寫稿那一棒沒交，記成沒有重點"
+    file: pulse-weekly.py
+    find: "    if chk.get(\"date\") != work[\"date\"] or chk.get(\"state\") == \"waiting\":\n        return fail("
+    replace: "    if chk.get(\"date\") != work[\"date\"] or chk.get(\"state\") == \"waiting\":\n        return dict(rec, why="
+    survives: false
+    why: ""
+
+  - id: M600
+    title: "備料不清昨晚的句子（今晚寫稿掛了，核對會拿到昨天的）"
+    file: pulse-weekly.py
+    find: "    save(vault / \"_probe\" / CLAIMS, {\"date\": str(day), \"items\": [], \"sources\": {}})\n"
+    replace: ""
+    survives: false
+    why: ""
+
+  - id: M601
+    title: "撤下的事件備料照給"
+    file: pulse-weekly.py
+    find: " or fm.get(\"id\") in gone:"
+    replace: ":"
+    survives: false
+    why: ""
+
+  - id: M602
+    title: "站方不准當 AI 輸入的摘要照給寫稿端"
+    file: pulse-weekly.py
+    find: "if summary and \"ai-input=no\" not in str(cfg.get(\"license_note\") or \"\"):"
+    replace: "if summary:"
+    survives: false
+    why: ""
+
+  - id: M603
+    title: "寫稿與核對同一個模型照樣交"
+    file: pulse-nightly.py
+    find: "why = same_model(os.environ) if spec.get(\"role\") == \"check\" and status != \"skipped\" else \"\""
+    replace: "why = \"\""
+    survives: false
+    why: ""
+
+  - id: M604
+    title: "本週重點交壞了擋掉整晚"
+    file: pulse-nightly.py
+    find: "            if status == \"stop\" and spec.get(\"soft\"):"
+    replace: "            if False:"
+    survives: false
+    why: ""
+
+  - id: M605
+    title: "首頁失敗那天不說是哪天的版本"
+    file: pulse-render.py
+    find: "        if failed:\n            sub ="
+    replace: "        if False:\n            sub ="
+    survives: false
+    why: ""
+
+  - id: M606
+    title: "首頁沒選出重點時不列前 7 天的"
+    file: pulse-render.py
+    find: "prev = weekly_lib.previous(records, rec) if len(stories) < 2 else None"
+    replace: "prev = None"
+    survives: false
+    why: ""
+
+  - id: M607
+    title: "監控把連兩天沒結果當沒事"
+    file: pulse-monitor.py
+    find: "    if lag >= stale_after_days:\n        return body + f\"，**超過門檻 {stale_after_days} 天**\", True"
+    replace: "    if False:\n        return body, True"
+    survives: false
+    why: ""
+
+  - id: M608
+    title: "核對結果整份不能用時照樣往下走（陌生句子、全部形狀不對，被寫成有重點或沒有重點）"
+    file: pulse-weekly.py
+    find: "why = why or weekly.verdict_problem(claims, verdict)"
+    replace: "why = \"\""
+    survives: false
+    why: ""
+
+  - id: M609
+    title: "句子還沒定就交來的核對結果照收"
+    file: pulse-weekly.py
+    find: "        (vault / \"weekly-verdict.json\").unlink(missing_ok=True)"
+    replace: "        pass"
+    survives: false
+    why: ""
+
+  - id: M610
+    title: "本週重點那兩棒沒寫檔時一直重交（棒次耗光，整晚不 commit）"
+    file: pulse-nightly.py
+    find: "        if spec.get(\"soft\") and (recorded or {}).get(\"status\") == \"waiting\":"
+    replace: "        if False:"
     survives: false
     why: ""

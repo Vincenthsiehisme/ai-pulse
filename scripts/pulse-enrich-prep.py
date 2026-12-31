@@ -26,7 +26,7 @@ from lib.notes import PLACEHOLDER_RE, parse_note  # noqa: E402
 
 
 def load_source_index(vault):
-    """source_id → 該條來源的設定。跟 pulse-digest-prep.py 用同一份索引，見
+    """source_id → 該條來源的設定。跟 pulse-weekly.py 用同一份索引，見
     `lib/sources.source_index()` 的說明：兩邊各自展開一次遲早會在邊角上分岔。
     """
     raw = yaml.safe_load((vault / "_config" / "sources.yaml").read_text("utf-8")) or {}

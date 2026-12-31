@@ -18,7 +18,7 @@
                 自己讀了這支檔案的碼、臨時 checkout 才過的，不是機制保證的
 
 這一支把順序、exit code 判讀、交棒對帳、摘要組裝拿回碼裡。**它不取代 runbook**：
-寫的那一方仍然照 runbook 寫六層 prose 與每日精選，這裡只拿走不該由模型每晚重做
+寫的那一方仍然照 runbook 寫六層 prose 與本週重點，這裡只拿走不該由模型每晚重做
 一次的東西。規格與階段表在 references/nightly-driver.md。
 
 用法：
@@ -58,7 +58,7 @@ STATE_REL = ("_probe", "nightly-run.json")
 # 是錯的，是因為夜班沒有審它的能力**——碼、CI、_config 的判斷邏輯走 PR，那條規矩
 # 不因為現在是半夜就改變。
 DATA_PREFIXES = ("_corpus/", "_probe/", "Events/", "Sources/", "_dashboards/",
-                 "Tracks/", "Actors/", "Digests/", "_github/", "dist/")
+                 "Tracks/", "Actors/", "Digests/", "_weekly/", "_github/", "dist/")
 # 這兩個檔是「人跟機器都會寫」的：sources.yaml 只有 lifecycle/robots_ok 兩欄歸鏈，
 # narratives.yaml 只有 now/next 兩段歸鏈。欄位級的界線這裡驗不了，由各自的 apply
 # 腳本保證（它們只寫那幾欄）。
@@ -67,8 +67,8 @@ DATA_FILES = ("_config/sources.yaml", "_config/narratives.yaml")
 # 五段敘述工作交棒時寫在 repo 根目錄的產物。這幾個檔只該在同一輪的兩次 `run`
 # 之間短暫存在——2026-09-15 一次手動實跑後忘了收，本機排程往後三晚（09-19～09-21）
 # 都拿它們當成「這一輪的結果」對帳，一直卡在 enrich-write。見 do_align()。
-ROOT_RESULT_FILES = ("enrich-result.json", "digest.json", "narrative-result.json",
-                      "title-zh-result.json", "github-desc-result.json")
+ROOT_RESULT_FILES = ("enrich-result.json", "weekly-result.json", "weekly-verdict.json",
+                      "narrative-result.json", "title-zh-result.json", "github-desc-result.json")
 
 
 def stages(date_str):
@@ -117,25 +117,33 @@ def stages(date_str):
          "cmd": [sys.executable, "scripts/pulse-gate.py"], "codes": {0: "ok", 2: "stop"}},
         {"id": "dashboard", "kind": "run", "needs": ["gate"],
          "cmd": [sys.executable, "scripts/pulse-dashboard.py"], "codes": {0: "ok", 1: "stop"}},
-        # 這一條的 requires 是 2026-08-16 那次事故的本體：digest-prep 挑的是「今晚
-        # 通過門禁上線」的事件，gate 沒跑就挑不到，而它不會報錯，只會安靜產出空清單。
-        {"id": "digest-prep", "kind": "run", "needs": ["gate"],
-         "cmd": [sys.executable, "scripts/pulse-digest-prep.py"],
-         "codes": {0: "ok"}, "summary_grep": "素材="},
-        {"id": "digest-write", "kind": "narrative", "needs": ["digest-prep"],
-         "worklist": "_probe/digest-worklist.json", "items": "items", "key": "id",
-         "result": "digest.json", "check": "single",
-         "rules": "references/digest-apply.md（schema 與退件規則以那份為準）"
-                  "、references/digest-framework.md〈四、空日〉",
-         "produces": "一份分層 JSON：sections[] 一段一層（A 證據／B 背景／C 推論／D 原文未取用）",
-         "write_when_empty": True},
-        # digest 這兩條的「不擋 push」是 runbook 寫明的過渡期豁免：Digests/ 還沒有
-        # 下游消費者。豁免不等於靜音，結果照樣進摘要與狀態檔。
-        apply_stage("digest-apply", "pulse-digest-apply.py", "digest.json",
-                    {0: "ok", 1: "noted", 2: "noted"}, ["digest-write"]),
-        {"id": "digest-gate", "kind": "run", "after": ["digest-apply"],
-         "cmd": [sys.executable, "scripts/pulse-digest-gate.py"],
-         "codes": {0: "ok", 1: "noted"}, "summary_grep": "draft="},
+        # 對 gate 是 needs：候選是「已發布」的事件，gate 沒跑過，今晚剛過關的就挑不到，而且不報錯
+        # （2026-08-16 那次事故的形狀）。這五段規格在 references/weekly.md。
+        {"id": "weekly-prep", "kind": "run", "needs": ["gate"],
+         "cmd": [sys.executable, "scripts/pulse-weekly.py", "prep"],
+         "codes": {0: "ok", 1: "noted"}, "summary_grep": "pulse-weekly prep"},
+        # soft：這兩棒交壞了不擋整晚，記成 noted 往下走，由 weekly-apply 寫成 failed。
+        {"id": "weekly-write", "kind": "narrative", "needs": ["weekly-prep"], "soft": True,
+         "worklist": "_probe/weekly-worklist.json", "items": "items", "key": "id",
+         "result": "weekly-result.json", "check": "single",
+         "rules": "references/weekly.md〈寫稿〉〈機檢退件〉〈三件正在推進的事〉；字數上限在清單的 limits",
+         "produces": '{"stories": [{"title": "...", "happened": "...", "why": "...", "unknown": "...", '
+                     '"events": ["evt-..."]}], "threads": [{"thread": "<id>", "event": "evt-..."}]}；'
+                     "stories 放 0 到 3 則，沒有夠重要的就給空清單，不要湊"},
+        {"id": "weekly-check", "kind": "run", "needs": ["weekly-write"], "dry_first": True,
+         "cmd": [sys.executable, "scripts/pulse-weekly.py", "check", "--in", "weekly-result.json"],
+         "codes": {0: "ok", 1: "noted"}, "bounce": {"to": "weekly-write", "codes": (1,)},
+         "summary_grep": "pulse-weekly check"},
+        {"id": "weekly-verify", "kind": "narrative", "needs": ["weekly-check"], "soft": True, "role": "check",
+         "worklist": "_probe/weekly-claims.json", "items": "items", "key": "id",
+         "result": "weekly-verdict.json", "check": "keyed",
+         "rules": "references/weekly.md〈逐句核對〉；每一句的 sources 是事件 id，內容在同一個檔的 sources；不要讀別的檔",
+         "produces": '{"<句子 id>": {"ok": true, "quote": "來源裡支持它的原句，照抄"}}，不支持的寫 '
+                     '{"ok": false, "why": "哪裡對不上"}；清單裡每一句都要答'},
+        # after 不是 needs：前面跳過或壞掉也要跑，今天沒重點跟今天失敗只有這一段寫得出來。
+        {"id": "weekly-apply", "kind": "run", "needs": ["weekly-prep"], "after": ["weekly-verify"],
+         "cmd": [sys.executable, "scripts/pulse-weekly.py", "apply", "--in", "weekly-verdict.json"],
+         "codes": {0: "ok", 1: "noted"}, "summary_grep": "pulse-weekly apply"},
         {"id": "narrative-prep", "kind": "run", "needs": ["gate"],
          "cmd": [sys.executable, "scripts/pulse-narrative-prep.py"],
          "codes": {0: "ok", 2: "stop"}, "summary_grep": "pulse-narrative-prep"},
@@ -213,6 +221,17 @@ def bounce_due(spec, dry_rc, write_rec, max_bounces=MAX_BOUNCES):
     if not b or dry_rc not in b["codes"] or write_rec is None:
         return False
     return (write_rec.get("bounces") or 0) < max_bounces
+
+
+def same_model(env):
+    """核對那一棒能不能交出去。能回空字串，不能回理由。**同一個模型核對自己，等於沒有核對。**
+
+    兩個名字由外殼 export。少一個也不交：不知道是誰寫的，就不能說核對的是另一個。
+    """
+    w, c = env.get("NIGHTLY_MODEL") or "", env.get("NIGHTLY_CHECK_MODEL") or ""
+    if not w or not c:
+        return "不知道寫稿或核對用哪個模型（NIGHTLY_MODEL、NIGHTLY_CHECK_MODEL），不核對"
+    return f"寫稿與核對是同一個模型（{w}），不核對" if w == c else ""
 
 
 def worklist_keys(doc, items_field, key_field):
@@ -427,10 +446,10 @@ def requires_ok(state, spec):
 
     多數夜晚 `enrich-worklist` 是空的（沒有新事件要潤），那一晚 `enrich-write` 與
     `enrich-apply` 都會 skipped。若 `gate` 也算成「前置沒產出」而跟著跳過，
-    dashboard、digest、narrative、render 會一路連帶跳掉，**整條鏈在最平常的一晚
+    dashboard、weekly、narrative、render 會一路連帶跳掉，**整條鏈在最平常的一晚
     等於沒跑**，而狀態檔上每一格都寫著 skipped，看起來像一切正常。
 
-    反過來 `digest-prep` 對 `gate` 就是 needs：它挑的是「今晚通過門禁上線」的事件，
+    反過來 `weekly-prep` 對 `gate` 就是 needs：它挑的是已發布的事件，
     gate 沒真的跑過就挑不到東西，而且不會報錯（2026-08-16）。
     """
     for rid in spec.get("after", []):
@@ -489,6 +508,8 @@ def do_narrative(vault, spec, recorded):
 
     res = vault / spec["result"]
     if not res.exists():
+        if spec.get("soft") and (recorded or {}).get("status") == "waiting":
+            return "stop", f"交棒之後沒有寫出 {spec['result']}", {"worklist": meta}
         if count == 0 and not spec.get("write_when_empty"):
             return "skipped", "清單是空的（今晚沒有東西要做）", {"worklist": meta}
         return "waiting", f"等 {spec['result']}（清單 {count} 筆）", {"worklist": meta}
@@ -507,7 +528,7 @@ def do_narrative(vault, spec, recorded):
     if not ok:
         return "stop", f"{spec['result']} {why}", {}
     if spec["check"] == "single":
-        # 這一段的產物是一篇文章，不是 dict keyed by id。印它的頂層欄位數會讓人
+        # 這一段的產物是一個物件，不是 dict keyed by id。印它的頂層欄位數會讓人
         # 以為寫了 N 則，那是個看起來像資料的假數字。
         return "ok", f"收到 {spec['result']}（素材 {count} 則）", {"worklist": meta}
     return ("ok", f"收到 {spec['result']}（{len(obj)} 筆，清單 {count} 筆）",
@@ -525,6 +546,8 @@ def narrative_handoff(spec, count):
     """停下來的時候印什麼。**規則本身不複製過來**，只指到 runbook。"""
     return "\n".join([
         f"[narrative] {spec['id']}",
+        f"[model] {spec.get('role', 'write')}",
+        *(["[soft]"] if spec.get("soft") else []),
         f"  清單：{spec['worklist']}（{count} 筆）",
         f"  規則：{spec['rules']}",
         f"  產出：{result_line(spec)}　{spec['produces']}",
@@ -542,6 +565,8 @@ def bounce_handoff(spec, dry_out):
     """
     return "\n".join([
         f"[narrative] {spec['id']}",
+        f"[model] {spec.get('role', 'write')}",
+        *(["[soft]"] if spec.get("soft") else []),
         f"  退回重寫：apply 的 --dry-run 退了下面幾條。只改 [退件] 那幾條、照理由改，"
         f"其他條原樣留著，存回 {result_line(spec)}。",
         "  [拒寫] 的不用動（清單舊了，不是寫錯）。一晚只退回一次，第二次還被退的照樣寫入並記進摘要。",
@@ -761,6 +786,12 @@ def advance(vault, state, date_str, no_push):
         elif kind == "narrative":
             status, note, extra = do_narrative(vault, spec, rec)
             full = ""
+            why = same_model(os.environ) if spec.get("role") == "check" and status != "skipped" else ""
+            if why:
+                (vault / spec["result"]).unlink(missing_ok=True)      # 不知道是誰核對的，不能留給寫回那一段
+                status, note = "noted", why
+            if status == "stop" and spec.get("soft"):
+                status = "noted"
             if status == "waiting":
                 set_stage(state, spec["id"], "waiting", note, **extra)
                 save_state(vault, state)

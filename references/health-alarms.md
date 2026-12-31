@@ -524,8 +524,7 @@ fix/nightly-enrich-env-and-gitignore-gaps  08-21   三件一起
 產出躺在 origin 上沒有人讀。
 
 這跟這個 repo 修過的其他病是同一個形狀：**產出沒有消費端**。分支名寫進摘要，
-而摘要是一份沒有人固定去讀的自述——`references/digest-observability.md` 為
-digest 那一步講過同一句話。
+而摘要是一份沒有人固定去讀的自述。
 
 ### 判準：不是 `main` 的祖先
 

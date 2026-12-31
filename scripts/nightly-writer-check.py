@@ -45,8 +45,8 @@ import sys
 
 # 跟 pulse-nightly.py 的 ROOT_RESULT_FILES 同一份（selftest 釘相等）。這支不能 import driver：
 # driver 在寫作端碰得到的地方。
-ROOT_RESULT_FILES = ("enrich-result.json", "digest.json", "narrative-result.json",
-                     "title-zh-result.json", "github-desc-result.json")
+ROOT_RESULT_FILES = ("enrich-result.json", "weekly-result.json", "weekly-verdict.json",
+                     "narrative-result.json", "title-zh-result.json", "github-desc-result.json")
 # .git/ 底下要比的：會被 git 執行、或決定 git 執行什麼的地方。
 WATCHED_GIT = ("config", "HEAD", "hooks", "info", "commondir", "gitdir")
 SECRET_MIN_LEN = 16

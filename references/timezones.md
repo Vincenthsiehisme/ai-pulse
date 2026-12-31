@@ -13,7 +13,10 @@
 
 規矩兩句話：
 
-- **儲存層看不到台北。** `clock.DISPLAY_TZ` 只准出現在 `pulse-render.py`。
+- **儲存層看不到台北。** `clock.DISPLAY_TZ` 只准出現在產頁面的 `pulse-render.py`、`pulse-github.py`。
+- **一個例外：本週重點。** 「近 7 天」是讀者的 7 天，`_weekly/<日期>.json` 的日期與窗口都是台北日，檔名也是。
+  寫它的 `pulse-weekly.py` 與量它的 `pulse-monitor.py` 用 `display_date()`。它不進任何事件 id，
+  所以上面那條理由不適用。規格 [weekly.md](weekly.md)〈窗口〉。
 - **顯示層不准自己算。** 一律走 `clock.display_date()` / `clock.display_stamp()`，
   不要在模板裡就地 `+8`。
 

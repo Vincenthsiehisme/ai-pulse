@@ -84,7 +84,7 @@ def overwrite_verdict(fm: dict, src: str, force: bool = False):
     它的視野裡——同一個成因的第二個後果。
 
     跟 `pulse-enrich-apply.overwrite_verdict()`、
-    `pulse-digest-apply.overwrite_verdict()` 是同一個形狀：冪等不能只靠
+    `pulse-enrich-apply.overwrite_verdict()` 是同一個形狀：冪等不能只靠
     「呼叫端有沒有重跑 prep」，因為那是一份給模型讀的文件在指揮；守衛要掛在
     寫入的那一刻，不是掛在流程說明上。
 
@@ -125,7 +125,7 @@ def main():
     ap.add_argument("--in", dest="infile", required=True)
     ap.add_argument("--dry-run", action="store_true")
     # 逃生口，給「人在追一個已知故障、知道自己在覆蓋什麼」的場合，跟
-    # enrich-apply / digest-apply 同一個逃生口。**不要寫進 enrich-runbook 的
+    # enrich-apply 同一個逃生口。**不要寫進 enrich-runbook 的
     # 自動化模式那一節**——半夜那一端照做的話，這道守衛就等於不存在。
     # selftest 有一條釘住 runbook 裡（從「## 自動化模式」開始整節）不准出現
     # --force，涵蓋這一支。

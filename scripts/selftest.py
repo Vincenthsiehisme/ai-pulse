@@ -2372,7 +2372,7 @@ acase("除了 lib/clock.py，沒有任何腳本自己取日期"
        for _v in _clk.banned_date_calls(open(_p, encoding="utf-8").read())],
       [])
 # 顯示層的時區只准出現在 render：儲存層碰到它，UTC 那條線就破了。
-acase("DISPLAY_TZ 只有 pulse-render.py 與 pulse-github.py 會用到"
+acase("DISPLAY_TZ 只有產頁面的兩支，加上本週重點的寫入與監控會用到（references/timezones.md 的例外）"
       "（榜單頁把 generated 直接印給讀者，所以它也是顯示層；"
       "其他任何檔案出現＝儲存層開始寫台北日期了）",
       sorted(os.path.basename(_p) for _p in _clk_files
@@ -2380,7 +2380,7 @@ acase("DISPLAY_TZ 只有 pulse-render.py 與 pulse-github.py 會用到"
              and ("DISPLAY_TZ" in open(_p, encoding="utf-8").read()
                   or "display_stamp" in open(_p, encoding="utf-8").read()
                   or "display_date" in open(_p, encoding="utf-8").read())),
-      ["pulse-github.py", "pulse-render.py"])
+      ["pulse-github.py", "pulse-monitor.py", "pulse-render.py", "pulse-weekly.py"])
 
 # `utc_today()` 在這個容器裡跟 `date.today()` 是同一個答案（runner 是 UTC），
 # 所以拿值去比對釘不住任何東西——M78 第一輪就是這樣活下來的。
@@ -3071,7 +3071,7 @@ acase("標題寫回：既有欄位順序不變"
 # ── 標題翻譯冪等的執行點（2026-09-07：title-zh-worklist.json 是 Actions 那班在
 # 當晚 enrich 之前拍的快照，enrich 補完 title_zh 之後沒有人重跑 prep，快照
 # 照舊留在 repo 裡；照 runbook 字面逐條翻，會把已經有效的譯文覆蓋掉。這一支
-# 原本沒有任何守衛擋著）── 跟 enrich-apply / digest-apply 同一個形狀。
+# 原本沒有任何守衛擋著）── 跟 enrich-apply 同一個形狀。
 acase("標題寫回：既有譯文對得上當下原文的雜湊 → 拒寫（基準線）",
       bool(_ta.overwrite_verdict(
           {"title_zh": "舊譯文", "title_zh_src": _zt.src_hash("English Title")},
@@ -3882,11 +3882,11 @@ acase("排程：entity notes 也排在 Source health 之後、Commit 之前",
 #   git diff-tree --no-commit-id --name-only -r -z <commit>
 # 手寫清單住在三個地方（AGENTS.md、CONTRIBUTING.md、這一條），所以漏一個不會紅——
 # `_github/` 就是這樣漏了一個多月：它從 2026-08 起每班直推，兩份文件從沒提過它。
-acase("Tracks/、Actors/、Digests/ 與 _github/ 要在資料 commit 白名單裡"
+acase("Tracks/、Actors/、Digests/、_weekly/ 與 _github/ 要在資料 commit 白名單裡"
       "（不在的話，鏈每班寫出來、每班被 git add -A 之外的規矩擋掉，"
       "或更糟：寫了但沒人知道該不該推）",
       [d in _read_repo_file("AGENTS.md") and d in _read_repo_file("CONTRIBUTING.md")
-       for d in ("Tracks/", "Actors/", "Digests/", "_github/")], [True] * 4)
+       for d in ("Tracks/", "Actors/", "Digests/", "_weekly/", "_github/")], [True] * 5)
 
 # 主線對照表只有一份：抄第二份的失敗形態這個 repo 量過四次。
 acase("主線對照表：六條線，slug / 顯示名 / 顏色都在 lib/tracks.py",
@@ -5669,571 +5669,15 @@ acase("availability.event_availability：有任何一筆 withheld → 這一則�
        _av.event_availability([(_AV_HF, "")])["needs_source_link"]],
       [True, False, False])
 
-# ── 每日精選的選材（references/digest-framework.md）────────────────────────
-# 這一區釘的是「哪些事件可以寫成同一篇」的判準。實測結論跟直覺相反：
-# Obsidian 圖上最近的一對在文章裡最沒話講，而撐起 8/12 那篇的骨幹是一組
-# 圖上不相連的配對。所以距離是警訊不是入選條件。
-_dg_s = importlib.util.spec_from_file_location(
-    "pulse_digest_prep", os.path.join(_HERE, "pulse-digest-prep.py"))
-_dg = importlib.util.module_from_spec(_dg_s)
-_dg_s.loader.exec_module(_dg)
-
-acase("references/digest-framework.md 存在（這一層的規格書，紅線 9 先文件後碼）",
-      os.path.isfile(os.path.join(_HERE, "..", "references", "digest-framework.md")),
-      True)
-
-# frontmatter 的「空」有好幾種長相。漏掉字串 "null" 那一種，兩個都沒有 fingerprint
-# 的事件會被判成「同一件事」——2026-08-13 手算距離時就是這樣跑出 72% 的假結果，
-# 而那個數字看起來完全合理。
-acase("digest.blank：None、空字串、字串 null 都算空（漏一種就會生出假的相同）",
-      [_dg.blank(None), _dg.blank(""), _dg.blank("null"), _dg.blank("None"),
-       _dg.blank("~"), _dg.blank("anthropic:claude:opus:4.6"), _dg.blank("industry")],
-      [True, True, True, True, True, False, False])
-
-
-def _dg_ev(**kw):
-    d = {"id": "e", "company": "", "track": "", "category": "", "fingerprint": None,
-         "keywords": [], "source_ids": [], "layers": {}, "independent_sources": 0,
-         "date": "2026-08-01", "value": 50}
-    d.update(kw)
-    return d
-
-
-acase("digest.pair_distance：同 fingerprint → 1（這是同一件事，該合併成一段）",
-      _dg.pair_distance(_dg_ev(fingerprint="anthropic:claude:opus:4.6"),
-                        _dg_ev(fingerprint="anthropic:claude:opus:4.6"))[0], 1)
-# 這一條是這一區最重要的。它守的是那個真的發生過的誤判。
-acase("digest.pair_distance：兩邊都沒有 fingerprint → **不是** 1"
-      "（null == null 不代表同一件事；漏這條會讓大半配對變成假的「同一件事」）",
-      [_dg.pair_distance(_dg_ev(fingerprint=None), _dg_ev(fingerprint=None))[0],
-       _dg.pair_distance(_dg_ev(fingerprint="null"), _dg_ev(fingerprint="null"))[0]],
-      [4, 4])
-acase("digest.pair_distance：同公司 → 2，而 industry 不算同公司"
-      "（industry 是「認不出主體」的合法值，不是一家公司）",
-      [_dg.pair_distance(_dg_ev(company="NVIDIA"), _dg_ev(company="NVIDIA"))[0],
-       _dg.pair_distance(_dg_ev(company="industry"), _dg_ev(company="industry"))[0]],
-      [2, 4])
-acase("digest.pair_distance：同主線／同來源／共用關鍵詞都算 2",
-      [_dg.pair_distance(_dg_ev(track="T"), _dg_ev(track="T"))[0],
-       _dg.pair_distance(_dg_ev(source_ids=["s1"]), _dg_ev(source_ids=["s1"]))[0],
-       _dg.pair_distance(_dg_ev(keywords=["k"]), _dg_ev(keywords=["k"]))[0]],
-      [2, 2, 2])
-acase("digest.pair_distance：什麼都不共用 → 4（不相連是候選，不是障礙）",
-      _dg.pair_distance(_dg_ev(company="A", track="X"),
-                        _dg_ev(company="B", track="Y"))[0], 4)
-
-acase("digest.all_within_distance_two：全部 ≤2 → True；有一組 4 → False；"
-      "沒有配對 → False（一則談不上「全部很近」）",
-      [_dg.all_within_distance_two([{"distance": 2}, {"distance": 1}]),
-       _dg.all_within_distance_two([{"distance": 2}, {"distance": 4}]),
-       _dg.all_within_distance_two([])],
-      [True, False, False])
-
-# 107 則已上線事件裡 frontmatter 的 next_signal 有值的是 0 則，body 的
-# 〈下一個訊號〉有內容的是 107 則。讀錯那一格，這整條關係就永遠是空的。
-acase("digest.event_next_signal：讀 body 的〈下一個訊號〉，不讀 frontmatter"
-      "（那一格 0/107 有值，是個存在但沒有生產者的欄位）",
-      _dg.event_next_signal({"next_signal": "不該讀這個",
-                             "layers": {"下一個訊號": "看第三方有沒有跑出數字。"}}),
-      "看第三方有沒有跑出數字。")
-
-_DG_SIG = {"下一個訊號": "看有沒有第三方數字。"}
-acase("digest.pending_signals：只留下「說過要看什麼、而且還沒有第二個聲音」的",
-      [r["id"] for r in _dg.pending_signals([
-          _dg_ev(id="ok", layers=_DG_SIG, independent_sources=1, date="2026-08-01"),
-          _dg_ev(id="已被佐證", layers=_DG_SIG, independent_sources=2, date="2026-08-01"),
-          _dg_ev(id="還沒寫", layers={"下一個訊號": "待編輯：接下來要觀察什麼。"},
-                 independent_sources=1, date="2026-08-01"),
-          _dg_ev(id="太新", layers=_DG_SIG, independent_sources=1, date="2026-08-12"),
-      ], "2026-08-13")],
-      ["ok"])
-
-acase("digest.pick_retrospective：優先挑「說過要看什麼還沒兌現」的那一則",
-      _dg.pick_retrospective([
-          _dg_ev(id="高分但沒說要看什麼", value=99, date="2026-08-01"),
-          _dg_ev(id="有待回答的訊號", value=10, layers=_DG_SIG,
-                 independent_sources=1, date="2026-08-01"),
-      ], set(), "2026-08-13")[0]["id"], "有待回答的訊號")
-acase("digest.pick_retrospective：沒有待回答訊號時退到最高 value",
-      _dg.pick_retrospective([_dg_ev(id="低", value=10), _dg_ev(id="高", value=99)],
-                             set(), "2026-08-13")[0]["id"], "高")
-# 不排除用過的，空日會一直挑到同一則，而讀者每隔幾天就看到同一篇回顧。
-acase("digest.pick_retrospective：已經在某一期用過的不再挑",
-      _dg.pick_retrospective([_dg_ev(id="用過", value=99), _dg_ev(id="沒用過", value=10)],
-                             {"用過"}, "2026-08-13")[0]["id"], "沒用過")
-# ── 每一則都要落在某一期（2026-08-13）──────────────────────────────────
-# 第一版用 `date`（事情發生日）挑材料。那會漏：一則 3 天前發生、今晚才通過門禁的
-# 事件，發生那天還沒上線、上線那天又不是它的 date——**它永遠不會出現在任何一期**，
-# 而沒有東西會發現。實測 107 則已上線事件依 date 分佈 22 個日期、依 published_at
-# 14 個，兩邊對不上的部分就是會掉出去的那些。
-acase("digest.edition_day：看 published_at，不看 date"
-      "（date 是事情發生日，published_at 才是它進站的日子）",
-      _dg.edition_day({"date": "2026-08-01",
-                       "published_at": "2026-08-12T19:16:19+00:00"}), "2026-08-12")
-# 這一條擋的是「修不乾淨」：退回 date 等於把剛修掉的行為放回來。
-acase("digest.edition_day：沒有 published_at → None，**不退回 date**"
-      "（退回去就是這條規則要修掉的那個行為）",
-      _dg.edition_day({"date": "2026-08-01", "published_at": None}), None)
-acase("digest.edition_orphans：沒有 published_at 的要被列出來"
-      "（它們不屬於任何一期、會從每一版消失，所以不能靜靜跳過）",
-      _dg.edition_orphans([{"id": "有", "published_at": "2026-08-12T00:00:00+00:00"},
-                           {"id": "沒有", "published_at": None},
-                           {"id": "空字串", "published_at": ""}]),
-      ["沒有", "空字串"])
-# 這條釘的是那個性質本身：一組事件依 edition_day 分組之後，每一則剛好出現一次。
-_dg_cov = [{"id": f"e{_dg_i}", "published_at": f"2026-08-{10 + _dg_i % 3:02d}T01:00:00+00:00"}
-           for _dg_i in range(7)]
-acase("digest：每一則已上線事件剛好落在一期裡（分組後的總數等於原數，"
-      "且沒有任何一則同時出現在兩期）",
-      [sum(len([e for e in _dg_cov if _dg.edition_day(e) == d])
-           for d in {_dg.edition_day(e) for e in _dg_cov}),
-       len(_dg.edition_orphans(_dg_cov))],
-      [7, 0])
-
-# 消費端。上面釘的全是判準，而 M296 實測證明：把 main() 裡那一行換回 `e["date"]`，
-# 875 條**一條都不會紅**——變異工具直接印「沒有任何測試在守這裡」。
-# 這是三天內第五次同一個形態（M198 / M274 / M283 / M291 / M296）。
-_DG_FM = ("---\nid: {i}\nstatus: published\ntitle: T\ndate: '{d}'\n"
-          "published_at: '{p}'\ncompany: C\ntrack: T1\ncategory: product\n"
-          "value: 50\nindependent_sources: 1\n---\n\n## 事實\nx\n\n"
-          "## 下一個訊號\n看第三方數字。\n")
-
-
-def _dg_run(today):
-    """臨時 vault：一則 date 是今天但發布在別天，一則發布在今天但 date 是別天。
-    正確的實作只會挑到第二則。"""
-    with _tf8.TemporaryDirectory() as _dg_v:
-        os.makedirs(os.path.join(_dg_v, "Events"))
-        # prep 會讀來源設定來判斷每筆證據「為什麼沒有內容」，所以臨時 vault 也要有一份。
-        # 這裡不讓它容忍缺檔：正式路徑上 _config/sources.yaml 不見＝整個 vault 壞了，
-        # 那時候當場炸掉比默默降級正確。
-        os.makedirs(os.path.join(_dg_v, "_config"))
-        open(os.path.join(_dg_v, "_config", "sources.yaml"), "w",
-             encoding="utf-8").write("official_sources: []\n")
-        for _dg_i, _dg_d, _dg_p in [
-                ("evt-date-today", today, "2026-07-01T00:00:00+00:00"),
-                ("evt-published-today", "2026-07-01", today + "T19:00:00+00:00")]:
-            open(os.path.join(_dg_v, "Events", _dg_i + ".md"), "w",
-                 encoding="utf-8").write(_DG_FM.format(i=_dg_i, d=_dg_d, p=_dg_p))
-        _dg_argv, _dg_old = sys.argv, os.environ.get("VAULT_DIR")
-        sys.argv = ["pulse-digest-prep.py", "--date", today]
-        os.environ["VAULT_DIR"] = _dg_v
-        try:
-            with _c2.redirect_stdout(io.StringIO()), _c2.redirect_stderr(io.StringIO()):
-                _dg.main()
-        finally:
-            sys.argv = _dg_argv
-            if _dg_old is None:
-                os.environ.pop("VAULT_DIR", None)
-            else:
-                os.environ["VAULT_DIR"] = _dg_old
-        with open(os.path.join(_dg_v, "_probe", "digest-worklist.json"),
-                  encoding="utf-8") as _dg_f:
-            return [i["id"] for i in _json.load(_dg_f)["items"]]
-
-
-acase("digest.main：挑的是「今晚上線」的那一則，不是「今天發生」的那一則"
-      "（釘消費端。判準對而 main() 沒接的話，晚上線的事件會從每一期消失，"
-      "而 worklist 看起來完全正常）",
-      _dg_run("2026-08-12"), ["evt-published-today"])
-
-acase("digest.pick_retrospective：全部用過 → 挑不到，並說出理由（不是安靜回 None）",
-      [_dg.pick_retrospective([_dg_ev(id="用過")], {"用過"}, "2026-08-13")[0],
-       bool(_dg.pick_retrospective([_dg_ev(id="用過")], {"用過"}, "2026-08-13")[1])],
-      [None, True])
-
-# ── digest 寫回層的退件規則（2026-08-14）─────────────────────────────────
-# 規格 references/digest-apply.md。這一支是判斷層：退不退件由規則決定，
-# 不由寫的人自評。
-_da_spec = importlib.util.spec_from_file_location(
-    "pulse_digest_apply", os.path.join(_HERE, "pulse-digest-apply.py"))
-_da = importlib.util.module_from_spec(_da_spec)
-_da_spec.loader.exec_module(_da)
-
-_DA_CFG = {"counter_min_chars": 15, "not_a_but_b_max": 1, "dash_per_1k_max": 8,
-           "bold_per_1k_max": 12, "questions_max": 2}
-# 一則有「政策不取用」證據的素材：needs_source_link 為真，所以文章欠一條 D。
-_DA_ITEMS = {"evt-x": {
-    "id": "evt-x",
-    "evidence": [{"url": "https://ex/held", "availability": "withheld"}],
-    "availability": {"needs_source_link": True},
-}}
-
-
-def _da_ok(**kw):
-    """一份會過的稿。每條測試只壞掉其中一格，這樣紅的原因才是唯一的。"""
-    d = {
-        "date": "2026-08-14", "title": "t",
-        "question": "一個沒有人量過的瓶頸，憑什麼變成買 CPU 的理由？",
-        "sections": [
-            {"id": "s1", "layer": "A", "text": "官方部落格說了這件事。",
-             "evidence": ["evt-x"]},
-            {"id": "s2", "layer": "D", "text": "我們沒轉述內文，原文在這裡。",
-             "evidence": ["evt-x"], "source_url": "https://ex/held"},
-        ],
-        "so_what": "所以我們把還在等的東西記下來。",
-        "support": ["s1"], "dropped": [],
-    }
-    d.update(kw)
-    return d
-
-
-def _da_rules(result, items=None):
-    return sorted(p["rule"] for p in _da.check(result, items or _DA_ITEMS, _DA_CFG))
-
-
-acase("digest-apply：一份合格的稿零退件"
-      "（基準線；沒有這條，下面每一條可能是被別的規則擋住而不是被守住）",
-      _da_rules(_da_ok()), [])
-acase("digest-apply：B 級沒有 basis → 退（沒有出處的背景知識，讀者分不出是不是編的）",
-      _da_rules(_da_ok(sections=[
-          {"id": "s1", "layer": "A", "text": "a", "evidence": ["evt-x"]},
-          {"id": "s2", "layer": "D", "text": "d", "evidence": ["evt-x"],
-           "source_url": "https://ex/held"},
-          {"id": "s3", "layer": "B", "text": "背景"}])), ["b_without_basis"])
-acase("digest-apply：C 級沒有 counter → 退（反例測試，digest-framework §一）",
-      _da_rules(_da_ok(sections=_da_ok()["sections"] + [
-          {"id": "s3", "layer": "C", "text": "推論"}])), ["c_without_counter"])
-acase("digest-apply：counter 敷衍了事也要退"
-      "（只釘「有沒有填」的話，填「也可能不是」就過了，而那不是反例）",
-      _da_rules(_da_ok(sections=_da_ok()["sections"] + [
-          {"id": "s3", "layer": "C", "text": "推論", "counter": "也可能不是"}])),
-      ["counter_too_thin"])
-acase("digest-apply：so_what 的支撐鏈沒有 A 級 → 退"
-      "（硬規則：結論不能只靠背景知識與作者推論撐著）",
-      _da_rules(_da_ok(support=["s2"])), ["so_what_unsupported"])
-acase("digest-apply：worklist 裡有素材既沒被引用也沒被 dropped → 退"
-      "（跟 dashboard 的三桶對帳同一個道理：每一則都要有交代）",
-      _da_rules(_da_ok(), items=dict(_DA_ITEMS, **{"evt-y": {"id": "evt-y"}})),
-      ["unaccounted_material"])
-acase("digest-apply：dropped 沒寫理由 → 退（沒理由的丟棄跟資料不見了沒有區別）",
-      _da_rules(_da_ok(dropped=[{"id": "evt-x"}]),
-                items=dict(_DA_ITEMS, **{"evt-x2": {"id": "evt-x2"}})),
-      ["dropped_without_reason", "unaccounted_material"])
-acase("digest-apply：引用一則不在今天 worklist 裡的事件 → 退",
-      _da_rules(_da_ok(sections=_da_ok()["sections"] + [
-          {"id": "s3", "layer": "A", "text": "a", "evidence": ["evt-不存在"]}])),
-      ["unknown_event"])
-# withheld_without_d 是 references/evidence-availability.md 欠的那條線：
-# 2026-08-13 的 Grok Bot 寫「（證據不足，待補）」，而 https://x.ai/bot 就躺在
-# 它自己的證據列裡。把「誠實」變成欄位，不靠寫的人記得。
-acase("digest-apply：引用到政策不取用的來源、而全篇沒有 D 級指向原文 → 退"
-      "（那句「證據不足」是假的，而且把讀者擋在門外）",
-      _da_rules(_da_ok(sections=[_da_ok()["sections"][0]])),
-      ["withheld_without_d"])
-acase("digest-apply：D 級的 source_url 不在那則事件的證據列裡 → 退"
-      "（一條點到別的地方的連結，比沒有連結更糟；只檢查「有沒有填 url」擋不住它）",
-      _da_rules(_da_ok(sections=[
-          _da_ok()["sections"][0],
-          {"id": "s2", "layer": "D", "text": "d", "evidence": ["evt-x"],
-           "source_url": "https://別的地方"}])),
-      ["d_without_source_url", "withheld_without_d"])
-acase("digest-apply：封閉式推論黑名單 → 退（沒跑過反例的斷言講成唯一的答案）",
-      _da_rules(_da_ok(so_what="只有一種可能：他們相信需求夠耐久。")),
-      ["closed_inference"])
-acase("digest-apply：support 指到不存在的 section → 退（支撐鏈斷了而看起來有）",
-      _da_rules(_da_ok(support=["s1", "s99"])), ["dangling_support"])
-acase("digest-apply：layer 打錯字 → 退（打錯的層等於沒標層）",
-      _da_rules(_da_ok(sections=_da_ok()["sections"] + [
-          {"id": "s3", "layer": "Ａ", "text": "a", "evidence": ["evt-x"]}])),
-      ["bad_layer"])
-# 語言層看的是文章本身，不含 question——那一句本來就是問句，把它算進去等於
-# 處罰這個框架自己要求的東西，寫的人會學會不要寫問題。
-# 正文剛好踩在門檻上（questions_max=2），所以「有沒有把 question 算進來」
-# 是這一格唯一會變的東西——不踩門檻的話兩種版本都是綠的。
-_DA_Q = _da_ok(sections=[
-    {"id": "s1", "layer": "A", "text": "他們在賭什麼？還是根本沒在賭？",
-     "evidence": ["evt-x"]},
-    {"id": "s2", "layer": "D", "text": "原文在這裡。", "evidence": ["evt-x"],
-     "source_url": "https://ex/held"}])
-acase("digest-apply：正文剛好踩在設問上限時，question 那一句不會把它推爆",
-      _da_rules(_DA_Q), [])
-acase("digest-apply：正文自己超過設問上限就要退（反方向；只釘不擋的話，"
-      "一個永遠不擋的版本也會全綠）",
-      _da_rules(_da_ok(sections=[
-          dict(_DA_Q["sections"][0], text="賭什麼？沒在賭？還是不知道？"),
-          _DA_Q["sections"][1]])),
-      ["question_density"])
-
-# 驗收：拿 digest-framework 記下來的那篇手寫稿重建的片段餵進去，**必須被退**。
-# 原稿不在 repo 裡（它活在一次對話裡），所以這是重建的片段不是原文——
-# 寫在這裡免得下一個人以為有一份可回溯的原稿。
-_DA_HANDWRITTEN = _da_ok(sections=[
-    {"id": "h1", "layer": "B",
-     "text": "Brookfield 這種基礎建設基金買的是電廠、收費公路，那種資產是用二十年在算的。"},
-    {"id": "h2", "layer": "C", "text": "只有一種可能：他們相信需求夠耐久。"},
-    {"id": "h3", "layer": "C", "text": "GPU 三四年就換代，這不是基礎建設，是消耗品。",
-     "counter": "也可能不是"},
-], support=["h1", "h2"], so_what="這筆錢賭的不是硬體，是需求。")
-acase("digest-apply 驗收：2026-08-12 那篇手寫稿（重建片段）必須被退，而且不只被退一條"
-      "（那篇好看的原因正好全在沒有證據的那幾句——這一整支存在就是為了擋它）",
-      _da_rules(_DA_HANDWRITTEN),
-      ["b_without_basis", "c_without_counter", "closed_inference",
-       "counter_too_thin", "not_a_but_b_overuse", "so_what_unsupported",
-       "unaccounted_material"])
-# 這裡**沒有** withheld_without_d，而那不是漏掉：那篇一則事件都沒引用，
-# 所以擋住它的是 unaccounted_material（素材沒有交代），不是 D 層那條。
-# 第一版我照預期寫了八條，跑出來是七條——判準是量出來的，不是想出來的。
-
-# 端到端：純函式全對而 main() 沒把退件接上去，這一格等於不存在。
-with _tf2.TemporaryDirectory() as _td_da:
-    _dav = Path(_td_da)
-    (_dav / "_probe").mkdir()
-    (_dav / "_config").mkdir()
-    (_dav / "_config" / "gate.yaml").write_text(
-        "digest:\n  counter_min_chars: 15\n  not_a_but_b_max: 1\n", "utf-8")
-    (_dav / "_probe" / "digest-worklist.json").write_text(_json.dumps({
-        "date": "2026-08-14", "mode": "normal",
-        "items": [{"id": "evt-x",
-                   "evidence": [{"url": "https://ex/held", "availability": "withheld"}],
-                   "availability": {"needs_source_link": True}}],
-    }, ensure_ascii=False), "utf-8")
-
-    def _da_run(payload, *extra):
-        p = _dav / "in.json"
-        p.write_text(_json.dumps(payload, ensure_ascii=False), "utf-8")
-        r = _subprocess.run(
-            [sys.executable, os.path.join(_HERE, "pulse-digest-apply.py"),
-             "--in", str(p), *extra],
-            capture_output=True, text=True, env=dict(os.environ, VAULT_DIR=str(_dav)))
-        return r.returncode
-
-    _da_rc_bad = _da_run(_DA_HANDWRITTEN)
-    _da_wrote_on_reject = (_dav / "Digests" / "2026-08-14.md").exists()
-    _da_rc_ok = _da_run(_da_ok())
-    _da_md = (_dav / "Digests" / "2026-08-14.md").read_text("utf-8")
-    _da_rc_again = _da_run(_da_ok())          # 第二次：拒寫守衛
-    _da_rc_forced = _da_run(_da_ok(), "--force")
-    _da_run(_da_ok(sections=[
-        {"id": "s1", "layer": "A", "text": "這個軟件的質量不錯,值得看.",
-         "evidence": ["evt-x"]},
-        {"id": "s2", "layer": "D", "text": "原文在這裡。", "evidence": ["evt-x"],
-         "source_url": "https://ex/held"}]), "--force")
-    _da_cleaned_md = (_dav / "Digests" / "2026-08-14.md").read_text("utf-8")
-    _da_rc_halfq = _da_run(_da_ok(sections=[
-        {"id": "s1", "layer": "A", "text": "賭什麼?沒在賭?還是不知道?",
-         "evidence": ["evt-x"]},
-        {"id": "s2", "layer": "D", "text": "原文在這裡。", "evidence": ["evt-x"],
-         "source_url": "https://ex/held"}]), "--force")
-acase("digest-apply main()：退件的稿不寫檔、離開碼非 0"
-      "（只釘 check() 的話，一個照樣寫檔的 main() 會全綠——M296 那個病）",
-      [_da_rc_bad, _da_wrote_on_reject], [1, False])
-acase("digest-apply main()：合格的稿寫出 kind: digest 的檔，人審三格是 null"
-      "（三格預設就填好的話，pulse-digest-gate 那一關等於不存在）",
-      [_da_rc_ok, "kind: digest" in _da_md, "review_question: null" in _da_md,
-       "status: draft" in _da_md],
-      [0, True, True, True])
-# voice_clean 跑在機檢之前，而且真的有跑。兩件事各自會壞：
-#   不洗   → 中國用語與半形標點直接進稿，而摘要裡也不會提（靜靜地不做）
-#   後洗   → 半形問號繞得過設問密度：機檢看到一篇沒有問號的文章，寫進檔案的有三個
-# 「軟件」在檔案裡還會出現一次——在〈機械清理〉那一段的 `軟件→軟體` 裡。
-# 所以要切開來看：正文不准有，清理報告一定要有。
-# 只斷言「整份檔案沒有軟件」的話這條會紅，而紅的理由跟它要守的東西無關。
-_da_art, _, _da_log = _da_cleaned_md.partition("## 機械清理")
-acase("digest-apply main()：中國用語與半形標點被洗掉，而且洗了什麼有寫出來"
-      "（靜靜地改掉跟靜靜地不改一樣糟——兩個都要看得見）",
-      ["軟體" in _da_art, "軟件" in _da_art, "不錯，值得看。" in _da_art,
-       "軟件→軟體" in _da_log],
-      [True, False, True, True])
-acase("digest-apply main()：半形問號的設問也算數（先洗再檢）"
-      "（反過來的話 `?` 繞得過門檻——機檢看到的跟讀者看到的不是同一篇）",
-      _da_rc_halfq,
-      1)
-acase("digest-apply main()：同一天再跑一次會拒寫，而 --force 寫得過"
-      "（只釘「會拒」的話，一個永遠拒寫的版本也會全綠。digest 的生成語意跟 "
-      "Tracks / Actors 相反：生成一次就定稿，隔天的班蓋掉審過的稿沒有人會發現）",
-      [_da_rc_again, _da_rc_forced], [1, 0])
-# digest 這一步真的排進半夜那一節了，而且那一節沒有逃生口。
-# 兩件事要一起釘：只釘「沒有 --force」的話，把整步刪掉也會全綠——
-# 一個沒有人跑的步驟當然不會有逃生口。
-_DA_RB = open(os.path.join(_HERE, "enrich-runbook.md"), encoding="utf-8").read()
-_DA_AUTO = _DA_RB[_DA_RB.index("## 自動化模式"):]
-acase("enrich-runbook 的自動化模式那一節排了 digest-apply，而且沒有逃生口"
-      "（覆寫的做法不寫進無人值守的那一端——那一端最沒有能力判斷這次覆寫對不對）",
-      ["pulse-digest-apply.py" in _DA_AUTO, "--force" in _DA_AUTO],
-      [True, False])
-acase("references/digest-apply.md 存在（紅線 9 先文件後碼）",
-      os.path.isfile(os.path.join(_HERE, "..", "references", "digest-apply.md")),
-      True)
-
-# ── digest 那一段的可稽核性（2026-08-14…08-16）──────────────────────────
-# 2026-08-16 的夜班有跑、有 push，而沒有產出文章。當晚 worklist 上有 1 則
-# retrospective 素材，實測那份素材寫得出一篇過機檢的稿——所以不是規則太嚴。
-# 而「那一步沒跑」跟「跑了被退」**從 repo 裡分不出來**，因為它只有成功才留痕跡。
-# 規格 references/digest-observability.md。
-_dob_spec = importlib.util.spec_from_file_location(
-    "pulse_monitor_dg", os.path.join(_HERE, "pulse-monitor.py"))
-_dob = importlib.util.module_from_spec(_dob_spec)
-_dob_spec.loader.exec_module(_dob)
-
-_DOB_WL = {"date": "2026-08-16", "mode": "retrospective", "items": [{"id": "evt-x"}]}
-
-
-def _dob_line(worklist=_DOB_WL, days=(), last=None, today="2026-08-16", thr=2):
-    return _dob.digest_chain_line(worklist, set(days), last, today=today,
-                                  stale_after_days=thr)
-
-
-acase("digest 監看：今晚有素材、沒有文章、apply 沒紀錄 → 叫，而且說「沒被呼叫過」"
-      "（2026-08-16 那一晚的長相。訊息要指向排程，不是指向稿子）",
-      [_dob_line(days=("2026-08-15",))[1],
-       "沒被呼叫過" in _dob_line(days=("2026-08-15",))[0]],
-      [True, True])
-acase("digest 監看：今晚有素材、沒有文章、而 apply 紀錄是今天的退件 → 叫，並列出 rule id"
-      "（跟上一條要人做的動作相反：這條去改稿，上一條去看排程）",
-      [x in _dob_line(days=("2026-08-15",), last={
-          "date": "2026-08-16", "outcome": "rejected",
-          "problems": [{"rule": "withheld_without_d"}]})[0]
-       for x in ("rejected", "withheld_without_d")],
-      [True, True])
-acase("digest 監看：今晚有文章就不叫（反方向；只釘會叫的話，一個永遠叫的版本也全綠）",
-      _dob_line(days=("2026-08-15", "2026-08-16"))[1], False)
-# 這一條是整個當晚層的反誤報釘子。這支腳本 Actions 那一邊也會跑（16:09Z 的
-# --write-health），而那時候 repo 裡的 worklist 還是昨天那一份。判準若寫成
-# 「今天有沒有文章」，Actions 每天都會誤報一次——而一個天天紅的警報兩週內
-# 就會被關掉，連真的該叫的那一次也一起靜音。
-acase("digest 監看：worklist 還是昨天那一份時，當晚層不觸發"
-      "（Actions 跑的時候夜班還沒開始；兩條鏈只靠時鐘耦合，實測誤點過 96 分鐘）",
-      _dob_line(worklist=dict(_DOB_WL, date="2026-08-15"),
-                days=("2026-08-15", "2026-08-16"))[1],
-      False)
-acase("digest 監看：跨日層——最後一篇超過門檻天數 → 叫",
-      _dob_line(worklist=dict(_DOB_WL, items=[]), days=("2026-08-14",))[1], True)
-acase("digest 監看：跨日層——最後一篇還在門檻內 → 不叫",
-      _dob_line(worklist=dict(_DOB_WL, items=[]), days=("2026-08-15",))[1], False)
-# 負數的 lag 不是「很新鮮」。同 enrich_chain_line / pulse-watchdog 那兩條，
-# `lag >= 門檻` 對負數是沉默的，而時間往前走只會更綠——這個洞不會自癒。
-acase("digest 監看：最後一篇的日期在未來 → 叫，不是綠燈",
-      _dob_line(worklist=dict(_DOB_WL, items=[]), days=("2026-08-20",))[1], True)
-acase("digest 監看：Digests/ 全空 → 叫（「從來沒有產出過」跟「今天剛好沒有」不同）",
-      _dob_line(worklist=dict(_DOB_WL, items=[]), days=())[1], True)
-
-# 端到端：apply 每次執行都留痕跡，**包含退件那條路**。
-# 只留成功的話，「今晚沒素材」跟「今晚有素材但沒寫」在 git 裡長得一模一樣。
-with _tf2.TemporaryDirectory() as _td_ob:
-    _obv = Path(_td_ob)
-    (_obv / "_probe").mkdir()
-    (_obv / "_config").mkdir()
-    (_obv / "_config" / "gate.yaml").write_text("digest:\n  counter_min_chars: 15\n", "utf-8")
-    (_obv / "_probe" / "digest-worklist.json").write_text(_json.dumps({
-        "date": "2026-08-16", "mode": "retrospective",
-        "items": [{"id": "evt-x", "evidence": [{"url": "https://ex/h",
-                                                "availability": "withheld"}],
-                   "availability": {"needs_source_link": True}}]}, ensure_ascii=False), "utf-8")
-    _ob_env = dict(os.environ, VAULT_DIR=str(_obv))
-
-    def _ob_run(payload):
-        (_obv / "in.json").write_text(_json.dumps(payload, ensure_ascii=False), "utf-8")
-        _subprocess.run([sys.executable, os.path.join(_HERE, "pulse-digest-apply.py"),
-                         "--in", str(_obv / "in.json")],
-                        capture_output=True, text=True, env=_ob_env)
-        rec = _obv / "_probe" / "digest-apply-last.json"
-        # 檔案不在的時候回空 dict 而不是丟例外：**「沒留下痕跡」要紅成一條失敗，
-        # 不是炸成一個 traceback。** 變異跑起來會把崩潰記成「不算數」，
-        # 於是一個真的把守衛拿掉的改動會從清單上消失。
-        return _json.loads(rec.read_text("utf-8")) if rec.exists() else {}
-
-    _OB_OK = {"date": "2026-08-16", "title": "t", "question": "憑什麼？",
-              "sections": [
-                  {"id": "s1", "layer": "A", "text": "官方說了這件事。",
-                   "evidence": ["evt-x"]},
-                  {"id": "s2", "layer": "D", "text": "原文在這裡。",
-                   "evidence": ["evt-x"], "source_url": "https://ex/h"}],
-              "so_what": "所以記下來。", "support": ["s1"], "dropped": []}
-    _ob_bad = _ob_run(dict(_OB_OK, sections=[_OB_OK["sections"][0]]))   # 少了 D → 退件
-    _ob_good = _ob_run(_OB_OK)
-    _ob_md = (_obv / "Digests" / "2026-08-16.md").read_text("utf-8")
-acase("digest-apply：退件那條路也要留痕跡"
-      "（只留成功的話，「今晚沒素材」跟「今晚有素材但沒寫」在 git 裡一模一樣——"
-      "2026-08-16 就是這樣過去的）",
-      [_ob_bad.get("outcome"), _ob_bad.get("material"), _ob_bad.get("mode"),
-       sorted({p["rule"] for p in _ob_bad.get("problems") or []})],
-      ["rejected", 1, "retrospective", ["withheld_without_d"]])
-acase("digest-apply：寫成功也要留痕跡（兩種結果都在同一份檔案裡才對得起來）",
-      [_ob_good.get("outcome"), _ob_good.get("date")], ["written", "2026-08-16"])
-# sources 這一格有消費者（pulse-digest-prep.load_featured）而在此之前沒有生產者。
-# 後果是 already_featured 恆為空集合，每一個空日都挑到同一則。
-# **端到端釘**：只釘「apply 有寫這一格」的話，prep 那邊改了 key 名字不會有東西紅。
-_ob_prep_spec = importlib.util.spec_from_file_location(
-    "pulse_digest_prep_ob", os.path.join(_HERE, "pulse-digest-prep.py"))
-_ob_prep = importlib.util.module_from_spec(_ob_prep_spec)
-_ob_prep_spec.loader.exec_module(_ob_prep)
-with _tf2.TemporaryDirectory() as _td_ft:
-    _ftv = Path(_td_ft)
-    (_ftv / "Digests").mkdir()
-    (_ftv / "Digests" / "2026-08-16.md").write_text(_ob_md, "utf-8")
-    _ob_featured = _ob_prep.load_featured(_ftv)
-acase("digest：apply 寫的那一格就是 prep 讀的那一格（寫檔 → 讀回 → featured 非空）"
-      "（欄位有消費者沒有生產者，是這個 repo 記過的病；只釘一端等於沒釘）",
-      sorted(_ob_featured), ["evt-x"])
-
-_DOB_RB = open(os.path.join(_HERE, "enrich-runbook.md"), encoding="utf-8").read()
-acase("enrich-runbook 的 7.6 有交代空日（retrospective 一樣要寫）"
-      "（2026-08-16 那晚這裡一個字都沒提空日，而唯一的空日就是唯一沒產出的那天）",
-      "retrospective" in _DOB_RB[_DOB_RB.index("7.6."):_DOB_RB.index("**C. 主線敘事刷新")],
-      True)
-_DOB_WF = open(os.path.join(_HERE, "..", ".github", "workflows", "data-refresh.yml"),
-               encoding="utf-8").read()
-acase("data-refresh.yml 真的開了 --alert-digest-stale"
-      "（判準寫得再好，沒有人開那個旗標它就只是一段不會執行的碼）",
-      "--alert-digest-stale" in _DOB_WF, True)
-# 端到端：判準對而 main() 沒把它接起來，這一格等於不存在。三個狀態各跑一次
-# 真的 pulse-monitor，斷言它印出來的那一行分得出「沒跑」「退件」「有文章」。
-with _tf2.TemporaryDirectory() as _td_mv:
-    _mvv = Path(_td_mv)
-    for d in ("_config", "_probe", "Events", "Digests"):
-        (_mvv / d).mkdir()
-    for f in ("gate.yaml", "sources.yaml", "entities.yaml"):
-        shutil.copy(os.path.join(_HERE, "..", "_config", f), _mvv / "_config" / f)
-    _mv_today = _clk.utc_today().isoformat()
-    (_mvv / "_probe" / "digest-worklist.json").write_text(_json.dumps(
-        {"date": _mv_today, "mode": "retrospective", "items": [{"id": "evt-x"}]},
-        ensure_ascii=False), "utf-8")
-
-    def _mv_run(*extra):
-        r = _subprocess.run([sys.executable, os.path.join(_HERE, "pulse-monitor.py"),
-                             "--top", "1", *extra], capture_output=True, text=True,
-                            env=dict(os.environ, VAULT_DIR=str(_mvv)))
-        line = next((ln for ln in (r.stdout + r.stderr).splitlines()
-                     if "每日精選" in ln), "")
-        return r.returncode, line
-
-    _mv_norun = _mv_run()
-    _mv_norun_rc = _mv_run("--alert-digest-stale")[0]
-    (_mvv / "_probe" / "digest-apply-last.json").write_text(_json.dumps(
-        {"date": _mv_today, "outcome": "rejected",
-         "problems": [{"rule": "withheld_without_d"}]}, ensure_ascii=False), "utf-8")
-    _mv_rejected = _mv_run()
-    (_mvv / "Digests" / f"{_mv_today}.md").write_text("---\nkind: digest\n---\n", "utf-8")
-    _mv_written = _mv_run("--alert-digest-stale")
-    _mv_full = _subprocess.run(
-        [sys.executable, os.path.join(_HERE, "pulse-monitor.py"), "--top", "1"],
-        capture_output=True, text=True, env=dict(os.environ, VAULT_DIR=str(_mvv)))
-    _mv_branch_line = next((ln for ln in _mv_full.stdout.splitlines()
-                            if "沒收的修碼分支" in ln), "")
-acase("pulse-monitor main()：跑完整支，digest 那一行印得出來而且分得出「沒跑」"
-      "（M296 那條線：判準對而 main() 沒接，等於沒有這一格）",
-      [_mv_norun[0], "沒被呼叫過" in _mv_norun[1], _mv_norun_rc],
-      [0, True, 1])
-acase("pulse-monitor main()：有 apply 紀錄時那一行改口說「退件」並帶 rule id"
-      "（沒讀那份紀錄的話這兩種狀態會印成同一句話，而要人做的動作相反）",
-      [x in _mv_rejected[1] for x in ("rejected", "withheld_without_d")],
-      [True, True])
-# 那一行要印進人看的報告。收尾摘要是人唯一會固定讀的那份東西，而這條判準
-# 存在的理由正是「產出沒有消費端」——它自己不能也沒有消費端。
-acase("pulse-monitor main()：分支那一行印得進人看的報告，而且這個 vault 不是 git "
-      "工作區時說「量不到」不是「0 支」",
-      ["沒收的修碼分支" in _mv_branch_line, "量不到" in _mv_branch_line],
-      [True, True])
-acase("pulse-monitor main()：今天有文章就不叫（反方向；只釘會叫的話，"
-      "一個永遠叫的版本也會全綠）",
-      [_mv_written[0], "沒有文章" in _mv_written[1]], [0, False])
-
 # ── 夜班修的碼有沒有人收（2026-08-21）────────────────────────────────────
 # runbook 給夜班的規矩是「碼的問題自己開分支、把分支名寫進摘要讓人去開 PR」。
 # 前半段它做得很好，後半段沒有人在做——同一組問題九天內開了六支分支，
 # 前五支一支都沒被收，於是它每隔一兩晚重新發現同一件事、再開一支新的。
 # 規格 references/health-alarms.md〈修好了但沒有人收〉。
+_dob_spec = importlib.util.spec_from_file_location(
+    "pulse_monitor_dg", os.path.join(_HERE, "pulse-monitor.py"))
+_dob = importlib.util.module_from_spec(_dob_spec)
+_dob_spec.loader.exec_module(_dob)
 _UB = _dob.unmerged_branches_line
 
 
@@ -6268,7 +5712,7 @@ acase("分支看板：超過一半不是 main 祖先 → 說判準可能失效�
        "判準可能失效" in _ub([("origin/x", "2026-08-01")], reason="suspect")[0]],
       [True, True])
 acase("分支看板：最後一顆 commit 的日期在未來 → 叫，不是綠燈"
-      "（同 enrich / digest 那兩條，`>=` 對負數是沉默的）",
+      "（同 enrich / weekly 那兩條，`>=` 對負數是沉默的）",
       _ub([("origin/fix/a", "2026-09-01")])[1], True)
 
 # 端到端：判準走 git 子行程，純函式全對而 `git branch -r` 那幾行寫錯的話，
@@ -6412,7 +5856,7 @@ acase("缺日看板：量不到不叫，而且要說「量不到」"
        _cg(reason="no-git")[1], "量不到" in _cg(reason="no-git")[0]],
       [False, True, False, True])
 acase("缺日看板：沒有任何資料可判 → 不叫"
-      "（空的 Digests/ 交給既有的「從來沒有產出過」那條，不在這一層重複判一次）",
+      "（沒有紀錄的那條鏈由它自己那一行叫，不在這一層重複判一次）",
       _cg(reason="none")[1], False)
 
 # 端到端：判準走 git 子行程。夜班的 commit message 不是固定的——2026-09-08 那一晚
@@ -6508,8 +5952,8 @@ acase("夜班：result 是 worklist 的子集 → 放行（反方向；只釘會
       _nl.check_result({"a": 1}, {"a", "b"}, "keyed")[0], True)
 acase("夜班：worklist 非空而 result 是空的 → 擋",
       _nl.check_result({}, {"a"}, "keyed")[0], False)
-acase("夜班：digest 那種單一物件的 result 不做 key 比對（它不是 dict keyed by id）",
-      [_nl.check_result({"sections": []}, set(), "single")[0],
+acase("夜班：weekly-write 那種單一物件的 result 不做 key 比對（它不是 dict keyed by id）",
+      [_nl.check_result({"stories": []}, set(), "single")[0],
        _nl.check_result({}, set(), "single")[0]],
       [True, False])
 
@@ -6526,28 +5970,27 @@ _nl_skipped = {"stages": [{"id": "enrich-apply", "status": "skipped", "note": ""
                           {"id": "gate", "status": "skipped", "note": ""}]}
 acase("夜班：after 是順序依賴，前面被跳過照樣往下走"
       "（多數夜晚 enrich-worklist 是空的，那一晚 enrich-write 與 enrich-apply 都會 "
-      "skipped；若 gate 也跟著跳，dashboard／digest／narrative／render 會一路連帶跳掉，"
+      "skipped；若 gate 也跟著跳，dashboard／weekly／narrative／render 會一路連帶跳掉，"
       "**整條鏈在最平常的一晚等於沒跑**，而狀態檔每一格都寫著 skipped，看起來像一切正常）",
       _nl.requires_ok(_nl_skipped, {"after": ["enrich-apply"]})[0], True)
 acase("夜班：needs 是產出依賴，前面沒產出就不跑"
-      "（digest-prep 挑的是「今晚通過門禁上線」的事件，gate 沒真的跑過就挑不到，"
+      "（weekly-prep 挑的是已發布的事件，gate 沒真的跑過就挑不到，"
       "而且不會報錯，只會安靜產出空清單——2026-08-16）",
       _nl.requires_ok(_nl_skipped, {"needs": ["gate"]})[0], False)
 acase("夜班：needs 的前置還沒跑過也不放行（`None` 不等於 ok）",
       _nl.requires_ok({"stages": []}, {"needs": ["gate"]})[0], False)
 
 _nl_stages = {x["id"]: x for x in _nl.stages("2026-09-15")}
-acase("夜班：digest-prep 對 gate 是 **needs** 不是 after"
-      "（這一格就是 2026-08-16 那次事故的本體；寫成 after 的話 gate 被跳過時 "
-      "digest-prep 照跑，挑不到東西而且不報錯）",
-      [_nl_stages["digest-prep"].get("needs"), _nl_stages["digest-prep"].get("after")],
+acase("夜班：weekly-prep 對 gate 是 **needs** 不是 after"
+      "（2026-08-16 那次事故的形狀；寫成 after 的話 gate 被跳過時照跑，挑不到今晚的而且不報錯）",
+      [_nl_stages["weekly-prep"].get("needs"), _nl_stages["weekly-prep"].get("after")],
       [["gate"], None])
 acase("夜班：每個 apply 都對它自己那一段 narrative 是 needs"
       "（narrative 被跳過就沒有 result 檔可寫回）",
-      [_nl_stages["enrich-apply"]["needs"], _nl_stages["digest-apply"]["needs"],
+      [_nl_stages["enrich-apply"]["needs"], _nl_stages["weekly-check"]["needs"],
        _nl_stages["narrative-apply"]["needs"], _nl_stages["github-desc-apply"]["needs"],
        _nl_stages["title-apply"]["needs"]],
-      [["enrich-write"], ["digest-write"], ["narrative-write"],
+      [["enrich-write"], ["weekly-write"], ["narrative-write"],
        ["github-desc-write"], ["title-write"]])
 acase("夜班：monitor 那一步不准帶警報旗標"
       "（判準讀本地 git log，在 push 之前它會讀到自己剛建、還沒推出去的那顆然後回一盞綠燈）",
@@ -6606,10 +6049,10 @@ acase("夜班外殼：exit 10 以外一律照原樣往外傳"
       "（10 是「等你」，而這支腳本就是那個「你」；它自己不該回 10）",
       '[ "$rc" -eq 10 ] || exit "$rc"' in _NS, True)
 
-acase("夜班：digest 那一段的 note 不報「筆數」"
-      "（它的產物是一篇文章，不是 dict keyed by id。印頂層欄位數會讓人以為寫了 N 則，"
+acase("夜班：weekly-write 的 note 不報「筆數」"
+      "（它的產物是一個物件，不是 dict keyed by id。印頂層欄位數會讓人以為寫了 N 則，"
       "那是個看起來像資料的假數字）",
-      [_nl_stages["digest-write"]["check"], _nl_stages["enrich-write"]["check"]],
+      [_nl_stages["weekly-write"]["check"], _nl_stages["enrich-write"]["check"]],
       ["single", "keyed"])
 acase("夜班：noted 的那一段要把輸出留下來"
       "（noted ＝「跑了，有事要人看」。只記一句 rc=1 的話，人看摘要知道有事、不知道"
@@ -6650,9 +6093,9 @@ acase("夜班：calls_in 走 ast 不走字串"
 _bc_desc = _nl_stages["github-desc-apply"]
 _bc_title = _nl_stages["title-apply"]
 acase("退回重寫：兩段翻譯的 apply 宣告退回到自己那一段 write，其餘 apply 不宣告"
-      "（enrich、digest、narrative 的退件常是證據不足或清單過期，退回去也寫不出來）",
+      "（enrich、narrative 的退件常是證據不足或清單過期，退回去也寫不出來）",
       [_bc_desc.get("bounce", {}).get("to"), _bc_title.get("bounce", {}).get("to"),
-       [k for k in ("enrich-apply", "digest-apply", "narrative-apply")
+       [k for k in ("enrich-apply", "weekly-apply", "narrative-apply")
         if _nl_stages[k].get("bounce")]],
       ["github-desc-write", "title-write", []])
 acase("退回重寫：兩段 apply 的摘要抓總結行，不抓逐條的 [退件] 那幾行"
@@ -6692,7 +6135,7 @@ acase("交棒：每一段的兩種交棒訊息都寫明結果檔放在 repo 根�
         if f"{x['result']}（放在 repo 根目錄" not in _nl.narrative_handoff(x, 3)],
        [x["id"] for x in _nl_writers
         if f"{x['result']}（放在 repo 根目錄" not in _nl.bounce_handoff(x, "")]],
-      [5, [], []])
+      [6, [], []])
 acase("交棒：說在根目錄的檔，真的是比對放行的那幾個（訊息與 ROOT_RESULT_FILES 對得上）",
       sorted(x["result"] for x in _nl_writers), sorted(_nl.ROOT_RESULT_FILES))
 
@@ -7428,11 +6871,11 @@ with tempfile.TemporaryDirectory() as _na_d3:
     _na_l = _nw.secret_leaks(str(_na_wt3), ["enrich-result.json", "title-zh-result.json", ".git/config"],
                              _nw.secret_values({}, _na_cfgtxt))
     _na_before3 = _nw.snapshot(str(_na_wt3))
-    (_na_wt3 / "digest.json").write_text('{"leak": "' + _na_fake_key + '"}', "utf-8")
+    (_na_wt3 / "weekly-verdict.json").write_text('{"leak": "' + _na_fake_key + '"}', "utf-8")
     _na_rc3, _na_msg3 = _nw.check(str(_na_wt3), _na_before3, {"ANTHROPIC_API_KEY": _na_fake_key})
 acase("外殼守寫作端：交棒檔裡有 token 原文就抓，.git/ 底下不看；交棒檔寫進 API key 時 check 回 2、只列路徑不印 key"
       "（寫作端讀得到行程環境與 .git/config，沒有網路，唯一的外流路徑是寫進會被 commit 的檔）",
-      [_na_l, _na_rc3, "digest.json" in _na_msg3, _na_fake_key in _na_msg3],
+      [_na_l, _na_rc3, "weekly-verdict.json" in _na_msg3, _na_fake_key in _na_msg3],
       [["title-zh-result.json"], 2, True, False])
 
 # ── Actions 的成本帳（2026-12-04）：一棒一行，金額取 CLI 回的 total_cost_usd ──────
@@ -7528,7 +6971,7 @@ def _al_repo(root):
 with _tf2.TemporaryDirectory() as _td_crf:
     _crfv = Path(_td_crf)
     (_crfv / "enrich-result.json").write_text("{}", "utf-8")
-    (_crfv / "digest.json").write_text("{}", "utf-8")
+    (_crfv / "weekly-verdict.json").write_text("{}", "utf-8")
     _crf_removed = sorted(_nl.clean_stale_results(_crfv))
     _crf_remaining = sorted(p.name for p in _crfv.iterdir())
 
@@ -7536,7 +6979,7 @@ acase("夜班：清殘留敘述產物——只清 ROOT_RESULT_FILES 清單裡的
       "（2026-09-15 手動實跑留下的四份檔，本機排程往後三晚都拿它們當成"
       "「這一輪的結果」對帳，一直卡在 enrich-write）",
       [_crf_removed, _crf_remaining],
-      [["digest.json", "enrich-result.json"], []])
+      [["enrich-result.json", "weekly-verdict.json"], []])
 acase("夜班：清殘留敘述產物對「什麼都沒有」也安全（回空清單，不是報錯）",
       _nl.clean_stale_results(Path(_tf2.mkdtemp())), [])
 
@@ -7549,14 +6992,14 @@ acase("夜班：已經在 main 上、根目錄乾淨 → ok，不猜著切分支
 
 with _tf2.TemporaryDirectory() as _td_al2:
     _al2v = _al_repo(Path(_td_al2))
-    (_al2v / "digest.json").write_text("{}", "utf-8")
+    (_al2v / "weekly-verdict.json").write_text("{}", "utf-8")
     _al2_result = _nl.do_align(_al2v)
-    _al2_gone = not (_al2v / "digest.json").exists()
+    _al2_gone = not (_al2v / "weekly-verdict.json").exists()
 
 acase("夜班：已在 main 但根目錄有殘留敘述產物 → noted，清掉並說出清了什麼"
       "（清掉的東西也要留痕，不然「今天特別乾淨」跟「有東西被默默清掉」在摘要上"
       "長得一樣）",
-      [_al2_result[0], "digest.json" in _al2_result[1], _al2_gone],
+      [_al2_result[0], "weekly-verdict.json" in _al2_result[1], _al2_gone],
       ["noted", True, True])
 
 with _tf2.TemporaryDirectory() as _td_al4:
@@ -7672,199 +7115,6 @@ acase("references/nightly-driver.md 有〈對齊 main〉那一節（紅線 9 先
 
 acase("references/nightly-driver.md 存在（紅線 9 先文件後碼）",
       os.path.isfile(os.path.join(_HERE, "..", "references", "nightly-driver.md")),
-      True)
-
-acase("references/digest-observability.md 存在（紅線 9 先文件後碼）",
-      os.path.isfile(os.path.join(_HERE, "..", "references", "digest-observability.md")),
-      True)
-
-# ── digest 的人審那一關（2026-08-14）──────────────────────────────────────
-# 規格 references/digest-review.md。三格不是打勾是點名：後兩格要列出你確認過的
-# 段落 id，而它必須剛好等於這篇裡所有 B（或 C）級段落。你不打開檔案就列不出來。
-_dgg_spec = importlib.util.spec_from_file_location(
-    "pulse_digest_gate", os.path.join(_HERE, "pulse-digest-gate.py"))
-_dgg = importlib.util.module_from_spec(_dgg_spec)
-_dgg_spec.loader.exec_module(_dgg)
-
-_DGG_LAYERS = {"s1": "A", "s2": "D", "s3": "B", "s4": "C", "s5": "B"}
-_DGG_BODY = "\n# t\n\n正文第一段。\n\n## 這篇的層次\n\n- `s3` **B**　背景出處：某某年報\n"
-
-
-def _dgg_fm(**kw):
-    d = {"kind": "digest", "date": "2026-08-14", "section_layers": dict(_DGG_LAYERS),
-         "status": "draft", "review_question": None,
-         "review_background": None, "review_counter": None}
-    d.update(kw)
-    return d
-
-
-def _dgg_keys(fm):
-    return sorted(k for k, _why in _dgg.missing_reviews(fm))
-
-
-# 缺席不等於零。`section_layers` 是 2026-08-17 才有的欄位，而
-# `fm.get(...) or {}` 會讓「這一份沒有那一格」跟「這一份沒有 B/C 級段落」
-# 長得一模一樣——後兩格填 `[]` 就過，整個點名設計被繞開而收錄頁說它審完了。
-# 這個病出現在守這個病的這一支自己身上，所以要有一根自己的釘子。
-acase("digest-gate：沒有 section_layers 這一格 → 明講它是舊格式，不當成「沒有 B/C 級」"
-      "（缺席跟零是兩件事；混在一起的話填 [] 就過）",
-      [k for k, _w in _dgg.missing_reviews(
-          {"kind": "digest", "review_question": "ok",
-           "review_background": [], "review_counter": []})],
-      ["section_layers"])
-acase("digest-gate：有那一格而它是空的 → 才算「這篇沒有 B/C 級」（反方向）",
-      _dgg_keys(_dgg_fm(section_layers={}, review_question="ok",
-                        review_background=[], review_counter=[])), [])
-
-acase("digest-gate：三格都還沒填 → 三格都列出來",
-      _dgg_keys(_dgg_fm()),
-      ["review_background", "review_counter", "review_question"])
-acase("digest-gate：三格填齊且點名正確 → 沒有缺的（基準線）",
-      _dgg_keys(_dgg_fm(review_question="ok", review_background=["s3", "s5"],
-                        review_counter=["s4"])), [])
-acase("digest-gate：B 級點名漏一個 → 說出漏了誰"
-      "（只說「還沒審完」的話，審的人不知道要回去看哪一段）",
-      [k for k, _w in _dgg.missing_reviews(
-          _dgg_fm(review_question="ok", review_background=["s3"], review_counter=["s4"]))],
-      ["review_background"])
-acase("digest-gate：點名了不屬於那一層的段落也要擋"
-      "（只檢查「有沒有涵蓋」的話，貼一串全部的 id 就過了——那正是打勾，不是點名）",
-      _dgg_keys(_dgg_fm(review_question="ok", review_background=["s3", "s5", "s1"],
-                        review_counter=["s4"])), ["review_background"])
-# 空 list 跟 None 是兩件事：前者「看過了，沒有東西要審」，後者「還沒審」。
-# 把「沒有」跟「不知道」寫成同一個值，正是這個 repo 一直在修的病。
-acase("digest-gate：沒有 B 級段落時，[] 過而 null 不過（三態，不是兩態）",
-      [_dgg_keys(_dgg_fm(section_layers={"s1": "A"}, review_question="ok",
-                         review_background=[], review_counter=[])),
-       _dgg_keys(_dgg_fm(section_layers={"s1": "A"}, review_question="ok",
-                         review_background=None, review_counter=[]))],
-      [[], ["review_background"]])
-# YAML 的 `review_question: true` 會讀成 bool。封閉詞彙只認 ok / no——
-# 不然一個手滑寫成 true 的欄位會靜靜通過，而它根本不是這個欄位的值域。
-acase("digest-gate：review_question 填 true 不算 ok（封閉詞彙只認 ok / no）",
-      _dgg_keys(_dgg_fm(review_question=True, review_background=["s3", "s5"],
-                        review_counter=["s4"])), ["review_question"])
-
-_DGG_OK = _dgg_fm(review_question="ok", review_background=["s3", "s5"],
-                  review_counter=["s4"])
-acase("digest-gate.evaluate：三格齊 → reviewed",
-      _dgg.evaluate(_DGG_OK, _DGG_BODY)[0], "reviewed")
-acase("digest-gate.evaluate：退回但沒寫理由 → 還是 draft"
-      "（沒理由的退回跟資料不見了沒有區別，同 dropped 那條）",
-      _dgg.evaluate(_dgg_fm(review_question="no"), _DGG_BODY)[0], "draft")
-acase("digest-gate.evaluate：退回且寫了理由 → rejected",
-      _dgg.evaluate(_dgg_fm(review_question="no", review_note="問題不成立"),
-                    _DGG_BODY)[0], "rejected")
-# 內容改過要蓋過「三格齊了」。反過來的話，一份審過之後被改掉的稿會維持
-# reviewed，而「審過」就跟檔案裡的東西脫鉤了——2026-08-12 那次事故的形狀。
-acase("digest-gate.evaluate：簽章對不上 → 退回 draft 並標記，蓋過「三格齊了」",
-      list(_dgg.evaluate(dict(_DGG_OK, reviewed_sig="不一樣的簽章"), _DGG_BODY)[::2]),
-      ["draft", True])
-acase("digest-gate.evaluate：簽章對得上就不作廢（反方向；只釘會作廢的話，"
-      "一個永遠作廢的版本也會全綠）",
-      list(_dgg.evaluate(dict(_DGG_OK, reviewed_sig=_dgg.article_signature(_DGG_BODY)),
-                         _DGG_BODY)[::2]), ["reviewed", False])
-# 簽章只簽讀者看得到的那一段。文末〈這篇的層次〉是給審的人看的附錄，
-# 改它不該讓整份稿作廢——但 counter 就寫在那裡，所以那是已知缺口，規格〈二〉寫明了。
-acase("digest-gate：簽章不含文末的層次附錄（改附錄不會讓審核作廢）",
-      _dgg.article_signature(_DGG_BODY)
-      == _dgg.article_signature(_DGG_BODY + "\n- `s4` **C**　別的解釋：後來補的\n"),
-      True)
-acase("digest-gate：正文改了簽章就要變（反方向；不然上一條可能是因為"
-      "簽章根本沒在看 body 而成立）",
-      _dgg.article_signature(_DGG_BODY)
-      == _dgg.article_signature(_DGG_BODY.replace("正文第一段", "正文改過了")),
-      False)
-
-# 進 stale 時三格要被清掉：那三個答案是對改之前那一版給的，留著會讓收錄頁
-# 把它算成審過。清掉之後人重填一次，簽章自然重算——唯一一條不用人自己算雜湊的回頭路。
-_dgg_st = dict(_DGG_OK, reviewed_sig="舊的")
-_dgg.apply_verdict(_dgg_st, "draft", True, "2026-08-14 00:00Z")
-acase("digest-gate.apply_verdict：內容改過時三格被清成 null，並留下 stale_at 與舊簽章"
-      "（不清掉的話，收錄頁會把一份對不上內容的答案算成審過）",
-      [_dgg_st["review_question"], _dgg_st["review_background"],
-       _dgg_st["reviewed_sig"], _dgg_st["stale_from_sig"], bool(_dgg_st["stale_at"])],
-      [None, None, None, "舊的", True])
-
-# 對帳：每一份都要落在某一桶。形狀在 lib/buckets.py，跟 dashboard 共用一份。
-from lib import buckets as _bkt  # noqa: E402  對帳形狀的單一真相源
-acase("lib/buckets.unbucketed：詞彙由呼叫端帶，None 一樣算漏掉"
-      "（None 正是 frontmatter 讀不進來的長相，也就是唯一真的踩到過的那一種）",
-      _bkt.unbucketed([("a.md", "draft"), ("b.md", None), ("c.md", "published")],
-                      _dgg.STATUSES),
-      [("b.md", None), ("c.md", "published")])
-
-# 端到端：apply 寫檔 → gate 判 draft → 人填三格 → reviewed → 改內容 → 作廢。
-# 純函式全對而 main() 沒把判定寫回檔案，這一格等於不存在。
-with _tf2.TemporaryDirectory() as _td_dg:
-    _dgv = Path(_td_dg)
-    (_dgv / "_probe").mkdir()
-    (_dgv / "_config").mkdir()
-    (_dgv / "_config" / "gate.yaml").write_text("digest:\n  counter_min_chars: 15\n", "utf-8")
-    (_dgv / "_probe" / "digest-worklist.json").write_text(_json.dumps({
-        "date": "2026-08-14", "mode": "normal",
-        "items": [{"id": "evt-x", "evidence": [{"url": "https://ex/h",
-                                                "availability": "withheld"}],
-                   "availability": {"needs_source_link": True}}]}, ensure_ascii=False), "utf-8")
-    (_dgv / "in.json").write_text(_json.dumps({
-        "date": "2026-08-14", "title": "一篇稿", "question": "憑什麼？",
-        "sections": [
-            {"id": "s1", "layer": "A", "text": "官方部落格說了這件事。",
-             "evidence": ["evt-x"]},
-            {"id": "s2", "layer": "D", "text": "我們沒轉述，原文在這裡。",
-             "evidence": ["evt-x"], "source_url": "https://ex/h"},
-            {"id": "s3", "layer": "C", "text": "所以我推論這樣。",
-             "counter": "另一個解釋是他們只是在補產品線的空缺，跟需求無關。"}],
-        "so_what": "所以我們把還在等的記下來。", "support": ["s1"], "dropped": []},
-        ensure_ascii=False), "utf-8")
-    _dg_env = dict(os.environ, VAULT_DIR=str(_dgv))
-    _subprocess.run([sys.executable, os.path.join(_HERE, "pulse-digest-apply.py"),
-                     "--in", str(_dgv / "in.json")], capture_output=True, text=True,
-                    env=_dg_env)
-    _dg_md = _dgv / "Digests" / "2026-08-14.md"
-
-    def _dg_gate():
-        _subprocess.run([sys.executable, os.path.join(_HERE, "pulse-digest-gate.py")],
-                        capture_output=True, text=True, env=_dg_env)
-        from lib.notes import parse_note as _pn
-        return _pn(_dg_md.read_text("utf-8"))[0]
-
-    _dg_first = _dg_gate()
-    _dg_txt = _dg_md.read_text("utf-8")
-    _dg_md.write_text(_dg_txt.replace("review_question: null", "review_question: ok")
-                      .replace("review_background: null", "review_background: []")
-                      .replace("review_counter: null", "review_counter:\n  - s3"), "utf-8")
-    _dg_second = _dg_gate()
-    _dg_md.write_text(_dg_md.read_text("utf-8").replace("官方部落格說了這件事。",
-                                                        "官方部落格說的是別的事。"), "utf-8")
-    _dg_third = _dg_gate()
-    _dg_index = (_dgv / "_dashboards" / "digests.md").read_text("utf-8")
-acase("digest-gate main()：apply 剛寫的稿是 draft，而且 section_layers 有進 frontmatter"
-      "（沒有它，人審那一關算不出「這篇有哪幾個 B 級要你點名」）",
-      [_dg_first.get("status"), _dg_first.get("section_layers")],
-      ["draft", {"s1": "A", "s2": "D", "s3": "C"}])
-acase("digest-gate main()：三格填齊之後變成 reviewed，而且蓋上簽章"
-      "（判定對而 main() 沒寫回檔案的話，收錄頁永遠停在等你審——M296 那個病）",
-      [_dg_second.get("status"), bool(_dg_second.get("reviewed_sig"))],
-      ["reviewed", True])
-acase("digest-gate main()：審過之後正文被改掉 → 退回 draft、三格清空、留下 stale_at",
-      [_dg_third.get("status"), _dg_third.get("review_question"),
-       bool(_dg_third.get("stale_at"))],
-      ["draft", None, True])
-acase("digest-gate：收錄頁四段都在（每一份都要落在某一段，跟三桶對帳同一件事）",
-      [h in _dg_index for h in ("## 等你審", "## 內容改過，要重審",
-                                "## 已審可發", "## 退回重寫")],
-      [True, True, True, True])
-# 到期日：render 一長出 /daily/，這條就會紅，逼人回來把「擋不住東西」那句刪掉。
-# 一句留在原地繼續說一件不成立的事的話，比沒寫更糟——gate.yaml 那套標記紀律
-# 防的就是這個。
-_DG_RENDER = open(os.path.join(_HERE, "pulse-render.py"), encoding="utf-8").read()
-acase("digest-gate：「現在擋不住東西」的聲明，跟 render 有沒有 /daily/ 連動"
-      "（render 接上那天這條會紅——那是這句話的到期日，不是提醒）",
-      ["daily/" in _DG_RENDER, "擋不住東西" in _dg_index],
-      [False, True])
-acase("references/digest-review.md 存在（紅線 9 先文件後碼）",
-      os.path.isfile(os.path.join(_HERE, "..", "references", "digest-review.md")),
       True)
 
 # ── 變異盤點清單的鮮度：規格 references/mutation-inventory.md ────────────────
@@ -8123,7 +7373,7 @@ acase("pulse-gate main()：跑完整支，三則分別落在 thin_by_policy / th
       [_rc_tb.returncode, _tb_got],
       [0, [["thin_by_policy"], ["thin_unfetched"], ["thin_fact"]]])
 acase("lib/sources.source_index：id 以 <slug> 結尾的樣板條目不進索引"
-      "（樣板的 license_note 會被當成真的政策；而在此之前 digest-prep 自己展開一份、"
+      "（樣板的 license_note 會被當成真的政策；而在此之前每日精選自己展開一份、"
       "沒跳過樣板，兩支腳本對同一個 id 可以給出兩種答案）",
       sorted(_smod.source_index(
           {"official_sources": [{"id": "src-real"}, {"id": "src-<slug>"}]})),
@@ -8580,35 +7830,6 @@ acase("文章頁：發展歷程退化成證據清單時，不再另印一份證�
       [ln for ln in _R_SRC_811.splitlines()
        if "ev_links and journey_heading != EVIDENCE_HEADING" in ln] != [],
       True)
-# 首頁：實測索引 9 筆內容 814px、計數欄 829px，而中欄被一個 21 字標題的 h1 撐到
-# 1070px——兩側各空 250px。真正的修法是 h1 依標題長度換字級，不是把側欄塞滿。
-def _hev811(title):
-    return {"id": "e1", "slug": "s1", "title": title, "title_zh": None,
-            "date": _rmod.clock.display_date(_rmod.clock.utc_now()).isoformat(), "date_display": "2026-08-11",
-            "company": "OpenAI", "track": "模型能力與研究", "summary": "摘要。",
-            "confidence": 73, "impact": 55, "independent": 1,
-            "layers": {"事實": "一段事實。"}}
-# 走真的 build_home，不是掃字串——掃字串的話，把 lead_cls 那一行整個拿掉、
-# 只留 CSS 裡的 .t-long 規則，判準照樣全綠（M220 第一版就是這樣活下來的）。
-_home_long = _rmod.build_home([_hev811("一二三四五六七八九十一二三四五六七八九十一")],
-                              {}, "2026-08-11")
-_home_mid = _rmod.build_home([_hev811("一二三四五六七八九十一二三四五")], {}, "2026-08-11")
-_home_short = _rmod.build_home([_hev811("短標題")], {}, "2026-08-11")
-acase("首頁：頭條字級依標題長度分級（長標題不降級，中欄會把兩側各撐出 250px 空白）"
-      "——走真的 build_home，掃字串會讓「規則還在但沒人套用」全綠",
-      ['class="lead-story t-long"' in _home_long,
-       'class="lead-story t-mid"' in _home_mid,
-       'class="lead-story"' in _home_short,
-       ".lead-story.t-long h1" in _R_CSS_811],
-      [True, True, True, True])
-# 累計數幾乎不動，一頁每天都長一樣的看板讀者第二天就不再看。「本期」用的是
-# 頭條的同一個窗口，兩邊講同一段時間，讀者才對得起來。
-acase("首頁：主線那一欄要有「本期」而不是只有累計"
-      "（累計幾乎不動，而窗口跟頭條同一個，兩邊講的是同一段時間）",
-      ["本期 +" in _R_SRC_811,
-       "LEAD_WINDOW_DAYS" in _R_SRC_811.split("recent = {")[1][:400]],
-      [True, True])
-
 # ── 「我上次說要看什麼」：待回答清單與裁決帳本（2026-08-11）────────────
 # 原本的 P1 是「把 next_signal 結構化讓機器自動核對」。實測推翻了那個規劃：
 # next_signal 這個 frontmatter 欄位早就存在而且 **0/86 被填過**，有內容的一直是
@@ -10019,48 +9240,7 @@ acase("潤稿 runbook：schema 範例的值裡不准出現段落標題（那是�
        if _re.match(r'"(fact|context|impact|judgment|next_signal)":\s*"##', ln.strip())],
       [])
 
-# ── 首頁頭條：先框時間窗口，再在窗口裡比信心 ────────────────────────
-# 舊版是 `max(events, key=confidence)`，一個沒有時間邊界的全域極值。旁邊的註解
-# 寫著「兩者在平常的日子重合，正好在有大事的那天分岔」——實測**不重合、也不是
-# 偶爾分岔，是天天分岔**：頭條停在 2026-07-25（c100）八天沒動，而最新是 08-04。
-# 原因是 confidence 上限就是 100、60 則裡只有一則到頂，而 54/60 擠在 73。
-# 一個在九成事件上沒有鑑別力的數字，扛著全站最顯眼的 h1。
 import datetime as _hdt  # noqa: E402
-
-
-def _hev(day, conf, eid=None):
-    return {"id": eid or f"{day}-{conf}", "date": day, "confidence": conf}
-
-
-_H_TODAY = _hdt.date(2026, 8, 2)
-# 窗口內：07-30 c80 勝過 07-27 c83 之外的；窗口外那則 c100 不該再壓著頭版。
-_H_EVENTS = [_hev("2026-07-30", 80, "new-80"), _hev("2026-07-29", 73, "new-73"),
-             _hev("2026-07-20", 100, "old-100")]
-acase("首頁頭條：窗口外的高分事件不再壓著頭版"
-      "（舊版是全域極值——實測讓一則 c100 停在 h1 八天，而 confidence 上限就是"
-      " 100、60 則裡只有一則到頂，所以那不是「偶爾」，是「幾乎永遠」）",
-      _rmod.pick_lead(_H_EVENTS, _H_TODAY)[0]["id"], "new-80")
-# 窗口一加，同分就從罕見變成常態（窗口內大半是 73）。舊版同分取最新是**呼叫端
-# 排序的副作用**（build_home 拿到的 events 剛好 date 新到舊），不是選法的決定——
-# line 1574 那個 reverse=True 改掉，頭條會無聲變成同分裡最舊的那一則。
-_H_TIE = [_hev("2026-07-28", 73, "older"), _hev("2026-08-01", 73, "newer")]
-acase("首頁頭條：窗口內同分取最新，而且不依賴呼叫端的排序"
-      "（同分在加了窗口之後是常態；靠 max() 取第一個極大值等於把決定權交給"
-      "別人家的 sort，那行改掉頭條會無聲換人）",
-      [_rmod.pick_lead(_H_TIE, _H_TODAY)[0]["id"],
-       _rmod.pick_lead(list(reversed(_H_TIE)), _H_TODAY)[0]["id"]],
-      ["newer", "newer"])
-# 窗口空＝已經七天沒有新的已發布事件。退回的必須是**最新那一則**，不是「全體
-# 信心最高」——後者正是這次要修掉的東西，而且頁面那句退回說明寫的是「目前最新
-# 的一則」。第一版兩條路共用同一條 key，實跑才發現退回時選到八天前那則 c100。
-acase("首頁頭條：窗口空 → 退回最新那一則並標記 stale，不是退回全體信心最高"
-      "（退回全體信心最高就是繞回舊行為，而且跟頁面那句「目前最新的一則」"
-      "當場對不起來）",
-      [_rmod.pick_lead(_H_EVENTS, _hdt.date(2027, 1, 1))[0]["id"],
-       _rmod.pick_lead(_H_EVENTS, _hdt.date(2027, 1, 1))[1],
-       _rmod.pick_lead(_H_EVENTS, _H_TODAY)[1],
-       _rmod.pick_lead([], _H_TODAY)],
-      ["new-80", True, False, (None, False)])
 # 版名底下那一行、左欄、右欄都宣稱了一個「日」。實測 2026-08-02 那天：屬於今天的
 # Event 是 0 則，而左欄九則跨 07-29~08-04（六天）、右欄印的是累計 60。
 # 只掃「讀者看得到的字串常數」——註解與 docstring 裡會提到舊標籤（為了解釋為什麼
@@ -10123,7 +9303,7 @@ acase("底色：預設（沒有 data-theme 的時候）是白紙，米色是切�
 # 改了 CSS 忘了改它，工具列就跟頁面差一個色階，而頁面本身完全正常。
 # 兩邊都改錯的情況由上面那一條擋（那一條把 #fff 寫死在測試裡）。
 _meta_tc = _re.search(r'name="theme-color" content="(#[0-9a-fA-F]{3,8})"',
-                      _rmod.build_home([], {}, "now"))
+                      _rmod.build_home([], [], set(), "now"))
 acase("底色：手機工具列的 theme-color 跟預設畫布是同一個顏色",
       _hex6(_meta_tc.group(1) if _meta_tc else "（頁面裡沒有 theme-color）"),
       _hex6(_canvas_of(":root")))
@@ -10214,13 +9394,8 @@ acase("標頭：四頁共用同一個 hero 元件，首頁只差一個 lead 修�
       "（.mh-* 那一套整組退場，CSS 與 HTML 都不得再有）",
       [_c for _c in ("mh-title", "mh-eyebrow", "mh-sub", "mh-meta", "masthead")
        if _c in _R_CSS or _c in _HEAD_SRC.split('"""')[-1]], [])
-# 2026-07-28 改成報紙版型：首頁不再是「放大版的其他頁」，它是頭版——h1 是
-# 頭條標題，其他四頁的 h1 是頁首標題。兩者本來就該不一樣大，但**各走一個
-# token**，不准在某一頁另開一組規則（那正是 .mh-* 那次的病）。
-acase("字級：首頁頭條與其他四頁的頁首各走一個 token，兩個都在級距上",
-      [".lead-story h1{font-family:var(--serif);font-size:var(--fs-display)" in _R_CSS,
-       _R_CSS.count(".hero h1{font-family:var(--serif);font-size:var(--fs-h1)")],
-      [True, 1])
+acase("字級：五頁的頁首走同一個 token，在級距上",
+      _R_CSS.count(".hero h1{font-family:var(--serif);font-size:var(--fs-h1)"), 1)
 
 
 # --- .shell 的置中不得被同框的規則蓋掉 ------------------------------------
@@ -10279,7 +9454,7 @@ _EV1 = {"id": "e1", "date": "2026-07-20", "date_display": "2026-07-20",
         "value": 60, "slug": "t", "coverage": "single", "independent_sources": 1,
         "independent": 1, "evidence": [], "status": "published",
         "category": "research", "keywords": [], "layers": {}}
-_PAGES = [_rmod.build_home([_EV1], {}, "now"), _rmod.build_lines([_EV1], {}, "now"),
+_PAGES = [_rmod.build_home([_EV1], [], set(), "now"), _rmod.build_lines([_EV1], {}, "now"),
           _rmod.build_timeline([_EV1], "now"), _rmod.build_signals([], {}, "now")]
 # ── 專欄（references/column.md）─────────────────────────────────
 import lib.columns as _colm  # noqa: E402
@@ -10382,55 +9557,20 @@ _FAKE_PAGE = '<section class="lede shell"><h1>x</h1></section>'
 acase("版型：那個檢查真的會紅——餵一個同框又設 margin 的合成例子",
       len(_shell_conflicts(_R_CSS + "\n.lede{margin:0}", [_FAKE_PAGE])), 1)
 acase("版型：而乾淨的現況不會誤報", _shell_conflicts(_R_CSS, [_FAKE_PAGE]), [])
-# 五頁各恰好一個 h1，而且首頁那一個是頭條、不是頁首。
+# 每一頁各恰好一個 h1。
 # 「一頁沒有 h1」是結構壞掉，不是內容比較少——空狀態也要有。
-acase("版型：五頁各恰好一個 h1；首頁的 h1 在頭條裡，其他四頁在頁首裡",
-      [[_p.count("<h1") for _p in _PAGES],
-       bool(_re.search(r'class="lead-story"[\s\S]{0,600}?<h1', _PAGES[0])),
-       _PAGES[0].count('class="hero'),
-       _rmod.build_home([], {}, "now").count("<h1")],
-      [[1] * 6, True, 0, 1])
+acase("版型：每一頁恰好一個 h1，沒有事件、沒有重點的首頁也要有",
+      [[_p.count("<h1") for _p in _PAGES], _rmod.build_home([], [], set(), "now").count("<h1")],
+      [[1] * 6, 1])
 # kicker 是等寬、字距 .18em 的小標。中文在那個字距下會被拆開，
 # 而且它跟旁邊的 h1 同語言、資訊重複。
-# 點了導覽上的「關鍵變化」，落地那一頁的 h1 完全不含那四個字——讀者沒有辦法
-# 確認自己到了。其他三頁的導覽字都出現在 h1 裡。
-# 這一條第一版把 (導覽字, h1) 的對照**寫死在測試裡**——那是拿測試自己寫的字
-# 去比對，碼怎麼改都會過（M152 因此活下來）。第八次同一個形狀。
-# 改成真的產一次首頁、把 h1 抓出來，跟 NAV 裡的字比。
-# 報紙版型下首頁的 h1 是頭條標題，不會含導覽那四個字——但原本的顧慮沒有變：
-# 導覽反白只存在於導覽上，讀者往下捲之後只剩版面本身。所以那句話搬到版面
-# 鑑別線（報紙的分區名），測試跟著搬，不是刪掉了事。
-_home_rubric = _re.search(r'class="page-rubric">(.*?)</div>', _PAGES[0]).group(1)
-acase("導覽：點了「關鍵變化」，落地那一頁自己要說得出它是哪一版"
-      "（導覽的反白捲一下就看不到了）",
-      [_rmod.NAV[0][1] in _home_rubric, _rmod.NAV[0][1]], [True, "關鍵變化"])
-
-# ── 頭版：頭條由規則挑 ────────────────────────────────────────
-# 改版前那一區叫「這幾則最值得看」，底下排的卻是時間——標題宣稱了一個排序，
-# 實作用的是另一個。上面 pick_lead 那幾條釘的是判準本身；這幾條走**真的
-# build_home()**，釘的是「呼叫端有沒有照著接」——判準對而接錯，畫面一樣是錯的。
-#
-# 日期用「相對今天」算，不寫死。第一版寫死 2026-07-01／07-20，加了時間窗口之後
-# 那兩個日期落在窗口外，測試當場紅——但它紅的不是碼壞了，是**測試自己過期了**。
-# 一個會隨時鐘漂掉的 fixture，遲早會在某個沒有人改碼的早上變紅。
-_h_today = _clk.display_date(_clk.utc_now())
-_h_day = lambda n: (_h_today - _dt_m.timedelta(days=n)).isoformat()
-_EV_HI = dict(_EV1, id="hi", slug="hi", title="HI", title_zh="分數最高那則",
-              confidence=95, date=_h_day(3), date_display=_h_day(3))
-_EV_NEW = dict(_EV1, id="new", slug="new", title="NEW", title_zh="最新那則",
-               confidence=60, date=_h_day(1), date_display=_h_day(1))
-# 窗口外的高分那則：舊版的全域極值會把它擺上 h1，而它可能是一個月前的事。
-_EV_OLD = dict(_EV1, id="old", slug="old", title="OLD", title_zh="窗口外那則",
-               confidence=100, date=_h_day(40), date_display=_h_day(40))
-_home_pick = _rmod.build_home([_EV_NEW, _EV_HI, _EV_OLD], {}, "now")  # 進來是新到舊
-# 抓不到就回一句話，不要讓 re 丟 AttributeError 把整份 selftest 打斷：
-# 崩潰只說「這裡爆了」，一個錯的答案才說「哪個判斷錯了」。
-_pick = _re.search(r'class="lead-story"[\s\S]*?<h1[^>]*>[\s\S]*?>([^<]+)</a>', _home_pick)
-acase("頭版：頭條由規則挑（窗口內信心最高），不是「最新那一則」、"
-      "也不是「一個月前那則滿分的」（走真的 build_home，釘的是呼叫端有沒有照著接）",
-      [_pick.group(1) if _pick else "（產出裡找不到頭條）",
-       "lead-stale" in _home_pick],
-      ["分數最高那則", False])
+# 導覽反白捲一下就看不到了，落地那一頁自己要說得出它是哪一頁。比的是 NAV 裡的字，不寫死第二份。
+_nav_said = []
+for _p in _PAGES[:4]:
+    _k = _re.search(r'data-page="(\w+)"', _p).group(1)
+    _lb = dict((k, l) for k, l, _u in _rmod.NAV)[_k]
+    _nav_said.append([_lb in _re.search(r'class="page-rubric">(.*?)</div>', _p).group(1), _lb in _re.search(r"<title>(.*?)</title>", _p).group(1)])
+acase("導覽：選單的名字跟落地那一頁的鑑別線、瀏覽器標題一致", _nav_said, [[True, True]] * 4)
 
 # ── 事件頁：長文版的兩條紅線延伸 ──────────────────────────────
 _ev_pg = _rmod.build_event_page(
@@ -10612,6 +9752,261 @@ acase("正在推進的事：事件的日期或原文網址壞掉時那一件不�
        ({"date_display": ""}, {"date_display": "昨天"}, {"evidence": [{"url": ""}]},
         {"evidence": [{"url": "javascript:alert(1)"}]})], [2, 2, 2, 2])
 
+# ── 本週重點（references/weekly.md）────────────────────────────
+import lib.weekly as _wk  # noqa: E402
+
+_wkm_spec = importlib.util.spec_from_file_location("pulse_weekly", os.path.join(_HERE, "pulse-weekly.py"))
+_wkm = importlib.util.module_from_spec(_wkm_spec)
+_wkm_spec.loader.exec_module(_wkm)
+_WK_LIM = _yaml.safe_load((Path(_HERE).parent / "_config" / "gate.yaml").read_text("utf-8"))["weekly"]
+
+
+def _wk_item(eid, day, summary, name="OpenAI", title="Introducing X"):
+    return {"id": eid, "date": day, "company": name,
+            "sources": [{"name": name, "title": title, "summary": summary, "url": f"https://o.test/{eid}"}]}
+
+
+_WK_WORK = {"date": "2026-12-31", "window": ["2026-12-24", "2026-12-30"], "max_stories": 3, "title_only": ["bare"],
+            "items": [_wk_item("a", "2026-12-24", "In 28 hours it reached 97% of its ceiling, a $1.5 billion plan with two labs."),
+                      _wk_item("b", "2026-12-26", "The first tool for all teams. 1,055 commits."),
+                      _wk_item("c", "2026-12-30", "Early access through Red, GPT\u20116.2 for select customers.")],
+            "threads": [{"id": "t1", "title": "某件事", "events": ["old"]}]}
+_WK_S = {"title": "標題", "happened": "花 28 小時，達到上限的 97%。", "why": "計畫規模 15 億美元。", "unknown": "跟前一版差多少？", "events": ["a"]}
+_wk_why = lambda **kw: [x["rule"] for x in _wk.check_story(dict(_WK_S, **kw), {i["id"]: i for i in _WK_WORK["items"]}, _WK_LIM)]
+
+acase("本週重點：近 7 天是更新日前一天往回數 7 個台北日（12/31 更新，12/24 算、12/31 不算）",
+      [str(x) for x in _wk.window(_hdt.date(2026, 12, 31))], ["2026-12-24", "2026-12-30"])
+acase("本週重點：照來源寫的不退（反方向；十億換算、英文數字、千分號、事件自己的日期、不同的連字號都認得）",
+      [_wk_why(), _wk_why(happened="兩個實驗室，2 個都參加，12/24 公布。"), _wk_why(events=["b"], happened="有 1055 個 commit。", why="所有團隊都能用。"),
+       _wk_why(events=["c"], happened="GPT-6.2 只有部分客戶能用。", why="x")], [[], [], [], []])
+acase("本週重點：缺欄位、引用不在候選裡的事件、來源找不到的數字、把沒看到寫成沒有、沒根據的全稱、太長，各退各的",
+      [_wk_why(unknown=" "), _wk_why(events=[]), _wk_why(events=["z"]), _wk_why(happened="花 29 小時。"),
+       _wk_why(why="規模 15 萬美元。"), _wk_why(unknown="官方沒有公布價格。"), _wk_why(title="全球唯一的工具"),
+       _wk_why(title="長" * 41)],
+      [["missing_field"], ["missing_field"], ["unknown_event"], ["number_not_in_source"], ["number_not_in_source"],
+       ["silence_as_fact"], ["absolute_not_in_source"], ["too_long"]])
+_wk_res = {"stories": [_WK_S, dict(_WK_S, title="重複用"), dict(_WK_S, events=["b"], happened="發生了。", why="可以用。"),
+                       dict(_WK_S, events=["c"], happened="發生了。", why="花 99 天。")],
+           "threads": [{"thread": "t1", "event": "c"}, {"thread": "t1", "event": "old"}, {"thread": "不存在", "event": "a"}]}
+_wk_kept, _wk_rej, _wk_thr = _wk.check_result(_wk_res, _WK_WORK, _WK_LIM)
+acase("本週重點：一則不過只退那一則，其餘照上；同一則事件不能撐兩則；進展只能接到既有的一件",
+      [[k["events"] for k in _wk_kept], [[x["rule"] for x in r_["problems"]] for r_ in _wk_rej], _wk_thr],
+      [[["a"], ["b"]], [["event_reused"], ["number_not_in_source"]], [{"thread": "t1", "event": "c"}]])
+acase("本週重點：最多 3 則，多的退掉",
+      [len(_wk.check_result({"stories": [dict(_WK_S, events=[e], happened="有。", why="有。") for e in "abc"] + [_WK_S]},
+                            dict(_WK_WORK, max_stories=2), _WK_LIM)[k]) for k in (0, 1)], [2, 2])
+_wk_doc = _wk.claims(_wk_kept, _wk_thr, _WK_WORK)
+acase("本週重點：核對清單一句一條，帶得到來源的發布者與網址，看不到寫稿端的其他東西",
+      [[c["id"] for c in _wk_doc["items"]][:5], sorted(_wk_doc["sources"]), sorted(_wk_doc["sources"]["a"][0]),
+       _wk_doc["items"][-1]["id"], sorted(_wk_doc["items"][0])],
+      [["s1.title.1", "s1.happened.1", "s1.why.1", "s1.unknown.1", "s3.title.1"], ["a", "b", "c"],
+       ["date", "name", "summary", "title", "url"], "t.t1.c", ["id", "kind", "sources", "text"]])
+_wk_yes = {c["id"]: {"ok": True, "quote": _wk_doc["sources"][c["sources"][0]][0]["summary"][:30]} for c in _wk_doc["items"]}
+_wk_j = lambda v: bool(_wk.judge(_wk_doc["items"][1], _wk_doc["sources"], {"s1.happened.1": v}))
+acase("本週重點：核對只認「支持」加上來源裡真的有的原句；不答、判不支持、編的原句、空的原句、不是真假值都擋",
+      [_wk_j(_wk_yes["s1.happened.1"]), _wk_j({"ok": True, "quote": "OpenAI Introducing X"}), _wk_j({"ok": True, "quote": "In 28 hours … 97% of its ceiling"}),
+       _wk_j(None), _wk_j({"ok": False, "why": "x"}), _wk_j({"ok": True, "quote": "it was wonderful news"}), _wk_j({"ok": True}), _wk_j({"ok": "yes", "quote": "In 28 hours"})],
+      [False, False, False, True, True, True, True, True])
+_wk_set = lambda v: _wk.settle(_wk_kept, _wk_thr, _wk_doc, v)
+acase("本週重點：一句不支持，整則不上，其他則照上；少答一句也一樣",
+      [[[s["events"] for s in _wk_set(v)[0]], len(_wk_set(v)[1]), len(_wk_set(v)[2])] for v in
+       (_wk_yes, dict(_wk_yes, **{"s1.why.1": {"ok": False, "why": "時態"}}), {k: v for k, v in _wk_yes.items() if k != "s3.title.1"},
+        dict(_wk_yes, **{"t.t1.c": {"ok": False}}))],
+      [[[["a"], ["b"]], 0, 1], [[["b"]], 1, 1], [[["a"]], 1, 1], [[["a"], ["b"]], 0, 0]])
+_wk_chk = {"date": "2026-12-31", "state": "checked", "kept": _wk_kept, "rejected": [], "threads": []}
+_wk_yes2 = {k: v for k, v in _wk_yes.items() if not k.startswith("t.")}
+_wk_no2 = {k: {"ok": False, "why": "x"} for k in _wk_yes2}
+_wk_out = lambda work=_WK_WORK, chk=_wk_chk, v=_wk_yes2, gone=frozenset(): (lambda o: [o["status"], len(o["stories"])])(_wkm.outcome(work, chk, v, "", gone))
+acase("本週重點：今天沒重點跟今天失敗分得開（候選是空的、選 0 則、全被擋是沒有重點；沒交、交壞、昨天留下的、沒核對是失敗）",
+      [_wk_out(), _wk_out(work=dict(_WK_WORK, items=[])), _wk_out(chk=dict(_wk_chk, kept=[]), v=None),
+       _wk_out(v=_wk_no2), _wk_out(chk={"date": "2026-12-31", "state": "waiting"}),
+       _wk_out(chk={"date": "2026-12-31", "state": "broken", "why": "x"}), _wk_out(chk=dict(_wk_chk, date="2026-12-30")), _wk_out(v=None)],
+      [["ok", 2], ["none", 0], ["none", 0], ["none", 0], ["failed", 0], ["failed", 0], ["failed", 0], ["failed", 0]])
+acase("本週重點：核對結果整份不能用是失敗（清單外的句子、ok 全是字串、空的）；寫回時才撤下的也擋得到",
+      [_wk_out(v=dict(_wk_yes2, 陌生={"ok": True})), _wk_out(v={k: {"ok": "true"} for k in _wk_yes2}), _wk_out(v={}), _wk_out(gone=frozenset({"a"}))],
+      [["failed", 0], ["failed", 0], ["failed", 0], ["ok", 1]])
+acase("本週重點：進展提議形狀不對就略過，stories 不是清單就丟錯；one million 對得上 100 萬、everyone 對得上所有人",
+      [_wk.check_result({"stories": [], "threads": [{"thread": []}, 1]}, _WK_WORK, _WK_LIM)[2], _wk.check_result({"stories": [], "threads": 3}, _WK_WORK, _WK_LIM)[2],
+       _wk.missing_numbers("100 萬次", [_wk_item("q", "2026-12-24", "one million requests")]),
+       [x["rule"] for x in _wk.check_story(dict(_WK_S, events=["q"], happened="向所有人開放。", why="可用。"), {"q": _wk_item("q", "2026-12-24", "open to everyone")}, _WK_LIM)]],
+      [[], [], [], []])
+acase("本週重點：摘要只有網址或平台自動產生的那句，當作沒有摘要",
+      [_wk.usable_summary(x) for x in ("https:&#x2F;&#x2F;x.com&#x2F;a", "A Blog post by NVIDIA on Hugging Face", "太短", "Cuts cost &amp; time for every team, see https://a.test/x")],
+      ["", "", "", "Cuts cost & time for every team, see"])
+
+# 走真的三支：備料 → 機檢 → 寫回，用造的 vault。
+with _tr_tmp.TemporaryDirectory() as _wd:
+    _wv = Path(_wd)
+    for _d in ("_config", "_probe", "Events", "_corpus/2026-12-25"):
+        (_wv / _d).mkdir(parents=True)
+    for _f in ("gate.yaml", "trend-threads.yaml", "weekly-withdrawn.yaml"):
+        shutil.copy(Path(_HERE).parent / "_config" / _f, _wv / "_config" / _f)
+    (_wv / "_config" / "sources.yaml").write_text(_yaml.safe_dump({"official_sources": [
+        {"id": "src-a", "owner": "甲", "license_note": "excerpt"}, {"id": "src-x", "owner": "乙", "license_note": "ai-input=no"}]}), "utf-8")
+    _wrows = []
+    for _eid, _hap, _src, _st, _sum in (
+            ("in", "2026-12-24T01:00:00+00:00", "src-a", "published", "It took 28 hours to build the whole thing."),
+            ("late", "2026-12-30T17:00:00+00:00", "src-a", "published", "Taipei day is already the update day here."),
+            ("early", "2026-12-23T15:00:00+00:00", "src-a", "published", "One day too early for this window, sorry."),
+            ("edge", "2026-12-23T17:00:00+00:00", "src-a", "published", "Taipei day is the first day of the window."),
+            ("no", "2026-12-26T01:00:00+00:00", "src-x", "published", "The site asked not to be used as an input."),
+            ("bare", "2026-12-26T01:00:00+00:00", "src-a", "published", ""),
+            ("draft", "2026-12-26T01:00:00+00:00", "src-a", "review", "This one never passed the gate, keep it out."),
+            ("gone", "2026-12-26T01:00:00+00:00", "src-a", "published", "This one was withdrawn by the site owner.")):
+        (_wv / "Events" / f"{_eid}.md").write_text("---\n" + _yaml.safe_dump({"id": _eid, "status": _st, "happened_at": _hap, "company": "甲",
+            "evidence": [{"source_id": _src, "url": f"https://o.test/{_eid}", "title": "T " + _eid}]}, allow_unicode=True) + "---\n\n## 事實\n模型寫的敘述\n", "utf-8")
+        _wrows.append(_json.dumps({"url": f"https://o.test/{_eid}", "title": "T " + _eid, "summary": _sum}))
+    (_wv / "_corpus" / "2026-12-25" / "src-a.jsonl").write_text("\n".join(_wrows) + "\n", "utf-8")
+    (_wv / "_config" / "weekly-withdrawn.yaml").write_text("events: [gone]\n", "utf-8")
+    _wrun = lambda *a: _subprocess.run([sys.executable, os.path.join(_HERE, "pulse-weekly.py"), *a], capture_output=True, text=True,
+                                       env={**os.environ, "VAULT_DIR": str(_wv)})
+    _wget = lambda *q: _json.loads(_wv.joinpath(*q).read_text("utf-8"))
+    _wrun("prep", "--date", "2026-12-31")
+    _wwork = _wget("_probe", "weekly-worklist.json")
+    acase("本週重點 prep：只收已發布、台北日在窗口、有摘要的；站方不准取的與沒摘要的只列標題；撤下的都不列；不帶事件頁的敘述",
+          [[i["id"] for i in _wwork["items"]], sorted(_wwork["title_only"]), "模型寫的敘述" in _json.dumps(_wwork, ensure_ascii=False)],
+          [["in", "edge"], ["bare", "no"], False])
+    _wmiss = _wrun("apply", "--in", "weekly-verdict.json").returncode
+    _wfail = _wget("_weekly", "2026-12-31.json")
+    (_wv / "weekly-result.json").write_text(_json.dumps({"stories": [dict(_WK_S, events=["in"], happened="花 28 小時做好,很快。", why="省下時間。")],
+                                                         "threads": [{"thread": "chatgpt-ads", "event": "in"}]}), "utf-8")
+    _wgood = (_wv / "weekly-result.json").read_text("utf-8")
+    (_wv / "weekly-result.json").write_text('{"stories": 42}', "utf-8")
+    _wodd = [_wrun("check", "--in", "weekly-result.json").returncode, _wget("_probe", "weekly-check.json")["state"]]
+    (_wv / "weekly-result.json").write_text('{"stories": [], "stories": []}', "utf-8")
+    _wodd += [_wrun("check", "--in", "weekly-result.json").returncode, "兩次" in _wget("_probe", "weekly-check.json")["why"]]
+    (_wv / "weekly-result.json").write_text(_wgood, "utf-8")
+    _wrun("prep", "--date", "2026-12-31")
+    (_wv / "weekly-verdict.json").write_text("{}", "utf-8")
+    _wdry = _wrun("check", "--in", "weekly-result.json", "--dry-run").returncode
+    _wdry_left = _wget("_probe", "weekly-check.json")["state"]
+    _wchk = _wrun("check", "--in", "weekly-result.json").returncode
+    _wearly = (_wv / "weekly-verdict.json").exists()
+    _wcl = _wget("_probe", "weekly-claims.json")
+    (_wv / "weekly-verdict.json").write_text(_json.dumps({c["id"]: {"ok": True, "quote": "It took 28 hours"} for c in _wcl["items"]}), "utf-8")
+    _wok = _wrun("apply", "--in", "weekly-verdict.json").returncode
+    _wrec, _wthr = _wget("_weekly", "2026-12-31.json"), _wget("_weekly", "threads.json")
+    (_wv / "weekly-verdict.json").write_text("{}", "utf-8")
+    _wagain = [_wrun("apply", "--in", "weekly-verdict.json").returncode, _wget("_weekly", "2026-12-31.json") == _wrec]
+    _wrun("prep", "--date", "2027-01-01")
+    _wclean = [_wget("_probe", "weekly-check.json")["state"], _wget("_probe", "weekly-claims.json")["items"]]
+acase("本週重點 apply：寫稿那一棒沒交，記失敗；補跑成功會換掉失敗的那份，有結果之後就不再改",
+      [_wmiss, _wfail["status"], _wok, _wrec["status"], _wagain], [1, "failed", 0, "ok", [0, True]])
+acase("本週重點 check：結果形狀不對或同一個鍵寫兩次，記成不能用並寫出理由；機檢之前就在的核對結果刪掉",
+      [_wodd, _wearly], [[1, "broken", 1, True], False])
+acase("本週重點 check：--dry-run 不留下檔案；標點先洗過才檢查",
+      [_wdry, _wdry_left, _wchk, "做好，很快" in _wrec["stories"][0]["happened"]], [0, "waiting", 0, True])
+acase("本週重點 apply：誰說的、日期、網址從事件來；進展接到那一件底下",
+      [_wrec["stories"][0]["events"], _wthr],
+      [[{"id": "in", "date": "2026-12-24", "sources": [{"name": "甲", "title": "T in", "url": "https://o.test/in"}]}],
+       {"chatgpt-ads": [{"event": "in", "added": "2026-12-31"}]}])
+acase("本週重點 prep：昨晚的機檢與句子要清掉，不然今晚寫稿掛了會拿昨天的句子去核對", _wclean, ["waiting", []])
+
+# 畫面
+def _wk_ev(eid, day):
+    return dict(_EV1, id=eid, slug=eid, title="T-" + eid, title_zh="中-" + eid, date=day, date_display=day,
+                evidence=[{"sid": "src-a", "url": f"https://o.test/{eid}", "title": "T"}])
+
+
+def _wk_rec(day, status="ok", ids=("a",), **kw):
+    d = _hdt.date.fromisoformat(day)
+    return dict({"date": day, "window": [str(x) for x in _wk.window(d)], "status": status, "why": "x", "rejected": [], "threads": [],
+                 "others": ["a", "b", "c"], "title_only": ["bare"],
+                 "stories": [dict(_WK_S, title=f"重點{e}", events=[{"id": e, "date": "2026-12-24", "sources": [
+                     {"name": "甲", "title": "原題" + e, "url": f"https://o.test/{e}"}]}]) for e in ids]}, **kw)
+
+
+_wk_evs = [_wk_ev(e, "2026-12-24") for e in ("a", "b", "c", "bare", "p")]
+_wk_home = lambda recs, gone=frozenset(), evs=None: _rmod.build_home(evs or _wk_evs, recs, set(gone), "now")
+_wk_h = _wk_home([_wk_rec("2026-12-31", ids=("a", "b")), _wk_rec("2026-12-30", ids=("a",))])
+acase("首頁：每則有標題、誰說的與日期、三個固定問題、原文連結，標明 AI 選寫；沒選上的進其他新事件，只有標題的另列",
+      [all(x in _wk_h for x in ("近 7 天，2 件值得知道的事", "12/24 – 12/30", "收錄 4 則", "AI 選寫", "以下都只有 甲 的說法", "重點a", "甲　12/24",
+                                "發生什麼", "為什麼重要", "還不確定", 'href="https://o.test/a"', "中-c", 'href="https://o.test/bare"', "AI 整理可能有誤")),
+       "中-a" in _wk_h, _wk_h.count("今天新增")], [True, False, 1])
+_wk_n = _wk_home([_wk_rec("2026-12-31", "none", ()), _wk_rec("2026-12-23", ids=("p",))])
+acase("首頁：沒選出重點就照寫，並列前 7 天的重點",
+      ["近 7 天沒有選出重點" in _wk_n, "前 7 天的重點" in _wk_n, "重點p" in _wk_n, "AI 選寫" in _wk_n], [True, True, True, False])
+_wk_f = _wk_home([_wk_rec("2026-12-31", "failed", ()), _wk_rec("2026-12-30")])
+acase("首頁：失敗那天留住上一版並標出哪一天的，不寫成沒有重點",
+      ["12/31 沒有更新成功，這是 12/30 的版本" in _wk_f, "重點a" in _wk_f, "沒有選出重點" in _wk_f], [True, True, False])
+acase("首頁：撤下的那則在現在這版、前 7 天回顧、其他新事件都不出現；事件不再發布也一樣",
+      ["重點a" in _wk_home([_wk_rec("2026-12-31", ids=("a", "b"))], {"a"}), "重點p" in _wk_home([_wk_rec("2026-12-31", "none", ()), _wk_rec("2026-12-23", ids=("p",))], {"p"}),
+       "中-c" in _wk_home([_wk_rec("2026-12-31")], {"c"}), "重點a" in _wk_home([_wk_rec("2026-12-31")], evs=_wk_evs[1:])], [False] * 4)
+acase("首頁：還沒有第一份紀錄時照樣出得來，不說成沒有重點",
+      ["還沒有第一份" in _wk_home([]), "沒有選出重點" in _wk_home([]), "12/31 沒有更新成功" in _wk_home([_wk_rec("2026-12-31", "failed", ())])], [True, False, True])
+with _tr_tmp.TemporaryDirectory() as _wd2:
+    (Path(_wd2) / "_weekly").mkdir()
+    (Path(_wd2) / "_weekly" / "threads.json").write_text('{"t": [{"event": "a", "added": "x"}, {"event": "c", "added": "x"}, {"event": "沒了", "added": "x"}]}', "utf-8")
+    _wt = [{"id": "t"}, {"id": "u"}]
+    _wk.attach_later(Path(_wd2), _wt, _wk_evs, {"c"})
+    (Path(_wd2) / "_weekly" / "2026-12-31.json").write_text('{"date": "2026-12-30", "status": "ok"}', "utf-8")
+    _wbad = _dob.weekly_facts(Path(_wd2))
+acase("趨勢頁：夜班接上的進展只掛到那一件底下，撤下與不存在的不掛",
+      [[x["label"] for x in _wt[0]["later"]], _wt[1]["later"],
+       "之後的進展" in _rmod.thread_block(dict(_th_ok[0], later=_wt[0]["later"])), "之後的進展" in _rmod.thread_block(_th_ok[0])],
+      [["中-a"], [], True, False])
+
+# 夜班接線
+import contextlib  # noqa: E402
+import io  # noqa: E402
+
+_wk_env = {"NIGHTLY_MODEL": "甲", "NIGHTLY_CHECK_MODEL": "乙"}
+acase("夜班：寫稿與核對同一個模型、或不知道是哪個，都不交核對那一棒",
+      [bool(_nl.same_model(e)) for e in (_wk_env, dict(_wk_env, NIGHTLY_CHECK_MODEL="甲"), {"NIGHTLY_MODEL": "甲"}, {})], [False, True, True, True])
+_wk_ids = [x["id"] for x in _nl.stages("d")]
+acase("夜班：本週重點五段的順序、寫稿與核對壞了不擋整晚、核對那一棒認得出角色、寫回不依賴前一段成功",
+      [_wk_ids[_wk_ids.index("weekly-prep"):][:5], [_nl_stages[k].get("soft") for k in ("weekly-write", "weekly-verify", "enrich-write")],
+       "[model] check" in _nl.narrative_handoff(_nl_stages["weekly-verify"], 1).splitlines(), "[model] write" in _nl.narrative_handoff(_nl_stages["weekly-write"], 1).splitlines(),
+       _nl_stages["weekly-apply"]["needs"], _nl_stages["weekly-apply"]["after"], _nl_stages["weekly-check"]["bounce"]["to"],
+       _nl.calls_in(_nl_src, "same_model", "advance")],
+      [["weekly-prep", "weekly-write", "weekly-check", "weekly-verify", "weekly-apply"], [True, True, None], True, True, ["weekly-prep"], ["weekly-verify"], "weekly-write", True])
+with _tr_tmp.TemporaryDirectory() as _wd3:
+    _wv3 = Path(_wd3)
+    (_wv3 / "_probe").mkdir()
+    (_wv3 / "_probe" / "weekly-claims.json").write_text('{"items": [{"id": "s1"}]}', "utf-8")
+    _wst = {"stages": [{"id": x, "status": "ok"} for x in _wk_ids[:_wk_ids.index("weekly-verify")]]}
+    _wold_run, _wold_env = _nl.do_run_stage, {k: os.environ.get(k) for k in _wk_env}
+    _nl.do_run_stage = lambda v, spec: ("stop", "停在 " + spec["id"], "")
+    os.environ.update(NIGHTLY_MODEL="甲", NIGHTLY_CHECK_MODEL="甲")
+    try:
+        with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
+            _wrc_same = _nl.advance(_wv3, _wst, "d", True)
+            _wsame = [_nl.stage_record(_wst, "weekly-verify")["status"], _nl.stage_record(_wst, "weekly-apply")["note"]]
+            _wst["stages"] = [x for x in _wst["stages"] if not x["id"].startswith("weekly-v") and x["id"] != "weekly-apply"]
+            (_wv3 / "weekly-verdict.json").write_text("不是 JSON", "utf-8")
+            _nl.advance(_wv3, _wst, "d", True)
+            _wsoft = _nl.stage_record(_wst, "weekly-verify")["status"]
+            _wleft = (_wv3 / "weekly-verdict.json").exists()
+            os.environ.update(NIGHTLY_CHECK_MODEL="乙")
+            _wst["stages"] = [x for x in _wst["stages"] if not x["id"].startswith("weekly-v") and x["id"] != "weekly-apply"]
+            _wtwice = [_nl.advance(_wv3, _wst, "d", True), _nl.advance(_wv3, _wst, "d", True), _nl.stage_record(_wst, "weekly-verify")["status"]]
+    finally:
+        _nl.do_run_stage = _wold_run
+        for _k, _v in _wold_env.items():
+            os.environ.pop(_k, None) if _v is None else os.environ.__setitem__(_k, _v)
+acase("夜班：同一個模型時不停下來等核對，核對交壞了也不擋整晚，兩種都走到寫回那一段",
+      [_wrc_same, _wsame, _wsoft, _wleft], [2, ["noted", "停在 weekly-apply"], "noted", False])
+acase("夜班：核對那一棒交出去之後沒寫檔，第二次就記 noted 往下走，不一直重交", _wtwice, [10, 2, "noted"])
+acase("夜班外殼：兩個模型名都交給 driver，核對那一棒換模型",
+      ['export NIGHTLY_MODEL="$MODEL" NIGHTLY_CHECK_MODEL="$CHECK_MODEL"' in _NS, "grep -qx '\\[model\\] check'" in _NS, '--model "$use"' in _NS and "grep -qx '\\[soft\\]'" in _NS, '--model "$MODEL"' in _NS],
+      [True, True, True, False])
+_wk_wf = (Path(_HERE).parent / ".github" / "workflows" / "data-refresh.yml").read_text("utf-8")
+_wk_ev_r = _json.loads((Path(_HERE) / "weekly-eval-result.json").read_text("utf-8"))
+_wk_cases = _yaml.safe_load((Path(_HERE) / "weekly-eval-cases.yaml").read_text("utf-8"))["cases"]
+acase("固定測試：考過的模型就是夜班核對用的那個，核對規則改過就要重考，壞的一句都沒漏",
+      [f"NIGHTLY_CHECK_MODEL: {_wk_ev_r['model']}\n" in _wk_wf, _wk_ev_r["rules"] == _wk.rules_hash(Path(_HERE).parent),
+       _wk_ev_r["bad_blocked"] == sum("bad" in c for c in _wk_cases) and _wk_ev_r["rounds"] >= 5, _wk_ev_r["good_passed"] >= _wk_ev_r["good_total"] - 1], [True] * 4)
+_wk_ln = lambda recs, broken="": (lambda x: [x[1], x[0]])(_dob.weekly_line(recs, broken, _hdt.date(2026, 12, 31), 2))
+_wk_mon = _yaml.safe_load((Path(_HERE).parent / "_config" / "gate.yaml").read_text("utf-8"))["monitor"]
+acase("監控的門檻都放在 monitor 底下（分支那個曾經掛在別段，讀不到就一直用程式裡的預設值）",
+      [k for k in ("stale_after_days", "enrich_stale_after_days", "weekly_stale_after_days", "unmerged_branch_days", "chain_gap_window_days") if k not in _wk_mon], [])
+acase("監控：連兩天沒有結果才叫，沒有重點算有結果；失敗、讀不進來、從來沒有各說各的",
+      [_wk_ln([_wk_rec("2026-12-31", "none", ())])[0], _wk_ln([_wk_rec("2026-12-31", "failed", ()), _wk_rec("2026-12-30")])[0],
+       _wk_ln([_wk_rec("2026-12-31", "failed", ()), _wk_rec("2026-12-29")])[0], _wk_ln([])[0], _wk_ln([], "壞")[0], _wk_ln([_wk_rec("2027-01-02")])[0],
+       "12-31 那班失敗" in _wk_ln([_wk_rec("2026-12-31", "failed", ()), _wk_rec("2026-12-30")])[1], _wbad[0], "date 或 status 不對" in _wbad[1],
+       "--alert-weekly-stale" in _wk_wf],
+      [False, False, True, True, True, True, True, [], True, True])
+
 # ── 鑑別線與頁首不得講同一句話 ────────────────────────────────
 # 版面鑑別線接手了「這一版收什麼」之後，hero 的副標就是同一句話的第二份。
 # 四頁各印兩份，改一邊另一邊分岔——這個 repo 抓過很多次的形狀，換到文案上。
@@ -10623,19 +10018,6 @@ def _deck_dupes(page):
 
 acase("版型：版面鑑別線那一句不得在頁首再印一次",
       [_deck_dupes(_p) for _p in _PAGES], [False] * 6)
-
-# ── 朗讀順序＝頭條優先 ────────────────────────────────────────
-# DOM 順序就是螢幕報讀器與「關掉 CSS」時的閱讀順序。索引排在頭條前面的話，
-# 那些讀者拿到的第一段永遠是目錄，不是今天發生什麼。桌機的三欄位置改由
-# grid-column 指定，視覺與朗讀因此可以不一樣——但**朗讀那一邊要是對的那一邊**。
-# 用 find 不用 index：頭條整塊被拿掉的時候 index 會丟 ValueError，
-# selftest 當場中斷——**一個崩潰會蓋掉一個判斷錯誤**，而崩潰只告訴你「這裡爆了」。
-# 這是 2026-07-28 c2 那一輪學到的同一句話，第二次用上。
-_front_pos = [_PAGES[0].find('class="%s"' % c)
-              for c in ("lead-story", "idx", "tally-col")]
-acase("頭版：DOM 裡頭條排在索引與側欄前面（報讀器與無 CSS 時的閱讀順序）",
-      [all(x >= 0 for x in _front_pos), _front_pos == sorted(_front_pos)],
-      [True, True])
 
 # ── 報頭只有一份實作 ──────────────────────────────────────────
 acase("報頭：五頁共用同一份實作，舊的那一套整組退場"
@@ -11876,12 +11258,12 @@ _ng_repo = tempfile.mkdtemp(prefix="ng-")
 acase("夜班守門：寫檔只准 repo 根目錄的交棒檔（清單從 pulse-nightly 讀，不另抄一份）",
       [_ng.write_violation(os.path.join(_ng_repo, "narrative-result.json"), _ng_repo,
                            _nl.ROOT_RESULT_FILES) is None,
-       _ng.write_violation("digest.json", _ng_repo, _nl.ROOT_RESULT_FILES) is None,
+       _ng.write_violation("weekly-verdict.json", _ng_repo, _nl.ROOT_RESULT_FILES) is None,
        _ng.write_violation("/tmp/x/scratchpad/build_narrative.py", _ng_repo,
                            _nl.ROOT_RESULT_FILES) is None,
        _ng.write_violation(os.path.join(_ng_repo, "_probe", "nightly-run.json"), _ng_repo,
                            _nl.ROOT_RESULT_FILES) is None,
-       _ng.write_violation(os.path.join(_ng_repo, "_probe", "digest.json"), _ng_repo,
+       _ng.write_violation(os.path.join(_ng_repo, "_probe", "weekly-verdict.json"), _ng_repo,
                            _nl.ROOT_RESULT_FILES) is None],
       [True, True, False, False, False])
 acase("夜班守門：交棒檔清單只有 pulse-nightly 一份（守門裡不准硬寫任何一個檔名）",
