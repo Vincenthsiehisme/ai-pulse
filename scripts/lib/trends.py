@@ -257,7 +257,7 @@ def headline(topics) -> str:
 
 # ─────────────── 三件正在推進的事 ───────────────
 CHARTS = ("lanes", "bars", "stages")
-_THREAD_KEYS = ("id", "title", "chart", "written", "nodes", "why", "now", "unknown", "asking", "source")
+_THREAD_KEYS = ("id", "title", "chart", "caption", "written", "nodes", "why", "now", "unknown", "asking", "source")
 
 
 def _usable(event) -> bool:

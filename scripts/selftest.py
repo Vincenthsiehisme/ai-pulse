@@ -10535,8 +10535,9 @@ _tr_ai, _tr_ag = _re.compile(_tr_cfg["ai_pattern"]), next(t for t in _tr_cfg["to
 acase("領域趨勢：agent 自己不能當 AI 的線索（邊境 agents、旅行社 agent 都是真的抓到過的標題）",
       [bool(_tr_ag["needs_ai"] and _tr_ai.search(x) and _re.search(_tr_ag["pattern"], x, _re.I)) for x in
        ("Border agents can search cellphones without a warrant or reasonable suspicion",
-        "Job titles of the future: Space travel agent", "Who’s liable when AI agents go rogue?")],
-      [False, False, True])
+        "Job titles of the future: Space travel agent", "Who’s liable when AI agents go rogue?",
+        "A Faster Coding Agent")],
+      [False, False, True, True])
 acase("領域趨勢：最近四週有整週沒抓到就不判（沒抓到不是 0，會被當成退燒）；早先的空週照畫",
       [_tr_build(22 * 7, [_dt_m.date(2026, 6, 1) + _dt_m.timedelta(days=k) for k in range(6)]
                  + []).get("ready"),
