@@ -12,14 +12,21 @@ from lib.notes import parse_note
 
 REQUIRED = ("title", "deck", "slug", "date", "author", "disclosure", "checked_by", "basis", "status")
 STATUSES = ("draft", "published")
-LINK_RE = re.compile(r"\[([^\[\]]+)\]\((https://[^\s()]+)\)")
+LINK_RE = re.compile(r"\[([^\[\]]+)\]\((https://(?:[^\s()]|\([^\s()]*\))+)\)")
 SLUG_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 # 一般人的貼文不放連結、不放帳號（規格〈引用一般人的話〉）。
-SOCIAL_RE = re.compile(
-    r"https?://(?:[\w-]+\.)*(?:threads\.(?:com|net)|instagram\.com|facebook\.com|fb\.com|x\.com|twitter\.com)\b", re.I)
-HANDLE_RE = re.compile(r"(?<![\w.])@[A-Za-z0-9_]")
-# 內文只認段落與連結，這裡列的是「看起來像其他 Markdown」的開頭與記號。
-OTHER_MD_RE = re.compile(r"^(?:#|>|[-*+] |\d+\. |\||```|!\[)|\*\*|`|\]\(")
+# 前面的邊界只看 ASCII：`\w` 認得中文，「見threads.com/…」「是@someone」會整個漏掉。
+_HOST = (r"(?:[A-Za-z0-9-]+\.)*(?:threads\.(?:com|net)|instagram\.com|facebook\.com|fb\.com"
+         r"|x\.com|twitter\.com)")
+SOCIAL_RE = re.compile(rf"https?://{_HOST}\b|(?<![A-Za-z0-9.-]){_HOST}/\S", re.I)
+HANDLE_RE = re.compile(r"(?<![A-Za-z0-9._%+-])[@＠](?![a-z0-9~-][a-z0-9._~-]*/[a-z0-9])\w")
+# 內文只認段落與連結。開頭的記號逐行看；行內的記號要成對才算（規格〈一篇長這樣〉）。
+LINE_MD_RE = re.compile(r"^\s*(?:#{1,6}\s|>|[-*+]\s|\d+[.)]\s|\||```|~~~|([-*_=])\1{2,}\s*$)", re.M)
+INLINE_MD_RE = re.compile(
+    r"`[^`]+`|~~[^~]+~~|\]\("
+    r"|(?<![A-Za-z0-9*])(\*{1,3})(?=[^\s*])[^*]*(?<=[^\s*])\1(?![A-Za-z0-9*])"
+    r"|(?<![A-Za-z0-9_])(_{1,3})(?=[^\s_])[^_]*(?<=[^\s_])\2(?![A-Za-z0-9_])")
+BARE_URL_RE = re.compile(r"https?://|(?<![A-Za-z0-9.-])www\.[a-z0-9]", re.I)
 
 
 def parse_column(text, name):
@@ -44,13 +51,20 @@ def parse_column(text, name):
     if SOCIAL_RE.search(whole) or HANDLE_RE.search(whole):
         raise ValueError(f"{name}：有社群網站的連結或帳號，一般人的貼文只准改寫")
 
-    blocks = [" ".join(b.split("\n")).strip() for b in re.split(r"\n\s*\n", body) if b.strip()]
+    blocks = [b.strip() for b in re.split(r"\n\s*\n", body) if b.strip()]
     if not blocks:
         raise ValueError(f"{name}：內文是空的")
     c["paras"], c["links"] = [], []
     for n, block in enumerate(blocks, 1):
-        if OTHER_MD_RE.search(LINK_RE.sub("", block)):
-            raise ValueError(f"{name}：第 {n} 段有段落與連結以外的寫法：{block[:30]}")
+        if "![" in block:
+            raise ValueError(f"{name}：第 {n} 段有圖片，內文只認段落與連結")
+        rest = LINK_RE.sub(r"\1", block)    # 留下連結文字：裡面的粗體一樣會原樣印出來
+        for rx, what in ((LINE_MD_RE, "段落與連結以外的寫法"), (INLINE_MD_RE, "段落與連結以外的寫法"),
+                         (BARE_URL_RE, "沒寫成連結的網址")):
+            hit = rx.search(rest)
+            if hit:
+                raise ValueError(f"{name}：第 {n} 段有{what}：{rest[hit.start():hit.start() + 30]!r}")
+        block = " ".join(block.split("\n"))
         parts, at = [], 0
         for m in LINK_RE.finditer(block):
             parts += [(block[at:m.start()], None), (m.group(1), m.group(2))]
