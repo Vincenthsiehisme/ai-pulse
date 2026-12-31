@@ -4598,7 +4598,95 @@ mutations:
     survives: false
     why: ""
 
+  - id: M556
+    title: "只看帳號年齡、不看 fork 數（兩百多個正常的新專案會被剔掉）"
+    file: pulse-github.py
+    find: "elif forks <= cfg[\"impostor_max_forks\"] and row[\"stars\"] >= cfg[\"min_stars\"]:"
+    replace: "elif row[\"stars\"] >= cfg[\"min_stars\"]:"
+    survives: false
+    why: ""
+
+  - id: M557
+    title: "星數不到門檻的也去問帳號（判準少一條）"
+    file: pulse-github.py
+    find: "elif forks <= cfg[\"impostor_max_forks\"] and row[\"stars\"] >= cfg[\"min_stars\"]:"
+    replace: "elif forks <= cfg[\"impostor_max_forks\"]:"
+    survives: false
+    why: ""
+
+  - id: M558
+    title: "查不到帳號時間就放行（抓取不順那一晚，整批冒名專案回到榜上）"
+    file: pulse-github.py
+    find: "if verdict is False:"
+    replace: "if not verdict:"
+    survives: false
+    why: ""
+
+  - id: M559
+    title: "剛好滿門檻天數也算冒名"
+    file: pulse-github.py
+    find: "< max_age_days * 86400"
+    replace: "<= max_age_days * 86400"
+    survives: false
+    why: ""
+
+  - id: M560
+    title: "剪 state 時分大小寫（只差大小寫的那筆留在 state）"
+    file: pulse-github.py
+    find: "if ghdesc.repo_key(k) in gone]"
+    replace: "if k in impostors]"
+    survives: false
+    why: ""
+
+  - id: M561
+    title: "補量那條路的 fork 數不記（追蹤名單裡的冒名專案擋不掉）"
+    file: pulse-github.py
+    find: "filled[shown][\"forks\"] = node.get(\"forkCount\")"
+    replace: "filled[shown][\"forks\"] = 1"
+    survives: false
+    why: ""
+
+  - id: M562
+    title: "判準用的 forks 欄留在榜上（board.json 多一欄）"
+    file: pulse-github.py
+    find: "forks = row.pop(\"forks\", None)"
+    replace: "forks = row.get(\"forks\")"
+    survives: false
+    why: ""
+
+  - id: M563
+    title: "board.json 不記剔掉幾個（篩選壞掉時看不出來）"
+    file: pulse-github.py
+    find: "\"impostors\": len(info[\"impostors\"]),"
+    replace: "\"impostors\": 0,"
+    survives: false
+    why: ""
+
+  - id: M564
+    title: "查帳號時問成補量那組欄位（沒有 owner，幾乎沒有 fork 的正常專案也全部缺席）"
+    file: pulse-github.py
+    find: "graphql_repos(batch, token, OWNER_FIELDS)"
+    replace: "graphql_repos(batch, token)"
+    survives: false
+    why: ""
+
+  - id: M565
+    title: "帳號比 repo 晚開也算冒名（轉移過擁有者的正常專案被剔掉、基線被剪）"
+    file: pulse-github.py
+    find: "return 0 <= (made - owner)"
+    replace: "return (made - owner)"
+    survives: false
+    why: ""
+
+  - id: M566
+    title: "fork 門檻差一（灌星專案只要有 1 個 fork 就回到榜上，12-30 真的有一個）"
+    file: pulse-github.py
+    find: "forks <= cfg[\"impostor_max_forks\"]"
+    replace: "forks < cfg[\"impostor_max_forks\"]"
+
   # ── 領域趨勢的話題聲量（references/trends.md）──────────────────
+    survives: false
+    why: ""
 
   - id: M567
     title: "新接來源一次撈回來的舊貨算進那一週（那一週每個話題一起衝高）"

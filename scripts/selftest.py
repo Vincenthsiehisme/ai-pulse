@@ -3412,7 +3412,7 @@ def _gh_cfg(top_n, tier_split=20000, category_top_n=10):
 def _gh_pool(repos):
     """collect() 替身的回傳：(池子, info)。info 的量全是 0：替身沒有打任何 Search。"""
     return repos, {"search_calls": 0, "search_failed": 0, "elapsed_s": 0.0,
-                   "graphql_filled": 0, "graphql_unknown": 0, "drop": []}
+                   "graphql_filled": 0, "graphql_unknown": 0, "drop": [], "impostors": [], "impostor_unknown": 0}
 
 
 _U_REPOS = {
@@ -11022,14 +11022,15 @@ import types as _gp_types  # noqa: E402
 
 def _gp_collect(cfg, state, search, graphql, now):
     """用替身跑一次真的 collect()。回 (pool, info, rec, stderr)。"""
-    rec = {"q": [], "sleep": [], "gql": []}
+    rec = {"q": [], "sleep": [], "gql": [], "fields": []}
     clk = [0.0]
 
     def _s(q, token):
         rec["q"].append((clk[0], q))
         return search(q)
 
-    def _g(names, token):
+    def _g(names, token, fields=None):
+        rec["fields"].append(fields)
         rec["gql"].append(list(names))
         return graphql(names)
 
@@ -11052,7 +11053,8 @@ def _gp_collect(cfg, state, search, graphql, now):
 def _gp_item(full, stars, topics=(), created="2025-01-01T00:00:00Z"):
     return {"full_name": full, "name": full.split("/")[1], "html_url": "https://x/" + full,
             "description": "d", "stargazers_count": stars, "language": "Go",
-            "topics": list(topics), "created_at": created, "pushed_at": "2026-09-29T00:00:00Z"}
+            "topics": list(topics), "created_at": created, "pushed_at": "2026-09-29T00:00:00Z",
+            "forks_count": 7}
 
 
 def _gp_node(full, stars, pushed_days_ago, archived=False, topics=(), name=None):
@@ -11061,7 +11063,7 @@ def _gp_node(full, stars, pushed_days_ago, archived=False, topics=(), name=None)
             "repositoryTopics": {"nodes": [{"topic": {"name": t}} for t in topics]},
             "createdAt": "2024-01-01T00:00:00Z",
             "pushedAt": (_CL_NOW - _dt_m.timedelta(days=pushed_days_ago)).strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "isArchived": archived}
+            "isArchived": archived, "forkCount": 7}
 
 
 _GP_CFG = dict(_GH_CFG_REAL)
@@ -11139,6 +11141,69 @@ acase("候選池：Search 全部失敗 → 空池、不打 GraphQL、stderr 說�
       [_gp_pool4, _gp_info4["search_calls"], _gp_info4["search_failed"], _gp_rec4["gql"],
        "全部失敗" in _gp_e4],
       [{}, 30, 30, [], True])
+# 冒名專案（references/github-board.md〈冒名專案〉）：灌星的專案正好長成竄升榜最愛的形狀。
+def _im_item(full, stars, forks):
+    return dict(_gp_item(full, stars, ["vllm"], created="2026-12-22T09:00:00Z"), forks_count=forks)
+
+
+def _im_owner(owner_created):
+    return {"createdAt": "2026-12-22T09:00:00Z",
+            "owner": owner_created if owner_created is None else {"createdAt": owner_created}}
+
+
+_IM_ITEMS = [_im_item("fake/promptfoo", 575, 0),       # 帳號前一天才開 → 剔掉
+             _im_item("fake/onefork", 577, 1),         # 只有 1 個 fork 一樣算 → 剔掉
+             _im_item("fake/edge", 575, 0),            # 剛好滿 30 天 → 留
+             _im_item("moved/org", 500, 0),            # 帳號比 repo 晚開：轉移過擁有者 → 留
+             _im_item("old/quiet", 451, 0),            # 0 fork 但帳號很老 → 留
+             _im_item("new/forked", 900, 2),           # 新帳號但有人 fork → 留，連問都不用問
+             _im_item("odd/noowner", 400, 0),          # 查不到帳號時間 → 這次不上榜、不剪
+             _im_item("odd/nofork", 400, None)]        # fork 數不明 → 留
+_IM_OWNERS = {"fake/promptfoo": _im_owner("2026-12-21T08:00:00Z"),
+              "fake/onefork": _im_owner("2026-12-21T08:00:00Z"),
+              "fake/edge": _im_owner("2026-11-22T09:00:00Z"),
+              "moved/org": _im_owner("2026-12-30T00:00:00Z"),
+              "old/quiet": _im_owner("2020-01-01T00:00:00Z"), "odd/noowner": _im_owner(None)}
+_IM_STATE = {"Fake/Promptfoo": {"stars": 300, "ts": _CL_TS}, "odd/noowner": {"stars": 300, "ts": _CL_TS},
+             "fake/tracked": {"stars": 300, "ts": _CL_TS}, "tiny/zero": {"stars": 3, "ts": _CL_TS}}
+
+
+def _im_gql(names):
+    # 補量與查帳號走同一支替身：追蹤名單的節點兩邊的欄位都帶。
+    known = {"fake/tracked": dict(_gp_node("fake/tracked", 580, 2), forkCount=0,
+                                  **_im_owner("2026-12-21T08:00:00Z")),
+             "tiny/zero": dict(_gp_node("tiny/zero", 3, 2), forkCount=0)}
+    have = {**known, **_IM_OWNERS}
+    return {n: have[n] for n in names if n in have}
+
+
+_im_pool, _im_info, _im_rec, _im_err = _gp_collect(
+    _GP_CFG, _IM_STATE, lambda q: _IM_ITEMS if q.startswith("llm inference ") else [], _im_gql, _CL_NOW)
+acase("冒名專案：幾乎沒有 fork 而且帳號開不到 30 天就建的剔出池子，搜尋與補量兩條路都擋"
+      "（灌星的專案會佔滿竄升榜，畫面上跟真的黑馬一模一樣）",
+      [_im_info["impostors"], sorted(_im_pool)],
+      [["fake/onefork", "fake/promptfoo", "fake/tracked"],
+       ["fake/edge", "moved/org", "new/forked", "odd/nofork", "old/quiet", "tiny/zero"]])
+acase("冒名專案：剔掉的從 state 剪掉（比對不分大小寫）；查不到帳號時間的不上榜也不剪，stderr 說得出來",
+      [_im_info["drop"], _im_info["impostor_unknown"], "odd/noowner 幾乎沒有 fork，查不到帳號時間" in _im_err,
+       "odd/nofork 的 fork 數是 None" in _im_err],
+      [["Fake/Promptfoo", "fake/tracked"], 1, True, True])
+acase("冒名專案：只問星數過門檻、幾乎沒有 fork 的 repo 的帳號（有 fork 的、星數不到的都不問），而且問的是帳號欄位"
+      "（問成補量那組欄位的話沒有 owner，它們全部缺席而剔掉數是 0）；forks 不留在池子的列上",
+      [_im_rec["gql"][-1], _im_rec["fields"][-1] == _ghm2.OWNER_FIELDS,
+       any("forks" in r for r in _im_pool.values())],
+      [["fake/edge", "fake/onefork", "fake/promptfoo", "fake/tracked", "moved/org", "odd/noowner", "old/quiet"], True, False])
+_im_pool2, _im_info2, _, _ = _gp_collect(
+    _GP_CFG, {}, lambda q: _IM_ITEMS if q.startswith("llm inference ") else [], lambda names: None, _CL_NOW)
+acase("冒名專案：查帳號整批失敗時，幾乎沒有 fork 的這次都不上榜、一個都不剪（放行的話整批會在那一晚回到榜上）",
+      [sorted(_im_pool2), _im_info2["impostors"], _im_info2["drop"], _im_info2["impostor_unknown"]],
+      [["new/forked", "odd/nofork"], [], [], 6])
+acase("冒名專案：門檻寫在 _config/github.yaml，查帳號的 GraphQL 帶 owner 的 createdAt",
+      [_GH_CFG_REAL.get("impostor_max_forks"), _GH_CFG_REAL.get("impostor_owner_age_days"),
+       "... on User { createdAt }" in _ghm2.graphql_query(["a/b"], _ghm2.OWNER_FIELDS),
+       "... on Organization { createdAt }" in _ghm2.graphql_query(["a/b"], _ghm2.OWNER_FIELDS),
+       "forkCount" in _ghm2.graphql_query(["a/b"])],
+      [1, 30, True, True, True])
 # GraphQL 回應的判讀是純函式（這台沒有 requests，HTTP 那一層用替身；判讀這一層直接驗）。
 _gp_q = _ghm2.graphql_query(["a/b", "c/d"])
 acase("GraphQL：查詢每個 repo 一個別名、topics 取 first: 20（GitHub 上限），名字有跳脫",
@@ -11173,7 +11238,7 @@ def _gp_main(vault, argv, search, graphql):
 
     sv = (_ghm2.search_repos, _ghm2.graphql_repos, _ghm2.time, sys.argv[:],
           os.environ.get("VAULT_DIR"), os.environ.get("GITHUB_TOKEN"))
-    _ghm2.search_repos, _ghm2.graphql_repos = _s, lambda names, token: graphql(names)
+    _ghm2.search_repos, _ghm2.graphql_repos = _s, lambda names, token, fields=None: graphql(names)
     _ghm2.time = _gp_types.SimpleNamespace(sleep=_sl, monotonic=lambda: clk[0])
     sys.argv = ["pulse-github.py"] + argv
     os.environ["VAULT_DIR"] = str(vault)
@@ -11202,6 +11267,24 @@ def _gp_node_now(full, stars, pushed_days_ago, archived=False):
     return n
 
 
+with tempfile.TemporaryDirectory() as _imtd:
+    _imv = Path(_imtd)
+    (_imv / "_config").mkdir()
+    (_imv / "_github").mkdir()
+    (_imv / "_config" / "github.yaml").write_text(
+        _yaml.safe_dump(_GH_CFG_REAL, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    (_imv / "_github" / "state.json").write_text(_json.dumps(
+        {k: {"stars": 300, "ts": _gp_prev, "rank_velocity": None, "rank_surge": None}
+         for k in ("fake/promptfoo", "new/forked")}), encoding="utf-8")
+    _im_rc, _im_out, _ = _gp_main(
+        _imv, ["--snapshot"], lambda q: _IM_ITEMS if q.startswith("llm inference ") else [], _im_gql)
+    _im_board = _json.loads((_imv / "_github" / "board.json").read_text("utf-8"))
+    _im_state = _json.loads((_imv / "_github" / "state.json").read_text("utf-8"))
+    acase("冒名專案（實跑）：竄升榜與 state 都沒有它，board.json 記剔掉幾個，stdout 印名單",
+          [_im_rc, [r["full_name"] for r in _im_board["surging"]], _im_board["impostors"],
+           "fake/promptfoo" in _im_state, "[impostor] fake/onefork、fake/promptfoo" in _im_out,
+           any("forks" in r for r in _im_board["surging"])],
+          [0, ["new/forked"], 2, False, True, False])
 _GP_MAIN_NODES = {"known/active": _gp_node_now("known/active", 900, 1),
                   "known/archived": _gp_node_now("known/archived", 900, 1, archived=True)}
 for _gp_fail in (False, True):
