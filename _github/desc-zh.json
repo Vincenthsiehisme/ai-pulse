@@ -5,9 +5,9 @@
     "zh": "開源 AI 資安工具組，含程式碼分析、滲透測試、弱點研究、逆向與修補的網頁介面，另有 CLI 與 MCP"
   },
   "0sec-labs/0security": {
-    "at": "2026-12-12T08:00:11+00:00",
-    "src_hash": "a9447a9ebf21",
-    "zh": "開源 AI 資安工具，檢查程式碼、LLM 與相依套件，附 CLI、網頁主控台與 CI 整合"
+    "at": "2027-01-01T21:58:29+00:00",
+    "src_hash": "1349dd9966db",
+    "zh": "開源框架，用來測試、改進並保護程式碼、AI 應用與 agent 的安全"
   },
   "0x4m4/hexstrike-ai": {
     "at": "2026-08-16T19:07:53+00:00",
@@ -84,6 +84,11 @@
     "src_hash": "ad0b55ef55ad",
     "zh": "擴充 Muse：派任務給本機 coding agent、手機核可、Git 證據驗收，跑沙箱指令、管多裝置"
   },
+  "Aero-by-AI/live-weights": {
+    "at": "2027-01-01T21:58:29+00:00",
+    "src_hash": "cb7445ab4eeb",
+    "zh": "即時編輯執行中本機 LLM（GGUF、llama.cpp 或 Gufo）權重，含除錯與可解釋性工具，免重訓免重載"
+  },
   "Agent-Field/CodeAF": {
     "at": "2026-10-08T20:58:31+00:00",
     "src_hash": "f9700f13ee25",
@@ -93,6 +98,11 @@
     "at": "2026-10-07T20:56:20+00:00",
     "src_hash": "bae17dcdc119",
     "zh": "Agent Memory Repo 的規格文件"
+  },
+  "AgentlyLabs/OpenFactory": {
+    "at": "2027-01-01T21:58:29+00:00",
+    "src_hash": "0283ceadf0e1",
+    "zh": "AI 工廠的開放標準：用現有 AI 方案在一個終端機串 Claude Code、Codex、Grok，一個寫、一個審"
   },
   "Agents365-ai/drawio-skill": {
     "at": "2026-09-02T19:14:09+00:00",
@@ -538,6 +548,11 @@
     "at": "2026-10-24T18:28:06+00:00",
     "src_hash": "d4f73412271d",
     "zh": "在標準 llama.cpp 上跑超過記憶體大小的 MoE 模型，手機、筆電與邊緣裝置都能跑，無損"
+  },
+  "Heman10x-NGU/llama.blood": {
+    "at": "2027-01-01T21:58:29+00:00",
+    "src_hash": "66b2e4c09743",
+    "zh": "用 Blood 重寫的 llama.cpp，支援 Metal 與 CUDA，共用前綴 agent 最高快 3.92 倍"
   },
   "Hemantdong9179/weaviate": {
     "at": "2026-12-27T20:20:08+00:00",
@@ -2129,6 +2144,11 @@
     "src_hash": "7f5a56f1f809",
     "zh": "開源具身代理框架：執行、回饋與持續改進"
   },
+  "eversinc33/Karyo": {
+    "at": "2027-01-01T21:58:29+00:00",
+    "src_hash": "f2c46c285d7a",
+    "zh": "以 agent 為先的二進位 lifter 與去混淆／去虛擬化框架"
+  },
   "everyinfra/everyinfra-agent-plugins": {
     "at": "2026-12-10T06:06:51+00:00",
     "src_hash": "bcd42eedc134",
@@ -2615,9 +2635,9 @@
     "zh": "Haystack AI 是桌面搜尋工具，替本機文件和電子郵件建索引，用日常語句就能找到內容"
   },
   "jzjzzzzzzz/agent-me": {
-    "at": "2026-10-02T20:16:53+00:00",
-    "src_hash": "cd2efbfa8e03",
-    "zh": "把你的知識、記憶與決策提煉成開源、可檢視的 AI 分身 agent"
+    "at": "2027-01-01T21:58:29+00:00",
+    "src_hash": "141b5cf02420",
+    "zh": "建立從你的經驗、偏好與決策學習的個人 AI 分身，本機優先、開源，記憶可檢視、修正與刪除"
   },
   "kaankiziltug/logo-design-skill": {
     "at": "2026-10-04T18:54:49+00:00",
@@ -2625,9 +2645,9 @@
     "zh": "給 Claude、Codex 等 agent 的 logo 設計 skill，含 SVG 技巧與 1400 多款參考"
   },
   "kajisho5/ffmpeg-skill": {
-    "at": "2026-10-24T18:28:06+00:00",
-    "src_hash": "857fb8273720",
-    "zh": "給編碼 agent 的本機影片剪輯工具，42 個 FFmpeg 工具加 MCP server，免雲端"
+    "at": "2027-01-01T21:58:29+00:00",
+    "src_hash": "520462ba72ea",
+    "zh": "給 AI agent 的影片剪輯，用本機 FFmpeg 一次呼叫完成，含字幕、直式、去停頓，免雲端免 API key"
   },
   "kaomei/stickman-video-director": {
     "at": "2026-11-25T00:15:41+00:00",
@@ -3459,6 +3479,11 @@
     "src_hash": "92e124b0f584",
     "zh": "先想再做的 coding agent：小而快的裁判處理例行判斷，大模型負責實作"
   },
+  "r00tw00t/AnviLLM": {
+    "at": "2027-01-01T21:58:29+00:00",
+    "src_hash": "a769019db522",
+    "zh": "Rust 寫的 Windows 本機聊天程式，6 GB GPU＋16 GB RAM 跑 Qwen4 35B-A3B"
+  },
   "rainworks1989/llama-cpp": {
     "at": "2026-12-27T20:20:08+00:00",
     "src_hash": "0aa73c22e594",
@@ -3638,6 +3663,11 @@
     "at": "2026-10-01T20:41:09+00:00",
     "src_hash": "423faf82cd96",
     "zh": "瀏覽器自動化、測試與網頁爬取的 Python API；CDP 模式讓 Chrome 隱匿，並可搭配 Playwright"
+  },
+  "sepiablue-ai/anima-cpu": {
+    "at": "2027-01-01T21:58:29+00:00",
+    "src_hash": "a57c201136d1",
+    "zh": "用 stable-diffusion.cpp 在僅 CPU、低記憶體的 Linux VM 生成 Anima 插圖"
   },
   "seyedehsanhadi/sloptrim": {
     "at": "2026-10-13T20:55:59+00:00",
@@ -3885,9 +3915,9 @@
     "zh": "AI 自主滲透測試系統，多 agent LLM，以 Go 與 Next.js 寫成，百度 agent+ 攻防挑戰賽冠軍"
   },
   "tt-a1i/archify": {
-    "at": "2026-11-27T00:12:11+00:00",
-    "src_hash": "55edeb401920",
-    "zh": "agent skill，把想法、計畫或程式碼轉成可互動的架構圖或單頁解答，含 10 種圖型與 PR 導覽"
+    "at": "2027-01-01T21:58:29+00:00",
+    "src_hash": "a19f2b43de90",
+    "zh": "把想法、計畫或程式碼轉成互動圖或單頁解答的 agent skill 與 MCP server，含 10 種圖型"
   },
   "uclanlp/OpenVLHarness": {
     "at": "2026-11-12T22:01:23+00:00",
