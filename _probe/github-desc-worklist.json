@@ -1,162 +1,140 @@
 [
   {
-    "full_name": "DeadInternetStudios/wet-pixels",
-    "desc": "Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-time 3D lighting and weather in Godot.",
+    "full_name": "Heman10x-NGU/llama.blood",
+    "desc": "llama.cpp, rebuilt in Blood — Apple Metal & NVIDIA CUDA, up to 3.92x faster shared-prefix agents, 685 KB zero-network CLI, OpenAI & Anthropic APIs",
     "language": "Python",
     "topics": [
-      "2d-graphics",
-      "agent-skills",
-      "ai-agents",
-      "aseprite",
+      "anthropic",
+      "apple-silicon",
+      "blood-lang",
       "claude-code",
-      "codex"
+      "cuda",
+      "gguf"
     ],
-    "stars": 3739,
-    "url": "https://github.com/DeadInternetStudios/wet-pixels",
+    "stars": 342,
+    "url": "https://github.com/Heman10x-NGU/llama.blood",
     "stale_zh": null
   },
   {
-    "full_name": "thom-heinrich/piratecontextprotocol",
-    "desc": "New Release: Freebotter - give your free Chatbot features other pay for: Terminal, Screenshare, inf. Uploads, Memory and much more. Based on PCP: A link is all you need to connect your LLM to anything you control. That's the premise behind PCP (Pirate Context Protocol). Created by Thom Heinrich.",
-    "language": "Python",
+    "full_name": "AgentlyLabs/OpenFactory",
+    "desc": "The open standard for AI factories, running on the AI plans you already pay for. Connect Claude Code, Codex, Grok and more in one terminal: one AI builds, another reviews, and you make the decisions.",
+    "language": "JavaScript",
     "topics": [
-      "agent-to-agent",
-      "ai-agents",
-      "capability-urls",
-      "hypermedia",
-      "llm",
-      "mcp"
-    ],
-    "stars": 2163,
-    "url": "https://github.com/thom-heinrich/piratecontextprotocol",
-    "stale_zh": "PCP (Pirate Context Protocol)：一條連結就讓 LLM 連上你控制的任何東西"
-  },
-  {
-    "full_name": "Aenvo/MuseLink",
-    "desc": "MuseLink extends what Muse can do on your own computers: dispatch tasks to local coding agents with pre-review, mobile approval, and Git-evidence verification, run or schedule sandboxed commands, and govern multiple devices — via Muse's official connector, without ever touching your account.",
-    "language": "Rust",
-    "topics": [
-      "access-control",
-      "agent-orchestration",
-      "cloudflare-tunnel",
-      "command-execution",
-      "desktop-app",
-      "file-access"
-    ],
-    "stars": 1036,
-    "url": "https://github.com/Aenvo/MuseLink",
-    "stale_zh": "擴充 Muse：派任務給本機 coding agent 並審查 Git 證據，跑沙箱指令、管多裝置"
-  },
-  {
-    "full_name": "langbot-app/LangBot",
-    "desc": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、Knowledge、Plugins / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT Astra), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
-    "language": "Python",
-    "topics": [
-      "agent",
-      "coze",
-      "deepseek",
-      "dify",
-      "dingtalk",
-      "discord"
-    ],
-    "stars": 28279,
-    "url": "https://github.com/langbot-app/LangBot",
-    "stale_zh": null
-  },
-  {
-    "full_name": "onehumanbeing/esp32-iphone-agent",
-    "desc": "Let Claude Code, Codex or any AI agent control a real iPhone or Android phone. No Mac, no jailbreak; Manina CLI on Windows or Mac needs no board, or use a $7 ESP32 board (AirPlay eyes, USB/Bluetooth HID hands).",
-    "language": "Swift",
-    "topics": [
-      "ai-agent",
-      "airplay",
-      "claude-code",
-      "claude-code-iphone",
-      "computer-use",
-      "esp32"
-    ],
-    "stars": 6677,
-    "url": "https://github.com/onehumanbeing/esp32-iphone-agent",
-    "stale_zh": null
-  },
-  {
-    "full_name": "lymvista/DeskDive",
-    "desc": "Native Rust alternative to OpenAI Skydive (<= 25 MiB) for Linux, macOS & Windows. <6 ms capture, MCP for coding agents, instant takeover, any model.",
-    "language": "Rust",
-    "topics": [
+      "agents-md",
       "claude-code",
       "codex",
-      "computer-use",
-      "computer-use-agent",
-      "deepseek",
-      "desktop-agent"
+      "coding-agents",
+      "software-factory"
     ],
-    "stars": 7457,
-    "url": "https://github.com/lymvista/DeskDive",
+    "stars": 1669,
+    "url": "https://github.com/AgentlyLabs/OpenFactory",
     "stale_zh": null
   },
   {
-    "full_name": "fahniazz/shorts-studio-skills",
-    "desc": "Agent skills for Claude Code, Codex and Gemini CLI to create vertical shorts with 3D animation, Minecraft stories and word-synced captions using Remotion and three.js.",
-    "language": "TypeScript",
+    "full_name": "tt-a1i/archify",
+    "desc": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill & MCP server for Claude Code, Codex, Cursor and more.",
+    "language": "JavaScript",
     "topics": [
       "agent-skills",
-      "animation",
+      "ai-agents",
+      "architecture-diagram",
       "claude-code",
       "claude-skills",
-      "codex",
-      "gemini-cli"
+      "code-analysis"
     ],
-    "stars": 1375,
-    "url": "https://github.com/fahniazz/shorts-studio-skills",
+    "stars": 116755,
+    "url": "https://github.com/tt-a1i/archify",
+    "stale_zh": "agent skill，把想法、計畫或程式碼轉成可互動的架構圖或單頁解答，含 10 種圖型與 PR 導覽"
+  },
+  {
+    "full_name": "sepiablue-ai/anima-cpu",
+    "desc": "Generate Anima illustrations on a CPU-only, low-memory Linux VM with stable-diffusion.cpp (agent skill + installer)",
+    "language": "Python",
+    "topics": [],
+    "stars": 341,
+    "url": "https://github.com/sepiablue-ai/anima-cpu",
     "stale_zh": null
   },
   {
-    "full_name": "weavon/weavon",
-    "desc": "Drop-in Pandoc 3.15 replacement in safe Rust. 67 input and 86 output formats, Lua 5.4, citeproc, built-in PDF engine, RAG chunker, diff, lint, and WebAssembly.",
-    "language": "Rust",
+    "full_name": "Aero-by-AI/live-weights",
+    "desc": "Edit the weights of a running local LLM (GGUF, llama.cpp or Gufo): live weight editor, debugger and interpretability tools. No retraining, no reload.",
+    "language": "Python",
     "topics": [
-      "better-pandoc",
-      "citeproc",
-      "document-converter",
-      "docx",
-      "drop-in-replacement",
-      "epub"
-    ],
-    "stars": 1450,
-    "url": "https://github.com/weavon/weavon",
-    "stale_zh": "用 safe Rust 寫的 Pandoc 3.14 替代品，支援 56 種輸入、83 種輸出格式"
-  },
-  {
-    "full_name": "AtomicBot-ai/Atomic-Chat",
-    "desc": "Atomic is a Local AI app and inference engine for agents. Run open-weight LLMs locally — private, 100% offline on your computer. QWEN. DeepSeek. Gemma. Muse",
-    "language": "TypeScript",
-    "topics": [
-      "chatgpt",
-      "deepseek",
-      "desktop-app",
+      "abliteration",
+      "activation-steering",
+      "ai-agents",
+      "ai-debugger",
       "gguf",
-      "llamacpp",
-      "llm"
+      "interpretability"
     ],
-    "stars": 5253,
-    "url": "https://github.com/AtomicBot-ai/Atomic-Chat",
-    "stale_zh": "給 agent 用的本機 AI 應用與推論引擎，100% 離線執行開放權重 LLM"
+    "stars": 333,
+    "url": "https://github.com/Aero-by-AI/live-weights",
+    "stale_zh": null
   },
   {
-    "full_name": "bubugx/lumo",
-    "desc": "Lumo · 本地优先的 AI 工作台，支持 Agent 协作、插件扩展与私有部署",
-    "language": "TypeScript",
+    "full_name": "jzjzzzzzzz/agent-me",
+    "desc": "Build a personal AI twin that learns from your experiences, preferences, and decisions. Local-first, open source, with memory you can inspect, correct, and forget.",
+    "language": "HTML",
     "topics": [
-      "a2a",
+      "rag",
       "agentic-ai",
       "ai-agents",
-      "ai-workspace",
-      "claude-code",
-      "codex"
+      "llm",
+      "multi-agent",
+      "ai"
     ],
-    "stars": 1006,
-    "url": "https://github.com/bubugx/lumo",
+    "stars": 616,
+    "url": "https://github.com/jzjzzzzzzz/agent-me",
+    "stale_zh": "把你的知識、記憶與決策提煉成開源、可檢視的 AI 分身 agent"
+  },
+  {
+    "full_name": "kajisho5/ffmpeg-skill",
+    "desc": "Video editing for AI agents: say what should change, one call makes it with FFmpeg on your machine and checks the file. Captions, vertical, pauses out, loudness. For Claude Code, Cursor and Codex. No cloud, no API keys.",
+    "language": "Rust",
+    "topics": [
+      "audio-processing",
+      "captions",
+      "ffmpeg",
+      "subtitles",
+      "video",
+      "video-editing"
+    ],
+    "stars": 20080,
+    "url": "https://github.com/kajisho5/ffmpeg-skill",
+    "stale_zh": "給編碼 agent 的本機影片剪輯工具，42 個 FFmpeg 工具加 MCP server，免雲端"
+  },
+  {
+    "full_name": "0sec-labs/0security",
+    "desc": "The open-source framework to test, improve and secure code, AI applications and agents.",
+    "language": "TypeScript",
+    "topics": [
+      "security-research",
+      "application-security",
+      "binary-analysis",
+      "mcp",
+      "penetration-testing",
+      "vulnerability-scanner"
+    ],
+    "stars": 2118,
+    "url": "https://github.com/0sec-labs/0security",
+    "stale_zh": "開源 AI 資安工具，檢查程式碼、LLM 與相依套件，附 CLI、網頁主控台與 CI 整合"
+  },
+  {
+    "full_name": "eversinc33/Karyo",
+    "desc": "Agent-first binary lifter and deobfuscation/devirtualization framework.",
+    "language": "C++",
+    "topics": [],
+    "stars": 422,
+    "url": "https://github.com/eversinc33/Karyo",
+    "stale_zh": null
+  },
+  {
+    "full_name": "r00tw00t/AnviLLM",
+    "desc": "Local AI chat app for Windows, written in Rust. Runs Qwen4 35B-A3B on a 6 GB GPU with 16 GB RAM, no server needed.",
+    "language": "Rust",
+    "topics": [],
+    "stars": 316,
+    "url": "https://github.com/r00tw00t/AnviLLM",
     "stale_zh": null
   }
 ]

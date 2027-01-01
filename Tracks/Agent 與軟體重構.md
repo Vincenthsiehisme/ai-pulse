@@ -3,7 +3,7 @@ id: track-agent-refactor
 kind: track
 slug: agent-refactor
 color: '#4ee4ba'
-generated_day: '2026-12-31'
+generated_day: '2027-01-01'
 generator: scripts/pulse-entity-notes.py
 tags: [track]
 ---
@@ -14,10 +14,11 @@ tags: [track]
 
 上面這句是 `_config/narratives.yaml` 的編輯層 `thesis`。每夜重寫的 `now` / `next` **刻意不抄過來**——抄過來會出現兩份可能不一致的同一段話，要讀就去看那個檔。
 
-事件 **110** 則：`published` 92、`review` 18
+事件 **111** 則：`published` 92、`review` 19
 
 | 日期 | 事件 | 狀態 |
 |---|---|---|
+| 2026-12-30 | [[Events/evt-2026-12-30-3b9fd9\|Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data]] | review |
 | 2026-12-22 | [[Events/evt-2026-12-22-272177\|Bringing real-time security oversight to AI agents]] | published |
 | 2026-12-21 | [[Events/evt-2026-12-21-08abd9\|From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano]] | published |
 | 2026-12-18 | [[Events/evt-2026-12-18-830da0\|Qodo reviews code 1.5x as fast with 50% fewer tokens]] | published |

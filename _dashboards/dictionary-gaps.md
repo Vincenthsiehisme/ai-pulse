@@ -1,11 +1,11 @@
 ---
-generated_day: '2026-12-31'
+generated_day: '2027-01-01'
 generator: scripts/pulse-dictionary-gaps.py
 ---
 
 # 字典補漏候選（跨天累積）
 
-語料範圍：**152 天**（2026-07-24 … 2026-12-31），去重後 **9908** 列。
+語料範圍：**153 天**（2026-07-24 … 2027-01-01），去重後 **9949** 列。
 晉升門檻：跨 ≥2 來源、≥3 次（`gate.yaml` 的 `clustering.unknown_entity`，與 `_probe/<日>/report.md`
 的當班區塊讀同一份）。
 
@@ -17,9 +17,9 @@ generator: scripts/pulse-dictionary-gaps.py
 
 | 候選 | 次數 | 來源數 |
 |---|---|---|
-| Show HN | 309 | 2 |
+| Show HN | 312 | 2 |
 | Apple | 199 | 7 |
-| Amazon | 169 | 7 |
+| Amazon | 170 | 7 |
 | Jensen Huang | 100 | 7 |
 | Here | 99 | 9 |
 | There | 92 | 10 |
@@ -29,32 +29,32 @@ generator: scripts/pulse-dictionary-gaps.py
 | They | 79 | 9 |
 | After | 79 | 6 |
 | China | 77 | 9 |
+| One | 76 | 11 |
 | September | 75 | 8 |
 | U.S | 75 | 8 |
-| One | 75 | 11 |
 | Muse | 73 | 6 |
 | Trump | 72 | 5 |
 | November | 69 | 8 |
-| October | 65 | 8 |
-| Linux | 64 | 6 |
+| October | 66 | 8 |
+| Linux | 65 | 6 |
 | Huang | 61 | 6 |
 | With | 60 | 10 |
-| Pro | 59 | 9 |
+| Pro | 60 | 9 |
 | When | 57 | 13 |
 | Python | 56 | 5 |
 | Windows | 55 | 6 |
 | Chinese | 53 | 8 |
 | Rust | 53 | 3 |
 | Android | 53 | 4 |
+| Ask HN | 51 | 2 |
 | San Francisco | 50 | 10 |
 | AI-generated | 49 | 9 |
-| Ask HN | 49 | 2 |
 | AI-powered | 48 | 10 |
+| July | 47 | 10 |
 | These | 47 | 8 |
-| July | 46 | 10 |
-| SpaceX | 45 | 9 |
+| SpaceX | 46 | 9 |
+| Last | 45 | 7 |
 | Astra | 45 | 7 |
-| Last | 44 | 7 |
 | Best Buy | 43 | 2 |
 | IPO | 42 | 9 |
 | Tuesday | 41 | 7 |
@@ -72,10 +72,10 @@ generator: scripts/pulse-dictionary-gaps.py
 | Europe | 37 | 9 |
 | Elon Musk | 37 | 5 |
 | Research | 36 | 8 |
+| Friday | 36 | 4 |
 | June | 35 | 7 |
 | Some | 35 | 9 |
 | Samsung | 35 | 5 |
-| Friday | 35 | 4 |
 | Over | 34 | 7 |
 
 ## 單來源高頻（觀察用，不列入晉升）
@@ -98,9 +98,9 @@ generator: scripts/pulse-dictionary-gaps.py
 | Register | 32 | src-media-techcrunch |
 | Opt | 31 | src-media-theverge |
 | Launch HN | 31 | src-hn-frontpage |
+| Is Hiring | 24 | src-hn-frontpage |
 | Import AI | 24 | src-kol-importai |
 | Highlights | 23 | src-gh-vllm-releases |
-| Is Hiring | 23 | src-hn-frontpage |
 | Hey HN | 21 | src-hn-frontpage |
 | The Stepback | 20 | src-media-theverge |
 | GeForce NOW | 19 | src-nvidia-blog |
@@ -114,13 +114,13 @@ generator: scripts/pulse-dictionary-gaps.py
 | Verge | 17 | src-media-theverge |
 | PlayStation | 16 | src-media-theverge |
 | FCC | 14 | src-media-theverge |
+| Tell HN | 14 | src-hn-frontpage |
 | VCs | 13 | src-media-techcrunch |
 | Nintendo Switch | 13 | src-media-theverge |
 | Open-source | 12 | src-hn-frontpage |
 | Victoria Song | 12 | src-media-theverge |
 | Disrupt | 12 | src-media-techcrunch |
 | TechCrunch Founder Summit | 12 | src-media-techcrunch |
-| Tell HN | 12 | src-hn-frontpage |
 | YC S26 | 11 | src-hn-frontpage |
 | Apple TV | 11 | src-media-theverge |
 | Series A | 11 | src-media-techcrunch |
@@ -139,14 +139,14 @@ generator: scripts/pulse-dictionary-gaps.py
 | Decoder | 9 | src-media-theverge |
 | YC S23 | 9 | src-hn-frontpage |
 | At TechCrunch Disrupt | 8 | src-media-techcrunch |
+| CES | 8 | src-media-theverge |
 | Woot | 8 | src-media-theverge |
 | Bose | 8 | src-media-theverge |
 | IBM Granite | 8 | src-hf-blog |
+| YC F26 | 8 | src-hn-frontpage |
 | RAMageddon | 7 | src-media-theverge |
-| CES | 7 | src-media-theverge |
 | Galaxy Z Fold | 7 | src-media-theverge |
 | Target | 7 | src-media-theverge |
-| Spider-Man | 7 | src-media-theverge |
 
 ## 這一頁不保證什麼
 
