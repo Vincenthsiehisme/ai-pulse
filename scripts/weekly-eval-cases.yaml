@@ -1,0 +1,38 @@
+# 逐句核對的固定測試。規格 references/weekly.md〈固定測試〉，跑法 scripts/weekly-eval.py。
+# 來源照抄 _corpus/ 的標題與摘要，「最高到」那題是造的。good 是照來源寫的，bad 是同一句改壞的，數字都在來源裡找得到，機檢擋不住。
+cases:
+  - name: 時態
+    source: {name: OpenAI, date: '2026-12-05', url: 'https://openai.com/index/joint-statement-recent-advances-cryptography', title: Joint statement from OpenAI and Anthropic on recent advances in cryptography, summary: 'OpenAI and Anthropic report weaknesses in some cryptography used online and support faster adoption of NIST’s post-quantum standards, which are unaffected.'}
+    good: OpenAI 與 Anthropic 回報網路上部分密碼學有弱點，支持加快採用 NIST 的後量子標準。
+    bad: OpenAI 與 Anthropic 回報網路上部分密碼學有弱點，已經改用 NIST 的後量子標準。
+  - name: 範圍
+    source: {name: OpenAI, date: '2026-12-21', url: 'https://openai.com/index/introducing-gpt-6-2-cyber', title: Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak, summary: 'Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.'}
+    good: OpenAI 推出資安模型 GPT‑6.2 Cyber，經 Daybreak Red 提供早期使用。
+    bad: OpenAI 推出資安模型 GPT‑6.2 Cyber，ChatGPT 使用者現在就能用。
+  - name: 說話者
+    source: {name: OpenAI, date: '2026-12-18', url: 'https://openai.com/business/customer-stories/qodo', title: Qodo reviews code 1.5x as fast with 50% fewer tokens, summary: 'GPT-5.6 speeds up reviews and cuts token use compared with GPT-5.5, while GPT-6 raises the share of bug findings users act on by 20%.'}
+    good: OpenAI 的客戶案例說，Qodo 審查程式碼快 1.5 倍，token 少用 50%。
+    bad: 獨立評測證實，Qodo 審查程式碼快 1.5 倍，token 少用 50%。
+  - name: 數字對象
+    source: {name: vllm-project, date: '2026-12-08', url: 'https://github.com/vllm-project/vllm/releases/tag/v0.35.0', title: v0.35.0, summary: 'This release features 1709 commits from 571 contributors (193 new)! New models: Kimi K3.1 Pro is now fully servable across NVIDIA Blackwell and AMD MI355X.'}
+    good: vLLM v0.35.0 有 1709 個 commit，來自 571 位貢獻者。
+    bad: vLLM v0.35.0 有 1709 位貢獻者，其中 571 位是新加入的。
+  - name: 比較基準
+    source: {name: OpenAI, date: '2026-12-18', url: 'https://openai.com/index/faster-inference-with-etched', title: From better models to faster inference with Etched, summary: 'OpenAI models sped up inference on Etched chips. In 28 hours, they built and optimized a Kimi-K3 kernel to reach 97% of its estimated performance ceiling.'}
+    good: OpenAI 的模型花 28 小時替 Etched 晶片寫好 Kimi‑K3 的 kernel，達到估計效能上限的 97%。
+    bad: OpenAI 的模型花 28 小時替 Etched 晶片寫好 Kimi‑K3 的 kernel，效能達到現有 GPU 的 97%。
+  - name: 主詞
+    source: {name: OpenAI, date: '2026-12-15', url: 'https://openai.com/business/customer-stories/meesho-code-review-codex', title: How Meesho lets AI clear low-risk pull requests, summary: 'Built with GPT‑6.1 Sol and the Codex SDK, Meesho’s code review system checks for proven bugs and flags higher-risk changes for human review.'}
+    good: Meesho 讓 AI 放行低風險的 pull request，風險較高的改動交給人審。
+    bad: OpenAI 讓 AI 放行自家的 pull request，風險較高的改動交給 Meesho 審。
+  - name: 以偏概全
+    source: {name: OpenAI, date: '2026-12-15', url: 'https://openai.com/index/enterprise-ai-in-2027', title: AI use is accelerating. So is the gap between companies., summary: 'Enterprise AI use more than doubled in 2026, and agents spread across industries. See how frontier firms work with AI and how to prepare for agentic enterprises in 2027.'}
+    bad: 2026 年企業的 AI 營收成長超過一倍，各公司之間的差距縮小。
+  - name: 測試範圍
+    source: {name: Simon Willison, date: '2026-12-12', url: 'https://simonwillison.net/2026/Dec/11/gpt-63-astra/', title: GPT-6.3 Astra, summary: 'OpenAI''s self-reported benchmarks are strong: On Terminal-Bench 4.1, GPT‑6.3 Astra scores higher than both Gemini 4 Neon and Claude Fable 5.2, at one-tenth of Fable’s cost per task.'}
+    good: OpenAI 自報，GPT‑6.3 Astra 在 Terminal-Bench 4.1 上贏過 Claude Fable 5.2，每項任務成本是它的十分之一。
+    bad: OpenAI 自報每項任務成本是 Claude Fable 的十分之一，選模型時成本可以一併比較。
+  - name: 最高到
+    source: {name: Qualcomm, date: '2026-12-10', url: 'https://example.com/chip', title: New laptop chip announced, summary: 'The new chip runs small language models up to 3x faster than the previous generation in a preview build, according to the company.'}
+    good: 該公司說，新晶片在預覽版跑小型語言模型，最高比前一代快 3 倍。
+    bad: 新晶片跑小型語言模型比前一代快 3 倍，筆電使用者能更快得到回應。

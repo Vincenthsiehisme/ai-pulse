@@ -299,7 +299,7 @@ jobs:
       && (github.event_name == 'schedule' || inputs.fire_nightly))
       || inputs.nightly_only)
     runs-on: ubuntu-latest
-    # 雲端那幾晚一班 2～10 分鐘；交棒上限 8 棒。卡住就在這裡斷，不燒到 6 小時。
+    # 雲端那幾晚一班 2～10 分鐘；交棒上限 10 棒。卡住就在這裡斷，不燒到 6 小時。
     # job 的鐘從 checkout 開始走，job 逾時會把整個 job 砍掉、收尾不跑。所以每一步都有自己的上限，
     # job 的上限大於它們的總和（selftest 釘這個加總）。
     timeout-minutes: 120
@@ -351,6 +351,8 @@ jobs:
           AI_PULSE_REPO: ${{ github.workspace }}
           AI_PULSE_PYTHON: python
           NIGHTLY_MODEL: claude-sonnet-5-5
+          # 本週重點的逐句核對。跟上面那個一樣的話 driver 不交這一棒，那天記成失敗。
+          NIGHTLY_CHECK_MODEL: claude-opus-5-5
           NIGHTLY_COST_ROWS: ${{ runner.temp }}/nightly-cost-rows.jsonl
           NIGHTLY_TAINT_MARKER: ${{ runner.temp }}/nightly-writer-tainted
           NIGHTLY_NO_PUSH: ${{ inputs.nightly_only && '--no-push' || '' }}
@@ -528,16 +530,14 @@ jobs:
           # 那三個旗標**一條都沒叫**，因為判準各自對得上別的故障（未 enrich 是 0、
           # 中文覆蓋 31/35 不是 0、health 那一頁是這一邊自己寫的）。
           # 兩條鏈的失效模式不一樣，警報卻只長在其中一條上。
-          # --alert-digest-stale：每日精選那一段。這一步原本排在夜班之前、只抓得到跨日層；
-          # 2026-12-04 搬到夜班之後，量到的是當晚夜班跑完的結果。同一晚的細節仍在
-          # 夜班摘要那一行（runbook 第 17 步，nightly job 寫進 step summary）。
-          # --alert-chain-gap：上面 --alert-enrich-stale 與 --alert-digest-stale 量的
-          # 都是「最後一次是哪一天」，那個形狀抓不到「中間掉了一晚，隔天又好了」。
+          # --alert-weekly-stale：本週重點連兩天沒有結果就叫。沒有重點算有結果，失敗不算。
+          # --alert-chain-gap：上面 --alert-enrich-stale 量的是「最後一次是哪一天」，
+          # 那個形狀抓不到「中間掉了一晚，隔天又好了」。
           # 2026-09-11 那晚的 commit 只落在 Cowork session 自己的分支上，隔天正常
           # 推回，兩條 lag 都回 0、全綠，9/11 那一篇每日精選就此不存在。
           # 這一條量的是日期集合的洞。窗口 1 天＝只看昨天，所以它只叫一次：
           # 缺口不會自癒，窗口長就是連紅到被人關掉。規格 references/health-alarms.md。
           python scripts/pulse-monitor.py \
             --alert-unenriched-days 2 --alert-coverage --alert-stale \
-            --alert-enrich-stale --alert-digest-stale \
+            --alert-enrich-stale --alert-weekly-stale \
             --alert-unmerged-branches --alert-chain-gap > /dev/null

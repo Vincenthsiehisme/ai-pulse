@@ -22,7 +22,8 @@
 ```
 _corpus/**  _probe/**  Events/**  Sources/**  _dashboards/**  dist/**
 Tracks/**   Actors/**    ← 2026-07-27 新增，pulse-entity-notes.py 的維度節點頁
-Digests/**               ← 每日精選草稿，pulse-digest-apply.py / pulse-digest-gate.py 寫回
+Digests/**               ← 舊的每日精選，2026-12-31 起不再寫
+_weekly/**               ← 本週重點每天的結果，pulse-weekly.py 寫回（規格 references/weekly.md）
 _github/**               ← GitHub 榜的 star／名次快照、算好的榜（board.json，只在快照有更新時寫）
                            與中文描述，pulse-github.py 與 pulse-github-desc-apply.py 寫回
                            （每班隨 chore: nightly refresh 直推；資料流見 references/github-board.md）

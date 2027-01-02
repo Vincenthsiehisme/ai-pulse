@@ -2636,7 +2636,7 @@ M307 是反方向：三個 `thin_*` 全當終端，警報從天天狼來了變�
 
 M311–M321，十一條。第一版八殺三 regression（M318 / M320 / M321），補完後全殺。
 守的是 `pulse-digest-apply.py`——每日精選那條鏈第一個真的會退件的地方。
-規格 `references/digest-apply.md`。
+規格 `digest-apply`（已退場的規格）。
 
 ### 第一版的 schema 是假的守衛，寫規格的時候就丟掉了
 
@@ -2693,7 +2693,7 @@ M321 把順序換過來，沒有任何測試會紅——寫變異的時候才發
 
 M322–M331，十條。第一版六殺一崩三 regression，補完後全殺。守的是
 **digest 那一段的可稽核性**——不是新功能，是把一條已經在跑的鏈接進觀測層。
-規格 `references/digest-observability.md`。
+規格 `digest-observability`（已退場的規格）。
 
 ### 觸發這一輪的那一晚
 
@@ -2773,7 +2773,7 @@ M199 / M203 / M224 的 find 字串是 `if lag >= stale_after_days:` 這種
 ## 第六十四輪（2026-08-17，`feat/three-boxes-before-it-ships`）
 
 M332–M342，十一條，外加 M275 搬家。第一版十殺一 regression，補完後全殺。
-守的是 `pulse-digest-gate.py`——人審那一關。規格 `references/digest-review.md`。
+守的是 `pulse-digest-gate.py`——人審那一關。規格 `digest-review`（已退場的規格）。
 
 ### 這一支現在擋不住任何東西，而那是設計的一部分
 
@@ -2884,7 +2884,7 @@ fix/nightly-enrich-env-and-gitignore-gaps  08-21
 一次、重新修一次、重新寫一次 commit message——六個晚上的工，產出躺在 origin 上
 沒有人讀。
 
-跟 `references/digest-observability.md` 那一輪是同一個形狀：**產出沒有消費端**，
+跟 `digest-observability`（已退場的規格） 那一輪是同一個形狀：**產出沒有消費端**，
 而且兩次的「消費端」都是同一份東西——那份沒有人固定去讀的收尾摘要。
 
 ### M344 是這條規則最容易變成永遠綠燈的方式
@@ -3435,3 +3435,15 @@ M568、M570、M574 壞掉的樣子最安靜：圖照樣出得來，只是在講�
 ### 清單長度
 
 549 → 570。分片 12 片（`mutation.yml`），依索引取模，前 6 片各 48 條、後 6 片各 47 條。
+
+## 第八十二輪（2026-12-31，`feat/the-week-in-three-stories`）
+
+每日精選與首頁頭條退場，守它們的 51 條一起拿掉。新增 M588–M610，23 條，守 `references/weekly.md`：
+機檢退件（M588–M593）、逐句核對（M594–M596）、三種結果與撤下（M597–M602）、夜班接線（M603、M604）、畫面與監控（M605–M607）。
+M608–M610 是 Codex 審出來的：核對結果整份不能用、提早出現的核對結果、那兩棒沒寫檔。
+M594、M597、M600 壞掉的樣子最安靜：頁面照樣出得來，只是沒核對過的上了站，或把我們壞了說成今天沒事。
+核對用的模型擋不擋得住走樣的句子，變異盤點量不到，由 `scripts/weekly-eval.py` 的固定測試守。
+
+### 清單長度
+
+570 → 542。分片 12 片（`mutation.yml`），依索引取模，前 2 片各 46 條、後 10 片各 45 條。

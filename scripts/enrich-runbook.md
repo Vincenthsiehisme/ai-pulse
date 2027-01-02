@@ -169,73 +169,16 @@ fi
 **B. 過門禁 + 索引**
 7. `python scripts/pulse-gate.py && python scripts/pulse-dashboard.py`
 
-**B2. 每日精選的選材（確定性，不寫散文）**
+**B2. 本週重點（五段，寫稿與核對兩棒；規格與退件規則以 `references/weekly.md` 為準）**
 
-7.5. `python scripts/pulse-digest-prep.py` → 產出 `_probe/digest-worklist.json`。
+7.5. `python scripts/pulse-weekly.py prep` → `_probe/weekly-worklist.json`。一定要在第 7 步之後。
+7.6. 讀那份清單，照規格〈寫稿〉寫 `weekly-result.json`：0 到 3 則，沒有夠重要的就給空清單，不要湊。
+7.7. `python scripts/pulse-weekly.py check --in weekly-result.json`。有退件照理由改一次。
+7.8. **換一個模型**，照規格〈逐句核對〉寫 `weekly-verdict.json`。寫稿的那個模型不能做這一步。
+7.9. `python scripts/pulse-weekly.py apply --in weekly-verdict.json`。前面哪一步沒成都要跑，
+   今天沒有重點跟今天失敗，只有它分得出來。
 
-   **一定要跑在第 7 步之後**：它挑的是「今晚通過門禁上線」的事件，
-   gate 還沒跑就挑不到東西，而它不會報錯，只會安靜地產出一份空的清單。
-
-   這一步**不寫任何文章**，只是把材料與關係線索備好。輸出那一行要進收尾摘要
-   （`素材=N 則 配對=M 組`），跟 prep 那一行同樣的理由：它是唯一能證明
-   「這一輪真的有挑過材料」的東西。看到 `[warn] 素材全部落在距離 2 以內`
-   照樣往下跑，那是給寫的人看的提醒，不是錯誤。規格見
-   `references/digest-framework.md`。
-
-**B3. 每日精選的寫作（敘述；這是這條鏈唯一一段真的在寫文章的地方）**
-
-7.6. 讀 `_probe/digest-worklist.json`，寫一份分層 JSON，然後
-   `python scripts/pulse-digest-apply.py --in digest.json`。
-
-   完整 schema 與每一條退件規則在 `references/digest-apply.md`，**以那一份為準**。
-   這裡只講三件最容易寫錯的：
-
-   - **不要交「文章全文」。** 這一版沒有 `body` 欄位。文章是 `sections[]` 依序組出來的，
-     一段一個 section，**一個 section 只有一層**（A 證據內／B 背景知識／C 推論／
-     D 原文有但我們沒取用）。分不出層的段落要拆開。
-   - **C 級一定要寫 `counter`**，而且要寫得出一個真的別的解釋。「也可能不是」會被
-     `counter_too_thin` 退掉，那不是刁難——一個沒跑過反例的推論，正是這一層要擋的東西。
-   - **引用到「政策不取用」的來源時，一定要有一條 D 級指向原文連結。** worklist 的
-     `availability.needs_source_link` 會標出來是哪幾則。沒寫會被 `withheld_without_d`
-     退件。理由見 `references/evidence-availability.md`：寫「證據不足」是假的，
-     而且把讀者擋在門外。
-
-   - **`mode: retrospective` 一樣要寫。** 空日不是「沒東西可寫」，是「今天寫的是
-     回頭看」——`digest-framework` §四整節在講這件事。素材只有一則也照寫，
-     一則寫深比三則各說一句好（框架第一節）。開頭那句「今天沒有新上線的事件」
-     由 apply 自動加，不用你寫。
-     2026-08-16 那晚有 1 則 retrospective 素材而沒有產出文章，而當時這裡一個字
-     都沒提空日。經過見 `references/digest-observability.md`。
-
-   **退件不要繞過去。** 印出來的每一條都帶 rule id 與理由，照著改再送一次。
-   **看到「已經存在」的拒寫訊息就停手，把訊息貼進摘要**——那代表今天已經有一份稿，
-   而 digest 生成一次就定稿（審過的稿被隔天的班蓋掉，沒有人會發現）。
-   覆寫要由人在白天決定，這一節不提供那個做法。
-
-   **這一步失敗不擋 push**（同 7.5 的過渡期例外）：`Digests/` 目前還沒有下游消費者，
-   寫不出來不影響當天的潤稿與發布。退件或當掉就把**完整輸出原樣**寫進摘要、繼續往下
-   跑完 render 與 push。等 `pulse-digest-gate.py` 與 `/daily/` 那條線接上之後，
-   **這個豁免要拿掉**。
-
-   **但豁免不等於靜音。** apply 現在每次執行都寫 `_probe/digest-apply-last.json`
-   （成功、退件、拒寫都寫），而第 17 步的監看會拿它跟當日 worklist 對帳，
-   在你的摘要裡印一行「今晚有 N 則素材而沒有文章」。
-   2026-08-16 之前這一步**只有成功才留痕跡**，於是「今晚沒素材」跟「今晚有素材
-   但沒寫」在 git 裡長得一模一樣——那一晚就是這樣過去的。
-
-7.7. `python scripts/pulse-digest-gate.py` → 算每一份 digest 的審核狀態，
-   產 `_dashboards/digests.md`。
-
-   **這一步不需要你做任何判斷，也不要你填那三格。** 三格是人白天填的。
-   你只要跑它、把那一行輸出貼進收尾摘要（`draft=N reviewed=M rejected=K`），
-   讓看摘要的人知道有幾份在等他。
-
-   它印出來的「還缺什麼」也一併貼上——那是給人的待辦，不是錯誤。
-   離開碼非 0 只有一種情況：有 digest 的 status 不屬於三桶，那代表檔案壞了，
-   照 7.6 的規則寫進摘要、繼續往下跑。
-
-   **看到 `stale_at`（內容改過、審核作廢）不要嘗試修**。那是人手改過檔案的痕跡，
-   由人重審。規格 `references/digest-review.md`。
+   這幾步失敗不擋 push，把輸出原樣寫進摘要。
 
 **C. 主線敘事刷新（只在有主線變動時；這也是敘述、同樣過 speak-human-tw）**
 8. `python scripts/pulse-narrative-prep.py` → 讀 `_probe/narrative-worklist.json`。
@@ -343,9 +286,8 @@ repo 的 description 來自 GitHub API，是英文一行字。榜是給中文讀
     `git add -A`
     `git diff --cached --quiet && echo "無變更" || (git commit -m "nightly: enrich + narrative $(date -u +%F)" && git push)`
 17. 健康監看（純規則，只讀不寫）：`python scripts/pulse-monitor.py --top 5`
-    把它的輸出原樣放進收尾摘要。**其中「每日精選」那一行是這一版新增的**：
-    它拿當日 worklist 跟 `Digests/` 對帳，分得出「今晚沒素材」「今晚有素材而沒寫」
-    「跑了但退件」三種。前面帶 ⚠ 就照抄進摘要，不要自己判斷要不要提。
+    把它的輸出原樣放進收尾摘要。「本週重點」那一行寫得出最後一次有結果是哪天、
+    候選幾則、擋下幾則。前面帶 ⚠ 就照抄進摘要，不要自己判斷要不要提。
     重點看三個數字：`probe_lag_days`（資料幾天沒更新）、
     `待處理`（扣掉 stale_backfill 這種設計上就該擋著的，真正卡住的有幾則）、`未 enrich`，
     外加最後那張覆蓋範圍表——「來源」那欄是 0 的必盯公司代表沒有任何來源在看它。

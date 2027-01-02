@@ -42,6 +42,7 @@ _git_lock_trash/
 /enrich-*.json
 /*-result.json
 /verify-report.json
+/weekly-verdict.json
 /digest.json
 
 # CodeGraph 的本機索引（2026-09-12 起用）。`codegraph init` 建的 SQLite 圖，

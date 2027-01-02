@@ -59,6 +59,7 @@ from lib.quality import parse_dt  # noqa: E402  published 的解析：RFC 2822 �
 from lib.sources import SECTIONS  # noqa: E402  分節清單單一真相源
 from lib.identity import NIGHT_SHIFT_AUTHOR  # noqa: E402  夜班 commit 身份單一真相源
 from lib import nightcost  # noqa: E402  雲端夜班成本帳，見 lib/nightcost.py
+from lib import weekly  # noqa: E402  本週重點的紀錄，見 references/weekly.md
 
 # 這些 blocker 是「設計上就該永遠擋著」的，不是漏跑、也修不好——算警報會天天
 # 狼來了，所以只計數、不觸警。
@@ -629,7 +630,7 @@ def stale_source_lines(c, code=lambda s: s):
 
 
 def render_health(r, h, desc_cov=None, narr_hist=None, enrich=None, caps_line=None,
-                  digest=None, branches=None):
+                  week=None, branches=None):
     """健康頁的 markdown。**不寫任何比「日」更細的時間**——見 pulse-source-notes
     的同款理由：一天 12 班，帶時分秒的欄位會讓這頁每兩小時產生一次假 diff。"""
     c = r["coverage"]
@@ -765,18 +766,11 @@ def render_health(r, h, desc_cov=None, narr_hist=None, enrich=None, caps_line=No
             ("- " + _eline) if not _ebad else ("- ⚠ " + _eline),
             "", "它跑在沙箱裡、最後一步要 push。**推不上去的那一邊沒辦法通報自己",
             "推不上去**——所以這一格由推得上去的 Actions 這一邊量。", ""]
-    # 每日精選那一段：7.5 成功會留痕跡（worklist 進版控），7.6 在此之前**只有成功
-    # 才留痕跡**，於是「今晚沒素材」跟「今晚有素材但沒寫」在 git 裡長得一模一樣。
-    # 2026-08-16 就是那一晚。規格 references/digest-observability.md。
-    _dline, _dbad = digest_chain_line(*(digest or (None, set(), None)), today=r["date"],
-                                      stale_after_days=h.get("digest_stale_after_days", 2))
-    out += ["## 每日精選那一段", "",
-            ("- " + _dline) if not _dbad else ("- ⚠ " + _dline),
-            "", "**空日也該有文章**：`mode: retrospective` 一定挑得出一則。",
-            "所以這一格的判準是天數，不是「今天有沒有」——這支腳本 Actions 那一邊",
-            "也會跑，而它跑的時候夜班還沒開始。", ""]
+    _wline, _wbad = weekly_line(*(week or ([], "")), today=clock.display_date(clock.utc_now()),
+                                stale_after_days=h.get("weekly_stale_after_days", 2))
+    out += ["## 本週重點", "", ("- " + _wline) if not _wbad else ("- ⚠ " + _wline), ""]
     # 夜班修好了推上去，而沒有人收。runbook 叫它「把分支名寫進摘要讓人去開 PR」，
-    # 而摘要是一份沒有人固定去讀的自述——同 digest 那一步踩過的形狀。
+    # 而摘要是一份沒有人固定去讀的自述。
     _bline, _bbad = unmerged_branches_line(*(branches or ([], "no-git")), today=r["date"],
                                            stale_after_days=h.get("unmerged_branch_days", 3))
     out += ["## 夜班修的碼有沒有人收", "",
@@ -1012,7 +1006,7 @@ def unmerged_branches_line(rows, reason, today, stale_after_days):
     if lag is None:
         return body + "，但天數算不出來——量不到", False
     if lag < 0:
-        # 同 enrich_chain_line / digest_chain_line 那兩條：負數的 lag 不是「很新鮮」。
+        # 同 enrich_chain_line / weekly_line 那兩條：負數的 lag 不是「很新鮮」。
         return body + "，日期在未來，**這一格不算數**", True
     body = f"沒收的修碼分支：{len(rows)} 支，最久的 {rows[0][0]} 已經 {lag} 天"
     if lag >= stale_after_days:
@@ -1117,92 +1111,38 @@ def chain_gap_line(label, missing, reason, today, window_days):
             "每日精選只寫當天、不回頭補，所以補不補是人的決定"), True
 
 
-def digest_facts(vault):
-    """→ (當日 worklist, 有文章的日期集合, 最後一次 apply 的紀錄)。只讀不判斷。
+def weekly_facts(vault):
+    """→ (本週重點每天的結果，新到舊, 讀不進來的理由)。只讀不判斷。
 
-    三個來源缺一不可：
-
-        digest-worklist.json    今天**該不該**有文章（有沒有素材）
-        Digests/*.md 的檔名     哪幾天**寫成功**了
-        digest-apply-last.json  最後一次**被呼叫**是什麼時候、結果是什麼
-
-    少了第一個，同一晚抓不到（只能等隔天用天數兜）；少了第三個，
-    「那一步沒跑」跟「跑了被退」分不出來——而那兩件事要人做的動作相反。
+    死人開關不准丟例外：一份寫壞的檔要變成一句看得到的話，不是讓整支監控停掉。
     """
-    def _read(path):
-        if not path.exists():
-            return None
-        try:
-            rec = json.loads(path.read_text("utf-8"))
-        except ValueError:
-            return None
-        # 寫壞成非 dict 是發生過的事（見 source_clocks 那段）。死人開關不准丟例外。
-        return rec if isinstance(rec, dict) else None
-
-    days = set()
-    d = vault / "Digests"
-    if d.exists():
-        for p in d.glob("*.md"):
-            days.add(p.stem)
-    return (_read(vault / "_probe" / "digest-worklist.json"), days,
-            _read(vault / "_probe" / "digest-apply-last.json"))
+    try:
+        return weekly.load_records(vault), ""
+    except (ValueError, OSError) as e:
+        return [], str(e)
 
 
-def digest_chain_line(worklist, digest_days, last, today, stale_after_days):
-    """每日精選那一段的一行摘要。回 (文字, 要不要叫)。純函式，可離線單測。
+def weekly_line(records, broken, today, stale_after_days):
+    """本週重點的一行摘要。回 (文字, 要不要叫)。純函式。規格 references/weekly.md〈壞了會看到什麼〉。
 
-    **判準分兩層，因為它們抓到的時間點不同。**
-
-    當晚層（worklist 是今天的 ＋ 有素材 ＋ 沒有今天的文章）：同一晚就叫。
-    這一層不會在 Actions 那一邊誤報——Actions 跑的時候（16:09Z）夜班還沒開始，
-    repo 裡的 worklist 還是昨天那一份，`worklist["date"] == today` 為假。
-    這條鏈跟 Actions 只靠時鐘耦合，實測誤點過 96 分鐘，所以判準不能假設誰先誰後。
-
-    跨日層（最後一篇文章幾天前 > 門檻）：兜底，抓連續好幾晚都沒寫的情況。
-
-    當晚層還要再分「沒跑」跟「退件」，因為要人做的動作相反：前者去看排程有沒有
-    走到那一步，後者去看退件理由改稿。2026-08-16 那晚就是這兩者分不出來——
-    那一步在此之前**只有成功才留痕跡**。規格 references/digest-observability.md。
+    `today` 是台北日，跟紀錄的 `date` 同一把尺。沒有重點算有結果，失敗不算。
     """
-    wl = worklist or {}
-    wl_day = str(wl.get("date") or "")
-    material = len(wl.get("items") or [])
-    ldate = str((last or {}).get("date") or "")
-    outcome = str((last or {}).get("outcome") or "")
-    rules = "、".join(sorted({str(x.get("rule")) for x in ((last or {}).get("problems") or [])}))
-    last_day = max(digest_days) if digest_days else None
-
-    # ── 當晚層 ─────────────────────────────────────────────────────────
-    if wl_day == str(today) and material and str(today) not in digest_days:
-        head = f"每日精選：今晚有 {material} 則素材（{wl.get('mode') or 'normal'}）而**沒有文章**"
-        if ldate == str(today):
-            return (head + f"——apply 跑了，結果 **{outcome}**"
-                    + (f"（{rules}）" if rules else "")
-                    + "。去看退件理由改稿，不要繞過去"), True
-        return (head + "——**這一步今晚沒被呼叫過**（`_probe/digest-apply-last.json` "
-                f"停在 {ldate or '從來沒有'}）。先去看排程有沒有走到 runbook 的 7.6"), True
-
-    # ── 跨日層 ─────────────────────────────────────────────────────────
-    if last_day is None:
-        return ("每日精選：**從來沒有產出過**（`Digests/` 是空的）"), True
-    lag = _lag(_as_date(today), last_day)
-    if lag is None:
-        return f"每日精選：最後一篇 {last_day}，但今天的日期讀不出來——量不到", False
-    body = f"每日精選：最後一篇 {last_day}（{lag} 天前）"
-    if lag < 0:
-        # 同 enrich_chain_line 那條：負數的 lag 不是「很新鮮」，而 `>=` 對負數沉默。
-        return (f"每日精選：最後一篇 {last_day} 的日期在未來，**這一格不算數**"
-                "——最可能是時鐘，其次是有人手改過檔名"), True
+    if broken:
+        return f"本週重點：紀錄讀不進來（{broken}）", True
+    if not records:
+        return "本週重點：**從來沒有產出過**（`_weekly/` 是空的）", True
+    good, failed = weekly.pick(records)
+    tail = f"；{failed['date']} 那班失敗：{failed['why']}" if failed else ""
+    if not good:
+        return f"本週重點：**還沒有一天有結果**{tail}", True
+    lag = _lag(_as_date(today), good["date"])
+    said = f"{len(good['stories'])} 則" if good["status"] == weekly.OK else f"沒有重點（{good['why']}）"
+    body = (f"本週重點：最後一次有結果是 {good['date']}（{lag} 天前），{said}，"
+            f"候選 {len(good['others'])} 則、擋下 {len(good['rejected'])} 則{tail}")
+    if lag is None or lag < 0:
+        return body + "，**日期不對，這一格不算數**", True
     if lag >= stale_after_days:
-        extra = ""
-        if not ldate or ldate < last_day:
-            extra = ("；而且 apply 的紀錄比它還舊——那一步近期沒被呼叫過")
-        return (body + f"，**超過門檻 {stale_after_days} 天**{extra}"
-                + "。空日也該有文章：retrospective 一定挑得出一則，"
-                  "連兩天沒有不是淡季，是壞了"), True
-    if ldate and last_day and ldate > last_day and outcome != "written":
-        return (body + f"；之後那次 apply（{ldate}）結果是 **{outcome}**"
-                + (f"（{rules}）" if rules else "") + "，那一天到現在還是空的"), True
+        return body + f"，**超過門檻 {stale_after_days} 天**", True
     return body, False
 
 
@@ -1369,11 +1309,11 @@ def main():
                     help="夜班修的碼推上去而沒有人收 → exit 1"
                          "（門檻 gate.yaml 的 monitor.unmerged_branch_days）")
     ap.add_argument("--alert-chain-gap", action="store_true",
-                    help="窗內有哪一天完全沒有夜班 commit / 沒有每日精選就 exit 1"
+                    help="窗內有哪一天完全沒有夜班 commit 就 exit 1"
                          "（門檻 gate.yaml 的 monitor.chain_gap_window_days）")
-    ap.add_argument("--alert-digest-stale", action="store_true",
-                    help="每日精選太久沒產出、或最後一次 apply 是退件 → exit 1"
-                         "（門檻 gate.yaml 的 monitor.digest_stale_after_days）")
+    ap.add_argument("--alert-weekly-stale", action="store_true",
+                    help="本週重點連著幾天沒有結果 → exit 1"
+                         "（門檻 gate.yaml 的 monitor.weekly_stale_after_days）")
     ap.add_argument("--write-health", action="store_true",
                     help="寫 _dashboards/health.md（內容沒變就不重寫，避免每班假 diff）")
     ap.add_argument("--top", type=int, default=5, help="人看報告列出幾則卡最久的")
@@ -1399,7 +1339,7 @@ def main():
     # 門檻從 gate.yaml 讀，不寫死在碼裡——判準要能被審（CONTRIBUTING：改門檻走 PR）。
     h["enrich_stale_after_days"] = ((gate.get("monitor") or {}).get("enrich_stale_after_days")
                                     or DEFAULT_STALE_AFTER_DAYS)
-    h["digest_stale_after_days"] = ((gate.get("monitor") or {}).get("digest_stale_after_days")
+    h["weekly_stale_after_days"] = ((gate.get("monitor") or {}).get("weekly_stale_after_days")
                                     or DEFAULT_STALE_AFTER_DAYS)
     enrich = last_enrich_commit(vault)
     r["enrich_last_day"], r["enrich_reason"] = enrich
@@ -1407,8 +1347,8 @@ def main():
     branches = unmerged_branches(vault)
     r["unmerged_branches"] = [{"branch": b, "day": d} for b, d in branches[0]]
     r["unmerged_branches_reason"] = branches[1]
-    digest = digest_facts(vault)
-    r["digest_days"], r["digest_last_apply"] = sorted(digest[1]), digest[2]
+    week = weekly_facts(vault)
+    today_tp = clock.display_date(clock.utc_now())
     # 缺日那一層：量的是日期集合的洞，不是集合裡最後一個元素。兩條鏈共用同一支
     # 純函式，規格 references/health-alarms.md〈最後一次遮不住中間的洞：缺日〉。
     h["chain_gap_window_days"] = ((gate.get("monitor") or {})
@@ -1416,12 +1356,8 @@ def main():
     _ns_days, _ns_reason = night_shift_commit_days(vault, h["chain_gap_window_days"],
                                                    r["date"])
     r["night_shift_days"], r["night_shift_reason"] = sorted(_ns_days), _ns_reason
-    # 一天的 digest 都沒有 → 交給 digest_chain_line 的「從來沒有產出過」那條，
-    # 這一層回「量不到」不重複判一次。
-    chain_gaps = [
-        ("潤稿鏈", _ns_days, _ns_reason),
-        ("每日精選", digest[1], "ok" if digest[1] else "none"),
-    ]
+    # 本週重點不進這一層：窗口是滾動的，少一晚，隔天會把同一批事件重選一次。
+    chain_gaps = [("潤稿鏈", _ns_days, _ns_reason)]
 
     if args.write_health:
         _caps_counts, _ = _corpus.observed(vault)
@@ -1437,7 +1373,7 @@ def main():
                              capability_claims_line(
                                  yaml.safe_load((cfg / "sources.yaml").read_text("utf-8")) or {},
                                  _caps_counts, _caps_runs),
-                             digest, branches)
+                             week, branches)
         p = vault / "_dashboards" / "health.md"
         # 一天 12 班：同一天內內容不變就不重寫，真正的變化才不會被淹掉。
         if not (p.exists() and p.read_text("utf-8") == body):
@@ -1475,9 +1411,8 @@ def main():
         _bl, _bb = unmerged_branches_line(*branches, today=r["date"],
                                           stale_after_days=h["unmerged_branch_days"])
         print(("  ⚠ " if _bb else "  ") + _bl)
-        _dl, _db = digest_chain_line(*digest, today=r["date"],
-                                     stale_after_days=h["digest_stale_after_days"])
-        print(("  ⚠ " if _db else "  ") + _dl)
+        _wl, _wb = weekly_line(*week, today=today_tp, stale_after_days=h["weekly_stale_after_days"])
+        print(("  ⚠ " if _wb else "  ") + _wl)
         for _gl, _gd, _gr in chain_gaps:
             _cl, _cb = chain_gap_line(
                 _gl, missing_days(_gd, r["date"], h["chain_gap_window_days"]),
@@ -1596,13 +1531,9 @@ def main():
         if _bad:
             print(f"[alert] {_line}", file=sys.stderr)
             rc = 1
-    if args.alert_digest_stale:
-        _line, _bad = digest_chain_line(*digest, today=r["date"],
-                                        stale_after_days=h["digest_stale_after_days"])
+    if args.alert_weekly_stale:
+        _line, _bad = weekly_line(*week, today=today_tp, stale_after_days=h["weekly_stale_after_days"])
         if _bad:
-            # 訊息要分得出「沒跑」跟「退件」——那兩件事要人做的動作相反：
-            # 前者去看排程有沒有走到那一步，後者去看退件理由改稿。
-            # 2026-08-16 那晚就是這兩者分不出來（那一步只有成功才留痕跡）。
             print(f"[alert] {_line}", file=sys.stderr)
             rc = 1
     if args.alert_chain_gap:

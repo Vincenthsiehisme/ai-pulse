@@ -31,14 +31,17 @@ set -u
 
 REPO="${AI_PULSE_REPO:-$HOME/Developer/ai-pulse}"
 MODEL="${NIGHTLY_MODEL:-sonnet}"
+# 逐句核對那一棒用的模型。driver 要看得到兩個名字才肯交棒：一樣就不核對（references/weekly.md〈逐句核對〉）。
+CHECK_MODEL="${NIGHTLY_CHECK_MODEL:-opus}"
+export NIGHTLY_MODEL="$MODEL" NIGHTLY_CHECK_MODEL="$CHECK_MODEL"
 # 2026-09-18：系統 python3（/usr/bin/python3，3.9.6）裝不上 requirements.txt 釘的
 # requests==2.33.1（Requires-Python >=3.10），precheck 一碰到需要補抓取的夜晚就以
 # ModuleNotFoundError 死在 control probe，被誤判成「機器連不出去」。改用專屬 venv
 # （與 CI 五個 workflow 同一份 requirements.txt，版本一致）。
 PY="${AI_PULSE_PYTHON:-$HOME/.venvs/ai-pulse/bin/python3}"
-# 交棒次數上限。階段表目前有五個交棒點，留一點餘裕；**沒有上限的迴圈會在 driver
+# 交棒次數上限。階段表有六個交棒點、三個會退回重寫一次，最多九棒，留一點餘裕；**沒有上限的迴圈會在 driver
 # 因為某個沒想到的狀態一直回 10 的時候，整晚反覆叫 claude**，那是會燒錢的失敗模式。
-MAX_HANDOFF="${NIGHTLY_MAX_HANDOFF:-8}"
+MAX_HANDOFF="${NIGHTLY_MAX_HANDOFF:-10}"
 
 cd "$REPO" || { echo "[fatal] 進不去 $REPO" >&2; exit 2; }
 export VAULT_DIR="$PWD"
@@ -61,7 +64,9 @@ for i in $(seq 1 "$MAX_HANDOFF"); do
 
   # 交棒訊息的第一行長這樣：`[narrative] <stage-id>`。記成本要知道記在哪一段。
   stage="$(printf '%s\n' "$out" | sed -n 's/^\[narrative\] \(.*\)$/\1/p' | head -1)"
-  echo "[handoff ${i}] 交給寫作端（stage=${stage} model=${MODEL}）"
+  use="$MODEL"
+  if printf '%s\n' "$out" | grep -qx '\[model\] check'; then use="$CHECK_MODEL"; fi
+  echo "[handoff ${i}] 交給寫作端（stage=${stage} model=${use}）"
   # --setting-sources user：寫作端不載入 repo 的 .claude/settings.json。那裡掛著跑 repo 內 Python 的
   # hook，寫作端先改寫那支腳本，它就會在下面的比對之前、帶著 API key 被執行（PR #117 Codex 審查）。
   # 不用 --bare：它連工具組都換成極簡版（只剩 Bash、Edit、Read，沒有 Write），寫作端建不了交棒檔，
@@ -94,12 +99,18 @@ $out
 - 判斷不由你決定：發不發是 gate 的規則決定，你不改 status、不改分數。
 - 只依證據寫，不編造。證據不足就照規則標，不要補一個看起來合理的說法。
 - 範圍外的事不要做（例如發現腳本有 bug、測試紅了）。把它寫進你的回覆，讓人白天看。
-" --setting-sources user --allowedTools "Read Write Edit Glob Grep" --model "$MODEL" --output-format json)"
+" --setting-sources user --allowedTools "Read Write Edit Glob Grep" --model "$use" --output-format json)"
   crc=$?
   # 寫作端出錯也先比對：它可能寫到一半才壞。
   "$PY" -I "$CHECK" check "$PWD" "$snap" \
     || { echo "[fatal] 寫作端第 $i 棒沒過比對（原因見上一行），停在這裡、不交回 driver" >&2; exit 2; }
   # 寫作端出錯的那一棒標記也留著：收尾只留救援包，不 commit 半套的狀態檔。
+  # [soft] 的那兩棒（本週重點）例外：比對過了就當作沒交，driver 下一次記 noted 往下走，不讓整晚的潤稿陪葬。
+  if [ $crc -ne 0 ] && printf '%s\n' "$out" | grep -qx '\[soft\]'; then
+    echo "[warn] 寫作端第 ${i} 棒失敗（rc=${crc}），這一段可以缺，繼續" >&2
+    [ -n "${NIGHTLY_TAINT_MARKER:-}" ] && rm -f "$NIGHTLY_TAINT_MARKER"
+    continue
+  fi
   if [ $crc -ne 0 ]; then
     echo "[fatal] 寫作端第 ${i} 棒失敗（rc=${crc}）" >&2
     exit 2

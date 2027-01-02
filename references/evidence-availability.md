@@ -1,6 +1,6 @@
 # 「沒有內容」有三種，不能寫成同一句話
 
-> 消費者：`scripts/lib/availability.py`、`scripts/pulse-digest-prep.py`、
+> 消費者：`scripts/lib/availability.py`、`scripts/pulse-weekly.py`、
 > `scripts/enrich-runbook.md` 的潤稿寫法。
 > 規格先於實作（紅線 9）：這一頁先寫，碼才動。
 
@@ -76,20 +76,10 @@ src-xai-news  license_note: titles + links only；
 
 **完整度不是「引用了多少」，是「讀者知不知道自己缺什麼」。**
 
-## 對寫作框架的影響：多一個 D 層
+## 本週重點怎麼用這三種
 
-`references/digest-framework.md` 的三層要變四層：
-
-| 層 | 是什麼 | 跟 B 的差別 |
-|---|---|---|
-| A | 證據內 | |
-| B | 背景知識（可查證，不在 vault） | **沒有連結，讀者補不了** |
-| C | 作者推論 | |
-| **D** | **一手來源有、我們沒取用** | **有連結，讀者自己補得了** |
-
-D 可以機檢，判準在下一支（`pulse-digest-apply.py`）實作：
-**引用到 `withheld` 來源的事件，文章裡必須有一條 D 級 claim 指向它的原文連結**，
-沒有就退件。把「誠實」變成欄位，不靠寫的人記得。
+`withheld` 與沒有摘要的事件不當重點的候選，首頁收進「其他消息，直接看原文」，只給標題與連結
+（`references/weekly.md`〈候選〉）。寫稿端拿到的一定是 `has_text`，不會有「證據不足」可以寫。
 
 ## 門禁那一邊：`thin_fact` 也混了三種（2026-08-13 拆開）
 

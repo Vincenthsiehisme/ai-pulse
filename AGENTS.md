@@ -10,7 +10,7 @@
 先看一眼，別重複盤點同一個洞；修掉一條就順手從清單刪掉，清單留著過期條目比沒有清單更糟。
 
 **2. 只有資料 commit 可以直推 `main`。** `chore: nightly refresh` 那一類，動的是
-`_corpus/ _probe/ Events/ Sources/ _dashboards/ Tracks/ Actors/ Digests/ _github/ dist/`（`_github/` 含算好的榜 `board.json`），外加 `_config/sources.yaml`
+`_corpus/ _probe/ Events/ Sources/ _dashboards/ Tracks/ Actors/ Digests/ _weekly/ _github/ dist/`（`_github/` 含算好的榜 `board.json`），外加 `_config/sources.yaml`
 的 `lifecycle` 與 `robots_ok` 兩欄（robots 重驗的實測結果，機器自己寫），以及
 `_config/narratives.yaml` 的 `now` / `next` 兩段（每夜 enrich 的主線敘事，
 `pulse-narrative-apply.py` 寫回）。這些是 `data-refresh.yml` 一天一班（`0 16 * * *` ＝台北隔日
@@ -76,5 +76,5 @@ merge 進行中：直接 `git commit -m "chore: 整合 …"` 用合格標題完�
 派 reviewer 時指到這一節。
 
 - 這個 repo 壞掉的樣子：數字看起來正常但其實是空轉，或夜裡的資料鏈卡住（CONTRIBUTING.md〈PR 內容要求〉〈兩條路，別走錯〉）。審的時候問「壞了儀表板會顯示什麼」。
-- 第 2 條列的資料路徑（`_corpus/`、`_probe/`、`Events/`、`Sources/`、`_dashboards/`、`Tracks/`、`Actors/`、`Digests/`、`_github/`、`dist/`）是機器產物，內容不逐行審；但它們出現在程式或文件 PR 裡本身就要指出（CONTRIBUTING.md：人不手改這些檔），要求移除或附可重跑的產生證據。
+- 第 2 條列的資料路徑（`_corpus/`、`_probe/`、`Events/`、`Sources/`、`_dashboards/`、`Tracks/`、`Actors/`、`Digests/`、`_weekly/`、`_github/`、`dist/`）是機器產物，內容不逐行審；但它們出現在程式或文件 PR 裡本身就要指出（CONTRIBUTING.md：人不手改這些檔），要求移除或附可重跑的產生證據。
 - 最多回 5 條，會壞的排前面。

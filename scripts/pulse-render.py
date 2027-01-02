@@ -4,10 +4,10 @@
 
 移植 agent-pulse-main/web/public 的多頁結構與設計語言，全部 server-side 靜態產生：
 
-  dist/index.html              關鍵變化（home）
+  dist/index.html              近 7 天的重點（home）
   dist/lines/index.html        領域趨勢（話題聲量、正在推進的事），底下 <領域>/ 一個領域一頁
-  dist/timeline/index.html     事件時間軸（timeline）
-  dist/signals/index.html      來源更新（signals）
+  dist/timeline/index.html     時間軸（timeline）
+  dist/signals/index.html      未查證（signals）
   dist/column/index.html       專欄（column），底下 <slug>/ 一篇一頁
   dist/events/<slug>/index.html 每則事件詳情頁（dossier：發展歷程 + 六層 + 評分理由 + 相關）
   dist/assets/app.css / app.js 共用樣式與輕量增強
@@ -38,6 +38,7 @@ from lib.sources import SECTIONS  # noqa: E402  分節清單單一真相源
 from lib.quality import parse_dt  # noqa: E402
 from lib import columns as columns_lib  # noqa: E402  專欄判準，見 references/column.md
 from lib import trends as trends_lib  # noqa: E402  話題聲量，見 references/trends.md
+from lib import weekly as weekly_lib  # noqa: E402  本週重點，見 references/weekly.md
 from lib import clock  # noqa: E402  取日期的唯一入口，見 references/timezones.md
 
 import yaml  # noqa: E402
@@ -58,16 +59,16 @@ TRACK_BY_NAME = dict(tracks_lib.BY_NAME)
 TRACK_ALIASES = dict(tracks_lib.ALIAS)
 # 每一版的分區說明。報紙的版名底下那一行，講的是「這一版收什麼」。
 RUBRIC = {
-    "home": "頭版 · 誰先說的、有幾個獨立來源、我們什麼時候才看到",
+    "home": "這週有哪幾件事值得知道，為什麼",
     "lines": "哪些話題被談得多了、哪些少了 · 被談得多不等於重要",
     "timeline": "最新在前 · 標著「回填」的是我們開始追之前就已經發生的事",
-    "signals": "剛抓到、還沒驗過的線索 · 附原文連結是要你自己去看，驗過的才會進事件時間軸",
+    "signals": "剛抓到、還沒驗過的線索 · 附原文連結是要你自己去看，驗過的才會進時間軸",
     "github": "AI 主題 repo 的星速 · 注意力的領先指標，不等於採用",
     "column": "署名的意見 · 不進事件、評分與趨勢",
 }
 
-NAV = [("home", "關鍵變化", ""), ("lines", "領域趨勢", "lines/"),
-       ("timeline", "事件時間軸", "timeline/"), ("signals", "來源更新", "signals/"),
+NAV = [("home", "近 7 天", ""), ("lines", "領域趨勢", "lines/"),
+       ("timeline", "時間軸", "timeline/"), ("signals", "未查證", "signals/"),
        ("github", "GitHub 動能", "github/"), ("column", "專欄", "column/")]
 
 # 發展歷程分型（純規則）：type -> (中文標籤, css class)
@@ -676,23 +677,22 @@ p.lead{color:var(--muted);font-size:var(--fs-md);margin:0}
   .gh-two > div{padding:0;border:0 !important}
   .gh-two > div + div{margin-top:28px;padding-top:22px;border-top:1px solid var(--border) !important}
 }
-/* ── 頭版網格 ─────────────────────────────────────────────
-   三欄：最新索引／頭條＋次條／計數與主線。欄與欄之間用規則線不用留白——
-   報紙的分區靠線，網頁的分區習慣靠間距，兩者混用會兩邊都不像。
-   `.front` 刻意**不掛 .shell**：容器歸容器、網格歸網格，同一個元素上兩件事
-   會在某天互相蓋掉（2026-07-28 的 .lead 就是那樣把首頁推到左邊界的）。 */
-.front{display:grid;grid-template-columns:2.1fr 5.4fr 2.9fr;padding-top:22px}
-.front > *{padding:0 26px;min-width:0}
-/* 列也要釘。只指定 grid-column 的話，DOM 第一個（頭條）先佔掉第 1 列第 2 欄，
-   自動排版就不會再往回填第 1 列第 1 欄——索引與側欄整組掉到第 2 列去。
-   實測（1440px）確認過：頭條旁邊空一大片，索引跑到頭條下面。 */
-.front > .idx{grid-column:1;grid-row:1;padding-left:0;border-right:1px solid var(--border-soft)}
-.front > .lead-story{grid-column:2;grid-row:1}
-.front > .tally-col{grid-column:3;grid-row:1;padding-right:0;border-left:1px solid var(--border-soft)}
-/* 標題長度換字級。長標題不降級的話，中欄會被撐到兩側各空 250px。 */
-.lead-story.t-mid h1{font-size:calc(var(--fs-h1) * .84)}
-.lead-story.t-long h1{font-size:calc(var(--fs-h1) * .7);line-height:1.2}
-.trk .rc{margin-left:8px;color:var(--accent);font:500 var(--fs-micro) var(--mono);letter-spacing:.04em}
+/* 首頁：本週重點。三欄固定問題，讀者可以只掃其中一欄。 */
+.wk{margin:0;padding:0;list-style:none}
+.wk>li{border-top:2px solid var(--text);padding:14px 0 20px}
+.wk h2{margin:2px 0 12px;font-family:var(--serif);font-size:var(--fs-2xl);line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}
+.wk-who{margin:0;color:var(--accent);font-size:var(--fs-sm);font-weight:600}
+.wk-new{margin-left:10px;padding:1px 8px;background:var(--accent);color:var(--canvas);font-weight:500}
+.wk-tri{display:grid;grid-template-columns:5fr 4fr 3fr;gap:32px}
+.wk-tri h3{margin:0 0 2px;color:var(--quiet);font-size:var(--fs-sm);font-weight:600}.wk-tri p{margin:0;line-height:1.75}
+.wk-two{display:grid;grid-template-columns:7fr 5fr;gap:48px;margin:18px 0 48px;align-items:start}.wk-two>div{min-width:0}
+.wk-sec{border-top:2px solid var(--text);padding-top:12px}.wk-sec+.wk-sec{margin-top:32px}
+.wk-sec h2{margin:0 0 4px;font-family:var(--serif);font-size:var(--fs-xl)}
+.wk-sec ul{margin:0;padding:0;list-style:none}.wk-sec li{padding:10px 0;border-bottom:1px solid var(--border-soft)}
+.wk-sec li span{display:block;color:var(--quiet);font-size:var(--fs-sm)}
+.wk-sec li a{text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:4px}
+.wk-more{display:inline-block;margin-top:12px;color:var(--accent);font-size:var(--fs-sm);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:720px){.wk-tri,.wk-two{grid-template-columns:minmax(0,1fr);gap:12px}.wk-two{gap:32px}.wk h2{font-size:var(--fs-xl)}}
 .page-rubric{display:flex;align-items:baseline;gap:10px;padding:14px 0 0;
   color:var(--quiet);font:var(--fs-tiny) var(--mono);letter-spacing:.14em}
 .page-rubric b{color:var(--accent);font-weight:600}
@@ -706,70 +706,12 @@ p.lead{color:var(--muted);font-size:var(--fs-md);margin:0}
 .col-list{max-width:760px}
 .col-list li{padding:18px 0}.col-list .t{font-size:var(--fs-xl);font-weight:700}
 .col-list p{margin:6px 0 0;color:var(--muted)}
-/* 頭條退回窗口外那一則時才出現。用 --forecast（站上「還不是已量到的事實」那個
-   琥珀）＋左邊一條細線，不做色塊——跟 .warnbox 同一套語彙。 */
-.lead-stale{margin:8px 0 12px;padding:0 0 0 11px;border-left:3px solid color-mix(in srgb,var(--forecast) 55%,var(--border));color:var(--forecast);font:var(--fs-micro) var(--mono);line-height:1.7}
-.lead-story h1{font-family:var(--serif);font-size:var(--fs-display);line-height:1.12;
-  letter-spacing:-.025em;margin:0 0 14px;font-weight:700;text-wrap:balance;line-break:strict}
-.lead-story .deck{font-family:var(--serif);font-size:var(--fs-lg);line-height:1.62;
-  color:var(--muted);margin:0 0 16px;max-width:34ch}
-.lead-story .byline{display:flex;flex-wrap:wrap;gap:18px;padding:9px 0;margin-bottom:18px;
-  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
-  color:var(--quiet);font:var(--fs-micro) var(--mono);letter-spacing:.04em}
-.lead-story .byline b{color:var(--text);font-weight:600}
-.lead-cols{columns:2;column-gap:30px;column-rule:1px solid var(--border-soft)}
-.lead-cols p{margin:0 0 1em;font-size:var(--fs-base);line-height:1.85}
-.deuce{display:grid;grid-template-columns:1fr 1fr;margin-top:24px;padding-top:18px;
-  border-top:3px double var(--text)}
-.deuce article{padding-right:24px;min-width:0}
-.deuce article + article{padding:0 0 0 24px;border-left:1px solid var(--border-soft)}
-.deuce h3{font-family:var(--serif);font-size:var(--fs-xl);line-height:1.28;margin:6px 0 8px;font-weight:700}
-.deuce p{margin:0;color:var(--muted);font-size:var(--fs-base)}
-.tally{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;
-  border-bottom:1px solid var(--border-soft)}
-.tally span{color:var(--quiet);font:var(--fs-micro) var(--mono);letter-spacing:.04em}
-.tally b{font-family:var(--serif);font-size:var(--fs-xl);font-weight:700;font-variant-numeric:tabular-nums}
-.tally b.unmeasured{font-family:var(--mono);font-size:var(--fs-tiny);font-weight:400;color:var(--muted)}
-.trk{padding:10px 0;border-bottom:1px solid var(--border-soft)}
-.trk .n{margin-right:9px;color:var(--accent);font:600 var(--fs-sm) var(--mono);font-variant-numeric:tabular-nums}
-.trk .nm{font-family:var(--serif);font-size:var(--fs-base);font-weight:600}
-.trk .th{display:block;margin-top:3px;color:var(--quiet);font-size:var(--fs-tiny);line-height:1.55}
 .by-track{margin-top:40px;padding-top:20px;border-top:5px solid var(--text)}
-.tcols{display:grid;grid-template-columns:repeat(3,1fr)}
-.tcols section{padding:0 22px;border-right:1px solid var(--border-soft);min-width:0}
-.tcols section:nth-child(3n){border-right:0;padding-right:0}
-.tcols section:nth-child(3n+1){padding-left:0}
-.tcols section:nth-child(n+4){margin-top:26px;padding-top:20px;border-top:1px solid var(--border)}
-.tcols h3{font-family:var(--serif);font-size:var(--fs-lg);font-weight:700;margin:0 0 10px;
-  padding-bottom:7px;border-bottom:2px solid var(--text)}
-.tcols h3 em{float:right;margin-top:6px;color:var(--quiet);font:500 var(--fs-micro) var(--mono);font-style:normal}
-.tcols ul{margin:0;padding:0;list-style:none}
-.tcols li{padding:7px 0;border-bottom:1px solid var(--border-soft);
-  font-family:var(--serif);font-size:var(--fs-base);line-height:1.55}
-.tcols li:last-child{border-bottom:0}
-.tcols .co{margin-right:6px;color:var(--blue);font:600 var(--fs-micro) var(--mono);letter-spacing:.08em}
-.tcols a:hover{color:var(--accent)}
 @media(max-width:720px){
   .np-row{grid-template-columns:1fr;justify-items:center;gap:10px;text-align:center}
   .np-row .np-l{order:2}
   .np-row .np-r{order:3;flex-direction:row;align-items:center;gap:16px;text-align:center}
   .np-row .np-r span{display:none}
-}
-@media(max-width:940px){
-  .front,.tcols{grid-template-columns:1fr}
-  /* 單欄時把欄位指定解掉，順序就回到 DOM 順序＝頭條優先。
-     要逐個類別寫：`.front > *` 的權重比 `.front > .idx` 低，用萬用選擇器解不掉
-     ——實測（414px）索引與側欄會一起被塞進同一格，兩塊疊在同一個 y 上。 */
-  .front > *{padding:0;border:0 !important;margin-top:0}
-  .front > .idx,.front > .lead-story,.front > .tally-col{grid-column:auto;grid-row:auto}
-  .front > .idx,.front > .tally-col{margin-top:26px;padding-top:20px;
-    border-top:1px solid var(--border) !important}
-  .lead-cols{columns:1}
-  .deuce{grid-template-columns:1fr}
-  .deuce article{padding-right:0}
-  .deuce article + article{margin-top:16px;padding:16px 0 0;border-left:0;border-top:1px solid var(--border-soft)}
-  .tcols section{padding:0 !important;border-right:0}
-  .tcols section + section{margin-top:24px;padding-top:18px !important;border-top:1px solid var(--border)}
 }
 .site-footer{border-top:5px solid var(--text);background:none;margin-top:44px}
 .footer-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;padding:40px 0 26px}
@@ -891,10 +833,10 @@ def page_layout(active, title, desc, body, depth, generated):
   (k, l) for k, l, _r in NAV).get(active, ""))}</b><span>{esc(RUBRIC.get(active, ""))}</span></div></div>
 <main id="main">{body}</main>
 <footer class="site-footer"><div class="shell footer-grid">
-<div class="footer-brand"><strong>AI PULSE</strong><p>哪則消息進得來由規則決定，沒有模型參與；敘述那一層才有潤稿，專欄是署名的意見。同一份資料重跑，會得到同一個網站。</p></div>
+<div class="footer-brand"><strong>AI PULSE</strong><p>AI 整理可能有誤，請以原文為準。專欄是署名的意見。</p></div>
 <div class="footer-links"><nav><span>探索</span>{foot_links}</nav></div>
 </div><div class="shell footer-meta">
-<span>規則決定去留 · 潤稿只碰文字 · 重跑結果一樣</span><span>全站日期為{esc(TZ_LABEL)} · 更新於 {esc(generated)}</span>
+<span>全站日期為{esc(TZ_LABEL)} · 更新於 {esc(generated)}</span>
 </div></footer>
 <nav class="mobile-nav" aria-label="主導覽">{nav}</nav>
 </body></html>"""
@@ -910,12 +852,6 @@ def hero(kicker, h1, p, extra="", cls=""):
     sub = f"<p>{esc(p)}</p>" if p else ""
     return (f'<section class="hero {cls} shell"><div>{k}'
             f'<h1>{h1}</h1>{sub}{extra}</div></section>')
-
-
-def section_head(kicker, title, desc=""):
-    d = f"<p>{esc(desc)}</p>" if desc else ""
-    return (f'<div class="section-head"><span class="kicker">{esc(kicker)}</span>'
-            f'<h2>{esc(title)}</h2>{d}</div>')
 
 
 def page_status(cells):
@@ -1224,180 +1160,93 @@ def score_grid_html(ev):
 {warn}</div>"""
 
 
-# ─────────────────────── pages ───────────────────────
-LEAD_WINDOW_DAYS = 7
-# 首頁索引筆數。**真正把兩側 250px 空白補起來的不是這個數字，是 h1 的字級分級**
-# ——實測 h1 降級之後中欄從 1070 掉到 821，而索引 9 筆本來就是 814。
-# 這裡從 9 微調到 10 只是留一點緩衝：頭條字級隨標題長度變動，中欄高度因此會浮動。
-# 這個數字沒有規格上的意義，純粹是版面容量，所以放在這裡讓它可以被調。
-IDX_ITEMS = 10
+HOME_LIST = 8            # 首頁兩份清單各列幾則，其餘進時間軸
 
 
-def pick_lead(events, today):
-    """頭條：**先框時間窗口，再在窗口裡比信心**。回 (lead, stale)。純函式，可離線單測。
-
-    `events` 是已發布事件（任意順序都可以，見下），`today` 是台北日期。
-    `stale` 為 True 代表窗口裡一則都沒有、退回全體最新——頁面要把這件事說出來。
-
-    **為什麼要有窗口。** 舊版是 `max(events, key=confidence)`，一個沒有時間邊界的
-    全域極值。旁邊的註解寫著「兩者在平常的日子重合，正好在有大事的那天分岔」，
-    而實測**不重合、也不是偶爾分岔，是天天分岔**：
-
-        頭條 = 2026-07-25  c100  Anthropic 發布 Claude Opus 5   ← 8 天沒動過
-        最新 = 2026-08-04  c73
-        confidence 分佈（60 則）：100×1  90×1  83×2  80×2  73×54
-
-    confidence = clamp(authority·0.62 + min(獨立,4)·7 + min(一手,2)·10)，**上限就是
-    100**，而 60 則裡只有一則到頂。也就是說要換頭條，新事件得**也拿滿分**——
-    60 則裡發生過一次。而 54/60 擠在 73（authority 90 ＋ 1 獨立 ＋ 1 一手，
-    絕大多數事件的標準長相），這個數字在九成的事件上根本沒有鑑別力，
-    卻扛著全站最顯眼的 h1。**一個沒有鑑別力的指標決定最顯眼的那一格**。
-
-    加了窗口之後，那句註解才變成真的：大事在它那一週壓著頭版（實測 Opus 5 佔了
-    七天），第八天輪替。平常的日子窗口內同分，退回最新——也就是「重合」。
-
-    **同分明寫成 key 的一部分，不靠呼叫端的排序。** `max()` 取的是第一個極大值，
-    而 build_home 拿到的 events 剛好是 date 新到舊——所以舊版的同分行為「取最新」
-    是**呼叫端排序的副作用**，不是這裡的決定。窗口一加，同分會從罕見變成常態
-    （窗口內大半是 73），這時候誰在決定順序就不能是別人家的實作細節：line 1574
-    那個 `reverse=True` 改掉，頭條會無聲變成同分裡最舊的那一則。
-
-    **刻意不過濾未來日期。** 窗口只有上界沒有下界（`age <= N`），所以日期在今天
-    之後的事件仍然進得來——vault 裡現在就有一則（2026-08-04，status: published）。
-    那是獨立的一題：整條鏈沒有任何地方擋未來日期。在這裡順手加一個下界，等於
-    把「未來日期怎麼辦」偷偷塞進頭條選法裡決定掉，而且沒有任何地方寫著。
-    """
-    if not events:
-        return None, False
-    window = [e for e in events
-              if (today - _date.fromisoformat(e["date"][:10])).days <= LEAD_WINDOW_DAYS]
-    if not window:
-        # 退回的是**最新那一則**，不是「全體信心最高」——後者就是這次要修掉的東西，
-        # 而且頁面上那句退回說明寫的是「目前最新的一則」。第一版寫成
-        # `max(pool, key=(confidence, date))` 共用同一條 key，實跑一次才發現退回時
-        # 選到的是八天前那則 c100，跟旁邊那句話當場對不起來。
-        return max(events, key=lambda e: e["date"]), True
-    return max(window, key=lambda e: ((e.get("confidence") or 0), e["date"])), False
+def _window_text(rec):
+    a, b = (_date.fromisoformat(x) for x in rec["window"])
+    return f"{_md(a)} – {_md(b)}"
 
 
-def build_home(events, narratives, generated):
-    n = len(events)
-    companies = len({e["company"] for e in events if e["company"]})
-    # ── 頭版 ───────────────────────────────────────────────
-    # 頭條由**規則挑**，不由人挑：最近 LEAD_WINDOW_DAYS 天裡信心最高的那一則，
-    # 同分取最新。為什麼要有窗口、以及舊版那個全域極值卡住八天的實測，見 pick_lead()。
-    lead, lead_stale = pick_lead(events, clock.display_date(clock.utc_now()))
-    others = [e for e in events if not lead or e["id"] != lead["id"]]
+def _story(s, fresh):
+    """一則重點。誰說的、日期、原文都從事件來，不用模型寫的字。"""
+    names, days, links, seen = [], [], [], set()
+    for e in s["events"]:
+        day = _md(_date.fromisoformat(e["date"]))
+        if day not in days:
+            days.append(day)
+        for x in e["sources"]:
+            if x["name"] not in names:
+                names.append(x["name"])
+            if x["url"] not in seen:
+                seen.add(x["url"])
+                links.append((x["title"], x["url"]))
+    new = '<b class="wk-new">今天新增</b>' if fresh else ""
+    cells = "".join(f'<div><h3>{k}</h3><p>{esc(s[f])}</p></div>' for k, f in
+                    (("發生什麼", "happened"), ("為什麼重要", "why"), ("還不確定", "unknown")))
+    return (f'<li><p class="wk-who">{esc("、".join(names))}　{"、".join(days)}{new}</p><h2>{esc(s["title"])}</h2>'
+            f'<div class="wk-tri">{cells}</div>{_src_links(links)}</li>')
 
-    idx_html = "".join(
-        f'<li><span class="co">{esc(e["company"])}</span>'
-        f'<a class="t" href="{ev_href("", e["slug"])}">'
-        f'{esc(e.get("title_zh") or e["title"])}</a></li>'
-        for e in others[:IDX_ITEMS])
 
-    deuce = "".join(
-        f'<article><span class="kicker">{esc(e.get("track") or "未分線")}</span>'
-        f'<h3><a href="{ev_href("", e["slug"])}">'
-        f'{esc(e.get("title_zh") or e["title"])}</a></h3>'
-        f'<p>{esc(e.get("summary"))}</p></article>' for e in others[:2])
+def _wk_list(title, rows, note="", total=0):
+    if not rows:
+        return ""
+    n = f'<p class="tv-note">{esc(note)}</p>' if note else ""
+    more = (f'<a class="wk-more" href="timeline/">看全部 {total} 則</a>' if total > len(rows) else "")
+    return f'<section class="wk-sec"><h2>{esc(title)}</h2>{n}<ul>{"".join(rows)}</ul>{more}</section>'
 
-    # 標題長度決定字級。實測：21 字的中文標題在原本那個字級下折成四行，
-    # 把中欄撐到 1070px，而兩側是固定筆數（索引 9、計數 3、主線 6），
-    # 內容只有 814 / 829——兩邊各空 250px。報紙本來就依標題長度換字級，
-    # 這裡照做，而且是確定性規則不是人挑。
-    if lead:
-        _lt = len(str(lead.get("title_zh") or lead.get("title") or ""))
-        lead_cls = "lead-story" + (" t-long" if _lt > 20 else " t-mid" if _lt > 12 else "")
-        cols = "".join(
-            f"<p>{esc(strip_frozen_tag(lead['layers'].get(k) or '').strip())}</p>"
-            for k in ("事實", "脈絡") if (lead["layers"].get(k) or "").strip())
-        # 窗口內一則都沒有＝已經 LEAD_WINDOW_DAYS 天沒有新的已發布事件。頭條會退回
-        # 全體最新那一則，而那一則**看起來跟平常的頭條一模一樣**——一張停在上週的
-        # 頭版跟一張今天的頭版，讀者分不出來。所以退回時把它講出來，不靠讀者自己
-        # 去讀 byline 那個小小的日期。
-        stale_html = (f'<p class="lead-stale">最近 {LEAD_WINDOW_DAYS} 天沒有新的已發布事件，'
-                      f'這則頭條是目前最新的一則。</p>' if lead_stale else "")
-        lead_html = f"""<div class="{lead_cls}">
-<span class="kicker">{esc(lead.get("track") or "未分線")}</span>{stale_html}
-<h1><a href="{ev_href("", lead["slug"])}">{esc(lead.get("title_zh") or lead["title"])}</a></h1>
-<p class="deck">{esc(lead.get("summary"))}</p>
-<div class="byline"><span>信心 <b>{lead.get("confidence")}</b></span>\
-<span>獨立來源 <b>{lead.get("independent")}</b></span>\
-<span>{esc(lead.get("date_display"))}</span></div>
-<div class="lead-cols">{cols}</div>
-<div class="deuce">{deuce}</div></div>"""
+
+def _wk_row(e, href, title, ext=False):
+    out = ' rel="noopener" target="_blank"' if ext else ""
+    return (f'<li><span>{_md(_date.fromisoformat(e["date_display"]))}　{esc(e["company"])}</span>'
+            f'<a href="{esc(href)}"{out}>{esc(title)}</a></li>')
+
+
+def build_home(events, records, withdrawn, generated):
+    """近 7 天的重點。`records` 是 weekly.load_records()，新到舊。規格 references/weekly.md〈頁面〉。"""
+    by_id = {e["id"]: e for e in events if e["id"] not in withdrawn}
+    rec, failed = weekly_lib.pick(records)
+    if not rec:
+        h1, main_html = "本週重點還沒有第一份", ""
+        sub = (f'{_md(_date.fromisoformat(failed["date"]))} 沒有更新成功。' if failed else "") + "先看其他新事件。"
+        rec = {"stories": [], "others": [e["id"] for e in events[:HOME_LIST]], "title_only": [], "date": ""}
+        prev = None
     else:
-        # 沒有事件也要有 h1。一頁沒有 h1 是結構壞掉，不是「今天比較安靜」。
-        lead_html = ('<div class="lead-story"><h1>今天沒有通過檢查的事件</h1>'
-                     '<p class="deck">抓取鏈跑完了，但沒有一則湊得齊證據。'
-                     '這一頁寧可空著，也不會把不夠格的補上來。</p></div>')
-
-    # 這裡原本還有一格「熱度 未量測」。它從上線到現在沒有一天印過數字，
-    # 佔著首頁計數欄的一格只為了說「這一格沒有內容」。2026-08-11 下架，
-    # 規格 references/readiness-gate.md。
-    # 「主線」那一列緊接著下面的「主線」區塊標頭，讀起來像重複 → 改成「主線數」。
-    # 「已發布 Event」中英夾雜 → 統一中文。
-    tallies = [("已發布事件", n), ("涉及主體", companies), ("主線數", len(TRACKS))]
-    tally_html = "".join(f'<div class="tally"><span>{esc(k)}</span><b>{v}</b></div>'
-                         for k, v in tallies)
-
-    counts = {slug: len([e for e in events if (track_of(e) or ("",))[0] == slug])
-              for slug, _n, _c in TRACKS}
-    # 「本期」＝頭條窗口的同一段時間。右欄原本只有累計數，而累計數幾乎不動——
-    # 一頁每天都長一樣的看板，讀者第二天就不會再看它。用同一個窗口是刻意的：
-    # 頭條說「這七天最重要的是這則」，這一欄說「這七天各條線各有幾則」，
-    # 兩個講的是同一段時間，讀者對得起來。
-    _today_h = clock.display_date(clock.utc_now())
-    recent = {slug: len([e for e in events
-                         if (track_of(e) or ("",))[0] == slug
-                         and (_today_h - _date.fromisoformat(e["date"][:10])).days
-                         <= LEAD_WINDOW_DAYS])
-              for slug, _n, _c in TRACKS}
-    trk_html = ""
-    for slug, name, _color in sorted(TRACKS, key=lambda t: -counts[t[0]]):
-        th = (narratives.get(slug) or {}).get("thesis") or ""
-        th_html = f'<span class="th">{esc(th[:44])}…</span>' if th else ""
-        _r = recent.get(slug, 0)
-        rc_html = f'<span class="rc">本期 +{_r}</span>' if _r else ""
-        trk_html += (f'<div class="trk"><span class="n">{counts[slug]:02d}</span>'
-                     f'<span class="nm">{esc(name)}{rc_html}</span>{th_html}</div>')
-
-    hero_html = f"""<div class="shell">
-<div class="front">
-{lead_html}
-<div class="idx"><div class="col-head">最新索引</div><ol>{idx_html}</ol></div>
-<div class="tally-col"><div class="col-head">累計計數</div>{tally_html}
-<div class="col-head" style="margin-top:26px">主線</div>{trk_html}</div>
-</div></div>"""
-    latest_html = ""
-    tcols = ""
-    for slug, name, _color in sorted(TRACKS, key=lambda t: -counts[t[0]]):
-        evs = [e for e in events if (track_of(e) or ("",))[0] == slug][:5]
-        lis = "".join(f'<li><span class="co">{esc(e["company"])}</span>'
-                      f'<a href="{ev_href("", e["slug"])}">'
-                      f'{esc(e.get("title_zh") or e["title"])}</a></li>' for e in evs) \
-            or '<li style="color:var(--quiet)">暫無已發布事件</li>'
-        tcols += (f'<section><h3>{esc(name)}<em>{counts[slug]} 則</em></h3>'
-                  f'<ul>{lis}</ul></section>')
-    recent_html = (f'<div class="shell"><div class="by-track">'
-                   f'<div class="col-head">依主線 · 各線最新</div>'
-                   f'<div class="tcols">{tcols}</div></div></div>')
-    # 「六大領域趨勢」那一區整組退場：它跟上面的「依主線 · 各線最新」是同一件事
-    # 的兩種畫法，同一頁放兩份，改一邊另一邊就分岔——那是這個 repo 抓過很多次的
-    # 形狀。留一條指去領域趨勢頁的線就夠了。
-    lines_html = ('<div class="shell"><p style="margin:18px 0 0">'
-                  f'<a class="text-link" href="lines/">六條主線各自在講什麼，進領域趨勢頁 {ARROW}</a>'
-                  '</p></div>')
-    manifesto = ('<section class="section"><div class="shell">'
-                 + section_head("這裡的取捨怎麼來的", "每一則為什麼在這裡，都查得到",
-                                "一則消息夠不夠格發、熱度可不可信，由寫死的規則決定，沒有模型參與；"
-                                "同一份資料重跑一次，會得到同一個網站。"
-                                "文字讀起來像人寫的，是因為敘述那一層經過潤稿——"
-                                "那一步用了模型，而它碰不到任何一個「發或不發」的決定。")
-                 + '</div></section>')
-    body = hero_html + latest_html + recent_html + lines_html + manifesto
-    return page_layout("home", "AI Pulse — AI 產業的關鍵變化，每則查得到出處",
-                       "每則事件都標明是誰先說的、有幾個獨立來源、我們什麼時候才看到它。",
+        stories = weekly_lib.visible(rec["stories"], by_id, withdrawn)
+        day = _date.fromisoformat(rec["date"])
+        last = next((x for x in records if x["status"] != weekly_lib.FAILED
+                     and x["date"] == str(day - _timedelta(days=1))), None)
+        old = {e["id"] for s in (last or {}).get("stories", []) for e in s["events"]} if last else None
+        rows = "".join(_story(s, old is not None and not old & {e["id"] for e in s["events"]}) for s in stories)
+        h1 = f"近 7 天，{len(stories)} 件值得知道的事" if stories else "近 7 天沒有選出重點"
+        total = len(rec["others"]) + len(rec["title_only"])
+        names = {x["name"] for s in stories for e in s["events"] for x in e["sources"]}
+        only = f"以下都只有 {next(iter(names))} 的說法。" if len(names) == 1 else ""
+        sub = f'{_window_text(rec)}，收錄 {total} 則。{only}{"AI 選寫，附原文。" if stories else ""}'
+        if failed:
+            sub = f'{_md(_date.fromisoformat(failed["date"]))} 沒有更新成功，這是 {_md(day)} 的版本。' + sub
+        main_html = f'<ol class="wk">{rows}</ol>' if rows else ""
+        prev = weekly_lib.previous(records, rec) if len(stories) < 2 else None
+    used = {e["id"] for s in rec["stories"] for e in s["events"]}
+    rest = [by_id[i] for i in rec["others"] if i in by_id and i not in used]
+    bare = [by_id[i] for i in rec["title_only"] if i in by_id]
+    prev_rows = []
+    if prev:
+        now = {s["title"] for s in rec["stories"]}
+        prev_rows = [f'<li><a href="{esc(s["events"][0]["sources"][0]["url"])}" rel="noopener" target="_blank">'
+                     f'{esc(s["title"])}</a></li>'
+                     for s in weekly_lib.visible(prev["stories"], by_id, withdrawn) if s["title"] not in now]
+    left = _wk_list("前 7 天的重點", prev_rows, _window_text(prev) if prev else "") + _wk_list(
+        "其他新事件", [_wk_row(e, ev_href("", e["slug"]), e.get("title_zh") or e["title"]) for e in rest[:HOME_LIST]],
+        total=len(rest))
+    right = _wk_list("其他消息，直接看原文",
+                     [_wk_row(e, e["evidence"][0]["url"], e.get("title_zh") or e["title"], ext=True)
+                      for e in bare[:HOME_LIST] if e["evidence"] and e["evidence"][0]["url"]],
+                     "只有標題和連結，本站沒有摘要。", len(bare))
+    body = (hero("", esc(h1), sub, cls="compact tv-hero")
+            + f'<div class="shell">{main_html}<div class="wk-two"><div>{left}</div><div>{right}</div></div></div>')
+    return page_layout("home", "近 7 天的重點 — AI Pulse",
+                       "這週 AI 有哪幾件事值得知道，為什麼重要，還有什麼不確定。每則附原文。",
                        body, 0, generated)
 
 
@@ -1514,6 +1363,7 @@ def thread_chart(t):
 
 def thread_block(t):
     links = _src_links([(f'{_md(n["day"])} {n["label"]}', n["url"]) for n in t["nodes"]])
+    links += _src_links([(f'{_md(n["day"])} {n["label"]}', n["url"]) for n in t.get("later") or []], "之後的進展")
     rows = "".join(f"<dt>{k}</dt><dd>{esc(t[f])}</dd>" for k, f in
                    (("為什麼值得看", "why"), ("目前走到哪", "now"), ("還不確定", "unknown"), ("我們在追", "asking")))
     return (f'<section class="tv-th"><h3>{esc(t["title"])}</h3><div class="tv-sp"><div>{thread_chart(t)}{links}</div>'
@@ -1739,7 +1589,7 @@ def build_timeline(events, generated):
     n_back = sum(1 for e in events if e.get("coverage") != "observed")
     tl_stat = page_status([("事件", len(events)), ("其中回填", n_back),
                            ("主體", companies), ("最新", latest)])
-    body = f"""{hero("", "事件時間軸", "", extra=tl_stat, cls="compact")}
+    body = f"""{hero("", "時間軸", "", extra=tl_stat, cls="compact")}
 <section class="section shell">
 <div class="tl-controls" data-filter-row>
 <div class="chip-row"><button type="button" class="active" data-filter="all">全部</button>{filters}</div>
@@ -1751,7 +1601,7 @@ def build_timeline(events, generated):
 <div class="lane-readout" id="lane-readout" role="status" aria-live="polite"><span class="ph">滑過或用鍵盤選一個點，這裡會顯示那一則。</span></div>
 <div class="lane-intro lane-intro-2"><h2>接下來發生了什麼</h2><p>同一批事件依時間排開，讀得到每一則在講什麼。</p></div>
 <div class="tl-chrono">{"".join(chrono)}</div></section>"""
-    return page_layout("timeline", "事件時間軸 — AI Pulse",
+    return page_layout("timeline", "時間軸 — AI Pulse",
                        "已發布事件的時間軸：先看哪家公司在動，再看每一則的內容。",
                        body, 1, generated)
 
@@ -1797,14 +1647,14 @@ data-kind="{esc(kind)}" data-region="{esc(region)}" data-s="{esc(search)}">\
 <div class="sig-select"><select data-sig-kind aria-label="依來源類型篩選">{kind_opts}</select></div>
 <div class="sig-select"><select data-sig-region aria-label="依地域篩選">{region_opts}</select></div>
 <span class="sig-count" data-sig-count>{len(cards)} / {len(cards)}</span></div>"""
-    body = f"""{hero("", "來源更新", "", extra=stat, cls="compact")}
+    body = f"""{hero("", "未查證", "", extra=stat, cls="compact")}
 <section class="section"><div class="shell" data-sig>
 {toolbar}
 <div class="sig-stream">{''.join(cards)}</div>
 <p class="sig-none" data-sig-none>沒有符合條件的更新。</p>
 <button class="sig-more" type="button" data-sig-more>顯示更多</button>
 </div></section>"""
-    return page_layout("signals", "來源更新 — AI Pulse",
+    return page_layout("signals", "未查證 — AI Pulse",
                        "剛抓到、還沒驗過的線索，附原文連結。",
                        body, 1, generated)
 
@@ -1851,7 +1701,7 @@ def build_event_page(ev, all_events, corpus_idx, sources, generated):
 <span>獨立來源 <b>{ev.get('independent')}</b></span>\
 <span>證據層級 <b>{("Tier " + str(ev["tier"])) if ev.get("tier") else "未標"}</b></span>\
 <span>{esc(tr[1]) if tr else "未分線"}</span>\
-<span><a href="{pfx}timeline/">回事件時間軸</a></span></div>
+<span><a href="{pfx}timeline/">回時間軸</a></span></div>
 </div>
 <div class="lf-grid">
 <div class="lf-body">{layers}</div>
@@ -2045,17 +1895,20 @@ def main():
     sources = load_sources(vault)
     narratives = load_narratives(vault)
     columns = columns_lib.load_columns(vault)
+    withdrawn = weekly_lib.load_withdrawn(vault)
     # 頁尾「更新於」是給讀者看的 → 台北並標時區。data/timeline.json 的
     # `generated` 是給機器讀的 → 另外用 utc_stamp()，兩者刻意不同。
     generated = clock.display_stamp()
 
     (out / "assets" / "app.css").write_text(CSS, encoding="utf-8")
     (out / "assets" / "app.js").write_text(JS, encoding="utf-8")
-    (out / "index.html").write_text(build_home(events, narratives, generated), encoding="utf-8")
+    (out / "index.html").write_text(build_home(
+        events, weekly_lib.load_records(vault), withdrawn, generated), encoding="utf-8")
     trend = trends_lib.build(vault)
     threads, skipped = trends_lib.load_threads(vault, events)
     for why in skipped:
         print(f"[warn] 領域趨勢少畫一件：{why}", file=sys.stderr)
+    weekly_lib.attach_later(vault, threads, events, withdrawn)
     (out / "lines" / "index.html").write_text(
         build_lines(events, narratives, generated, trend, threads), encoding="utf-8")
     for slug, _name, _color in TRACKS:
